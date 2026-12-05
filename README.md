@@ -2,6 +2,15 @@
 
 Tarayıcıda çalışan, telefona ana ekrandan uygulama gibi kurulabilen oyunlar.
 
-- `santral/` — Beton Santrali Patronu
+**Oyna:** https://alihelvaliii-design.github.io/Oyunlar/
+
+- [Beton Santrali Patronu](https://alihelvaliii-design.github.io/Oyunlar/santral/) — `santral/`
+
+iPhone: adresi Safari ile aç, Paylaş düğmesinden **Ana Ekrana Ekle**’yi seç.
+
+## Yayın
+
+Site `gh-pages` dalından yayınlanır. `main` ile `gh-pages` aynı tutulur: bir değişiklik iki dala da gönderilir (`git push origin main main:gh-pages`).
+Adreste `Oyunlar` büyük O ile yazılır; küçük harfle açılmaz.
 
 Her oyun kendi klasöründe durur; klasörü olduğu gibi yüklemek yeterlidir.
