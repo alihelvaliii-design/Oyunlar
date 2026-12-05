@@ -4,6 +4,7 @@ Tarayıcıda çalışan, telefona ana ekrandan uygulama gibi kurulabilen oyunlar
 
 **Oyna:** https://alihelvaliii-design.github.io/Oyunlar/
 
+- [Ocak ve Plent Patronu](https://alihelvaliii-design.github.io/Oyunlar/tesis/) — `tesis/`
 - [Beton Santrali Patronu](https://alihelvaliii-design.github.io/Oyunlar/santral/) — `santral/`
 
 iPhone: adresi Safari ile aç, Paylaş düğmesinden **Ana Ekrana Ekle**’yi seç.
