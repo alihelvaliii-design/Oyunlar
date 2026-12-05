@@ -79,7 +79,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:3px 4px;t
 .svr span{font-size:13px;color:#4a4d52}.svr .row{margin:0}.svr.q{border-color:#b98800;background:#fff1c4}.svr .svq{font-weight:700;color:#17181a}
 .card h3{font:800 18px "Barlow Condensed";letter-spacing:.03em;text-transform:uppercase;margin:12px 0 0}
 .card textarea{display:block;width:100%;margin-top:6px;font:16px/1.25 ui-monospace,Menlo,Consolas,monospace;border:1px solid #cfc7b1;border-radius:8px;padding:6px 8px;background:#fff;color:#17181a;resize:vertical;word-break:break-all;-webkit-user-select:text;user-select:text}
-.card label.btn{display:inline-block}.card #svm{min-height:1.3em;font-weight:700;color:#0c4a8a}.card .svn{font-weight:700;color:#1b7a2f}
+.card label.btn{display:inline-block}.card .sl span{color:#33363b}.card .mu{color:#6b6657}.card .yl{color:#8a5a00}.card .btn.on{background:#17181a;color:#ffd24a;border-color:#17181a}.card #svm{min-height:1.3em;font-weight:700;color:#0c4a8a}.card .svn{font-weight:700;color:#1b7a2f}
 #bSv.ok{animation:svp 1.3s ease-out}@keyframes svp{0%{box-shadow:0 0 0 0 #58d68d}25%{box-shadow:0 0 0 3px #58d68d}100%{box-shadow:0 0 0 0 #58d68d00}}#bSv.bad{border-color:var(--r)}
 @media (prefers-reduced-motion:reduce){#bSv.ok{animation:none}}
 @media(max-width:860px){
@@ -279,90 +279,125 @@ K.night=(c,w,h)=>{const n=K.nightLevel(),t=G.t;c.save();c.setTransform(1,0,0,1,0
 // Looping machine sounds are a fixed bank of channels; every frame each scene asks for the level it wants with
 // snd(name, 0..1) (the loudest request wins, levels are smoothed) and for up to two diesel engines with sndEng().
 // One-shots: sfx(name, volume).
-// Channels: crush (crusher rumble), screen (vibrating screens), belt (conveyor motors), grav (stone falling / on belts),
-//  drill (rock drill hammering), comp (compressor), burner (dryer burner roar), drum (dryer drum), fan (exhaust fan),
+// Channels: crush (crusher: rock breaking + flywheel), screen (vibrating screens), belt (conveyor motors, idlers), grav (stone falling / on belts),
+//  drill (rock drill hammering), comp (compressor), burner (dryer gas burner roar), drum (dryer drum), fan (exhaust fan),
 //  mixer (pugmill), hyd (hydraulics), wind, rain, traf (distant trucks)
-const AU={c:null,on:1,last:{},ch:{},want:{},eng:[],we:[null,null]};try{AU.on=localStorage.getItem('tesis-ses')==='0'?0:1}catch(e){}
+// What makes it sound like a site rather than filtered hiss: stone is built from thousands of separate impacts (the rk/ck/rn textures),
+// engines from firing pulses with a wandering pitch, and everything loud is sent to a reverb; blasts also get a hillside echo.
+const AU={c:null,on:1,last:{},ch:{},want:{},eng:[],we:[null,null],bf:[]};try{AU.on=localStorage.getItem('tesis-ses')==='0'?0:1}catch(e){}
 function auInit(){if(AU.c){if(AU.c.state==='suspended'&&!document.hidden)AU.c.resume();return}
  const C=window.AudioContext||window.webkitAudioContext;if(!C)return;let c;try{c=AU.c=new C()}catch(e){AU.c=null;return}
- const cmp=c.createDynamicsCompressor();cmp.threshold.value=-15;cmp.knee.value=10;cmp.ratio.value=6;cmp.attack.value=.003;cmp.release.value=.18;cmp.connect(c.destination);
+ const sr=c.sampleRate,cmp=c.createDynamicsCompressor();cmp.threshold.value=-15;cmp.knee.value=10;cmp.ratio.value=6;cmp.attack.value=.003;cmp.release.value=.18;cmp.connect(c.destination);
  const m=AU.m=c.createGain();m.gain.value=AU.on?.9:0;m.connect(cmp);if(window.__tap){AU.an=c.createAnalyser();AU.an.fftSize=2048;m.connect(AU.an)}
- const n=c.sampleRate*2|0,KK=4000,wb=c.createBuffer(1,n,c.sampleRate),bb=c.createBuffer(1,n,c.sampleRate),w=wb.getChannelData(0),b=bb.getChannelData(0),tmp=new Float32Array(n+KK);let l=0;
+ // white and brown noise (2 s, the brown one cross-faded into a seamless loop)
+ const n=sr*2|0,KK=4000,wb=c.createBuffer(1,n,sr),bb=c.createBuffer(1,n,sr),w=wb.getChannelData(0),b=bb.getChannelData(0),tmp=new Float32Array(n+KK);let l=0;
  for(let i=0;i<n+KK;i++){l=(l+.02*(Math.random()*2-1))/1.02;tmp[i]=l*3.5}
  for(let i=0;i<n;i++){w[i]=Math.random()*2-1;b[i]=i<KK?tmp[i]*(i/KK)+tmp[n+i]*(1-i/KK):tmp[i]}
- AU.wb=wb;AU.bb=bb;
+ // a texture of separate impacts that wraps around its end: events per second, decay range (ms), brightness range (0 dull..1 sharp), loudness spread
+ const imp=(sec,rate,t0,t1,k0,k1,pw)=>{const N=sr*sec|0,B=c.createBuffer(1,N,sr),d=B.getChannelData(0);
+  for(let e=rate*sec|0;e>0;e--){const tau=(t0+Math.random()*(t1-t0))*sr/1000,len=Math.min(N,tau*5|0),dec=Math.exp(-1/tau),k=k0+Math.random()*(k1-k0);let a=Math.pow(Math.random(),pw)*(Math.random()<.5?1:-1),y=0,p=Math.random()*N|0;
+   for(let i=0;i<len;i++){y+=k*(Math.random()*2-1-y);d[p]+=a*y;a*=dec;if(++p>=N)p=0}}
+  let mx=0;for(let i=0;i<N;i++){const v=Math.abs(d[i]);if(v>mx)mx=v}if(mx>0)for(let i=0;i<N;i++)d[i]/=mx;return B};
+ const rk=imp(4,42,6,40,.08,.5,2.2),ck=imp(3,300,1,6,.35,.95,2.5),rn=imp(3,1100,.3,1.4,.6,1,3),rc=imp(5,8,14,75,.1,.6,1.1); // rock crunch, gravel clatter, rain drops, single big rocks cracking
+ AU.bf=[wb,bb,rk,ck,rn,rc];AU.wb=wb;AU.bb=bb;
  const g=(v,to)=>{const x=c.createGain();x.gain.value=v;x.connect(to||m);return x},
+  g0=v=>{const x=c.createGain();x.gain.value=v;return x},
   fl=(ty,f,q,to)=>{const x=c.createBiquadFilter();x.type=ty;x.frequency.value=f;x.Q.value=q;x.connect(to);return x},
-  os=(ty,f,to)=>{const o=c.createOscillator();o.type=ty;o.frequency.value=f;o.connect(to);o.start();return o},
-  nz=(buf,to,r)=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=r||1;s.connect(to);s.start(0,Math.random()*1.8);return s},
-  ch=(name,build)=>{const out=g(0);build(out);AU.ch[name]=out};
- // diesel engine: firing-frequency saws + half-order rumble + clatter
- const mkEng=()=>{const out=g(0),lp=fl('lowpass',500,1.1,out),pre=g(.42,lp),o1=os('sawtooth',32,pre),o2=os('square',16,g(.5,pre)),o3=os('sawtooth',64.5,g(.32,pre)),rg=g(.03,out),lf=os('sawtooth',32,g(.03,rg.gain));nz(wb,fl('bandpass',1700,.7,rg));
-  return {set(f,ld,v,t){o1.frequency.setTargetAtTime(f,t,.09);o2.frequency.setTargetAtTime(f/2,t,.09);o3.frequency.setTargetAtTime(f*2.015,t,.09);lf.frequency.setTargetAtTime(f,t,.09);lp.frequency.setTargetAtTime(240+f*6+ld*900,t,.1);rg.gain.setTargetAtTime(.02+ld*.05,t,.1);out.gain.setTargetAtTime(v,t,.12)}}};
+  os=(ty,f,to)=>{const o=c.createOscillator();if(typeof ty==='string')o.type=ty;else o.setPeriodicWave(ty);o.frequency.value=f;o.connect(to);o.start();return o},
+  nz=(buf,to,r)=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=r||1;s.connect(to);s.start(0,Math.random()*(buf.duration-.2));return s},
+  // periodic wave from harmonic amplitudes; al = phases aligned (a train of sharp pulses) instead of scattered (a rough growl)
+  pwv=(am,al)=>{const re=new Float32Array(am.length+1),im=new Float32Array(am.length+1);am.forEach((a,i)=>{const ph=al?0:Math.random()*TAU;re[i+1]=a*Math.cos(ph);im[i+1]=a*Math.sin(ph)});return c.createPeriodicWave(re,im)},
+  WE=pwv([1,.72,.5,.58,.3,.36,.2,.24,.12,.15,.08,.1,.05,.06]),WP=pwv(Array.from({length:48},(_,i)=>1/(1+i*.05)),1);
+ // reverb: a short open-air tail with a few early reflections off steel and rock; far bus adds a slow echo
+ const ir=c.createBuffer(2,sr*1.6|0,sr);for(let q=0;q<2;q++){const d=ir.getChannelData(q);let y=0;for(let i=0;i<d.length;i++){const t=i/sr;y+=(.06+.6*Math.exp(-t*3))*(Math.random()*2-1-y);d[i]=y*Math.exp(-t*3.4)}
+  for(let e=0;e<6;e++)d[(.02+Math.random()*.14)*sr|0]+=(Math.random()<.5?.5:-.5)*(1-e/8)}
+ const rv=c.createConvolver();rv.buffer=ir;rv.connect(g(.55));
+ AU.w=g(1);AU.w.connect(g(.3,rv));AU.x=g(1);AU.x.connect(g(.65,rv));
+ const dl=c.createDelay(1),dlp=fl('lowpass',1000,.5,g(.32));dl.delayTime.value=.43;dl.connect(dlp);dlp.connect(g(.3,dl));AU.x.connect(dl);
+ const ch=(name,build,wet)=>{const out=g(0);build(out);if(wet)out.connect(g(wet,rv));AU.ch[name]=out};
+ // diesel engine: firing pulses and their half order through a soft clipper, exhaust noise chopped at the firing rate, valve tick, a turbo whistle under load
+ const th=new Float32Array(257);for(let i=0;i<257;i++)th[i]=Math.tanh((i/128-1)*2.2);
+ const mkEng=()=>{const out=g(0),am=g(.52,out),lo=g0(.2),lof=os('sine',8,lo),lp=fl('lowpass',500,.8,am),ws=c.createWaveShaper();lo.connect(am.gain);ws.curve=th;ws.connect(lp);const pre=g(.5,ws),o1=os(WE,32,pre),o2=os(WE,16,g(.45,pre)),o3=os('sawtooth',64.4,g(.12,pre)),
+   ex=g(.03,am),lf=os('sawtooth',32,g(.035,ex.gain)),tk=g(.006,am),lt=os('square',64,g(.006,tk.gain)),tg=g(0,am),tu=os('sine',3000,tg),dr=g0(11),d2=g0(6);
+  nz(wb,fl('bandpass',850,.7,ex));nz(wb,fl('highpass',2600,.5,tk));os('sine',.6+Math.random()*.5,dr);os('sine',1.9+Math.random(),d2);for(const o of [o1,o2,o3,lf]){dr.connect(o.detune);d2.connect(o.detune)}
+  return {set(f,ld,v,t){o1.frequency.setTargetAtTime(f,t,.09);o2.frequency.setTargetAtTime(f/2,t,.09);o3.frequency.setTargetAtTime(f*2.012,t,.09);lf.frequency.setTargetAtTime(f,t,.09);lt.frequency.setTargetAtTime(f*2,t,.09);lof.frequency.setTargetAtTime(f/4,t,.09);lo.gain.setTargetAtTime(.2*(1-ld)*(1-ld),t,.15);
+    lp.frequency.setTargetAtTime(230+f*6.5+ld*1100,t,.1);ex.gain.setTargetAtTime(.022+ld*.06,t,.1);tk.gain.setTargetAtTime(.005+ld*.008,t,.1);tu.frequency.setTargetAtTime(2200+f*22+ld*1500,t,.25);tg.gain.setTargetAtTime(ld*ld*.009,t,.3);out.gain.setTargetAtTime(v,t,.12)}}};
  AU.eng=[mkEng(),mkEng()];
- ch('crush',o=>{const a=g(.75,o);os('sine',4.6,g(.4,a.gain));os('sine',7.3,g(.2,a.gain));nz(bb,fl('lowpass',300,.7,a));const k=g(.16,o);os('sine',3.1,g(.12,k.gain));nz(wb,fl('bandpass',1250,.8,k));os('sine',49,g(.12,o))});
- ch('screen',o=>{const a=g(.2,o);os('triangle',15.5,g(.16,a.gain));nz(wb,fl('bandpass',3100,.9,a));const k=g(.5,o);os('sine',15.5,g(.3,k.gain));nz(bb,fl('lowpass',420,.8,k));os('sine',31,g(.05,o))});
- ch('belt',o=>{os('sine',100,g(.07,o));os('triangle',50,g(.1,o));os('sawtooth',199.3,g(.008,o));const a=g(.05,o);os('triangle',6.5,g(.02,a.gain));nz(wb,fl('bandpass',640,.6,a))});
- ch('grav',o=>{const a=g(.6,o);os('triangle',9,g(.35,a.gain));nz(wb,fl('bandpass',2400,.5,a));nz(bb,fl('lowpass',500,.7,g(.8,o)))});
- ch('drill',o=>{const a=g(0,o);os('square',37,g(.5,a.gain));a.gain.value=.5;nz(wb,fl('bandpass',1650,1.3,a));const th=g(0,o);os('square',37,g(.4,th.gain));th.gain.value=.4;os('triangle',74,th);nz(wb,fl('highpass',5200,.5,g(.05,o)));os('sawtooth',148,fl('bandpass',900,4,g(.08,o)))});
- ch('comp',o=>{const a=g(.5,o);os('sawtooth',23,g(.3,a.gain));os('sawtooth',46,fl('lowpass',320,.8,a));nz(wb,fl('bandpass',2600,.6,g(.05,o)))});
- ch('burner',o=>{const a=g(1.1,o);os('sine',11,g(.14,a.gain));os('sine',.7,g(.1,a.gain));nz(bb,fl('lowpass',760,.6,a));nz(wb,fl('bandpass',1150,.4,g(.2,o)));os('sine',61,g(.16,o))});
- ch('drum',o=>{const a=g(.9,o);os('sine',.85,g(.3,a.gain));nz(bb,fl('lowpass',190,.8,a));const k=g(.18,o);os('sine',3.3,g(.12,k.gain));nz(wb,fl('bandpass',520,.6,k))});
- ch('fan',o=>{os('sawtooth',292,fl('bandpass',600,3,g(.1,o)));os('sine',146,g(.08,o));nz(wb,fl('highpass',3000,.5,g(.045,o)));nz(bb,fl('bandpass',380,.5,g(.5,o)))});
- ch('mixer',o=>{const a=g(.9,o);os('sine',2.6,g(.45,a.gain));nz(bb,fl('lowpass',280,.8,a));const k=g(.2,o);os('sine',5.2,g(.14,k.gain));nz(wb,fl('bandpass',1800,.6,k));os('triangle',66,g(.1,o))});
+ ch('crush',o=>{nz(rk,fl('lowpass',720,.6,g(1.1,o)));nz(rc,fl('lowpass',1700,.6,g(1.5,o)));nz(rk,fl('bandpass',1500,.7,g(.4,o)),1.6);const a=g(.7,o);os('sine',4.6,g(.32,a.gain));os('sine',7.3,g(.14,a.gain));nz(bb,fl('lowpass',130,.7,a));os('sine',49,g(.1,o));os('sawtooth',98,fl('lowpass',300,.7,g(.03,o)))},.12);
+ ch('screen',o=>{const a=g(.55,o);os('triangle',15.5,g(.3,a.gain));nz(ck,fl('bandpass',2800,.8,a));const k=g(.55,o);os('sine',15.5,g(.4,k.gain));nz(bb,fl('bandpass',180,1,k));nz(ck,fl('bandpass',5200,3,g(.1,o)),.5);os('sine',31,g(.05,o))},.08);
+ ch('belt',o=>{os('sine',100,g(.06,o));os('triangle',50,g(.08,o));os('sawtooth',148.5,fl('lowpass',600,.7,g(.012,o)));os('sawtooth',437,fl('bandpass',437,8,g(.014,o)));const a=g(.34,o);os('triangle',6.5,g(.06,a.gain));nz(bb,fl('lowpass',260,.7,a));nz(ck,fl('bandpass',900,1,g(.12,o)),.25)});
+ ch('grav',o=>{const a=g(.9,o);os('triangle',9,g(.2,a.gain));nz(ck,fl('bandpass',1900,.35,a));nz(rk,fl('bandpass',800,.5,g(2,o)),1.3);nz(rc,fl('lowpass',900,.6,g(.8,o)),1.5)},.1);
+ ch('drill',o=>{const p=g0(1);os(WP,36,p);p.connect(fl('bandpass',1900,1.2,g(1.5,o)));p.connect(fl('bandpass',3400,2,g(.6,o)));p.connect(fl('lowpass',240,.7,g(4.5,o)));os('square',36,fl('lowpass',150,.7,g(.3,o)));
+   const h=g(.1,o);os('square',36,g(.07,h.gain));nz(wb,fl('highpass',4500,.5,h));os('sawtooth',148,fl('bandpass',900,4,g(.06,o)));nz(ck,fl('bandpass',1300,.8,g(.2,o)),.8)},.2);
+ ch('comp',o=>{const a=g(.5,o);os('sawtooth',23,g(.3,a.gain));os('sawtooth',46,fl('lowpass',320,.8,a));os('sawtooth',212,fl('bandpass',640,3,g(.05,o)));nz(wb,fl('bandpass',2600,.6,g(.05,o)))});
+ ch('burner',o=>{const a=g(1.1,o);os('sine',.9,g(.13,a.gain));os('sine',3.7,g(.09,a.gain));os('sine',11,g(.1,a.gain));nz(bb,fl('lowpass',650,.5,a));nz(wb,fl('bandpass',1400,.4,g(.15,o)));os('sine',58,g(.13,o));os('triangle',87.4,g(.05,o));os('sawtooth',292,fl('bandpass',880,5,g(.03,o)))},.08);
+ ch('drum',o=>{const a=g(1,o);os('sine',.85,g(.25,a.gain));nz(rk,fl('lowpass',420,.6,a),.7);nz(ck,fl('bandpass',700,.8,g(.3,o)),.55);nz(bb,fl('lowpass',90,.7,g(1,o)))},.1);
+ ch('fan',o=>{os('sawtooth',292,fl('bandpass',600,3,g(.08,o)));os('sine',146,g(.07,o));nz(wb,fl('highpass',3000,.5,g(.04,o)));nz(bb,fl('bandpass',380,.5,g(.5,o)))});
+ ch('mixer',o=>{const a=g(2.6,o);os('sine',2.6,g(1,a.gain));nz(rk,fl('lowpass',520,.6,a),.8);nz(bb,fl('lowpass',150,.7,g(.5,o)));const k=g(.45,o);os('sine',5.2,g(.24,k.gain));nz(ck,fl('bandpass',1600,.6,k),.7);os('triangle',66,g(.1,o));os('sawtooth',132,fl('lowpass',400,.7,g(.03,o)))},.08);
  ch('hyd',o=>{const hf=fl('bandpass',1100,2.5,o);os('sawtooth',318,g(.5,hf));os('sawtooth',641,g(.3,hf));nz(wb,fl('highpass',5000,.5,g(.1,o)))});
- ch('wind',o=>{const a=g(.6,o);os('sine',.13,g(.35,a.gain));nz(bb,fl('bandpass',420,.35,a),.8)});
- ch('rain',o=>{nz(wb,fl('highpass',2200,.5,g(.3,o)));nz(bb,fl('lowpass',900,.5,g(.5,o)),1.3)});
+ ch('wind',o=>{const a=g(.6,o);os('sine',.13,g(.33,a.gain));os('sine',.31,g(.18,a.gain));nz(bb,fl('bandpass',420,.35,a),.8);const s=g(.012,o);os('sine',.07,g(.012,s.gain));nz(wb,fl('bandpass',1900,6,s))});
+ ch('rain',o=>{nz(rn,fl('highpass',1800,.5,g(.55,o)));nz(wb,fl('highpass',5000,.5,g(.07,o)));nz(bb,fl('lowpass',800,.5,g(.35,o)),1.3);nz(rn,fl('bandpass',2400,4,g(.12,o)),.5)});
  ch('traf',o=>{nz(bb,fl('lowpass',140,.8,g(1.4,o)),.9);os('sawtooth',41,fl('lowpass',180,.7,g(.22,o)))});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)c.suspend();else c.resume()})}
+// one-shot building blocks. o.B / B = bus: AU.m dry (default), AU.w with reverb, AU.x far away (reverb + echo)
 function tone(ty,f0,f1,d,v,t0,o){const c=AU.c,t=c.currentTime+(t0||0),os=c.createOscillator(),g=c.createGain();os.type=ty;os.frequency.setValueAtTime(f0,t);if(f1!==f0)os.frequency.exponentialRampToValueAtTime(Math.max(1,f1),t+d);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+((o&&o.at)||.006));if(o&&o.hold){g.gain.setValueAtTime(v,t+d-.05);g.gain.linearRampToValueAtTime(0,t+d)}else g.gain.exponentialRampToValueAtTime(.0008,t+d);
- let dst=AU.m;if(o&&o.lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;f.connect(dst);dst=f}os.connect(g);g.connect(dst);os.start(t);os.stop(t+d+.05)}
-function burst(br,ty,f0,f1,q,d,v,t0,at){const c=AU.c,t=c.currentTime+(t0||0),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=br?AU.bb:AU.wb;s.loop=true;f.type=ty;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+d);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(at||.008));g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(f);f.connect(g);g.connect(AU.m);s.start(t,Math.random()*1.5);s.stop(t+d+.05)}
+ let dst=(o&&o.B)||AU.m;if(o&&o.lp){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp;f.connect(dst);dst=f}os.connect(g);g.connect(dst);os.start(t);os.stop(t+d+.05)}
+// br = which texture: 0 white noise, 1 brown noise, 2 rock crunch, 3 gravel clatter, 4 rain, 5 single rock cracks
+function burst(br,ty,f0,f1,q,d,v,t0,at,B){const c=AU.c,t=c.currentTime+(t0||0),s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),bu=AU.bf[br===true?1:+br||0];s.buffer=bu;s.loop=true;f.type=ty;f.Q.value=q;f.frequency.setValueAtTime(f0,t);if(f1!==f0)f.frequency.exponentialRampToValueAtTime(f1,t+d);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(at||.008));g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(f);f.connect(g);g.connect(B||AU.m);s.start(t,Math.random()*(bu.duration-.2));s.stop(t+d+.05)}
+// struck steel: a few inharmonic partials dying at different rates
+function ring(f,d,v,t0,B){[1,2.76,5.4,8.93].forEach((r,i)=>{if(f*r<9000)tone('sine',f*r,f*r*.996,d/(1+i*.7),v/(1+i*.8),t0,{B,at:.002})})}
 const SFX={
  click:v=>tone('triangle',1100,700,.045,.09*v),
  pop:v=>tone('sine',520,780,.09,.09*v),
  ok:v=>{tone('sine',660,660,.16,.11*v);tone('sine',990,990,.28,.11*v,.09)},
  chime:v=>{tone('sine',784,784,.3,.1*v);tone('sine',1047,1047,.3,.1*v,.12);tone('sine',1319,1319,.5,.09*v,.24)},
- cash:v=>{burst(0,'highpass',5000,5000,.5,.07,.18*v);tone('square',330,220,.07,.05*v,0,{lp:1500});for(const [f,d] of [[2093,.02],[2637,.05],[3136,.08]])tone('sine',f,f,.7,.08*v,.1+d)},
+ cash:v=>{burst(0,'highpass',5000,5000,.5,.07,.18*v);tone('square',330,220,.07,.05*v,0,{lp:1500});for(const [f,d] of [[2093,.02],[2637,.05],[3136,.08]])tone('sine',f,f,.7,.08*v,.1+d,{B:AU.w})},
  warn:v=>{tone('square',466,466,.14,.06*v,0,{lp:1800,hold:1});tone('square',370,370,.2,.06*v,.17,{lp:1800,hold:1})},
  err:v=>{tone('sawtooth',196,92,.42,.15*v,0,{lp:900});tone('sawtooth',185,87,.42,.11*v,0,{lp:900})},
- horn:v=>{for(const f of [311,370])tone('sawtooth',f,f,.6,.1*v,0,{lp:1500,hold:1,at:.03})},
- air:v=>burst(0,'highpass',4200,2500,.5,.4,.11*v),
- dump:v=>{burst(0,'lowpass',3200,350,.5,1.5,.28*v,0,.08);burst(1,'lowpass',400,90,.5,1.3,.6*v,.05,.1)},
- scoop:v=>{burst(0,'bandpass',2200,800,.6,.55,.24*v,0,.05);burst(1,'lowpass',300,120,.5,.5,.5*v)},
- // quarry blast: deep thump, crack, long rumble, falling rock
- boom:v=>{burst(1,'lowpass',900,40,.5,3.6,1.7*v);tone('sine',82,24,1.6,1*v);burst(0,'lowpass',3200,200,.5,1,.4*v);burst(1,'lowpass',240,60,.5,4.5,.7*v,.7,.4);for(let i=0;i<9;i++)burst(0,'bandpass',1500+Math.random()*2000,600,.8,.16,.07*v,.5+Math.random()*2.4)},
+ // site radio: squelch, two-tone call, squelch tail
+ radio:v=>{burst(0,'bandpass',2300,2300,.9,.07,.2*v);tone('square',1480,1480,.06,.07*v,.07,{lp:3200,hold:1});tone('square',1180,1180,.08,.07*v,.14,{lp:3200,hold:1});burst(0,'bandpass',2600,2000,.9,.1,.14*v,.23)},
+ // truck air horn: two reeds a minor third apart, sagging as the air runs out
+ horn:v=>{const B=AU.w;for(const f of [311,370]){tone('sawtooth',f,f*.982,.75,.085*v,0,{lp:1700,hold:1,at:.035,B});tone('square',f*2,f*1.964,.75,.018*v,0,{lp:2600,hold:1,at:.05,B})}},
+ air:v=>{burst(0,'highpass',3800,1700,.5,.5,.12*v,0,.004,AU.w);burst(1,'lowpass',320,120,.6,.14,.22*v)},
+ // tipper emptying: the slide, the small stuff after it, the thud in the ground
+ dump:v=>{const B=AU.w;burst(2,'lowpass',2800,380,.5,1.9,.55*v,0,.12,B);burst(3,'highpass',1400,900,.5,1.4,.2*v,.15,.1,B);burst(1,'lowpass',260,70,.5,1.1,.6*v,.08,.08,B)},
+ scoop:v=>{burst(2,'bandpass',1900,700,.6,.6,.4*v,0,.05);burst(1,'lowpass',300,110,.5,.5,.45*v)},
+ // quarry blast: the delay detonators fire hole after hole, then the ground rolls, the face comes down and the hill answers
+ boom:v=>{const B=AU.x;for(let i=0;i<7;i++){const t=i*.034;tone('sine',96,36,.3,.5*v,t,{B});burst(1,'lowpass',800,90,.5,.45,.75*v,t,.004,B)}
+  burst(1,'lowpass',520,34,.5,4.2,1.5*v,.22,.05,B);tone('sine',64,22,2,.8*v,.22,{B});burst(0,'lowpass',3600,260,.5,.7,.3*v,0,.004,B);burst(2,'bandpass',1100,420,.5,3.2,.5*v,.55,.5,B);burst(3,'highpass',1300,800,.5,2.6,.16*v,.9,.6,B)},
  // blast warning siren: three slow wails
- siren:v=>{const c=AU.c,t=c.currentTime,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=1700;for(let i=0;i<3;i++){o.frequency.setValueAtTime(420,t+i*1.5);o.frequency.linearRampToValueAtTime(900,t+i*1.5+.7);o.frequency.linearRampToValueAtTime(420,t+i*1.5+1.5)}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.11*v,t+.15);g.gain.setValueAtTime(.11*v,t+4.2);g.gain.linearRampToValueAtTime(0,t+4.5);o.connect(f);f.connect(g);g.connect(AU.m);o.start(t);o.stop(t+4.6)},
- thunder:v=>{for(let i=0;i<5;i++)burst(1,'lowpass',260+Math.random()*200,50,.5,1.5+Math.random()*2,.9*v*(1-i*.15),i*.28+Math.random()*.2,.05)},
- crash:v=>{burst(0,'lowpass',5000,250,.5,.7,.7*v);tone('square',130,45,.35,.28*v,0,{lp:800});tone('triangle',523,480,.3,.1*v);tone('triangle',1187,1100,.2,.07*v,.03)},
- clank:v=>{burst(0,'bandpass',2600,1800,1.5,.09,.2*v);tone('triangle',587,560,.25,.08*v);tone('triangle',1318,1280,.16,.05*v,.01)},
+ siren:v=>{const c=AU.c,t=c.currentTime,o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();o.type='sawtooth';f.type='lowpass';f.frequency.value=1700;for(let i=0;i<3;i++){o.frequency.setValueAtTime(420,t+i*1.5);o.frequency.linearRampToValueAtTime(900,t+i*1.5+.7);o.frequency.linearRampToValueAtTime(420,t+i*1.5+1.5)}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1*v,t+.15);g.gain.setValueAtTime(.1*v,t+4.2);g.gain.linearRampToValueAtTime(0,t+4.5);o.connect(f);f.connect(g);g.connect(AU.x);o.start(t);o.stop(t+4.6)},
+ thunder:v=>{const B=AU.x;burst(0,'highpass',1800,900,.5,.22,.3*v,0,.003,B);for(let i=0;i<5;i++)burst(1,'lowpass',280+Math.random()*220,45,.5,1.6+Math.random()*2.2,.85*v*(1-i*.15),.06+i*.3+Math.random()*.2,.06,B)},
+ crash:v=>{burst(3,'highpass',2500,1200,.5,.5,.3*v,0,.003,AU.w);burst(2,'lowpass',5000,250,.5,.8,.8*v,0,.004,AU.w);tone('square',130,45,.35,.26*v,0,{lp:800});ring(523,.4,.09*v,0,AU.w);ring(1187,.25,.06*v,.03,AU.w)},
+ clank:v=>{burst(0,'bandpass',2600,1800,1.5,.05,.16*v);ring(587,.32,.08*v,0,AU.w);ring(1318,.2,.04*v,.01,AU.w)},
  // rock breaking / breaker blow
- crack:v=>{burst(0,'lowpass',4200,500,.6,.22,.34*v);burst(1,'lowpass',500,90,.6,.35,.6*v);tone('square',160,60,.1,.12*v,0,{lp:700})},
- brk:v=>{burst(0,'bandpass',1900,1400,1.4,.07,.22*v);tone('square',110,70,.06,.2*v,0,{lp:600})},
- // burner lighting
- ignite:v=>{burst(0,'bandpass',600,1800,.5,.9,.22*v,0,.25);tone('sine',70,38,.7,.5*v,.3);burst(1,'lowpass',700,200,.5,1.2,.7*v,.3,.1)},
+ crack:v=>{burst(0,'highpass',3500,2200,.5,.05,.12*v,0,.002);burst(5,'lowpass',4200,500,.6,.3,.7*v,0,.003,AU.w);burst(2,'lowpass',3000,500,.6,.25,.3*v,0,.003);burst(1,'lowpass',500,90,.6,.35,.55*v);tone('square',160,60,.1,.11*v,0,{lp:700})},
+ brk:v=>{burst(3,'bandpass',1900,1400,1.2,.07,.3*v,0,.002);ring(1450,.07,.05*v);tone('square',110,70,.06,.2*v,0,{lp:600})},
+ // gas burner lighting: the valve hisses, then the flame catches with a thump
+ ignite:v=>{const B=AU.w;burst(0,'bandpass',600,1800,.5,.9,.22*v,0,.25,B);tone('sine',70,38,.7,.5*v,.3,{B});burst(1,'lowpass',700,200,.5,1.2,.7*v,.3,.1,B)},
  stroke:v=>{tone('sine',88,42,.24,.5*v);burst(1,'lowpass',900,150,.6,.32,.5*v);burst(0,'highpass',4500,3000,.5,.2,.04*v,.24)},
  hiss:v=>burst(0,'bandpass',3200,2600,.6,2.6,.09*v,0,.3),
  beep:v=>tone('square',1220,1220,.32,.045*v,0,{lp:2600,hold:1}),
  whoosh:v=>burst(0,'bandpass',500,1400,.6,.5,.2*v,0,.2),
- splash:v=>burst(0,'bandpass',3000,1200,.5,.7,.1*v,0,.1),
- hammer:v=>{burst(0,'bandpass',1900,1500,1.2,.06,.14*v);tone('triangle',640,520,.05,.06*v)},
- gate:v=>{burst(0,'bandpass',900,500,1.2,.3,.16*v,0,.03);tone('sawtooth',90,60,.3,.1*v,0,{lp:500})},
+ splash:v=>{burst(4,'bandpass',3000,1200,.5,.7,.25*v,0,.1);burst(0,'bandpass',3000,1200,.5,.5,.05*v,0,.1)},
+ hammer:v=>{burst(0,'bandpass',1900,1500,1.2,.04,.12*v);ring(690,.16,.06*v,0,AU.w)},
+ gate:v=>{burst(3,'bandpass',900,500,1.2,.3,.25*v,0,.03);tone('sawtooth',90,60,.3,.1*v,0,{lp:500});ring(310,.25,.04*v,.25)},
+ // a tanker's pump running up
+ pump:v=>{tone('sawtooth',58,116,1.5,.09*v,0,{lp:520,hold:1,at:.5});burst(0,'bandpass',900,1200,.6,1.5,.05*v,0,.5)},
  fan:v=>{[523,659,784,1047].forEach((f,i)=>tone('triangle',f,f,.5,.1*v,i*.1));tone('sine',1568,1568,.8,.06*v,.42)},
  dayend:v=>{tone('sine',659,659,.6,.09*v);tone('sine',523,523,.6,.09*v,.22);tone('sine',392,392,1,.09*v,.44)},
  morn:v=>{tone('sine',392,392,.5,.08*v);tone('sine',523,523,.5,.08*v,.18);tone('sine',659,659,.9,.08*v,.36)},
- bird:v=>{const f=2400+Math.random()*2200,n=1+(Math.random()*4|0);for(let i=0;i<n;i++)tone('sine',f*(1+Math.random()*.15),f*(.72+Math.random()*.5),.07+Math.random()*.06,.03*v,i*(.09+Math.random()*.05))},
+ bird:v=>{const f=2400+Math.random()*2200,n=1+(Math.random()*4|0);for(let i=0;i<n;i++)tone('sine',f*(1+Math.random()*.15),f*(.72+Math.random()*.5),.07+Math.random()*.06,.03*v,i*(.09+Math.random()*.05),{B:AU.w})},
  cricket:v=>{for(let i=0;i<4;i++)tone('sine',4300,4300,.035,.016*v,i*.055)}};
-const GAP={horn:3,boom:2,siren:5,thunder:5,cash:.5,chime:1.2,warn:.6,err:.6,ok:.3,pop:.25,dump:1.2,scoop:.3,air:1.2,hiss:4,click:.03,bird:.15,cricket:.25,stroke:.3,beep:.5,whoosh:.25,splash:.8,crash:1,clank:.15,crack:.12,brk:.07,ignite:2,gate:.4,fan:1,dayend:2,morn:2,hammer:.12};
+const GAP={horn:3,boom:2,siren:5,thunder:5,cash:.5,chime:1.2,warn:.6,err:.6,ok:.3,pop:.25,dump:1.2,scoop:.3,air:1.2,hiss:4,click:.03,bird:.15,cricket:.25,stroke:.3,beep:.5,whoosh:.25,splash:.8,crash:1,clank:.15,crack:.12,brk:.07,ignite:2,gate:.4,fan:1,dayend:2,morn:2,hammer:.12,radio:.8,pump:3};
 function sfx(n,v){const c=AU.c;if(!c||!AU.on||c.state!=='running'||v===0)return;const t=c.currentTime;if(t-(AU.last[n]||-9)<(GAP[n]||.1))return;AU.last[n]=t;try{SFX[n](v==null?1:v)}catch(e){}}
 // ask for a loop level this frame (0..1); the loudest request of the frame wins
 function snd(n,v){if(v>(AU.want[n]||0))AU.want[n]=v}
 // ask for a diesel engine this frame: slot 0 or 1, firing frequency f (idle ~30, full ~70), load 0..1, volume 0..1
 function sndEng(i,f,ld,v){const w=AU.we[i];if(!w||v>w.v)AU.we[i]={f,ld,v}}
-const AUL={crush:.5,screen:.42,belt:.5,grav:.2,drill:.5,comp:.3,burner:.5,drum:.5,fan:.4,mixer:.5,hyd:.12,wind:1,rain:1,traf:.5};
+const AUL={crush:.52,screen:.6,belt:.45,grav:.3,drill:.42,comp:.3,burner:.5,drum:.5,fan:.4,mixer:.5,hyd:.12,wind:1,rain:1,traf:.5};
 function auTick(dt,run,open){const c=AU.c;if(!c||c.state!=='running'){AU.want={};AU.we=[null,null];return}const t=c.currentTime,k=open?1:.3;
  for(const n in AU.ch){const amb=n==='wind'||n==='rain';AU.ch[n].gain.setTargetAtTime((AU.want[n]||0)*AUL[n]*(amb?(open?1:.5):run*k),t,n==='crush'||n==='traf'?.35:.15)}
  for(let i=0;i<2;i++){const w=AU.we[i];AU.eng[i].set(w?w.f:30,w?w.ld:0,w?w.v*run*k:0,t)}
@@ -395,7 +430,7 @@ function auTick(dt,run,open){const c=AU.c;if(!c||c.state!=='running'){AU.want={}
    }
    Shared services (all global):  G.t minute of day (420 = 07:00) · G.day · G.wx 'acik'|'bulut'|'yagmur' · G.nem aggregate moisture %
      shift() working hours? · cost(cat,tl) earn(cat,tl) made(key,ton) · stkAdd(k,t) stkTake(k,t) -> tons actually moved (G.stk, STKCAP)
-     depTake(k,q) -> amount actually taken from G.dep (mazot L, anfo kg, emul kg, bitum t, yakit L, filler t) · elec(kWh)
+     depTake(k,q) -> amount actually taken from G.dep (mazot L, anfo kg, emul kg, bitum t, yakit Sm3 of burner gas, filler t, su m3 of water) · elec(kWh)
      bunAdd(t) / bunRoom(): crusher feed bunker (G.f.kon.bun, BUNCAP) · truckAt(id) -> truck at the plant's loading bay or null; fill tr.yuk up to tr.cap (tr.urun wanted), then truckDone(id, quality 0..1)
      G.yard: customer trucks being loaded at the yard piles right now, [{k:'k05'.., p:0..1 progress}] (the crusher scene may show a loader and a truck at that pile)
      arzAdd(id,k) arzVar(id,k?) arzUI(id): breakdowns (table FAC.<id>.ARZ = {key:{ad, sure minutes for the mechanic, adim:[3 step labels], masraf}})
@@ -407,12 +442,13 @@ const FAC={},FID=['ocak','kon','mek','asf'];
 // yard stockpiles (crusher output) and the products made from them
 const MAT={byp:{ad:'Bypass 0-38',col:'#8f8371',tex:'coarse'},k05:{ad:'0-5 kum',col:'#b9b3a4',tex:'fine'},k512:{ad:'5-12 mıcır',col:'#a9a69d',tex:'gravel'},k1219:{ad:'12-19 mıcır',col:'#9d9b94',tex:'gravel'},k1925:{ad:'19-25 mıcır',col:'#92918b',tex:'coarse'}},MK=Object.keys(MAT),
  STKCAP={byp:9000,k05:9000,k512:9000,k1219:9000,k1925:9000},BUNCAP=160,
- PRD={pmt:{ad:'Plent-miks temel',kisa:'PMT',f:'mek',col:'#8d7f66'},pmat:{ad:'Alttemel',kisa:'PMAT',f:'mek',col:'#84775f'},asn:{ad:'Aşınma',kisa:'Aşınma',f:'asf',col:'#1c1c1e'},bin:{ad:'Binder',kisa:'Binder',f:'asf',col:'#222224'},bt:{ad:'Bitümlü temel',kisa:'Bit. temel',f:'asf',col:'#28282a'}},
- FIY={mazot:48,anfo:34,emul:58,bitum:27000,yakit:31,filler:950,kwh:4.4},
- DEPCAP={mazot:30000,anfo:12000,emul:4000,bitum:300,yakit:40000,filler:200},DEPAD={mazot:'Mazot',anfo:'ANFO',emul:'Emülsiyon',bitum:'Bitüm',yakit:'Brülör yakıtı',filler:'Filler'},DEPBR={mazot:'L',anfo:'kg',emul:'kg',bitum:'t',yakit:'L',filler:'t'};
+ PRD={pmt:{ad:'Plent-miks temel',kisa:'PMT',f:'mek',col:'#8d7f66'},pmat:{ad:'Alttemel',kisa:'PMAT',f:'mek',col:'#84775f'},asn:{ad:'Aşınma',kisa:'Aşınma',f:'asf',col:'#1c1c1e'},bin:{ad:'Binder',kisa:'Binder',f:'asf',col:'#222224'},bt:{ad:'Bitümlü temel',kisa:'Bit. temel',f:'asf',col:'#28282a'},sma:{ad:'Taş mastik asfalt',kisa:'TMA',f:'asf',col:'#141416'}},
+ FIY={mazot:48,anfo:34,emul:58,bitum:27000,yakit:24,filler:950,su:85,kwh:4.4},
+ DEPCAP={mazot:30000,anfo:12000,emul:4000,bitum:300,yakit:40000,filler:200,su:400},DEPAD={mazot:'Mazot',anfo:'ANFO',emul:'Emülsiyon',bitum:'Bitüm',yakit:'Gaz (LNG)',filler:'Filler',su:'Su'},DEPBR={mazot:'L',anfo:'kg',emul:'kg',bitum:'t',yakit:'Sm³',filler:'t',su:'m³'};
 let G=null,view='map',tab='kum',W=0,H=0,DPR=1,cv,cx,last=0,frames=0;
-function newGame(){G={v:1,gid:'',day:1,t:420,speed:1,cash:3000000,rep:55,wx:'acik',wxT:300,nem:3,mesai:0,man:'',
-  stk:{byp:1200,k05:900,k512:800,k1219:800,k1925:500},dep:{mazot:14000,anfo:5000,emul:1200,bitum:140,yakit:18000,filler:70},oto:{mazot:1,anfo:1,emul:1,bitum:1,yakit:1,filler:1,tek:1},
+function newGame(){G={v:1,gv:2,gid:'',day:1,t:420,speed:1,cash:3000000,rep:55,wx:'acik',wxT:300,nem:3,mesai:0,man:'',
+  stk:{byp:1200,k05:900,k512:800,k1219:800,k1925:500},dep:{mazot:14000,anfo:5000,emul:1200,bitum:140,yakit:18000,filler:70,su:260},oto:{mazot:1,anfo:1,emul:1,bitum:1,yakit:1,filler:1,su:1,tek:1},
+  pz:{mazot:1,bitum:1,yakit:1},dm:{mazot:FIY.mazot,anfo:FIY.anfo,emul:FIY.emul,bitum:FIY.bitum,yakit:FIY.yakit,filler:FIY.filler,su:FIY.su},kuyu:0,alc:0,gun:{den:0,yag:0,hb:0,hv:0},
   q:{mek:[],asf:[]},yard:[],arz:{ocak:[],kon:[],mek:[],asf:[]},f:{},led:{in:{},out:{},made:{},fac:{},alim:0},hist:[],tot:{kar:0,ton:0},seq:1,tut:0};
  for(const k of FID)G.f[k]=FAC[k].init();if(typeof ecoInit==='function')ecoInit();return G}
 // ---- shared services ----
@@ -420,14 +456,14 @@ function shift(){return G.t>=420&&G.t<(G.mesai?1320:1140)}
 // Costs are booked when something is used, not when it is bought: a tanker of bitumen lowers the cash and fills the depot,
 // and reaches the day's expenses tonne by tonne as the plant burns it. CUR names the facility whose step is running, so every
 // expense also lands on a facility (G.led.fac['<facility>_<category>']); the office, the yard and the weighbridge are 'saha'.
-let CUR='';const DEPCAT={mazot:'mazot',anfo:'patlayici',emul:'patlayici',bitum:'bitum',yakit:'yakit',filler:'filler'};
+let CUR='';const DEPCAT={mazot:'mazot',anfo:'patlayici',emul:'patlayici',bitum:'bitum',yakit:'yakit',filler:'filler',su:'su'};
 function book(cat,v){if(!(v>0))return;G.led.out[cat]=(G.led.out[cat]||0)+v;const k=(CUR||(view!=='map'?view:'saha'))+'_'+cat;G.led.fac[k]=(G.led.fac[k]||0)+v}
 function cost(cat,v){if(!(v>0))return;G.cash-=v;book(cat,v)}
 function earn(cat,v){if(!(v>0))return;G.cash+=v;G.led.in[cat]=(G.led.in[cat]||0)+v}
 function made(k,t){if(t>0)G.led.made[k]=(G.led.made[k]||0)+t}
 function stkAdd(k,t){const a=clamp(t,0,STKCAP[k]-G.stk[k]);G.stk[k]+=a;return a}
 function stkTake(k,t){const a=clamp(t,0,G.stk[k]);G.stk[k]-=a;return a}
-function depTake(k,q){const a=clamp(q,0,G.dep[k]);G.dep[k]-=a;book(DEPCAT[k],a*FIY[k]);return a}
+function depTake(k,q){const a=clamp(q,0,G.dep[k]);G.dep[k]-=a;book(DEPCAT[k],a*(G.dm[k]>=0?G.dm[k]:FIY[k]));return a}
 function elec(kwh){cost('elektrik',kwh*FIY.kwh)}
 function bunRoom(){return BUNCAP-G.f.kon.bun}
 function bunAdd(t){const a=clamp(t,0,bunRoom());G.f.kon.bun+=a;return a}
@@ -456,7 +492,7 @@ function closeModal(){$('modal').hidden=true;if(typeof SV==='object'){SV.open=0;
 const RATE=1,RTR=.05; // game minutes per real second: management time, hands-on time
 function step(dm){G.t+=dm;wxStep(dm);for(const k of FID){CUR=k;FAC[k].step(dm,G.man===k)}CUR='';arzStep(dm);CUR='saha';if(typeof ecoStep==='function')ecoStep(dm);CUR='';
  if(G.t>=(G.mesai?1320:1140)&&!G.eod){if(typeof autoSave==='function')autoSave(1);G.eod=1;if(typeof dayEnd==='function')dayEnd()}}
-function wxStep(dm){G.wxT-=dm;if(G.wxT<=0){const r=Math.random(),w=G.wx;G.wx=w==='acik'?(r<.7?'acik':'bulut'):w==='bulut'?(r<.45?'acik':r<.75?'bulut':'yagmur'):(r<.5?'bulut':'yagmur');G.wxT=rnd(120,360);if(G.wx==='yagmur'&&w!=='yagmur'){toast('Yağmur başladı: agrega ıslanıyor, kurutma yakıtı artar; asfalt serimi durur.','w');sfx('thunder',.6)}}
+function wxStep(dm){G.wxT-=dm;if(G.wxT<=0){const r=Math.random(),w=G.wx;G.wx=w==='acik'?(r<.7?'acik':'bulut'):w==='bulut'?(r<.45?'acik':r<.75?'bulut':'yagmur'):(r<.5?'bulut':'yagmur');G.wxT=rnd(120,360);if(G.wx==='yagmur'&&w!=='yagmur'){toast('Yağmur başladı: agrega ıslanıyor, kurutma gazı artar; asfalt serimi durur.','w');sfx('thunder',.6)}}
  const hedef=G.wx==='yagmur'?7.5:G.wx==='bulut'?3.6:2.4;G.nem+=(hedef-G.nem)*clamp(dm/(G.wx==='yagmur'?45:240),0,1)}
 function rt(){const f=FAC[view];return !!(f&&G.man===view&&f.rt&&f.rt())}
 // ---- views & camera ----
@@ -505,9 +541,9 @@ function drawTools(){$('views').innerHTML=`<button class="btn" data-a="view" dat
 const TABS=[['kum','Kumanda'],['is','İşler'],['stok','Stok'],['ekip','Ekip'],['fin','Finans']];let pHtml='',pBusy=0;
 function drawTabs(){$('tabs').innerHTML=TABS.map(t=>`<button class="${t[0]===tab?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}${t[0]==='is'&&typeof ecoBadge==='function'&&ecoBadge()?`<em>${ecoBadge()}</em>`:''}</button>`).join('')}
 function kumHtml(){if(view==='map'){return `<div class="cd"><h3>Tesisler<small>${shift()?'vardiya':'vardiya dışı'}</small></h3><p>Dört tesis de kendi ekibiyle çalışır. Birine girip <b>kontrolü alırsan</b> onu sen yönetirsin, diğerleri otomatik devam eder.</p></div>`+
-   FID.map(k=>{const d=FAC[k].durum(),n=G.arz[k].length;return `<div class="cd fc ${d.lvl}"><h3>${FAC[k].ad}<small>${n?`<span class="bad">${n} arıza</span>`:d.lvl==='off'?'duruyor':'otomatik'}</small></h3><p>${d.txt}</p><div class="row"><button class="btn y" data-a="view" data-v="${k}">Tesise gir</button></div></div>`}).join('')}
+   FID.map(k=>{const d=FAC[k].durum(),n=G.arz[k].length;return `<div class="cd fc ${d.lvl}"><h3>${FAC[k].ad}<small>${n?`<span class="bad">${n} arıza</span>`:d.lvl==='off'?'duruyor':'otomatik'}</small></h3><p>${d.txt}</p><div class="row"><button class="btn y" data-a="view" data-v="${k}">Tesise gir</button></div></div>`}).join('')+(typeof tedUyari==='function'?tedUyari():'')}
  const f=FAC[view],man=G.man===view,d=f.durum();
- return `<div class="cd fc ${d.lvl}"><h3>${f.ad}<small>${man?'<span class="yl">SENDE</span>':'otomatik'}</small></h3><p>${d.txt}</p><div class="row">${man?'<button class="btn" data-a="man" data-v="0">Otomatiğe bırak</button>':'<button class="btn y" data-a="man" data-v="1">Kontrolü al</button>'}<button class="btn" data-a="view" data-v="map">Sahaya dön</button></div></div>`+arzUI(view)+f.ui(man)}
+ return `<div class="cd fc ${d.lvl}"><h3>${f.ad}<small>${man?'<span class="yl">SENDE</span>':'otomatik'}</small></h3><p>${d.txt}</p><div class="row">${man?'<button class="btn" data-a="man" data-v="0">Otomatiğe bırak</button>':'<button class="btn y" data-a="man" data-v="1">Kontrolü al</button>'}<button class="btn" data-a="view" data-v="map">Sahaya dön</button></div></div>`+arzUI(view)+(typeof tedUI!=='function'?f.ui(man):man&&!tedAz(view)?f.ui(man)+tedUI(view):tedUI(view)+f.ui(man))}
 function panelHtml(){if(tab==='kum')return kumHtml();return typeof ecoTab==='function'?ecoTab(tab):''}
 function panel(force){drawTabs();const h=panelHtml();if(h===pHtml)return;if(!force&&(pBusy>0||performance.now()-pTouch<350))return;pHtml=h;$('pbody').innerHTML=h}
 let pTouch=0;function panelTick(){panel(0)}
@@ -841,7 +877,7 @@ let lastBun=-1,inAcc=0,tk=null,hear=0,rotA=0,ps=null,beams=[],foc=null;
 const S=()=>{let s=G.f.kon;if(!s||!s.q||!s.fl)s=G.f.kon=Object.assign(init(),{bun:clamp(s&&+s.bun||0,0,BUNCAP)});return s};
 function init(){return {bun:80,on:{stk:0,elek:0,vsi:0,kon:0,bant:0,pdk:0,bes:0},seq:0,sqT:0,dr:0,fs:400,by:12,pg:120,c2:24,c3:16,vr:1400,g1:48,g2:64,su:1,
  q:{p:0,c2:0,c3:0,v:0},m:[0,0,0,0,0],o:[0,0,0,0,0],dok:0,gt:[0,0,0,0,0],
- fl:{F:0,pdk:0,scr:0,c2:0,c3:0,v:0,ret:0,o:[0,0,0,0,0]},ld:{pdk:0,c2:0,c3:0,v:0,scr:0},kw:0,hw:.15,ck:0,toz:0,tozT:30,full:'',idle:0,mm:0,af:400,acc:0}}
+ fl:{F:0,pdk:0,scr:0,c2:0,c3:0,v:0,ret:0,o:[0,0,0,0,0]},ld:{pdk:0,c2:0,c3:0,v:0,scr:0},kw:0,hw:.15,ck:0,toz:0,tozT:30,kuru:0,full:'',idle:0,mm:0,af:400,acc:0}}
 // ---- automatic operator ----
 function auto(s,dm){if(s.mm){s.mm=0;Object.assign(s,AUTO);s.af=400}
  s.su=1;if(s.bun<2)s.idle+=dm;else if(s.bun>45)s.idle=0;
@@ -905,13 +941,13 @@ function sub(s,dm,man){const h=dm/60,q=s.q,m=s.m,o=s.o,fl=s.fl,ld=s.ld,wet=G.nem
   if(ld.pdk>.97&&Math.random()<dm*.03*(ld.pdk-.9)*10)arzAdd('kon','pdkt');
   if(ld.c2>.97&&Math.random()<dm*.03*(ld.c2-.9)*10)arzAdd('kon','c2t');
   if(s.hw>=1&&!s.ck){s.ck=1;arzAdd('kon','cek')}
-  cost('bakim',F*6*(.55+.25*Math.pow(120/s.pg,1.3)+2.4/s.c2+.1*Math.pow(s.vr/1400,3)));if(s.su)cost('diger',F*.4)}
+  cost('bakim',F*6*(.55+.25*Math.pow(120/s.pg,1.3)+2.4/s.c2+.1*Math.pow(s.vr/1400,3)));if(s.su&&G.wx!=='yagmur'){const w=F*.012,k=depTake('su',w)<w*.5?1:0;if(k&&!s.kuru)toast('Konkasör: su tankı boş, sprey çalışmıyor. Toz kalkıyor: Tedarik kartından su iste.','e');s.kuru=k}else s.kuru=0}
  // power
  const rF=h>0?F/h:0,kw=(s.on.bes*18*(.5+rF/1000)+s.on.pdk*270*(.3+.7*Math.min(1.2,lp))+s.on.bant*40*(.5+Math.min(.5,rF/900))+s.on.elek*82+s.on.kon*(132*(.3+.7*Math.min(1.2,l2))+90*(.3+.7*Math.min(1.2,l3))+34)+s.on.vsi*(160*(.3+.7*Math.min(1.2,lv))*s.vr/1400+26)+s.on.stk*48*(.6+Math.min(.4,rF/1000)))*.86;
  elec(kw*h);s.kw+=(kw-s.kw)*a;
  // dust
- const sup=s.su||G.wx==='yagmur';s.toz=clamp(s.toz+(sup?-.25:rF>20?rF/400*.09:-.06)*dm,0,1);
- if(s.toz>.5){G.rep=Math.max(0,G.rep-dm*.02);s.tozT+=dm;if(s.tozT>=40){s.tozT=0;toast('Konkasör: toz şikâyeti geldi. Su spreyini aç, itibar düşüyor.','w')}}
+ const sup=s.su&&!s.kuru||G.wx==='yagmur';s.toz=clamp(s.toz+(sup?-.25:rF>20?rF/400*.09:-.06)*dm,0,1);
+ if(s.toz>.5){G.rep=Math.max(0,G.rep-dm*.02);s.tozT+=dm;if(s.tozT>=40){s.tozT=0;toast(s.su&&s.kuru?'Konkasör: toz şikâyeti geldi. Su tankı boş: su iste, itibar düşüyor.':'Konkasör: toz şikâyeti geldi. Su spreyini aç, itibar düşüyor.','w')}}
  // smoothed flows for gauges, belts and the console
  if(h>0){fl.F+=(rF-fl.F)*a;fl.pdk+=(pO/h-fl.pdk)*a;fl.scr+=(sIn/h-fl.scr)*a;fl.c2+=(c2O/h-fl.c2)*a;fl.c3+=(c3O/h-fl.c3)*a;fl.v+=(vO/h-fl.v)*a;fl.ret+=(ret/h-fl.ret)*a;for(let i=0;i<5;i++)fl.o[i]+=(og[i]/h-fl.o[i])*a}}
 // ---- drawing helpers ----
@@ -947,7 +983,7 @@ const pile=k=>{const f=clamp(G.stk[k]/STKCAP[k],0,1),h=24+108*Math.sqrt(f);retur
  FK={elek:'elek',vsit:'vsi',c2t:'kon',rul:'kon',bant:'bant',tik:'bant',pdkt:'pdk',cek:'pdk',blok:'bes',c3t:'c3'},
  FOC=[[470,440],[1180,470],[1530,330],[1790,480],[2080,320],[2400,320]],
  AP={blok:[530,400],pdkt:[604,512],cek:[600,530],c2t:[1180,430],rul:[1180,470],c3t:[1790,500],vsit:[2080,300],bant:[990,400],elek:[1530,318],tik:[830,470]};
-function draw(c,v){const s=S(),fl=s.fl,on=s.on,dt=v.dt,x0=v.x0,x1=v.x1,vis=(a,b)=>b>x0&&a<x1,su=s.su&&G.wx!=='yagmur',
+function draw(c,v){const s=S(),fl=s.fl,on=s.on,dt=v.dt,x0=v.x0,x1=v.x1,vis=(a,b)=>b>x0&&a<x1,su=s.su&&!s.kuru&&G.wx!=='yagmur',
   feeding=on.bes&&fl.F>8,rb=on.bant,mainF=fl.pdk+fl.c2+fl.c3;
  if(!ps)ps=K.ps(240);ps.step(dt);rotA+=dt*14;beams=[];
  // backdrop
@@ -1059,7 +1095,7 @@ function lights(c,v,n){n=n==null?K.nightLevel():n;if(n<.05)return;const vis=(a,b
  if(n>=.3)tags(c,v)}
 function hud(c,w,h){const s=S(),l=s.ld,r=clamp(w/17,21,34),y=h-r-6,gp=r*2+6;let x=r+6;const P={u:'%',g:[55,92],y:[92,100],r:[100,120]},G1=(t,val)=>{K.gauge(c,x,y,r,val*100,0,120,Object.assign({t},P));x+=gp};
  K.gauge(c,x,y,r,s.fl.F,0,600,{t:'t/sa',g:[330,500],r:[540,600]});x+=gp;G1('PDK',l.pdk);G1('Sek.',l.c2);G1('Ter.',l.c3);G1('Dik m.',l.v);
- K.lamp(c,w-14,h-14,5,'#4aa3ff',!!s.su);K.lamp(c,w-34,h-14,5,'#ef5350',s.toz>.5)}
+ K.lamp(c,w-14,h-14,5,'#4aa3ff',!!s.su&&!s.kuru);K.lamp(c,w-34,h-14,5,'#ef5350',s.toz>.5)}
 function ui(man){const s=S(),fl=s.fl,l=s.ld,ot=Math.max(1,fl.o[0]+fl.o[1]+fl.o[2]+fl.o[3]+fl.o[4]),pc=x=>Math.round(x*100),L=(ad,x)=>`<p>${ad} <b class="${x>.98?'bad':x>.92?'yl':'ok'}">%${pc(x)}</b></p>${uiMeter(x/1.15,x>.98?'r':x>.92?'':'g')}`;
  let h=`<div class="cd"><h3>Akış<small>${s.seq>0?'yol veriliyor':s.seq<0?'durduruluyor':ORD.every(k=>s.on[k])?'hat çalışıyor':ORD.some(k=>s.on[k])?'hat yarım':'hat kapalı'}</small></h3><div class="grid3"><div class="st"><span>Besleme</span><b>${Math.round(fl.F)} t/sa</b></div><div class="st"><span>Bunker</span><b>${Math.round(s.bun)} t</b></div><div class="st"><span>Güç</span><b>${Math.round(s.kw)} kW</b></div></div>${uiMeter(s.bun/BUNCAP,s.bun<15?'r':'b')}<p class="mu">Bugün kırılan ${tn(G.led.made.kirma||0)} · çekiç %${Math.round((1-Math.min(1,s.hw))*100)} · su spreyi ${s.su?'açık':'<b class="bad">kapalı</b>'}${G.nem>5.5?' · <b class="yl">taş ıslak, kapasite düştü</b>':''}${s.dok>.5?` · dökülen ${tn(s.dok)}`:''}</p></div>`;
  if(man)h+=`<div class="cd"><h3>Hat<small>sıra 1 → 7</small></h3><div class="row"><button class="btn y big" data-a="f:basla">Sıralı çalıştır</button><button class="btn r big" data-a="f:dur">Sıralı durdur</button></div><div class="grid2" style="margin-top:6px">${ORD.map((k,i)=>`<button class="btn ${s.on[k]?'g':''}" data-a="f:sec" data-v="${k}">${i+1}. ${SAD[k]}${s.on[k]?' ●':''}</button>`).join('')}</div><p class="mu">Çalıştırırken sondan başla: stok bantları, elekler, kırıcılar, en son besleyici. Dururken tam tersi. Duran makinenin önüne taş gelirse şut tıkanır.</p></div>
@@ -1075,7 +1111,7 @@ return {ad:'Konkasör Tesisi',kisa:'Konkasör',W,H,cx:640,cy:H/2,ARZ,init,step,d
  sound(k){hear=k;const s=S(),on=s.on;if(on.pdk)snd('crush',k*(.35+.65*clamp(s.ld.pdk,0,1)));else if(on.kon)snd('crush',k*(.2+.4*clamp(s.ld.c2,0,1)));if(on.elek)snd('screen',k*.85);if(on.bant||on.stk)snd('belt',k*.7);if(s.fl.F>5)snd('grav',k*clamp(s.fl.F/450,0,1))},
  durum(){const s=S(),b=Math.round(s.bun/BUNCAP*100),a=G.arz.kon;if(a.length)return {txt:'Arıza: '+ARZ[a[0].k].ad,lvl:'bad'};if(!ORD.some(k=>s.on[k]))return shift()&&s.idle>=15?{txt:'Bunker boş, tesis taş bekliyor',lvl:'warn'}:{txt:`Duruyor · bunker %${b}`,lvl:'off'};
   if(s.full)return {txt:`Stok sahası dolu: ${MAT[s.full].ad}`,lvl:'warn'};if(s.fl.F<20)return {txt:s.bun<3?`Bunker boş, taş bekleniyor`:s.seq<0?'Hat durduruluyor':'Hatta yol veriliyor',lvl:'warn'};
-  return {txt:`Üretimde · ${Math.round(s.fl.F)} t/sa · bunker %${b}${s.toz>.5?' · toz var':''}`,lvl:s.toz>.5||b<8?'warn':'ok'}},
+  return {txt:`Üretimde · ${Math.round(s.fl.F)} t/sa · bunker %${b}${s.kuru?' · su tankı boş':''}${s.toz>.5?' · toz var':''}`,lvl:s.toz>.5||b<8||s.kuru?'warn':'ok'}},
  harita(){const s=S();return {on:s.fl.F>5||s.on.bant&&s.on.pdk&&s.on.elek&&!G.arz.kon.some(a=>a.k!=='c3t'&&a.k!=='vsit')?1:0,toz:s.toz,bun:clamp(s.bun/BUNCAP,0,1),akis:Math.round(s.fl.F)}},
  gun(){const s=S();for(const k of ORD)s.on[k]=0;s.seq=0;s.sqT=0;s.dr=0;s.idle=0;s.gt=[0,0,0,0,0];if(s.hw>.8&&G.man!=='kon'){s.hw=0;cost('bakim',CEK);toast(`Konkasör: gece PDK çekiçleri değişti (${tl(CEK)}).`)}}}})();
 
@@ -1126,7 +1162,7 @@ function lodStep(s,dm,work){const L=s.lod,r=REC[s.rec];let left=dm;
   if(L.p>=1-1e-9){L.st=LNX[L.st];L.p=0}}}
 function step(dm,man){const s=G.f.mek,work=shift(),aDoz=arzVar('mek','doz'),aMik=arzVar('mek','mik'),aSu=arzVar('mek','su'),aKap=arzVar('mek','kap');
  if(man&&!pm&&sum(s.doz)<1)uygula(s);pm=man;
- oLim=1e9;if(!work){s.on=s.yol>.05&&!aDoz&&!aMik?1:0;s.feed=0;s.gate=0;held=false}else if(!man)oto(s,aSu);else s.gate=held?1:0;
+ oLim=1e9;if(!work){s.on=s.yol>.05&&!aDoz&&!aMik?1:0;s.feed=0;s.gate=0;held=false}else if(!man){if(G.dep.su<.5)uy(s,'susuz','Mekanik plent: su tankı boş, üretim durdu. Tedarik kartından su iste.','e');oto(s,aSu||G.dep.su<.5)}else s.gate=held?1:0;
  lodStep(s,dm,work);
  if(s.bos){const d=Math.min(s.hop,1200*dm/60);s.hop-=d;stkAdd('byp',d);s.st.iade+=d;cost('diger',d*12);if(s.hop<=.01){s.st.iade+=s.hop;s.hop=0;s.bos=0;s.hopQ=1}}
  const R=REC[s.rec],run=s.on&&(work||s.yol>.05)&&!aDoz&&!aMik;let F=0,out=0;
@@ -1134,8 +1170,8 @@ function step(dm,man){const s=G.f.mek,work=shift(),aDoz=arzVar('mek','doz'),aMik
   const room=Math.max(0,Math.min(HCAP-s.hop-s.yol,oLim)),sc=tot>room?room/tot:1;
   if(tot*sc>1e-7){let ge=0,nat=0;for(let i=0;i<BN;i++){fd[i]*=sc;s.bin[i].t-=fd[i];F+=fd[i]}
    for(let i=0;i<BN;i++){const sh=fd[i]/F;ge+=Math.abs(sh-R.sh[i]/100);nat+=sh*NF[i]}
-   ge/=2;const nem=nat*G.nem+(aSu?0:s.su),qq=clamp(1-Math.max(0,ge-.02)/.18,0,1)*clamp(1-Math.max(0,Math.abs(nem-R.nem)-.3)/2.2,0,1),a=clamp(dm/.4,0,1);
-   const w=aSu?0:F*s.su/100;s.st.su+=w;cost('diger',w*40);s.yq=(s.yq*s.yol+qq*F)/(s.yol+F);s.yol+=F;s.nemA+=(nem-s.nemA)*a;s.gerr+=(ge-s.gerr)*a;s.kal+=(qq-s.kal)*a;
+   ge/=2;const w=aSu?0:depTake('su',F*s.su/100),nem=nat*G.nem+w/F*100,qq=clamp(1-Math.max(0,ge-.02)/.18,0,1)*clamp(1-Math.max(0,Math.abs(nem-R.nem)-.3)/2.2,0,1),a=clamp(dm/.4,0,1);
+   s.st.su+=w;if(G.dep.su<.5&&s.su>0)uy(s,'susuz','Mekanik plent: su tankı boş. Karışım kuru çıkar: Tedarik kartından su iste.','e');else if(G.dep.su>5)delete s.uy.susuz;s.yq=(s.yq*s.yol+qq*F)/(s.yol+F);s.yol+=F;s.nemA+=(nem-s.nemA)*a;s.gerr+=(ge-s.gerr)*a;s.kal+=(qq-s.kal)*a;
    const rr=Math.random(),hh=dm/60;if(rr<hh*.012)arzAdd('mek','doz');else if(rr<hh*.018)arzAdd('mek','mik');else if(rr<hh*.026)arzAdd('mek','su')}
   if(s.yol>0){out=s.yol*(1-Math.exp(-dm/LAG));if(F===0&&s.yol-out<.03)out=s.yol;s.yol-=out;const U=s.rec;
    if(U===s.hopU)s.hopQ=(s.hop*s.hopQ+out*s.yq)/(s.hop+out);else if(s.hop<1){s.hopQ=(s.hop*s.hopQ*.25+out*s.yq)/(s.hop+out);s.hopU=U}else s.hopQ=(s.hop*s.hopQ+out*s.yq*.25)/(s.hop+out);
@@ -1160,7 +1196,7 @@ function ui(man){const s=G.f.mek,R=REC[s.rec],tr=truckAt('mek'),tot=sum(s.doz),n
  let hd=`<div class="cd"><h3>Dozaj<small>toplam ${Math.round(tot)} t/sa</small></h3>`;
  if(man){for(let i=0;i<BN;i++)if(R.sh[i])hd+=uiSl('d'+i,`${BKS[i]} (%${R.sh[i]})`,s.doz[i],0,200,5,dozTxt(s,i));hd+=uiSl('su',`Su (agrega nemi %${nf1(G.nem)})`,s.su,0,8,.1,'%'+nf1(s.su));
   if(tot>CAP)hd+=`<p class="bad">Mikser kapasitesi ${CAP} t/sa: fazlası kısılıyor.</p>`;
-  hd+=`<div class="row">${uiBtn('uygula','Reçeteyi uygula','y')}</div><p class="mu">Reçeteyi uygula dozajları ayarlar. Suyu sen ayarla: nem göstergesi yeşilde kalsın. Yağmurda agrega ıslak gelir, suyu azalt.</p>`}
+  hd+=`<div class="row">${uiBtn('uygula','Reçeteyi uygula','y')}</div><p class="mu">Reçeteyi uygula dozajları ayarlar. Suyu sen ayarla: nem göstergesi yeşilde kalsın. Su tanktan çekilir; tank boşsa karışım kuru çıkar. Yağmurda agrega ıslak gelir, suyu azalt.</p>`}
  else{hd+='<table>';for(let i=0;i<BN;i++)if(R.sh[i])hd+=`<tr><td>${MAT[BK[i]].ad}</td><td class="n">${Math.round(s.doz[i])} t/sa</td><td class="n">reçete %${R.sh[i]}</td></tr>`;hd+=`<tr><td>Su</td><td class="n">%${nf1(s.su)}</td><td class="n">agrega nemi %${nf1(G.nem)}</td></tr></table>`}
  hd+=`</div><div class="cd"><h3>Bunkerler<small>${L.st==='bek'?(s.cagri?'loder yola çıkıyor':'loder bekliyor'):'loder '+BKS[L.i]+' taşıyor'}</small></h3><table>`;
  for(let i=0;i<BN;i++){const b=s.bin[i],f=b.t/BCAP,u=R.sh[i]>0;if(u&&f<.3)low=1;hd+=`<tr><td>${BKS[i]}</td><td style="width:44%">${uiMeter(f,u&&f<.2?'r':f>=.4?'g':'')}</td><td class="n">${Math.round(b.t)} t</td><td class="n mu">stok ${fmt(G.stk[b.k])}</td></tr>`}
@@ -1291,7 +1327,7 @@ function hud(c,w,h){const s=G.f.mek,R=REC[s.rec],r=clamp(Math.min(w,h)*.085,22,3
 function sound(k){const s=G.f.mek,L=s.lod,run=s.on&&shift();if(k>.02){if(run){snd('mixer',k*(.45+.55*clamp(s.akis/CAP,0,1)));snd('belt',k*.6)}if(s.akis>20)snd('grav',k*.35*s.akis/CAP);if(s.gv)snd('grav',k*.9);
   if(L.st!=='bek'){const v=A.lv.st;sndEng(1,v==='git'?58:v==='al'?50:44,v==='git'||v==='al'?.8:.35,k*.3)}}
  if(k>.25){if(ev.gate)sfx('gate',k);if(ev.dump)sfx('dump',k*.5);if(ev.scoop)sfx('scoop',k*.5)}ev.gate=ev.dump=ev.scoop=0}
-function durum(){const s=G.f.mek,a=G.arz.mek,P=pk(s.rec),R=REC[s.rec];if(a.length)return {txt:'Arıza: '+ARZ[a[0].k].ad,lvl:'bad'};if(!shift())return {txt:`Vardiya dışı · silo ${Math.round(s.hop)} t`,lvl:'off'};
+function durum(){const s=G.f.mek,a=G.arz.mek,P=pk(s.rec),R=REC[s.rec];if(a.length)return {txt:'Arıza: '+ARZ[a[0].k].ad,lvl:'bad'};if(!shift())return {txt:`Vardiya dışı · silo ${Math.round(s.hop)} t`,lvl:'off'};if(G.dep.su<.5)return {txt:'Su tankı boş · üretim durdu, su iste',lvl:'bad'};
  let bos=-1;for(let i=0;i<BN;i++)if(R.sh[i]&&s.bin[i].t<1.5&&bos<0)bos=i;
  if(bos>=0&&(G.q.mek.length||s.on))return {txt:`${BKS[bos]} bunkeri boş · ${G.stk[BK[bos]]<.5?'stok bitti':'loder bekleniyor'}`,lvl:'warn'};
  if(s.bos)return {txt:`Silo boşaltılıyor · ${pk(s.hopU)} ${Math.round(s.hop)} t`,lvl:'warn'};
@@ -1308,17 +1344,17 @@ FAC.asf=(()=>{
 const W=2200,H=820,GY=600,RY=652,PY=506,AMB=18,BX=362,BP=80,BW=74,BAYX=1692,LDT=2.5,MAST=[236,1238,2164],
  BK=['k05','k512','k1219','k1925'],BAD=['0-5','5-12','12-19','19-25'],BINCAP=45,HOTCAP=14,SILOCAP=60,BATCH=2.5,BT=.75,TAU=2.2,CT=3.5,L0=.25,FMAX=25,KQ=218,GATE=60,GATEO=9,NOM=170,
  // recipes: bitumen %, filler %, cold feed split over the four bins
- REC={asn:{bit:5,fil:5,g:[.45,.30,.25,0]},bin:{bit:4.5,fil:4,g:[.35,.25,.25,.15]},bt:{bit:4,fil:3,g:[.30,.20,.25,.25]}},
- UC={asn:'#f5b400',bin:'#4aa3ff',bt:'#c58cf0'},
+ REC={asn:{bit:5,fil:5,g:[.45,.30,.25,0]},bin:{bit:4.5,fil:4,g:[.35,.25,.25,.15]},bt:{bit:4,fil:3,g:[.30,.20,.25,.25]},sma:{bit:6.5,fil:10,g:[.22,.48,.30,0]}},
+ UC={asn:'#f5b400',bin:'#4aa3ff',bt:'#c58cf0',sma:'#58d68d'},
  MOT=[['fan','Filtre fanı','Fan'],['mix','Mikser','Mikser'],['elv','Elevatör + elek','Elevatör'],['drum','Tambur','Tambur'],['blt','Toplama bandı','Bant']],CH=['mix','elv','drum','blt'],AD={fan:'filtre fanı',mix:'mikser',elv:'elevatör ve elek',drum:'tambur',blt:'toplama bandı'},
  KW={fan:5.5,mix:1.5,elv:2.5,drum:4,blt:1.2}, // kWh per minute while running
- EKS={bitum:'Bitüm tankı boş: harman yapılamıyor. Depodan bitüm al.',filler:'Filler silosu boş: harman yapılamıyor. Depodan filler al.',yakit:'Brülör yakıtı bitti: brülör yanmıyor. Depodan yakıt al.',stok:'Stok sahasında agrega kalmadı: bunkerler dolmuyor. Konkasör üretimini bekle.'},
- ARZ={alev:{ad:'Brülör alevi söndü',sure:35,adim:['Yakıt vanasını kapat','Alev gözünü temizle','Ateşlemeyi hazırla'],masraf:6000,not:'Alev gözü alevi görmedi, yakıt kesildi; agrega soğuyor. Arıza bitince brülörü yeniden ateşle.'},
+ EKS={bitum:'Bitüm tankı boş: harman yapılamıyor. Tedarik kartından bitüm tankeri iste.',filler:'Filler silosu boş: harman yapılamıyor. Tedarik kartından filler iste.',yakit:'Gaz tankı boş: brülör yanmıyor. Tedarik kartından LNG tankeri iste.',stok:'Stok sahasında agrega kalmadı: bunkerler dolmuyor. Konkasör üretimini bekle.'},
+ ARZ={alev:{ad:'Brülör alevi söndü',sure:35,adim:['Gaz vanasını kapat','Alev gözünü temizle','Ateşlemeyi hazırla'],masraf:6000,not:'Alev gözü alevi görmedi, gaz kesildi; agrega soğuyor. Arıza bitince brülörü yeniden ateşle.'},
   elev:{ad:'Elevatör zinciri attı',sure:70,adim:['Elevatör ayağını boşalt','Zinciri tak ve ger','Koruyucuyu kapat'],masraf:28000,not:'Sıcak elevatör durdu: tambur boşalamıyor, besleme kesildi. Arıza bitince motorları sırayla çalıştır.'},
   kapak:{ad:'Mikser kapağı sıkıştı',sure:45,adim:['Hidrolik basıncı kontrol et','Kapak pimini değiştir','Kapağı test et'],masraf:12000,not:'Mikser boşaltamıyor: harman içeride bekliyor.'},
   torba:{ad:'Filtre torbası yırtıldı',sure:60,adim:['Fanı kıs','Yırtık torbaları değiştir','Filtreyi devreye al'],masraf:22000,not:'Bacadan koyu duman çıkıyor. Üretim %60 kapasiteyle sürer; uzarsa çevre cezası gelir.'},
   pompa:{ad:'Bitüm pompası tıkandı',sure:40,adim:['Pompayı durdur','Filtreyi sök ve ısıt','Pompayı çalıştır'],masraf:9000,not:'Tartıya bitüm gelmiyor, harman yapılamıyor.'}};
-const S=()=>G.f.asf,A=k=>arzVar('asf',k),noSilo=()=>({t:0,T:0,g:0,b:0,p:{asn:0,bin:0,bt:0}}),noYk=id=>({id:id||0,m:0,T:0,g:0,b:0,dok:0,p:{asn:0,bin:0,bt:0}}),
+const S=()=>G.f.asf,A=k=>arzVar('asf',k),noSilo=()=>({t:0,T:0,g:0,b:0,p:{asn:0,bin:0,bt:0,sma:0}}),noYk=id=>({id:id||0,m:0,T:0,g:0,b:0,dok:0,p:{asn:0,bin:0,bt:0,sma:0}}),
  noGs=()=>({ton:0,yak:0,bit:0,fil:0,kwh:0,agg:0,kam:0,red:0,qs:0,tmin:999,tmax:0,atik:0,tas:0});
 // visual-only state
 let hear=0,hissT=0,rot=0,mixRot=0,elvPh=0,fanRot=0,plume=0,stm=0,ps=K.ps(320);const TR={},WN={};
@@ -1331,7 +1367,7 @@ function stopMot(k){const m=S().mot;if(k==='fan'){m.fan=0;return}for(let j=CH.in
 // light the burner; pl = the player asked (then explain a refusal)
 function atesle(pl){const s=S(),m=s.mot,no=t=>{if(pl)uy(t);return false};if(s.brn)return true;
  if(A('alev'))return no('Brülör arızalı: önce arızayı gider.');if(!m.fan)return no('Kilitleme: filtre fanı çalışmadan brülör yanmaz. Önce fanı çalıştır.');
- if(!m.drum)return no('Kilitleme: tambur dönmeden brülör yanmaz. Önce tamburu çalıştır.');if(G.dep.yakit<5)return no('Brülör yakıtı yok.');
+ if(!m.drum)return no('Kilitleme: tambur dönmeden brülör yanmaz. Önce tamburu çalıştır.');if(G.dep.yakit<5)return no('Gaz tankı boş: brülör yanmaz. LNG tankeri iste.');
  s.brn=1;if(s.pw<35)s.pw=35;fx('ignite');return true}
 function loder(s){if(s.ldr)return false;const L=[0,1,2,3].filter(i=>s.bins[i]<BINCAP*.9).sort((a,b)=>s.bins[a]-s.bins[b]);if(!L.length)return false;s.ldr={l:L,t:LDT};return true}
 function bosalt(s,pl){const sl=s.silo;if(sl.t<.3)return;const u=dom(sl);s.gs.atik+=sl.t;toast(`Asfalt silosu boşaltıldı: ${tn(sl.t)} ${PRD[u].kisa} geri kazanıma ayrıldı${pl?'':' (reçete değişti)'}.`,'w');s.silo=noSilo();fx('dump')}
@@ -1346,9 +1382,9 @@ function basla(s,dm){const m=s.mot;s.sq-=dm;if(s.sq>0)return false;for(const k o
 function kapat(s,dm){const m=s.mot;s.feed=0;s.sq-=dm;if(s.sq>0)return false;if(s.brn){if(s.drumM<.4){s.brn=0;s.sq=.6;fx('whoosh',.6)}return false}if(s.bat.on)return false;
  for(const k of ['blt','drum','elv','mix','fan'])if(m[k]){m[k]=0;s.sq=.25;return false}return true}
 // what to make next: product of the first truck and the tonnes its run of trucks needs, plus a little ahead when the order book says more trucks will come
-function plan(s){const Q=G.q.asf,q=Q.filter(t=>!t.ok),O=Array.isArray(G.ord)?G.ord:null,left=u=>{let p=0;for(const o of O)if(o.urun===u)p+=o.kalan;for(const t of Q)if(t.urun===u)p-=t.ok?t.yuk:t.cap;return p};let u='',need=0;
+function plan(s){const Q=G.q.asf,q=Q.filter(t=>!t.ok),O=Array.isArray(G.ord)?G.ord:null,left=u=>{let p=0;for(const o of O)if(o.urun===u&&!(o.bas>G.t))p+=o.kalan;for(const t of Q)if(t.urun===u)p-=t.ok?t.yuk:t.cap;return p};let u='',need=0;
  if(q.length){u=q[0].urun;let all=1;for(const t of q){if(t.urun!==u){all=0;break}need+=t.cap-t.yuk}if(all){if(O){const p=left(u);if(p>13)need+=Math.min(22,p)}else if(s.seri>=2&&s.son===u)need+=9}}
- else if(O&&G.wx!=='yagmur'){const lu=G.nx&&G.nx.u_asf,nu=REC[lu]&&left(lu)>13?lu:(O.filter(o=>REC[o.urun]&&o.kalan>13).sort((a,b)=>(a.son||0)-(b.son||0)||(b.acil||0)-(a.acil||0)||a.id-b.id)[0]||{}).urun;if(nu){u=nu;need=Math.min(27,left(nu))}}
+ else if(O&&G.wx!=='yagmur'){const lu=G.nx&&G.nx.u_asf,nu=REC[lu]&&left(lu)>13?lu:(O.filter(o=>REC[o.urun]&&o.kalan>13&&!(o.bas>G.t)).sort((a,b)=>(a.son||0)-(b.son||0)||(b.acil||0)-(a.acil||0)||a.id-b.id)[0]||{}).urun;if(nu){u=nu;need=Math.min(27,left(nu))}}
  return {u,need}}
 function auto(s,dm,sh){const sl=s.silo,end=G.mesai?1320:1140,wd=!sh||G.t>end-9,pl=plan(s),u=pl.u;s.seq=0;s.oto=1;s.setT=162;s.sur=1;
  const matOK=G.dep.bitum>=1&&G.dep.filler>=.5&&G.dep.yakit>=60;if(u&&u!==s.rec)s.rec=u;
@@ -1430,7 +1466,7 @@ function hold(n,on){const s=S();if(n!=='kapak'||G.man!=='asf')return;const tr=tr
  else if(s.gate||tr){if(s.gate)fx('gate',.7);s.gate=0;if(tr&&tr.yuk>=tr.cap*.97)bitir(tr,1)}}
 function inp(n,v){const s=S();if(G.man!=='asf')return null;if(n==='pw'){if(!s.oto)s.pw=v;return '%'+v}if(n==='setT'){s.setT=v;return v+' °C'}if(n==='rate'){s.rate=v;return v+' t/sa'}return null}
 function ui(man){const s=S(),m=s.mot,sl=s.silo,tr=truckAt('asf'),R=REC[s.rec],u=dom(sl),q=G.q.asf.filter(t=>!t.ok),mixed=u&&sl.p[u]<sl.t*.95,st=(a,v,cl)=>`<div class="st"><span>${a}</span><b class="${cl||''}">${v}</b></div>`,
-  s3=st('Silo',sl.t>.5?`${Math.round(sl.t)} t · ${Math.round(sl.T)}°`:'boş',mixed?'bad':'')+st('Bugün',fmt(s.gs.ton)+' t')+st('Yakıt',s.gs.ton>5?(s.gs.yak/s.gs.ton).toFixed(1)+' L/t':'–'),sil=u?`<p>Siloda: <b class="${mixed?'bad':''}">${mixed?'KARIŞIK ('+PRD[u].kisa+' ağırlıklı)':PRD[u].ad}</b></p>`:'';
+  s3=st('Silo',sl.t>.5?`${Math.round(sl.t)} t · ${Math.round(sl.T)}°`:'boş',mixed?'bad':'')+st('Bugün',fmt(s.gs.ton)+' t')+st('Gaz',s.gs.ton>5?(s.gs.yak/s.gs.ton).toFixed(1)+' Sm³/t':'–'),sil=u?`<p>Siloda: <b class="${mixed?'bad':''}">${mixed?'KARIŞIK ('+PRD[u].kisa+' ağırlıklı)':PRD[u].ad}</b></p>`:'';
  let h=s.eks?`<div class="cd arz"><h3>Malzeme eksik</h3><p>${EKS[s.eks]}</p></div>`:'';
  if(!man)h+=`<div class="cd"><h3>Proses<small>agrega nemi %${G.nem.toFixed(1)}</small></h3><div class="grid3">${st('Sıcaklık',Math.round(s.T)+' °C',s.T>185?'bad':s.T>=150&&s.T<=172?'ok':'yl')}${st('Brülör',s.brn?'%'+Math.round(s.pw):'kapalı')}${st('Üretim',Math.round(s.tph)+' t/sa')}${s3}</div>${sil}</div>`;
  h+=`<div class="cd"><h3>Kamyon<small>${q.length} sırada</small></h3>${tr?`<p><b>${PRD[tr.urun].ad}</b> istiyor · ${tr.yuk.toFixed(1)} / ${tr.cap} t</p>${uiMeter(tr.yuk/tr.cap,'g')}`:q.length?`<p class="mu">Kamyon yolda: ${PRD[q[0].urun].ad} isteyecek.</p>`:'<p class="mu">Bekleyen kamyon yok.</p>'}`+
@@ -1438,7 +1474,7 @@ function ui(man){const s=S(),m=s.mot,sl=s.silo,tr=truckAt('asf'),R=REC[s.rec],u=
  if(!man)return h+`<div class="cd"><h3>Operatör<small>${PRD[s.rec].kisa}</small></h3><p>${MOT.map(([k,a])=>`<span class="${m[k]?'ok':'mu'}">${m[k]?'●':'○'} ${a}</span>`).join(' · ')} · <span class="${s.brn?'ok':'mu'}">${s.brn?'●':'○'} Brülör</span></p><div class="grid2">${binUi(s)}</div><p class="mu">Kontrolü alırsan motorları, brülörü, reçeteyi ve kamyon yüklemeyi sen yönetirsin.</p></div>`;
  h+=`<div class="cd"><h3>Motorlar<small>sıra: fan · mikser · elevatör · tambur · bant · brülör</small></h3><div class="grid3">${MOT.map(([k,a,z])=>uiBtn('mot',(m[k]?'● ':'○ ')+z,m[k]?'g':'',0,k)).join('')}${uiBtn('brn',s.brn?'● Brülör':'Brülörü yak',s.brn?'g':'y')}</div><div class="row">${uiBtn('seq',s.seq===1?'Başlatılıyor…':'Sırayla başlat','s',s.seq===1)}${uiBtn('dur',s.seq===2?'Durduruluyor…':'Sırayla durdur','s',s.seq===2)}</div>${s.brn?'':'<p class="mu">Tesis soğuk: motorları sırayla çalıştır, brülörü yak, tambur 150 °C olunca beslemeyi aç.</p>'}</div>`;
  h+=`<div class="cd"><h3>Brülör ve sıcaklık<small>${s.brn?Math.round(s.T)+' °C · %'+Math.round(s.pw):'brülör kapalı'}</small></h3><div class="row">${uiBtn('oto','Otomatik sıcaklık: '+(s.oto&&s.brn?'AÇIK':'KAPALI'),s.oto&&s.brn?'on':'')}</div>${s.oto&&s.brn?uiSl('setT','Hedef',s.setT,140,185,1,s.setT+' °C'):uiSl('pw','Brülör gücü',Math.round(s.pw),10,100,1,'%'+Math.round(s.pw))}<p class="mu">150–170 °C iyi · 140 altı reddedilir · 185 üstünde bitüm yanar.</p></div>`;
- h+=`<div class="cd"><h3>Besleme ve reçete<small>${s.feed?'besleme açık':'besleme kapalı'}</small></h3><div class="row">${uiBtn('feed',s.feed?'Beslemeyi kapat':'Beslemeyi aç',s.feed?'r':'y')}${uiBtn('sur','Harman: '+(s.sur?'sürekli':'durdu'),s.sur?'on':'')}${uiBtn('tek','Tek harman','s',!!s.sur||!!s.tek)}</div>${uiSl('rate','Besleme',s.rate,60,220,5,s.rate+' t/sa')}<p>Reçeteyi çevir:</p>${uiSeg('rec',[['asn','Aşınma'],['bin','Binder'],['bt','Bit. temel']],s.rec)}<p class="mu">Bitüm %${R.bit} · filler %${R.fil} · ${R.g.map((x,i)=>x?BAD[i]+' %'+Math.round(x*100):'').filter(Boolean).join(' · ')}</p></div>`;
+ h+=`<div class="cd"><h3>Besleme ve reçete<small>${s.feed?'besleme açık':'besleme kapalı'}</small></h3><div class="row">${uiBtn('feed',s.feed?'Beslemeyi kapat':'Beslemeyi aç',s.feed?'r':'y')}${uiBtn('sur','Harman: '+(s.sur?'sürekli':'durdu'),s.sur?'on':'')}${uiBtn('tek','Tek harman','s',!!s.sur||!!s.tek)}</div>${uiSl('rate','Besleme',s.rate,60,220,5,s.rate+' t/sa')}<p>Reçeteyi çevir:</p>${uiSeg('rec',[['asn','Aşınma'],['bin','Binder'],['bt','Bit. temel'],['sma','TMA']],s.rec)}<p class="mu">Bitüm %${R.bit} · filler %${R.fil} · ${R.g.map((x,i)=>x?BAD[i]+' %'+Math.round(x*100):'').filter(Boolean).join(' · ')}</p></div>`;
  return h+`<div class="cd"><h3>Soğuk bunkerler<small>${s.ldr?'loder dolduruyor':'sıcak silo '+s.hot.toFixed(1)+' t'}</small></h3><div class="grid2">${binUi(s)}</div><div class="row">${uiBtn('loder','Loderi çağır','y',!!s.ldr)}</div></div><div class="cd"><h3>Bugün<small>agrega nemi %${G.nem.toFixed(1)}</small></h3><div class="grid3">${s3}</div></div>`}
 function binUi(s){return [0,1,2,3].map(i=>`<div><span class="mu">${BAD[i]} · ${Math.round(s.bins[i])} t</span>${uiMeter(s.bins[i]/BINCAP,s.bins[i]<BINCAP*.25?'r':'')}</div>`).join('')}
 function durum(){const s=S(),sl=s.silo,m=s.mot,sil=sl.t>.5?`silo ${Math.round(sl.t)} t`:'silo boş';if(arzVar('asf'))return {txt:'Arıza: '+ARZ[G.arz.asf[0].k].ad+' · '+sil,lvl:'bad'};if(s.eks)return {txt:EKS[s.eks].split(':')[0]+' · üretim durdu',lvl:'bad'};
@@ -1561,7 +1597,7 @@ function tap(x,y){const s=S(),sl=s.silo,u=dom(sl),i=Math.floor((x-BX)/BP);
  else if(i>=0&&i<4&&y>460&&y<575)toast(`${BAD[i]} bunkeri: ${Math.round(s.bins[i])} / ${BINCAP} t · stokta ${fmt(G.stk[BK[i]])} t`);
  else if(x>860&&x<1280&&y>440&&y<600)toast(s.brn?`Kurutma tamburu: ${Math.round(s.T)} °C · brülör %${Math.round(s.pw)} · içinde ${s.drumM.toFixed(1)} t`:'Kurutma tamburu: brülör kapalı.');
  else if(x>1340&&x<1520&&y>150&&y<400)toast(`Karıştırma kulesi: sıcak silolarda ${s.hot.toFixed(1)} t · bugün ${s.nb} harman`);
- else if(x>1870&&y>440&&y<600)toast(`Bitüm ${G.dep.bitum.toFixed(0)} t · filler ${G.dep.filler.toFixed(0)} t · yakıt ${fmt(G.dep.yakit)} L`)}
+ else if(x>1870&&y>440&&y<600)toast(`Bitüm ${G.dep.bitum.toFixed(0)} t · filler ${G.dep.filler.toFixed(0)} t · gaz ${fmt(G.dep.yakit)} Sm³`)}
 function hud(c,w,h){const s=S(),r=clamp(Math.min(w,h)*.092,21,36),y=h-r-7,tr=truckAt('asf'),sl=s.silo,u=dom(sl);
  K.gauge(c,r+7,y,r,s.T,0,250,{t:'Sıcaklık',u:'°C',g:[150,170],y:[170,185],r:[185,250]});K.gauge(c,r*2.86+12,y+r*.18,r*.82,s.brn?s.pw:0,0,100,{t:'Brülör',u:'%'});K.gauge(c,r*4.56+17,y+r*.18,r*.82,s.tph,0,220,{t:'Üretim',u:'t/sa',g:[150,210]});
  const bx=r*5.5+22,bw=Math.max(13,r*.44),bh=r*1.62,by=h-8-bh,lv=clamp(sl.t/SILOCAP,0,1);c.fillStyle='rgba(8,11,14,.86)';c.fillRect(bx,by,bw,bh);c.fillStyle=u?UC[u]:'#59626b';c.fillRect(bx+2,by+bh-2-(bh-4)*lv,bw-4,(bh-4)*lv);c.strokeStyle='#6b747d';c.lineWidth=1;c.strokeRect(bx+.5,by+.5,bw-1,bh-1);
@@ -1584,11 +1620,18 @@ const MAP=(()=>{const W=2200,H=1400,ps=K.ps(300);let bg=null,blastSeen=0;
   len=p=>{if(p._l)return p._l;let s=0;p._c=[0];for(let i=1;i<p.length;i++){s+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);p._c.push(s)}return p._l=s},
   along=(p,f)=>{const L=len(p),d=clamp(f,0,1)*L;let i=1;while(i<p.length-1&&p._c[i]<d)i++;const a=p[i-1],b=p[i],t=(d-p._c[i-1])/Math.max(1e-6,p._c[i]-p._c[i-1]);return {x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,a:Math.atan2(b[1]-a[1],b[0]-a[0])}},
   PP={};for(const k of MK)PP[k]=pilePath(k);
+ // supply trucks: gate -> where that supply is unloaded; they show up five game minutes before arrival, stay while pumping, then drive out
+ const IN=[[1100,1420],[1100,1335],[1100,1215],[1100,1060]],SUP={asf:IN.concat([[1540,1060],[1600,1045],[1652,962]]),mek:IN.concat([[1540,1060],[1610,1000],[1610,585],[1690,525],[1722,455]]),kon:IN.concat([[905,1042],[862,900],[884,800]]),
+   ocak:IN.concat([[905,1042],[862,900],[898,724],[872,628],[790,588],[690,522],[640,500]]),saha:[[1100,1420],[1100,1335],[1100,1245],[1262,1245]]},
+  SUPC={mazot:'#c0392b',anfo:'#e67e22',emul:'#e67e22',bitum:'#232528',yakit:'#f1f3f5',filler:'#9aa3ab',su:'#3f8fd0'},supRt=s=>s.k==='mazot'?'saha':s.k==='su'?(s.f==='mek'?'mek':'kon'):s.k==='anfo'||s.k==='emul'?'ocak':'asf',supOut=[];let supWas={},supT=0;
  // ---- top-down sprites ----
  function tTruck(c,x,y,a,o){o=o||{};c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(-23,-7,48,18);c.fillStyle='#1b1d20';for(const wx of [-17,-8,10,17]){c.fillRect(wx-3,-11,7,3);c.fillRect(wx-3,8,7,3)}
   c.fillStyle='#2d3136';c.fillRect(-23,-8,46,16);c.fillStyle=o.bcol||'#5a626c';c.fillRect(-23,-9.5,32,19);c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.strokeRect(-22.5,-9,31,18);
   if(o.load>.05){c.fillStyle=o.lcol||'#9a958c';K.rr(c,-21,-7.5,28,15,5);c.fill();c.fillStyle='rgba(255,255,255,.22)';K.rr(c,-17,-5,16,6,3);c.fill()}else{c.fillStyle='rgba(0,0,0,.28)';c.fillRect(-21,-7.5,28,15)}
   c.fillStyle=o.col||'#e3a60e';K.rr(c,11,-8.5,12,17,2.5);c.fill();c.fillStyle='#22303c';c.fillRect(18,-7,3.5,14);c.fillStyle='rgba(255,255,255,.3)';c.fillRect(12,-7.5,5,15);c.restore()}
+ function tTanker(c,x,y,a,col){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(-25,-7,52,18);c.fillStyle='#1b1d20';for(const wx of [-19,-11,10,17]){c.fillRect(wx-3,-11,7,3);c.fillRect(wx-3,8,7,3)}
+  c.fillStyle='#2d3136';c.fillRect(-25,-8,48,16);const g=c.createLinearGradient(0,-9,0,9);g.addColorStop(0,K.sh(col,.35));g.addColorStop(.5,col);g.addColorStop(1,K.sh(col,-.35));c.fillStyle=g;K.rr(c,-25,-8.5,35,17,8);c.fill();c.strokeStyle='rgba(0,0,0,.45)';c.lineWidth=1;c.stroke();
+  c.fillStyle='rgba(255,255,255,.35)';c.fillRect(-20,-3.5,25,1.6);c.fillStyle='rgba(0,0,0,.4)';for(const hx of [-17,-7])c.fillRect(hx,-1,4,4);c.fillStyle='#e9ecef';K.rr(c,12,-8.5,12,17,2.5);c.fill();c.fillStyle='#22303c';c.fillRect(19,-7,3.5,14);c.restore()}
  function tLoader(c,x,y,a,load,lcol){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(-15,-8,34,19);c.fillStyle='#17191c';for(const wx of [-11,7]){c.fillRect(wx-4,-12,9,4);c.fillRect(wx-4,8,9,4)}
   c.fillStyle='#e8a90c';K.rr(c,-16,-8,18,16,3);c.fill();c.fillStyle='#22303c';c.fillRect(-4,-6,7,12);c.fillStyle='#e8a90c';c.fillRect(3,-5,9,10);c.strokeStyle='#b98700';c.lineWidth=3;c.beginPath();c.moveTo(8,-6);c.lineTo(17,-6);c.moveTo(8,6);c.lineTo(17,6);c.stroke();
   c.fillStyle='#3b4047';c.fillRect(16,-11,8,22);if(load>.05){c.fillStyle=lcol||'#9a958c';c.fillRect(17,-9.5,6,19)}c.restore()}
@@ -1652,6 +1695,10 @@ const MAP=(()=>{const W=2200,H=1400,ps=K.ps(300);let bg=null,blastSeen=0;
   // ---------- buildings ----------
   block(c,960,1150,110,62,'#b84a32',9);c.fillStyle='rgba(255,255,255,.12)';c.fillRect(960,1150,110,30);block(c,1072,1196,56,26,'#8f979f',2);c.strokeStyle='#e0b000';c.lineWidth=2;c.strokeRect(1073,1197,54,24);block(c,1136,1196,20,20,'#e9e4d2',5);
   block(c,1180,1160,90,52,'#59626b',9);tank(c,1300,1178,14,'#c0392b',5);block(c,1322,1170,22,12,'#e9e4d2',4);block(c,140,1180,46,34,'#8a8d72',5);c.strokeStyle='#c0392b';c.lineWidth=1.5;c.setLineDash([5,4]);c.strokeRect(118,1160,90,74);c.setLineDash([]);
+  // ---------- supply trucks ----------
+  {const now={},stale=K.t-supT>1.5;supT=K.t;for(const s of G.sevk||[]){if(!s.bos&&s.var>5)continue;const r=supRt(s),p=along(SUP[r],s.bos?1:1-s.var/5);tTanker(c,p.x+7,p.y,p.a,SUPC[s.k]);if(s.bos){now[s.k]=r;if(run&&s.k==='su'&&Math.random()<dt*6)ps.dust(p.x,p.y-14,1,{col:'#bfe3ff',r:2,r1:7,life:.8,sp:8,al:.5})}}
+   if(!stale)for(const k in supWas)if(!now[k])supOut.push({r:supWas[k],k,p:1});supWas=now;
+   for(let i=supOut.length-1;i>=0;i--){const o=supOut[i];o.p-=dt*G.speed/5.5;if(o.p<=0||stale){supOut.splice(i,1);continue}const p=along(SUP[o.r],o.p);tTanker(c,p.x-7,p.y,p.a+Math.PI,SUPC[o.k])}}
   // ---------- plant trucks ----------
   for(const [id,rd,pc] of [['mek',RD_MEK,'pmt'],['asf',RD_ASF,'bin']]){const q=G.q[id];q.forEach((t,i)=>{let f=t.var>0?.9*(1-t.var/3.4):1-i*.045;if(t.ok)f=1-(t.out||0)/.7*.5;const p=along(rd,clamp(f,0,1));tTruck(c,p.x+(t.ok?-10:10),p.y,t.ok?p.a+Math.PI:p.a,{col:'#e9ecef',bcol:id==='asf'?'#3d4249':'#4d5f73',load:t.yuk/t.cap,lcol:PRD[t.urun].col})})}
   if(run)ps.step(dt*Math.min(2,G.speed));ps.draw(c)}
@@ -1662,101 +1709,207 @@ const MAP=(()=>{const W=2200,H=1400,ps=K.ps(300);let bg=null,blastSeen=0;
   for(let i=0;i<9;i++)L(120+i*250,1328,60,'#ffd98a')}
  function hud(c,w,h){const cm=cam(),sc=cover()*cm.z,col={ok:'#58d68d',warn:'#f5b400',bad:'#ef5350',off:'#93a0ad'};
   for(const k of FID){const P=POS[k],d=FAC[k].durum(),sx=(P[0]-cm.x)*sc+w/2,sy=(P[1]-P[2]*.62-cm.y)*sc+h/2;if(sx<-60||sx>w+60||sy<-20||sy>h+20)continue;const y=clamp(sy,14,h-14);K.label(c,sx,y,(G.arz[k].length?'⚠ ':'')+FAC[k].ad,{size:sc>.4?14:12,fg:col[G.arz[k].length?'bad':d.lvl]||'#ffd24a'})}
+  for(const s of G.sevk||[]){if(!s.bos&&s.var>5)continue;const p=along(SUP[supRt(s)],s.bos?1:1-s.var/5),sx=(p.x-cm.x)*sc+w/2,sy=(p.y-26-cm.y)*sc+h/2;if(sx>0&&sx<w&&sy>0&&sy<h)K.label(c,sx,sy,DEPAD[s.k]+(s.bos?' boşaltıyor':' geliyor'),{size:10,fg:'#bfe3ff'})}
   if(sc>.42)for(const k of MK){const P=PILE[k],sx=(P[0]-cm.x)*sc+w/2,sy=(P[1]+78-cm.y)*sc+h/2;if(sx>0&&sx<w&&sy>0&&sy<h)K.label(c,sx,sy,MAT[k].ad.replace(' mıcır','').replace(' kum','')+' · '+fmt(G.stk[k])+' t',{size:10,fg:'#e8ecef'})}}
  function tap(x,y){for(const k of FID){const P=POS[k];if(Math.hypot(x-P[0],y-P[1])<P[2]){setView(k);return}}if(x>940&&x<1160&&y>1130&&y<1230){tab='fin';panel(1)}}
  function hear(k){const cm=cam(),P=POS[k],d=Math.hypot(P[0]-cm.x,P[1]-cm.y);return clamp(1.15-d/(700/cm.z+200),0,1)*(.22+.5*clamp((cm.z-1)/2,0,1))}
  return {W,H,draw,lights,hud,tap,hear,POS}})();
 
-// ================= economy: road-site orders, yard sales, supplies, crew, day cycle =================
-const FIYS={byp:190,k05:250,k512:250,k1219:250,k1925:250,pmt:340,pmat:300,asn:2700,bin:2550,bt:2400},
- DEM={byp:.12,k05:.34,k512:.22,k1219:.2,k1925:.12},SEVK={mazot:10000,anfo:4000,emul:1500,bitum:80,yakit:15000,filler:60},
- LEDAD={agrega:'Agrega satışı',pmt:'Plent-miks ve alttemel',asfalt:'Asfalt',odul:'Hedef ödülleri',diger:'Su, sarf ve diğer',mazot:'Mazot',patlayici:'Patlayıcı',bitum:'Bitüm',yakit:'Brülör yakıtı',filler:'Filler',elektrik:'Elektrik',bakim:'Bakım ve yedek parça',maas:'Maaşlar',sabit:'Kira, ruhsat, amortisman',ceza:'Ceza ve kesinti'},
- EKIP=[['ocak','Taş ocağı','delici, ekskavatör, kırıcı, 3 kamyon, ateşçi',9],['kon','Konkasör','operatör, bakımcılar, 2 loder',7],['mek','Mekanik plent','operatör, loder, kantar',4],['asf','Asfalt plenti','operatör, brülörcü, loder, laborant',8],['saha','Saha ve ofis','kantar, şef, muhasebe, güvenlik',6]],GUNLUK=2300,SABIT=60000,LODFIY=2400000,
- MUS=['Bölge yolu şantiyesi','Belediye fen işleri','OSB bağlantı yolu','Köy yolu şantiyesi','Çevre yolu şantiyesi','Otoyol bağlantısı','Sanayi sitesi yolları','Liman yolu şantiyesi','Toplu konut yolları','Baraj servis yolu'],
- GOALS=[{t:'Konkasörde toplam 3.000 t taş kır',f:()=>cum('kirma')/3000,o:100000},{t:'500 t plent-miks ya da alttemel sevk et',f:()=>(cum('pmt')+cum('pmat'))/500,o:120000},{t:'500 t asfalt sevk et',f:()=>(cum('asn')+cum('bin')+cum('bt'))/500,o:150000},
-  {t:'Bir tesisin kontrolünü al ve 20 dakika kendin yönet',f:()=>G.tot.man/20,o:150000},{t:'Bir günü 2 milyon ₺ kârla kapat',f:()=>Math.max(0,...G.hist.map(h=>h.kar))/2e6,o:200000},{t:'Toplam 25.000 t taş kır',f:()=>cum('kirma')/25000,o:300000},
-  {t:'Bir günde 5.000 t taş kır (mesai gerekebilir)',f:()=>Math.max(G.led.made.kirma||0,...G.hist.map(h=>h.kir))/5000,o:250000},{t:'İtibarı 70’e çıkar',f:()=>G.rep/70,o:300000},{t:'Kasada 25 milyon ₺ biriktir',f:()=>G.cash/2.5e7,o:500000},
-  {t:'Toplam 10.000 t asfalt sevk et',f:()=>(cum('asn')+cum('bin')+cum('bt'))/10000,o:400000},{t:'Toplam 100.000 t taş kır',f:()=>cum('kirma')/1e5,o:600000},{t:'İtibarı 85’e çıkar',f:()=>G.rep/85,o:500000},{t:'Kasada 60 milyon ₺ biriktir',f:()=>G.cash/6e7,o:1000000}];
-function ecoInit(){G.ord=[];G.tek=[];G.sira=[];G.sevk=[];G.rez={byp:300,k05:400,k512:300,k1219:300,k1925:200};G.lod=2;G.sat={ton:0,kam:0};G.nx={mek:1,asf:3,tek:40,u_mek:'',u_asf:''};G.goal=0;G.tot.m={};G.tot.man=0;
+// ================= economy: jobs and bargaining, yard sales, supplies and market prices, crew, day cycle =================
+const FIYS={byp:190,k05:250,k512:250,k1219:250,k1925:250,pmt:340,pmat:300,asn:2700,bin:2550,bt:2400,sma:3300},
+ DEM={byp:.12,k05:.34,k512:.22,k1219:.2,k1925:.12},
+ // one order of each supply, its delivery time (minutes), which facility's console offers it, where its truck parks on the map
+ SEVK={mazot:10000,anfo:4000,emul:1500,bitum:81,yakit:15000,filler:60,su:100},SURE={mazot:[30,55],anfo:[50,85],emul:[50,85],bitum:[65,110],yakit:[55,95],filler:[45,75],su:[18,32]},
+ TEDF={ocak:['mazot','anfo','emul'],kon:['su','mazot'],mek:['su','mazot'],asf:['bitum','yakit','filler']},TEDV={mazot:'saha',anfo:'ocak',emul:'ocak',bitum:'asf',yakit:'asf',filler:'asf',su:'kon'},
+ TEDN={mazot:'Mazot tankeri',anfo:'ANFO kamyonu',emul:'Emülsiyon kamyonu',bitum:'3 bitüm tankeri',yakit:'LNG tankeri',filler:'2 silobas filler',su:'4 arazöz su'},
+ TEDA={mazot:'Mazot tankeri',anfo:'Patlayıcı kamyonu',emul:'Patlayıcı kamyonu',bitum:'Bitüm tankerleri',yakit:'LNG tankeri',filler:'Filler silobasları',su:'Su arazözleri'},
+ LEDAD={agrega:'Agrega satışı',pmt:'Plent-miks ve alttemel',asfalt:'Asfalt',odul:'Hedef ödülleri',diger:'Sarf ve diğer',su:'Su',mazot:'Mazot',patlayici:'Patlayıcı',bitum:'Bitüm',yakit:'Brülör gazı',filler:'Filler',elektrik:'Elektrik',bakim:'Bakım ve yedek parça',maas:'Maaşlar',sabit:'Kira, ruhsat, amortisman',ceza:'Ceza ve kesinti'},
+ EKIP=[['ocak','Taş ocağı','delici, ekskavatör, kırıcı, 3 kamyon, ateşçi',9],['kon','Konkasör','operatör, bakımcılar, 2 loder',7],['mek','Mekanik plent','operatör, loder, kantar',4],['asf','Asfalt plenti','operatör, brülörcü, loder, laborant',8],['saha','Saha ve ofis','kantar, şef, muhasebe, güvenlik',6]],GUNLUK=2300,SABIT=60000,LODFIY=2400000,KUYUFIY=350000,
+ // customers: [name, kind]. kind 0 municipality, 1 private contractor, 2 highways (specification work), 3 industrial buyer of aggregate, 4 industrial estate
+ MUS=[['Bölge yolu şantiyesi',2],['Belediye fen işleri',0],['OSB bağlantı yolu',4],['Köy yolu şantiyesi',0],['Çevre yolu şantiyesi',2],['Otoyol bağlantısı',2],['Sanayi sitesi yolları',4],['Liman yolu şantiyesi',1],['Toplu konut yolları',1],['Baraj servis yolu',1],
+  ['Hazır beton santrali',3],['Parke taşı fabrikası',3],['Prefabrik fabrikası',3],['Altyapı müteahhidi',1],['AVM otopark inşaatı',1],['Lojistik depo sahası',4],['İlçe belediyesi',0],['Havalimanı apron onarımı',2],['Büyükşehir yol bakım',0],['Kooperatif site yolları',1]],
+ // es: how far above the first offer this kind of customer can be pushed · sb: how many rounds it sits at the table · uz: chance it grants an extra day
+ MTIP=[{ad:'Belediye',es:.07,sb:2,uz:.8,nt:'Bütçesi bellidir, fiyatta az esner; ödemesi sağlamdır.'},{ad:'Özel müteahhit',es:.17,sb:3,uz:.6,nt:'Pazarlığa açıktır; işi sıkışıksa iyi para verir.'},{ad:'Karayolları işi',es:.09,sb:2,uz:.45,nt:'Birim fiyatı keşfe bağlıdır, çok oynamaz; kaliteye bakar.'},
+  {ad:'Sanayi alıcısı',es:.11,sb:2,uz:.6,nt:'Düzenli malzeme ister, fiyatı öbür ocaklarla kıyaslar.'},{ad:'Sanayi bölgesi',es:.13,sb:3,uz:.65,nt:'İşini zamanında bitirmek ister; makul farkı öder.'}],
+ // job kinds (order.tip)
+ TIPAD=['','YAMA İŞİ','İHALE','ŞARTNAMELİ','AGREGA KONTRATI','GECE SERİMİ'],
+ TIPNT=['','Birkaç kamyonluk yama: küçük iş ama tonu iyi para eder, bugün bitmeli.','Büyük hacim, düşük birim fiyat. Ödeme hakedişle ertesi sabah yatar. Gecikirse kalan işin %2’si günlük ceza kesilir.','Laboratuvar her yükten numune alır: kalite %80’in altındaysa yük geri döner. Fiyatı yüksektir.','Alıcının kamyonları stok sahasından yükler. O malzeme önce kontrata gider, artanı peşin satılır; rezervin altına inilmez.','Trafik gündüz kesilemiyor: kamyonlar 17:00’den sonra gelir. Yetişmesi için mesai yaptırman gerekir.'],
+ BITP={asn:5,bin:4.5,bt:4,sma:6.5},FILP={asn:5,bin:4,bt:3,sma:10},
+ asfTon=()=>cum('asn')+cum('bin')+cum('bt')+cum('sma'),
+ GOALS=[{t:'Konkasörde toplam 3.000 t taş kır',f:()=>cum('kirma')/3000,o:100000},{t:'500 t plent-miks ya da alttemel sevk et',f:()=>(cum('pmt')+cum('pmat'))/500,o:120000},{t:'500 t asfalt sevk et',f:()=>asfTon()/500,o:150000},
+  {t:'Bir teklifte pazarlık yap ve fiyatı yükselt (İşler sekmesi)',f:()=>G.tot.pz,o:100000},
+  {t:'Bir tesisin kontrolünü al ve 20 dakika kendin yönet',f:()=>G.tot.man/20,o:150000},{t:'Bir günü 2 milyon ₺ kârla kapat',f:()=>Math.max(0,...G.hist.map(h=>h.kar))/2e6,o:200000},
+  {t:'Bir agrega kontratını tamamla',f:()=>G.tot.agr,o:150000},{t:'Toplam 25.000 t taş kır',f:()=>cum('kirma')/25000,o:300000},
+  {t:'Bir günde 5.000 t taş kır (mesai gerekebilir)',f:()=>Math.max(G.led.made.kirma||0,...G.hist.map(h=>h.kir))/5000,o:250000},{t:'Şartnameli bir işi tamamla',f:()=>G.tot.kgm,o:200000},{t:'İtibarı 70’e çıkar',f:()=>G.rep/70,o:300000},{t:'Kasada 25 milyon ₺ biriktir',f:()=>G.cash/2.5e7,o:500000},
+  {t:'Bir ihale işini tamamla',f:()=>G.tot.ihl,o:300000},{t:'Toplam 10.000 t asfalt sevk et',f:()=>asfTon()/10000,o:400000},{t:'Toplam 100.000 t taş kır',f:()=>cum('kirma')/1e5,o:600000},{t:'İtibarı 85’e çıkar',f:()=>G.rep/85,o:500000},{t:'Kasada 60 milyon ₺ biriktir',f:()=>G.cash/6e7,o:1000000}];
+const UR=u=>PRD[u]||MAT[u],ufac=u=>PRD[u]?PRD[u].f:'yard',ukisa=u=>PRD[u]?PRD[u].kisa:MAT[u].ad,isAsf=u=>!!PRD[u]&&PRD[u].f==='asf',yuv=(v,u)=>isAsf(u)?Math.round(v/5)*5:Math.round(v),r50=v=>Math.round(v/50)*50,
+ fp=v=>v>=1000?fmt(v):(Math.round(v*10)/10).toLocaleString('tr-TR');
+// today's market price of a supply; asphalt list prices follow half of the bitumen move (price adjustment clauses do the same)
+function fiy(k){const v=FIY[k]*(G.pz[k]||1);return k==='bitum'?Math.round(v/10)*10:Math.round(v*10)/10}
+function liste(u){return isAsf(u)?FIYS[u]*(1+.5*(G.pz.bitum-1)):FIYS[u]}
+function mal(u){if(MAT[u])return 150;if(!isAsf(u))return 190;return Math.round((BITP[u]/100*fiy('bitum')+FILP[u]/100*fiy('filler')+7.5*fiy('yakit')+165*(1-(BITP[u]+FILP[u])/100)+150)/10)*10}
+function ecoInit(){G.ord=[];G.tek=[];G.sira=[];G.sevk=[];G.rez={byp:300,k05:400,k512:300,k1219:300,k1925:200};G.lod=2;G.sat={ton:0,kam:0};G.nx={mek:1,asf:3,tek:40,u_mek:'',u_asf:''};G.goal=0;G.tot.m={};G.tot.man=0;G.tot.pz=0;G.tot.agr=0;G.tot.kgm=0;G.tot.ihl=0;
  mkOrder('pmt',900,2,1);mkOrder('bin',700,2,1);mkOffer();mkOffer()}
 function cum(k){return (G.tot.m[k]||0)+(G.led.made[k]||0)}
-function mkOrder(urun,ton,gun,on,acil){const o={id:G.seq++,urun,ton,kalan:ton,yolda:0,fiyat:Math.round(FIYS[urun]*(acil?1.15:1)*rnd(.95,1.06)/5)*5,son:G.day+gun-1,mus:MUS[Math.random()*MUS.length|0],acil:acil?1:0,bit:0};(on?G.ord:G.tek).push(o);return o}
-function mkOffer(){const r=Math.random(),urun=r<.3?'pmt':r<.45?'pmat':r<.65?'bin':r<.85?'asn':'bt',asf=PRD[urun].f==='asf',acil=Math.random()<.22,gun=acil?1:1+(Math.random()*3|0),left=clamp((1140-G.t)/720,.25,1),
-  ton=Math.max(150,Math.round((asf?rnd(350,620):rnd(500,1000))*(gun-1+left)*(acil?.75:1)/50)*50),o=mkOrder(urun,ton,gun,0,acil);o.bit=G.t+rnd(160,320);o.gel=G.t;return o}
+function mkOrder(urun,ton,gun,on,x){x=x||{};const tip=x.tip|0,ok=tip===4?[3]:tip===3?[2]:tip===2||tip===5?[0,2]:tip===1?[0,1,4]:[0,1,2,4],L=MUS.filter(m=>ok.indexOf(m[1])>=0),m=L[Math.random()*L.length|0],T=MTIP[m[1]],
+  o={id:G.seq++,urun,ton,kalan:ton,yolda:0,fiyat:yuv(liste(urun)*(x.c||1)*(x.acil?1.15:1)*rnd(.95,1.06),urun),son:G.day+gun-1,mus:m[0],mt:m[1],acil:x.acil?1:0,tip,bit:0,bas:tip===5?1020:0,uz:0,nx:0,mx:0,sb:T.sb+(G.rep>75?1:0)};
+ // the most this customer would pay: its own flexibility, a hurry, and how much it trusts the firm
+ o.mx=Math.max(o.fiyat+(isAsf(urun)?5:1),yuv(o.fiyat*(1.015+T.es*rnd(.3,1)+(o.acil||tip===1?.05:0)+clamp((G.rep-55)/100,-.1,.3)*.2),urun));
+ (on?G.ord:G.tek).push(o);return o}
+function mkOffer(){const left=clamp((1140-G.t)/720,.25,1),r=Math.random(),asfU=()=>{const q=Math.random();return q<.36?'bin':q<.7?'asn':q<.88?'bt':'sma'},mekU=()=>Math.random()<.67?'pmt':'pmat';let o;
+ if(r<.11&&G.wx!=='yagmur'&&G.t<960)o=mkOrder(Math.random()<.7?'asn':'bin',27*(2+(Math.random()*4|0)),1,0,{tip:1,c:rnd(1.16,1.28)});
+ else if(r<.21&&G.day>=2){const asf=Math.random()<.55,gun=4+(Math.random()*2|0);o=mkOrder(asf?asfU():mekU(),Math.round((asf?rnd(1500,2600):rnd(3200,5200))/100)*100,gun,0,{tip:2,c:rnd(.9,.95)})}
+ else if(r<.35){const asf=Math.random()<.7,gun=2+(Math.random()*2|0);o=mkOrder(asf?(Math.random()<.45?'sma':'asn'):'pmt',Math.max(200,r50((asf?rnd(300,520):rnd(450,800))*(gun-1+left))),gun,0,{tip:3,c:rnd(1.07,1.13)})}
+ else if(r<.52){const k=MK[Math.random()*MK.length|0],gun=2+(Math.random()*3|0);o=mkOrder(k,Math.max(300,r50(rnd(230,420)*(gun-1+left))),gun,0,{tip:4,c:rnd(1.04,1.12)})}
+ else if(r<.6&&G.t<840&&G.wx!=='yagmur')o=mkOrder(Math.random()<.6?'asn':'bin',r50(rnd(250,420)),1,0,{tip:5,c:rnd(1.17,1.26)});
+ else{const urun=Math.random()<.45?mekU():asfU(),acil=Math.random()<.22,gun=acil?1:1+(Math.random()*3|0);o=mkOrder(urun,Math.max(150,r50((isAsf(urun)?rnd(350,620):rnd(500,1000))*(gun-1+left)*(acil?.75:1))),gun,0,{acil})}
+ o.bit=G.t+rnd(160,320);o.gel=G.t;return o}
 function ordDays(o){return o.son-G.day}
-function pickOrd(id){const L=G.ord.filter(o=>PRD[o.urun].f===id&&o.kalan-o.yolda>13).sort((a,b)=>a.son-b.son||b.acil-a.acil||a.id-b.id);if(!L.length)return null;const lu=G.nx['u_'+id],same=L.find(o=>o.urun===lu&&o.son===L[0].son);const o=same||L[0];G.nx['u_'+id]=o.urun;return o}
+function pickOrd(id){const L=G.ord.filter(o=>ufac(o.urun)===id&&o.kalan-o.yolda>13&&!(o.bas>G.t)).sort((a,b)=>a.son-b.son||b.acil-a.acil||a.id-b.id);if(!L.length)return null;const lu=G.nx['u_'+id],same=L.find(o=>o.urun===lu&&o.son===L[0].son);const o=same||L[0];G.nx['u_'+id]=o.urun;return o}
 function ordGap(o,end,id){const mins=ordDays(o)*720+(end-G.t),rate=(o.kalan-o.yolda)/Math.max(45,mins-70);return clamp(27/Math.max(rate,.01)*.6,id==='asf'?7.5:4.5,14)}
-function deliver(h,id){const o=G.ord.find(x=>x.id===h.sip),ton=h.yuk,cat=id==='mek'?'pmt':'asfalt';if(o)o.yolda=Math.max(0,o.yolda-27);if(ton<=0)return;
- if(h.kal<.5||ton<h.cap*.5){G.rep=clamp(G.rep-1.5,0,100);cost('ceza',ton*30);toast(`${PRD[h.urun].kisa} yükü şantiyede reddedildi: ${h.kal<.5?'kalite tutmadı':'yük eksik'}. Ödeme yok.`,'e');sfx('err');return}
- earn(cat,ton*(o?o.fiyat:FIYS[h.urun])*(h.kal>=.85?1:.93));G.rep=clamp(G.rep+(h.kal>=.95?.012:h.kal>=.85?.004:-.3),0,100);sfx('cash',.5);
- if(o){o.kalan-=ton;if(o.kalan<=13){G.ord.splice(G.ord.indexOf(o),1);G.rep=clamp(G.rep+(o.acil?.9:.5),0,100);toast(`${o.mus}: ${fmt(o.ton)} t ${PRD[o.urun].ad} işi tamamlandı.`,'s');sfx('chime')}}}
-function buy(k,auto){if(G.sevk.some(s=>s.k===k))return;const q=Math.min(SEVK[k],DEPCAP[k]-G.dep[k]);if(q<=0)return;G.cash-=q*FIY[k];G.led.alim+=q*FIY[k];G.sevk.push({k,q,var:rnd(35,70)});toast(`${DEPAD[k]} siparişi verildi: ${fmt(q)} ${DEPBR[k]}, ${tl(q*FIY[k])}.${auto?' (otomatik)':''}`)}
+// a tender is paid by progress payment: the income is booked as it is delivered, the money arrives the next morning
+function pay(o,cat,v){if(!(v>0))return;if(o&&o.tip===2){G.led.in[cat]=(G.led.in[cat]||0)+v;G.alc+=v}else earn(cat,v)}
+function bitti(o){const i=G.ord.indexOf(o);if(i>=0)G.ord.splice(i,1);G.rep=clamp(G.rep+(o.tip===2?1.5:o.tip===3?1:o.acil||o.tip===1?.9:.5),0,100);if(o.tip===2)G.tot.ihl++;else if(o.tip===3)G.tot.kgm++;else if(o.tip===4)G.tot.agr++;
+ toast(`${o.mus}: ${fmt(o.ton)} t ${UR(o.urun).ad} işi tamamlandı.`,'s');sfx('chime')}
+function deliver(h,id){const o=G.ord.find(x=>x.id===h.sip),ton=h.yuk,cat=id==='mek'?'pmt':'asfalt',sart=!!o&&o.tip===3;if(o)o.yolda=Math.max(0,o.yolda-27);if(ton<=0)return;
+ if(h.kal<(sart?.8:.5)||ton<h.cap*.5){G.rep=clamp(G.rep-(sart?2.5:1.5),0,100);cost('ceza',ton*30);toast(`${PRD[h.urun].kisa} yükü şantiyede reddedildi: ${ton<h.cap*.5?'yük eksik':sart?'laboratuvar numunesi şartnameyi tutmadı':'kalite tutmadı'}. Ödeme yok.`,'e');sfx('err');return}
+ pay(o,cat,ton*(o?o.fiyat:FIYS[h.urun])*(h.kal>=(sart?.92:.85)?1:sart?.9:.93));G.rep=clamp(G.rep+(h.kal>=.95?.012:h.kal>=.85?.004:-.3),0,100);sfx('cash',.5);
+ if(o){o.kalan-=ton;if(o.kalan<=13)bitti(o)}}
+// order a supply: the money leaves now, the truck arrives later (exp = express delivery, dearer and quick)
+function buy(k,auto,exp,f){if(!(k in SEVK)||G.sevk.some(s=>s.k===k))return 0;const q=Math.min(SEVK[k],DEPCAP[k]-G.dep[k]);if(q<=SEVK[k]*.05)return 0;const u=fiy(k)*(exp?1.15:1),S=SURE[k];G.cash-=q*u;G.led.alim+=q*u;
+ G.sevk.push({k,q,u,var:exp?rnd(9,14):rnd(S[0],S[1]),f:TEDF[f]?f:TEDV[k],x:exp?1:0,bos:0,kal:0});toast(`${DEPAD[k]} siparişi verildi: ${fmt(q)} ${DEPBR[k]}, ${tl(q*u)}.${auto?' (otomatik)':exp?' Acil sevk yolda.':''}`);return 1}
 function demand(){return 9+G.rep*.12}
 const GUNCAP={mek:2200,asf:1300};
-function backlog(id){let t=0;for(const o of G.ord)if(PRD[o.urun].f===id)t+=o.kalan;return t}
-function takeOffer(o,auto){const i=G.tek.indexOf(o);if(i<0)return;G.tek.splice(i,1);G.ord.push(o);toast(`İş alındı${auto?' (ofis)':''}: ${o.mus}, ${fmt(o.ton)} t ${PRD[o.urun].ad}.`,'s');sfx('ok')}
-function ecoStep(dm){const E=G.nx,sh=shift(),end=G.mesai?1320:1140;if(G.man)G.tot.man+=dm;
- for(let i=G.sevk.length-1;i>=0;i--){const s=G.sevk[i];s.var-=dm;if(s.var<=0){G.dep[s.k]=Math.min(DEPCAP[s.k],G.dep[s.k]+s.q);G.sevk.splice(i,1);toast(`${DEPAD[s.k]} tankeri boşalttı: ${fmt(s.q)} ${DEPBR[s.k]}.`,'s')}}
+function backlog(id){let t=0;for(const o of G.ord)if(ufac(o.urun)===id)t+=o.kalan;return t}
+function takeOffer(o,auto){const i=G.tek.indexOf(o);if(i<0)return;G.tek.splice(i,1);G.ord.push(o);toast(`İş alındı${auto?' (ofis)':''}: ${o.mus}, ${fmt(o.ton)} t ${UR(o.urun).ad}.`,'s');sfx('ok');
+ if(o.tip===5&&!G.mesai)toast('Gece serimi 17:00’de başlar: Ekip sekmesinden bugün mesai yaptır, yoksa yetişmez.','w')}
+function ecoStep(dm){const E=G.nx,sh=shift(),end=G.mesai?1320:1140,cnt=k=>G.sira.filter(s=>s.k===k).length+G.yard.filter(s=>s.k===k).length;if(G.man)G.tot.man+=dm;if(sh&&G.wx==='yagmur')G.gun.yag+=dm;
+ // supply trucks: on the road, then four minutes at the tank
+ for(let i=G.sevk.length-1;i>=0;i--){const s=G.sevk[i],k=s.k;
+  if(!s.bos){s.var-=dm;if(s.var<=0){s.bos=1;s.kal=s.q;const u=s.u>0?s.u:FIY[k],d=Math.max(0,G.dep[k]);G.dm[k]=(d*(G.dm[k]>=0?G.dm[k]:FIY[k])+s.q*u)/Math.max(1e-9,d+s.q);toast(`${TEDA[k]} geldi, boşaltıyor: ${fmt(s.q)} ${DEPBR[k]}.`,'s');sfx('air',.8);sfx('pump',.8)}}
+  else{const a=Math.min(s.kal,s.q*dm/4);s.kal-=a;G.dep[k]=Math.min(DEPCAP[k],G.dep[k]+a);if(s.kal<=1e-6)G.sevk.splice(i,1)}}
  for(const k in G.dep)if(G.oto[k]&&G.dep[k]<DEPCAP[k]*.3&&!G.sevk.some(s=>s.k===k)&&G.cash>-1e6)buy(k,1);
+ // the well's pump tops the water tank up (electricity only)
+ if(G.kuyu&&G.dep.su<DEPCAP.su){const d=G.dep.su,a=Math.min(DEPCAP.su-d,dm*.14);G.dm.su=d*G.dm.su/(d+a);G.dep.su=d+a;elec(a*1.2)}
+ if(G.gun.den>0&&G.t>=G.gun.den){G.gun.den=0;if(G.f.kon.toz>.5){cost('ceza',60000);G.rep=clamp(G.rep-2,0,100);toast('Çevre denetimi: konkasörde toz ölçümü sınırı aştı. 60.000 ₺ ceza kesildi.','e');sfx('err')}else{G.rep=clamp(G.rep+.8,0,100);toast('Çevre denetimi temiz geçti: toz ölçümü sınırın altında.','s');sfx('ok')}}
  for(const id of ['mek','asf']){const q=G.q[id];for(const t of q)if(t.var>0)t.var-=dm;const h=q[0];if(h&&h.ok){h.out=(h.out||0)+dm;if(h.out>=.7){deliver(h,id);q.shift()}}
   E[id]-=dm;if(E[id]<=0){E[id]=1.5;if(sh&&q.length<3&&G.t<end-22&&!(id==='asf'&&G.wx==='yagmur')){const o=pickOrd(id);if(o){q.push({id:G.seq++,cap:27,urun:o.urun,yuk:0,ok:0,var:rnd(2,3.4),sip:o.id,kal:1});o.yolda+=27;E[id]=ordGap(o,end,id)}}}}
- if(sh)for(const k of MK){const busy=G.sira.filter(s=>s.k===k).length+G.yard.filter(s=>s.k===k).length;if(G.stk[k]-G.rez[k]-27*busy>=27&&G.sira.length<6&&Math.random()<dm*DEM[k]*demand()/60)G.sira.push({k,id:G.seq++})}
- while(G.yard.length<G.lod&&G.sira.length){const s=G.sira.shift();G.yard.push({k:s.k,p:0,id:s.id})}
- for(let i=G.yard.length-1;i>=0;i--){const y=G.yard[i];y.p+=dm/3.6;if(y.p>=1){const t=stkTake(y.k,27);if(t>0){earn('agrega',t*FIYS[y.k]);G.sat.ton+=t;G.sat.kam++;made('satis',t);depTake('mazot',t*.08)}G.yard.splice(i,1)}}
- E.tek-=dm;if(E.tek<=0){E.tek=rnd(100,210);if(sh&&G.tek.length<3&&G.t<end-150){const o=mkOffer();toast(`Yeni teklif: ${o.mus}, ${fmt(o.ton)} t ${PRD[o.urun].ad}${o.acil?' (ACİL)':''}.`);sfx('pop')}}
- if(G.oto.tek&&sh)for(const o of G.tek.slice()){const id=PRD[o.urun].f;if(G.t-(o.gel||0)>=20&&backlog(id)+o.ton<=GUNCAP[id]*(ordDays(o)+clamp((end-G.t)/720,0,1))*.9)takeOffer(o,1)}
+ // yard: contract trucks first, then passing buyers
+ if(sh)for(const o of G.ord){if(o.tip!==4)continue;o.nx-=dm;if(o.nx>0)continue;o.nx=1;const k=o.urun;
+  if(o.kalan-o.yolda>13&&G.t<end-12&&G.stk[k]-G.rez[k]-27*cnt(k)>=27&&G.sira.filter(s=>s.sip===o.id).length<2){G.sira.push({k,id:G.seq++,sip:o.id});o.yolda+=27;o.nx=clamp(27/Math.max((o.kalan-o.yolda)/Math.max(45,ordDays(o)*720+(end-G.t)-50),.01)*.6,3.5,16)}}
+ if(sh)for(const k of MK){let kon=0;for(const o of G.ord)if(o.tip===4&&o.urun===k)kon+=Math.max(0,o.kalan-o.yolda);if(G.stk[k]-G.rez[k]-27*cnt(k)-kon>=27&&G.sira.length<6&&Math.random()<dm*DEM[k]*demand()/60)G.sira.push({k,id:G.seq++,sip:0})}
+ while(G.yard.length<G.lod&&G.sira.length){const s=G.sira.splice(Math.max(0,G.sira.findIndex(x=>x.sip)),1)[0];G.yard.push({k:s.k,p:0,id:s.id,sip:s.sip||0})}
+ for(let i=G.yard.length-1;i>=0;i--){const y=G.yard[i];y.p+=dm/3.6;if(y.p>=1){const o=y.sip?G.ord.find(x=>x.id===y.sip):null,t=stkTake(y.k,27);if(o)o.yolda=Math.max(0,o.yolda-27);
+   if(t>0){pay(o,'agrega',t*(o?o.fiyat:FIYS[y.k]));G.sat.ton+=t;G.sat.kam++;made('satis',t);depTake('mazot',t*.08);if(o){o.kalan-=t;if(o.kalan<=13)bitti(o)}}G.yard.splice(i,1)}}
+ E.tek-=dm;if(E.tek<=0){E.tek=rnd(100,210);if(sh&&G.tek.length<3&&G.t<end-150){const o=mkOffer();toast(`Yeni teklif: ${o.mus}, ${fmt(o.ton)} t ${UR(o.urun).ad}${o.tip?' ('+TIPAD[o.tip]+')':o.acil?' (ACİL)':''}.`);sfx('radio')}}
+ // the office takes plain offers at the offered price; tenders and night work are the owner's call
+ if(G.oto.tek&&sh)for(const o of G.tek.slice()){if(o.tip===2||o.tip===5||G.t-(o.gel||0)<20)continue;const id=ufac(o.urun);if(id==='yard'?G.stk[o.urun]-G.rez[o.urun]>=o.ton*.3:backlog(id)+o.ton<=GUNCAP[id]*(ordDays(o)+clamp((end-G.t)/720,0,1))*.9)takeOffer(o,1)}
  for(let i=G.tek.length-1;i>=0;i--)if(G.t>G.tek[i].bit)G.tek.splice(i,1);
  const g=GOALS[G.goal];if(g&&g.f()>=1){G.goal++;earn('odul',g.o);toast(`Hedef tamam: ${g.t}. Ödül ${tl(g.o)}.`,'s');sfx('fan')}}
 function ecoBadge(){return G.tek.length}
 const sum=o=>{let s=0;for(const k in o)s+=o[k];return s};
 function facSum(id){let t=0;const F=G.led.fac,n=id.length+1;for(const k in F)if(k.slice(0,n)===id+'_')t+=F[k];return t}
-function dayEnd(){const mf=G.mesai?1.375:1;for(const e of EKIP){CUR=e[0];cost('maas',e[3]*GUNLUK*mf)}CUR='saha';cost('sabit',SABIT);CUR='';const notes=[];
+function dayEnd(){const mf=G.mesai?1.375:1;for(const e of EKIP){CUR=e[0];cost('maas',e[3]*GUNLUK*mf)}CUR='saha';cost('sabit',SABIT);const notes=[];
  for(const id of ['mek','asf']){for(const t of G.q[id])if(t.yuk>=t.cap*.5&&!t.ok){t.ok=1;deliver(t,id)}G.q[id]=[]}
- for(const o of G.ord){o.yolda=0;if(o.son<=G.day){o.son=G.day+1;o.fiyat=Math.round(o.fiyat*.9);G.rep=clamp(G.rep-2.5,0,100);notes.push(`${o.mus}: ${PRD[o.urun].ad} işi gecikti (${fmt(o.kalan)} t kaldı). Fiyat %10 düştü, yarına uzadı.`)}}
- const L=G.led,inc=sum(L.in),out=sum(L.out),kar=inc-out,m=L.made;G.hist.push({day:G.day,inc:Math.round(inc),out:Math.round(out),kar:Math.round(kar),kir:Math.round(m.kirma||0)});if(G.hist.length>30)G.hist.shift();G.tot.kar+=kar;for(const k in m)G.tot.m[k]=(G.tot.m[k]||0)+m[k];
- const row=(a,b,c)=>`<tr><td>${a}</td><td class="n">${b}</td>${c!=null?`<td class="n">${c}</td>`:''}</tr>`,asf=(m.asn||0)+(m.bin||0)+(m.bt||0),pm=(m.pmt||0)+(m.pmat||0);
+ for(const o of G.ord.slice()){o.yolda=0;if(o.son>G.day)continue;const ad=UR(o.urun).ad;o.son=G.day+1;
+  if(isAsf(o.urun)&&G.gun.yag>=150)notes.push(`${o.mus}: yağmur yüzünden serim yapılamadı, ${ad} işine bir gün süre verildi. Ceza yok.`);
+  else if(o.tip===2){const c=Math.round(o.kalan*o.fiyat*.02);cost('ceza',c);G.rep=clamp(G.rep-1.5,0,100);notes.push(`${o.mus}: ihale işi gecikti (${fmt(o.kalan)} t kaldı). Gecikme cezası ${tl(c)} kesildi.`)}
+  else{o.fiyat=yuv(o.fiyat*.9,o.urun);G.rep=clamp(G.rep-2.5,0,100);notes.push(`${o.mus}: ${ad} işi gecikti (${fmt(o.kalan)} t kaldı). Fiyat %10 düştü, yarına uzadı.`)}}
+ CUR='';const L=G.led,inc=sum(L.in),out=sum(L.out),kar=inc-out,m=L.made;G.hist.push({day:G.day,inc:Math.round(inc),out:Math.round(out),kar:Math.round(kar),kir:Math.round(m.kirma||0)});if(G.hist.length>30)G.hist.shift();G.tot.kar+=kar;for(const k in m)G.tot.m[k]=(G.tot.m[k]||0)+m[k];
+ const row=(a,b,c)=>`<tr><td>${a}</td><td class="n">${b}</td>${c!=null?`<td class="n">${c}</td>`:''}</tr>`,asf=(m.asn||0)+(m.bin||0)+(m.bt||0)+(m.sma||0),pm=(m.pmt||0)+(m.pmat||0);
  modal(`<h2>${G.day}. gün raporu</h2>
- <table><tr><th>Üretim</th><th class="n">Ton</th></tr>${row('Ocaktan konkasöre taşınan',fmt(m.ocak||0))}${row('Konkasörde kırılan',fmt(m.kirma||0))}${row('Satılan agrega ('+G.sat.kam+' kamyon)',fmt(m.satis||0))}${row('Plent-miks temel ve alttemel',fmt(pm))}${row('Asfalt (aşınma '+fmt(m.asn||0)+' · binder '+fmt(m.bin||0)+' · bitümlü temel '+fmt(m.bt||0)+')',fmt(asf))}</table>
+ <table><tr><th>Üretim</th><th class="n">Ton</th></tr>${row('Ocaktan konkasöre taşınan',fmt(m.ocak||0))}${row('Konkasörde kırılan',fmt(m.kirma||0))}${row('Satılan agrega ('+G.sat.kam+' kamyon)',fmt(m.satis||0))}${row('Plent-miks temel ve alttemel',fmt(pm))}${row('Asfalt (aşınma '+fmt(m.asn||0)+' · binder '+fmt(m.bin||0)+' · bitümlü temel '+fmt(m.bt||0)+' · TMA '+fmt(m.sma||0)+')',fmt(asf))}</table>
  <table><tr><th>Gelir</th><th class="n">₺</th></tr>${Object.keys(L.in).map(k=>row(LEDAD[k]||k,fmt(L.in[k]))).join('')||row('Gelir yok','0')}<tr class="sum"><td>Toplam gelir</td><td class="n">${fmt(inc)}</td></tr></table>
  <table><tr><th>Gider</th><th class="n">₺</th></tr>${Object.keys(L.out).sort((a,b)=>L.out[b]-L.out[a]).map(k=>row(LEDAD[k]||k,fmt(L.out[k]))).join('')}<tr class="sum"><td>Toplam gider</td><td class="n">${fmt(out)}</td></tr></table>
  <p style="font-size:19px"><b>Günün kârı: <span class="${kar>=0?'ok':'bad'}">${tl(kar)}</span></b> · Kasa ${tl(G.cash)} · İtibar ${Math.round(G.rep)}</p>
+ ${G.alc>0?`<p>Yarın sabah yatacak hakediş: <b class="ok">${tl(G.alc)}</b> (ihale işlerinin bugünkü teslimatı).</p>`:''}
  <table><tr><th>Tesis gideri</th><th class="n">₺</th><th class="n">ton</th><th class="n">₺/t</th></tr>${[['ocak','Taş ocağı',m.ocak||0],['kon','Konkasör',m.kirma||0],['mek','Mekanik plent',pm],['asf','Asfalt plenti',asf],['saha','Saha ve ofis',0]].map(x=>{const v=facSum(x[0]);return `<tr><td>${x[1]}</td><td class="n">${fmt(v)}</td><td class="n">${x[2]>0?fmt(x[2]):'–'}</td><td class="n">${x[2]>20?fmt(v/x[2]):'–'}</td></tr>`}).join('')}</table>
  ${m.kirma>50?`<p>Kırılmış taşın tona maliyeti (ocak + konkasör + saha): <b>${tl((facSum('ocak')+facSum('kon')+facSum('saha'))/m.kirma)}</b> · satış ${tl(FIYS.k05)}</p>`:''}
  ${L.alim>0?`<p class="mu">Depo alımı ${tl(L.alim)}: kasadan çıktı, depoya girdi. Kullanıldıkça gidere yazılır; o yüzden kasa ile kâr aynı gün aynı kadar oynamaz.</p>`:''}
  ${notes.map(n=>`<p class="bad">${n}</p>`).join('')}
- ${G.cash<-3e6?'<p class="bad"><b>Kasa eksi 3 milyon liranın altına indi. Banka kredi hattını kapattı: işletme battı.</b></p><div class="row"><button class="btn r" data-a="bankrupt">Yeni işletme kur</button></div>':'<div class="row"><button class="btn y big" data-a="nextday">Sonraki gün</button></div>'}`);sfx('dayend')}
-function nextDay(){G.led={in:{},out:{},made:{},fac:{},alim:0};G.day++;G.t=420;delete G.eod;G.mesai=0;G.sat={ton:0,kam:0};G.sira=[];G.yard=[];G.tek=[];G.nx.mek=1;G.nx.asf=3;G.nx.tek=rnd(40,90);
- const r=Math.random();G.wx=r<.6?'acik':r<.85?'bulut':'yagmur';G.wxT=rnd(150,360);mkOffer();mkOffer();if(!G.ord.some(o=>PRD[o.urun].f==='mek'))mkOrder(Math.random()<.7?'pmt':'pmat',Math.round(rnd(600,1000)/50)*50,2,0).bit=900;
- for(const k of FID)if(FAC[k].gun)FAC[k].gun();closeModal();toast(`${G.day}. gün başladı. Hava ${WXAD[G.wx].toLowerCase()}.`);sfx('morn');panel(1);if(typeof autoSave==='function'){SV.tl=SV.tc=-1e9}}
+ ${G.cash+G.alc<-3e6?'<p class="bad"><b>Kasa eksi 3 milyon liranın altına indi. Banka kredi hattını kapattı: işletme battı.</b></p><div class="row"><button class="btn r" data-a="bankrupt">Yeni işletme kur</button></div>':'<div class="row"><button class="btn y big" data-a="nextday">Sonraki gün</button></div>'}`);sfx('dayend')}
+// the morning's market news, if any
+function haber(){const h=G.gun.hb,v=G.gun.hv,n=Math.abs(h),k=['','bitum','mazot','yakit'][n];if(!k)return '';const p=`${['','bitümün tonu','mazotun litresi','gazın metreküpü'][n]} ${fp(fiy(k))} ₺`;
+ return h>0?`${['','Rafineri bitüme','Akaryakıta','Doğal gaza'][n]} %${v} zam geldi: ${p} oldu.`:`${['','Bitümde','Mazotta','Gazda'][n]} %${v} indirim var: ${p}. Depoyu doldurmanın zamanı.`}
+function nextDay(){G.led={in:{},out:{},made:{},fac:{},alim:0};G.day++;G.t=420;delete G.eod;G.mesai=0;G.sat={ton:0,kam:0};G.sira=[];G.yard=[];G.tek=[];G.nx.mek=1;G.nx.asf=3;G.nx.tek=rnd(40,90);G.gun={den:0,yag:0,hb:0,hv:0};
+ const r=Math.random();G.wx=r<.6?'acik':r<.85?'bulut':'yagmur';G.wxT=rnd(150,360);
+ // market: a small daily drift, now and then a real move
+ for(const k of ['bitum','mazot','yakit'])G.pz[k]=clamp(G.pz[k]*(1+rnd(-.024,.024)+(1.03-G.pz[k])*.05),.85,1.35);
+ if(Math.random()<.17){const n=1+(Math.random()*3|0),k=['','bitum','mazot','yakit'][n],up=Math.random()<.6,v=Math.round(rnd(4,9));G.pz[k]=clamp(G.pz[k]*(1+(up?v:-v)/100),.85,1.35);G.gun.hb=up?n:-n;G.gun.hv=v}
+ if(G.day>=2&&Math.random()<.15)G.gun.den=rnd(560,1040);
+ if(G.kuyu){const d=G.dep.su,a=Math.min(DEPCAP.su-d,90);if(a>0){G.dm.su=d*G.dm.su/(d+a);G.dep.su=d+a}}
+ mkOffer();mkOffer();if(!G.ord.some(o=>ufac(o.urun)==='mek'))mkOrder(Math.random()<.7?'pmt':'pmat',Math.round(rnd(600,1000)/50)*50,2,0).bit=900;
+ for(const k of FID)if(FAC[k].gun)FAC[k].gun();closeModal();toast(`${G.day}. gün başladı. Hava ${WXAD[G.wx].toLowerCase()}.`);
+ if(G.alc>0){G.cash+=G.alc;toast(`Hakediş ödemesi yattı: ${tl(G.alc)}.`,'s');G.alc=0}
+ const h=haber();if(h)toast(h,G.gun.hb>0?'w':'s');if(G.gun.den>0)toast('Duyum: çevre müdürlüğü bugün toz denetimine gelebilir. Su tankı dolu, sprey açık olsun.','w');
+ sfx('morn');panel(1);if(typeof autoSave==='function'){SV.tl=SV.tc=-1e9}}
+// ---- bargaining over an offer ----
+let PZ=null;
+function pzTxt(o){const d=PZ.f-o.fiyat;return d>0?`İstediğin fiyatla iş ${tl(PZ.f*o.ton)} eder: teklife göre +${tl(d*o.ton)}.`:`Teklif fiyatıyla iş ${tl(o.fiyat*o.ton)} eder.`}
+function pzDraw(msg,cls){const o=PZ&&G.tek.find(x=>x.id===PZ.id);if(!o){PZ=null;closeModal();return}const T=MTIP[o.mt|0],asf=isAsf(o.urun),mx=yuv(o.fiyat*1.3,o.urun),sure=!o.acil&&o.tip!==1&&o.tip!==5&&!o.uz,d=ordDays(o);PZ.f=clamp(PZ.f,o.fiyat,mx);
+ modal(`<h2>Pazarlık</h2><p><b>${o.mus}</b> · ${T.ad}${o.tip?` · <span class="yl">${TIPAD[o.tip]}</span>`:o.acil?' · <span class="yl">ACİL</span>':''}</p><p class="mu">${T.nt}${G.rep>=70?' İtibarın yüksek: senden almak için biraz fazlasını verir.':G.rep<45?' İtibarın düşük: elin zayıf.':''}</p>
+ <table><tr><td>İş</td><td class="n">${fmt(o.ton)} t ${UR(o.urun).ad}</td></tr><tr><td>Süre</td><td class="n">${d<=0?'bugün teslim':(d+1)+' gün'}</td></tr><tr><td>Onların teklifi</td><td class="n"><b>${tl(o.fiyat)}/t</b></td></tr><tr><td>Liste fiyatın</td><td class="n">${tl(yuv(liste(o.urun),o.urun))}/t</td></tr><tr><td>Tahmini maliyetin</td><td class="n">≈ ${tl(mal(o.urun))}/t</td></tr><tr><td>Müşterinin sabrı</td><td class="n">${o.sb>0?o.sb+' görüşme':'tükendi'}</td></tr></table>
+ ${msg?`<p class="${cls||'yl'}"><b>${msg}</b></p>`:''}
+ ${o.sb>0?`<label class="sl"><span>İstediğin fiyat</span><input type="range" id="pzr" min="${o.fiyat}" max="${mx}" step="${asf?5:1}" value="${PZ.f}" aria-label="İstediğin fiyat"><output id="pzo">${tl(PZ.f)}/t</output></label><p class="mu" id="pzt">${pzTxt(o)}</p>
+ ${sure?`<div class="row"><button class="btn s ${PZ.g?'on':''}" data-a="pzs">Bir gün ek süre iste: ${PZ.g?'evet':'hayır'}</button></div>`:''}<p class="mu">Fazla istersen müşteri karşı teklif verir; çok açılırsan masadan kalkıp işi başkasına verebilir.</p>`:'<p class="yl">Müşteri son sözünü söyledi: ya bu fiyata alırsın ya da bırakırsın.</p>'}
+ <div class="row">${o.sb>0?'<button class="btn y" data-a="pzgo">Teklifi gönder</button>':''}<button class="btn ${o.sb>0?'':'y'}" data-a="pzal">${tl(o.fiyat)}/t fiyatla al</button><button class="btn" data-a="closem">Sonra karar ver</button></div>`)}
+function pzGo(){const o=PZ&&G.tek.find(x=>x.id===PZ.id);if(!o){PZ=null;closeModal();return}const p=PZ.f,g=PZ.g,mx=g?yuv(o.mx*.97,o.urun):o.mx;
+ if(p<=o.fiyat&&!g)return pzAl();
+ if(p<=mx){const eski=o.fiyat;o.fiyat=p;if(g){o.son++;o.uz=1}if(p>eski)G.tot.pz++;PZ=null;closeModal();takeOffer(o,0);sfx('cash',.7);toast(`Anlaştınız: ${tl(p)}/t${g?', bir gün ek süreyle':''}.${p>eski?` Pazarlık bu işe ${tl((p-eski)*o.ton)} kazandırdı.`:''}`,'s');return}
+ o.sb--;
+ if(o.sb<0||Math.random()<clamp((p-mx)/o.fiyat*3-.08,0,.85)){G.tek.splice(G.tek.indexOf(o),1);PZ=null;sfx('err');modal(`<h2>Pazarlık bozuldu</h2><p><b>${o.mus}</b> istediğin ${tl(p)}/t fiyatı çok buldu, masadan kalktı ve işi başka firmaya verdi.</p><div class="row"><button class="btn y" data-a="closem">Tamam</button></div>`);return}
+ const c=Math.max(o.fiyat,yuv(o.fiyat+(o.mx-o.fiyat)*(o.sb<=0?rnd(.7,1):rnd(.35,.65)),o.urun)),art=c>o.fiyat;o.fiyat=c;sfx('pop');
+ pzDraw(`“${tl(p)} olmaz. ${art?`En fazla ${tl(c)} veririm`:`${tl(c)} fiyatımdan çıkamam`}${o.sb<=0?'; bu son sözüm':''}.”${g&&o.sb>0?' Ek süre istemezsen biraz daha çıkabilir.':''}`)}
+function pzAl(){const o=PZ&&G.tek.find(x=>x.id===PZ.id);PZ=null;closeModal();if(o)takeOffer(o,0)}
+document.addEventListener('input',e=>{const t=e.target;if(!PZ||!t||t.id!=='pzr')return;const o=G.tek.find(x=>x.id===PZ.id);if(!o)return;PZ.f=+t.value;$('pzo').textContent=tl(PZ.f)+'/t';$('pzt').textContent=pzTxt(o)});
 function ecoAct(a,d){
- if(a==='tekk'||a==='tekr'){const i=G.tek.findIndex(o=>o.id===+d.v);if(i<0)return 1;const o=G.tek[i];if(a==='tekk')takeOffer(o,0);else{G.tek.splice(i,1);sfx('click')}return 1}
+ if(a==='tekk'||a==='tekr'||a==='pz'){const i=G.tek.findIndex(o=>o.id===+d.v);if(i<0)return 1;const o=G.tek[i];if(a==='tekk')takeOffer(o,0);else if(a==='pz'){PZ={id:o.id,f:yuv(o.fiyat*1.08,o.urun),g:0};sfx('click');pzDraw()}else{G.tek.splice(i,1);sfx('click')}return 1}
+ if(a==='pzgo'){pzGo();return 1}
+ if(a==='pzal'){pzAl();return 1}
+ if(a==='pzs'){if(PZ){PZ.g=PZ.g?0:1;sfx('click');pzDraw()}return 1}
+ if(a==='uzat'){const o=G.ord.find(x=>x.id===+d.v);if(!o||o.uz)return 1;const T=MTIP[o.mt|0];if(Math.random()<T.uz){o.uz=1;o.son++;o.fiyat=yuv(o.fiyat*.96,o.urun);toast(`${o.mus} bir gün ek süre verdi; karşılığında fiyat %4 düştü: ${tl(o.fiyat)}/t.`,'s');sfx('ok')}else{o.uz=2;toast(`${o.mus} ek süre vermedi: iş zamanında bitmeli.`,'w')}return 1}
  if(a==='oto'){G.oto[d.v]=G.oto[d.v]?0:1;sfx('click');return 1}
- if(a==='buy'){buy(d.v,0);sfx('click');return 1}
+ if(a==='buy'||a==='buyx'){if(buy(d.v,0,a==='buyx',d.f))sfx('radio');return 1}
  if(a==='mesai'){G.mesai=G.mesai?0:1;toast(G.mesai?'Bugün mesai var: tesisler 22:00’ye kadar çalışır, maaş gideri %37,5 artar.':'Mesai iptal: vardiya 19:00’da biter.');sfx('click');return 1}
  if(a==='lod'){if(G.lod<3&&G.cash>=LODFIY){G.cash-=LODFIY;G.lod=3;toast('Üçüncü satış loderi alındı: aynı anda üç kamyon yüklenir.','s');sfx('cash')}return 1}
+ if(a==='kuyu'){if(!G.kuyu&&G.cash>=KUYUFIY){G.cash-=KUYUFIY;G.kuyu=1;toast('Sondaj kuyusu açıldı: pompa su tankını kendisi dolduruyor.','s');sfx('cash')}return 1}
  if(a==='nextday'){nextDay();return 1}
  if(a==='bankrupt'){newGame();if(typeof useGame==='function')useGame(G);closeModal();if(typeof intro==='function')intro();return 1}
  return 0}
 function ecoInp(n,v){if(n.slice(0,4)==='rez:'){G.rez[n.slice(4)]=v;return fmt(v)+' t'}return null}
-function ordCard(o,offer){const d=ordDays(o),tr=G.q[PRD[o.urun].f].filter(t=>t.sip===o.id).length;
- return `<div class="cd${o.acil?' goal':''}"><h3>${PRD[o.urun].ad}<small>${o.acil?'<span class="yl">ACİL</span> · ':''}${d<=0?'bugün teslim':d===1?'yarın akşama kadar':(d+1)+' gün süre'}</small></h3><p>${o.mus} · ${fmt(o.ton)} t · ${tl(o.fiyat)}/t · toplam ${tl(o.ton*o.fiyat)}</p>`+
-  (offer?`<div class="row"><button class="btn y" data-a="tekk" data-v="${o.id}">İşi al</button><button class="btn" data-a="tekr" data-v="${o.id}">Geri çevir</button><span class="mu">teklif ${hm(o.bit)}’e kadar geçerli</span></div>`
-  :`${uiMeter(1-o.kalan/o.ton,'g')}<p class="mu">${fmt(o.ton-o.kalan)} / ${fmt(o.ton)} t teslim edildi${tr?` · ${tr} kamyon tesiste`:''}${PRD[o.urun].f==='asf'&&G.wx==='yagmur'?' · <span class="yl">yağmurda serim yok, kamyon gelmiyor</span>':''}</p>`)+'</div>'}
+// ---- supplies: one row per depot item, shown on the console of the facility that burns it and on the Stok tab ----
+function tedRow(k,f){const s=G.sevk.find(x=>x.k===k),cap=DEPCAP[k],v=G.dep[k],b=DEPBR[k],q=Math.min(SEVK[k],cap-v),p=fiy(k),d=G.pz[k]?Math.round((G.pz[k]-1)*100):0,dolu=q<=SEVK[k]*.05;
+ return `<p><b>${DEPAD[k]}</b> · ${fmt(v)} / ${fmt(cap)} ${b} · ${fp(p)} ₺/${b}${d?` <span class="${d>0?'bad':'ok'}">${d>0?'▲':'▼'} %${Math.abs(d)}</span>`:''}${k==='su'&&G.kuyu?' · <span class="ok">kuyu dolduruyor</span>':''}</p>${uiMeter(v/cap,v<cap*.15?'r':'b')}`+
+  (s?`<p class="ok">${s.bos?`${TEDA[k]} boşaltıyor: ${fmt(s.kal)} ${b} kaldı`:`${fmt(s.q)} ${b} yolda · ${Math.ceil(s.var)} dk${s.x?' (acil sevk)':''}`}</p>`
+  :`<div class="row"><button class="btn s y" data-a="buy" data-v="${k}" data-f="${f}"${dolu?' disabled':''}>${dolu?'Tank dolu':`${TEDN[k]} iste · ${tl(q*p)}`}</button>${dolu?'':`<button class="btn s" data-a="buyx" data-v="${k}" data-f="${f}">Acil getir +%15</button>`}<button class="btn s ${G.oto[k]?'on':''}" data-a="oto" data-v="${k}">Oto ${G.oto[k]?'açık':'kapalı'}</button></div>`)}
+function tedAz(id){return (TEDF[id]||[]).some(k=>G.dep[k]<DEPCAP[k]*.2&&!G.sevk.some(s=>s.k===k))}
+function tedUI(id){const L=TEDF[id];return L?`<div class="cd"><h3>Tedarik<small>${FAC[id].kisa} sarfı</small></h3>${L.map(k=>tedRow(k,id)).join('')}<p class="mu">Normal sevk ${id==='asf'?'bir iki saatte':'bir saat içinde'} gelir; acil sevk 10-15 dakikada gelir ama %15 pahalıdır. “Oto” açıksa depo %30’un altına inince ofis kendisi ister.</p></div>`:''}
+function tedUyari(){const L=Object.keys(G.dep).filter(k=>G.dep[k]<DEPCAP[k]*.2||G.sevk.some(s=>s.k===k));return L.length?`<div class="cd"><h3>Tedarik<small>azalanlar ve yoldakiler</small></h3>${L.map(k=>tedRow(k,TEDV[k])).join('')}</div>`:''}
+function ordCard(o,offer){const d=ordDays(o),id=ufac(o.urun),tr=id==='yard'?G.sira.filter(t=>t.sip===o.id).length+G.yard.filter(t=>t.sip===o.id).length:G.q[id].filter(t=>t.sip===o.id).length,T=MTIP[o.mt|0],lst=yuv(liste(o.urun),o.urun),fk=Math.round((o.fiyat/lst-1)*100);
+ let h=`<div class="cd${o.acil||o.tip?' goal':''}"><h3>${UR(o.urun).ad}<small>${o.tip?`<span class="yl">${TIPAD[o.tip]}</span> · `:o.acil?'<span class="yl">ACİL</span> · ':''}${d<=0?'bugün teslim':d===1?'yarın akşama kadar':(d+1)+' gün süre'}</small></h3><p>${o.mus} · ${fmt(o.ton)} t · <b>${tl(o.fiyat)}/t</b> · toplam ${tl(o.ton*o.fiyat)}</p>`;
+ if(offer)return h+`<p class="mu">${T?T.ad+' · ':''}liste fiyatına göre ${fk>=0?'%'+fk+' yüksek':'%'+(-fk)+' düşük'}${o.tip?'. '+TIPNT[o.tip]:''}</p><div class="row"><button class="btn y" data-a="tekk" data-v="${o.id}">İşi al</button><button class="btn g" data-a="pz" data-v="${o.id}">Pazarlık et</button><button class="btn" data-a="tekr" data-v="${o.id}">Geri çevir</button></div><p class="mu">Teklif ${hm(o.bit)}’e kadar geçerli.</p></div>`;
+ h+=`${uiMeter(1-o.kalan/o.ton,'g')}<p class="mu">${fmt(o.ton-o.kalan)} / ${fmt(o.ton)} t teslim edildi${tr?` · ${tr} kamyon ${id==='yard'?'stok sahasında':'tesiste'}`:''}${o.tip===2?' · ödeme hakedişle':''}${id==='asf'&&G.wx==='yagmur'?' · <span class="yl">yağmurda serim yok, kamyon gelmiyor</span>':''}${o.bas>G.t?` · <span class="yl">kamyonlar ${hm(o.bas)}’de gelmeye başlar${G.mesai?'':'; mesai açık değil'}</span>`:''}${id==='yard'&&G.stk[o.urun]-G.rez[o.urun]<27?' · <span class="bad">stok rezervin altında, kamyon yükleyemiyor</span>':''}</p>`;
+ if(d<=0&&!o.uz&&o.kalan>27)h+=`<div class="row"><button class="btn s" data-a="uzat" data-v="${o.id}">Bir gün ek süre iste (fiyat −%4)</button></div>`;
+ return h+'</div>'}
+function gundem(){const L=[`Hava ${WXAD[G.wx].toLowerCase()}${G.wx==='yagmur'?': asfalt serimi durur, agrega ıslanır':''}.`],h=haber(),b=G.ord.filter(o=>ordDays(o)<=0);if(h)L.push(h);if(G.gun.den>0)L.push('Çevre müdürlüğünün bugün toz denetimine gelmesi bekleniyor.');
+ if(b.length)L.push(`Bugün teslimi dolan ${b.length} iş var: ${b.map(o=>ukisa(o.urun)).join(', ')}.`);if(G.alc>0)L.push(`Biriken hakediş ${tl(G.alc)}: yarın sabah kasaya yatar.`);
+ return `<div class="cd"><h3>Günün gündemi<small>${G.day}. gün</small></h3>${L.map(x=>`<p>${x}</p>`).join('')}</div>`}
 function ecoTab(t){
- if(t==='is'){const g=GOALS[G.goal];return (g?`<div class="cd goal"><h3>Hedef<small>ödül ${tl(g.o)}</small></h3><p>${g.t}</p>${uiMeter(g.f(),'')}</div>`:'')+
-   `<div class="cd"><h3>Teklifler<small>${G.tek.length} bekliyor</small></h3><p class="mu">${G.oto.tek?'Ofis, plentin yetiştirebileceği teklifleri 20 dakika içinde kendisi alır. İstersen önce sen karar ver.':'Teklifleri sen değerlendiriyorsun. Süresi dolan teklif başka firmaya gider.'}</p><div class="row"><button class="btn s ${G.oto.tek?'on':''}" data-a="oto" data-v="tek">Ofis kendisi alsın: ${G.oto.tek?'açık':'kapalı'}</button></div></div>`+G.tek.map(o=>ordCard(o,1)).join('')+
-   `<div class="cd"><h3>Devam eden işler<small>${G.ord.length} iş</small></h3><p class="mu">Şantiyelerin kamyonları plentlere kendileri gelir. Tesis üretip yükledikçe ödeme alırsın.</p></div>`+G.ord.map(o=>ordCard(o,0)).join('')+
+ if(t==='is'){const g=GOALS[G.goal];return (g?`<div class="cd goal"><h3>Hedef<small>ödül ${tl(g.o)}</small></h3><p>${g.t}</p>${uiMeter(g.f(),'')}</div>`:'')+gundem()+
+   `<div class="cd"><h3>Teklifler<small>${G.tek.length} bekliyor</small></h3><p class="mu">${G.oto.tek?'Ofis, yetiştirebileceği sıradan teklifleri 20 dakika içinde teklif fiyatından alır; pazarlık yapmaz. İhale ve gece işlerine sen karar verirsin.':'Teklifleri sen değerlendiriyorsun. Süresi dolan teklif başka firmaya gider.'}</p><div class="row"><button class="btn s ${G.oto.tek?'on':''}" data-a="oto" data-v="tek">Ofis kendisi alsın: ${G.oto.tek?'açık':'kapalı'}</button></div></div>`+G.tek.map(o=>ordCard(o,1)).join('')+
+   `<div class="cd"><h3>Devam eden işler<small>${G.ord.length} iş</small></h3><p class="mu">Şantiyelerin kamyonları plentlere, agrega alıcılarınınki stok sahasına kendileri gelir. Yükledikçe ödeme alırsın.</p></div>`+G.ord.map(o=>ordCard(o,0)).join('')+
    `<div class="cd"><h3>Agrega satışı<small>${G.lod} loder</small></h3><div class="grid3"><div class="st"><span>Bugün satılan</span><b>${fmt(G.sat.ton)} t</b></div><div class="st"><span>Kamyon</span><b>${G.sat.kam}</b></div><div class="st"><span>Sırada</span><b>${G.sira.length+G.yard.length}</b></div></div><p class="mu">Beton santralleri ve şantiyeler stok sahasından malzeme alır. Ayırdığın rezervin altına inilmez (Stok sekmesi).</p></div>`}
  if(t==='stok'){return `<div class="cd"><h3>Stok sahası<small>ton / kapasite</small></h3>`+MK.map(k=>`<p><b>${MAT[k].ad}</b> · ${fmt(G.stk[k])} t · satış ${tl(FIYS[k])}/t</p>${uiMeter(G.stk[k]/STKCAP[k],G.stk[k]<G.rez[k]?'r':'')}<label class="sl"><span>Plentlere ayır</span><input type="range" data-e="rez:${k}" id="rez-${k}" min="0" max="3000" step="50" value="${G.rez[k]}"><output data-o="rez:${k}">${fmt(G.rez[k])} t</output></label>`).join('')+'</div>'+
-   `<div class="cd"><h3>Depo<small>sarf malzemesi</small></h3>`+Object.keys(G.dep).map(k=>{const s=G.sevk.find(x=>x.k===k);return `<p><b>${DEPAD[k]}</b> · ${fmt(G.dep[k])} / ${fmt(DEPCAP[k])} ${DEPBR[k]}${s?` · <span class="ok">${fmt(s.q)} ${DEPBR[k]} yolda, ${Math.ceil(s.var)} dk</span>`:''}</p>${uiMeter(G.dep[k]/DEPCAP[k],G.dep[k]<DEPCAP[k]*.15?'r':'b')}<div class="row"><button class="btn s" data-a="buy" data-v="${k}" ${s||G.dep[k]>DEPCAP[k]*.95?'disabled':''}>Sipariş ver · ${tl(Math.min(SEVK[k],DEPCAP[k]-G.dep[k])*FIY[k])}</button><button class="btn s ${G.oto[k]?'on':''}" data-a="oto" data-v="${k}">Otomatik sipariş ${G.oto[k]?'açık':'kapalı'}</button></div>`}).join('')+'</div>'}
- if(t==='ekip'){const kisi=EKIP.reduce((a,e)=>a+e[3],0);return `<div class="cd"><h3>Vardiya<small>07:00 – ${G.mesai?'22:00':'19:00'}</small></h3><p>Vardiya bitince gün raporu gelir. Yetişmesi gereken iş varsa mesai yaptır: tesisler 22:00’ye kadar çalışır, maaş gideri o gün %37,5 artar.</p><div class="row"><button class="btn ${G.mesai?'on':''}" data-a="mesai">${G.mesai?'Mesai var (iptal et)':'Bugün mesai yaptır'}</button></div></div>`+
+   `<div class="cd"><h3>Depo<small>sarf malzemesi · günün fiyatı</small></h3>`+Object.keys(G.dep).map(k=>tedRow(k,TEDV[k])).join('')+`<p class="mu">Bitüm, mazot ve gaz fiyatı her gün oynar. Depodaki mal alış fiyatından gidere yazılır.</p></div>`}
+ if(t==='ekip'){const kisi=EKIP.reduce((a,e)=>a+e[3],0);return `<div class="cd"><h3>Vardiya<small>07:00 – ${G.mesai?'22:00':'19:00'}</small></h3><p>Vardiya bitince gün raporu gelir. Yetişmesi gereken iş ya da gece serimi varsa mesai yaptır: tesisler 22:00’ye kadar çalışır, maaş gideri o gün %37,5 artar.</p><div class="row"><button class="btn ${G.mesai?'on':''}" data-a="mesai">${G.mesai?'Mesai var (iptal et)':'Bugün mesai yaptır'}</button></div></div>`+
    `<div class="cd"><h3>Ekip<small>${kisi} kişi · günlük ${tl(kisi*GUNLUK)}</small></h3><table>${EKIP.map(e=>`<tr><td><b>${e[1]}</b><br><span class="mu">${e[2]}</span></td><td class="n">${e[3]} kişi</td></tr>`).join('')}</table><p class="mu">Her tesis kendi operatörüyle çalışır. Bir tesise girip kontrolü alırsan operatör kenara çekilir; iyi yönetirsen otomatikten fazla üretirsin.</p></div>`+
-   `<div class="cd"><h3>Satış loderleri<small>${G.lod} adet</small></h3><p>Stok sahasında müşteri kamyonlarını yükler. Üçüncü loder satış kuyruğunu hızlandırır.</p><div class="row"><button class="btn y" data-a="lod" ${G.lod>=3||G.cash<LODFIY?'disabled':''}>${G.lod>=3?'Üçüncü loder alındı':'Üçüncü loderi al · '+tl(LODFIY)}</button></div></div>`}
+   `<div class="cd"><h3>Satış loderleri<small>${G.lod} adet</small></h3><p>Stok sahasında müşteri kamyonlarını yükler. Üçüncü loder satış kuyruğunu hızlandırır.</p><div class="row"><button class="btn y" data-a="lod" ${G.lod>=3||G.cash<LODFIY?'disabled':''}>${G.lod>=3?'Üçüncü loder alındı':'Üçüncü loderi al · '+tl(LODFIY)}</button></div></div>`+
+   `<div class="cd"><h3>Su kuyusu<small>${G.kuyu?'çalışıyor':'yok'}</small></h3><p>Konkasörün toz spreyi ve mekanik plentin karışım suyu aynı tanktan beslenir. Sondaj kuyusu açtırırsan pompa tankı kendisi doldurur; arazöz beklemezsin, suyun tonu elektrik parasına gelir.</p><div class="row"><button class="btn y" data-a="kuyu" ${G.kuyu||G.cash<KUYUFIY?'disabled':''}>${G.kuyu?'Kuyu açıldı':'Sondaj kuyusu açtır · '+tl(KUYUFIY)}</button></div></div>`}
  const L=G.led,inc=sum(L.in),out=sum(L.out),r=(k,v)=>`<tr><td>${LEDAD[k]||k}</td><td class="n">${fmt(v)}</td></tr>`;
- return `<div class="cd"><h3>Bugün<small>${G.day}. gün</small></h3><div class="grid3"><div class="st"><span>Gelir</span><b class="ok">${fmt(inc)}</b></div><div class="st"><span>Gider</span><b class="bad">${fmt(out)}</b></div><div class="st"><span>Fark</span><b>${fmt(inc-out)}</b></div></div><p class="mu">Maaşlar ve sabit giderler gün sonunda düşülür (yaklaşık ${tl(EKIP.reduce((a,e)=>a+e[3],0)*GUNLUK+SABIT)}).</p></div>`+
+ return `<div class="cd"><h3>Bugün<small>${G.day}. gün</small></h3><div class="grid3"><div class="st"><span>Gelir</span><b class="ok">${fmt(inc)}</b></div><div class="st"><span>Gider</span><b class="bad">${fmt(out)}</b></div><div class="st"><span>Fark</span><b>${fmt(inc-out)}</b></div></div><p class="mu">Maaşlar ve sabit giderler gün sonunda düşülür (yaklaşık ${tl(EKIP.reduce((a,e)=>a+e[3],0)*GUNLUK+SABIT)}).${G.alc>0?` Hakediş alacağı ${tl(G.alc)}: gelire yazıldı, parası yarın sabah yatar.`:''}</p></div>`+
   `<div class="cd"><h3>Gelirler</h3><table>${Object.keys(L.in).map(k=>r(k,L.in[k])).join('')||'<tr><td class="mu">Henüz gelir yok</td></tr>'}</table></div><div class="cd"><h3>Giderler</h3><table>${Object.keys(L.out).sort((a,b)=>L.out[b]-L.out[a]).map(k=>r(k,L.out[k])).join('')||'<tr><td class="mu">Henüz gider yok</td></tr>'}</table></div>`+
-  `<div class="cd"><h3>Tesis bazında gider<small>bugün</small></h3><table>${[['ocak','Taş ocağı'],['kon','Konkasör'],['mek','Mekanik plent'],['asf','Asfalt plenti'],['saha','Saha ve ofis']].map(x=>`<tr><td>${x[1]}</td><td class="n">${fmt(facSum(x[0]))}</td></tr>`).join('')}</table><p class="mu">Mazot, patlayıcı, bitüm ve yakıt kullanıldıkça gidere yazılır. Bugünkü depo alımı: ${tl(L.alim)}.</p></div>`+
-  `<div class="cd"><h3>Üretim<small>bugün</small></h3><table>${[['ocak','Ocaktan taşınan'],['kirma','Kırılan'],['satis','Satılan agrega'],['pmt','Plent-miks temel'],['pmat','Alttemel'],['asn','Aşınma'],['bin','Binder'],['bt','Bitümlü temel']].map(x=>`<tr><td>${x[1]}</td><td class="n">${fmt(L.made[x[0]]||0)} t</td></tr>`).join('')}</table></div>`+
+  `<div class="cd"><h3>Tesis bazında gider<small>bugün</small></h3><table>${[['ocak','Taş ocağı'],['kon','Konkasör'],['mek','Mekanik plent'],['asf','Asfalt plenti'],['saha','Saha ve ofis']].map(x=>`<tr><td>${x[1]}</td><td class="n">${fmt(facSum(x[0]))}</td></tr>`).join('')}</table><p class="mu">Mazot, patlayıcı, bitüm, gaz ve su kullanıldıkça gidere yazılır. Bugünkü depo alımı: ${tl(L.alim)}.</p></div>`+
+  `<div class="cd"><h3>Üretim<small>bugün</small></h3><table>${[['ocak','Ocaktan taşınan'],['kirma','Kırılan'],['satis','Satılan agrega'],['pmt','Plent-miks temel'],['pmat','Alttemel'],['asn','Aşınma'],['bin','Binder'],['bt','Bitümlü temel'],['sma','Taş mastik asfalt']].map(x=>`<tr><td>${x[1]}</td><td class="n">${fmt(L.made[x[0]]||0)} t</td></tr>`).join('')}</table></div>`+
   (G.hist.length?`<div class="cd"><h3>Geçmiş günler</h3><table><tr><th>Gün</th><th class="n">Kırılan</th><th class="n">Gelir</th><th class="n">Kâr</th></tr>${G.hist.slice(-10).reverse().map(h=>`<tr><td>${h.day}.</td><td class="n">${fmt(h.kir)} t</td><td class="n">${fmt(h.inc)}</td><td class="n ${h.kar>=0?'ok':'bad'}">${fmt(h.kar)}</td></tr>`).join('')}</table></div>`:'')}
 
 // ---------- saves ----------
@@ -1769,20 +1922,33 @@ function lsDel(k){try{localStorage.removeItem(k)}catch(e){}}
 // a save can come from a pasted code or a file someone sent: strip anything that could act as markup, drop odd keys
 function clean(o,d){d=d||0;if(typeof o==='string')return o.replace(/[<>&"'`\\]/g,'').slice(0,160);if(typeof o==='number')return isFinite(o)?o:0;if(typeof o==='boolean')return o;if(o===null||typeof o!=='object'||d>9)return 0;
  if(Array.isArray(o))return o.slice(0,4000).map(x=>clean(x,d+1));const r={};for(const k of Object.keys(o))if(/^[A-Za-z0-9_]{1,24}$/.test(k)&&k!=='__proto__'&&k!=='constructor'&&k!=='prototype')r[k]=clean(o[k],d+1);return r}
+// older saves lack what later versions added (water depot, market prices, job kinds, the fourth asphalt mix...): fill the gaps
+function mig(g){const O=x=>!!x&&typeof x==='object'&&!Array.isArray(x),num=(o,k,d)=>{if(O(o)&&typeof o[k]!=='number')o[k]=d};if(!O(g))return g;
+ num(g.dep,'su',260);num(g.oto,'su',1);num(g,'kuyu',0);num(g,'alc',0);
+ if(!O(g.pz))g.pz={};for(const k of ['mazot','bitum','yakit']){num(g.pz,k,1);g.pz[k]=Math.max(.85,Math.min(1.35,g.pz[k]))}
+ if(!O(g.dm))g.dm={};for(const k in DEPCAP){num(g.dm,k,FIY[k]);if(!(g.dm[k]>=0))g.dm[k]=FIY[k]}
+ if(!O(g.gun))g.gun={};for(const k of ['den','yag','hb','hv'])num(g.gun,k,0);
+ if(O(g.tot))for(const k of ['pz','agr','kgm','ihl'])num(g.tot,k,0);
+ if(O(g.f)&&O(g.f.asf))for(const x of [g.f.asf.silo,g.f.asf.yk])if(O(x)&&O(x.p))num(x.p,'sma',0);
+ for(const L of [g.ord,g.tek])if(Array.isArray(L))for(const o of L)if(O(o)){num(o,'tip',0);num(o,'mt',0);num(o,'uz',0);num(o,'nx',0);num(o,'bas',0);num(o,'sb',2);num(o,'mx',Math.round((+o.fiyat||0)*1.06))}
+ if(Array.isArray(g.sevk))for(const s of g.sevk)if(O(s)){num(s,'bos',0);num(s,'kal',0);num(s,'u',0);num(s,'x',0)}
+ // the goal list grew in the middle: move the pointer to the same goal in the new list
+ if(typeof g.gv!=='number'){g.gv=2;if(typeof g.goal==='number')g.goal=g.goal>=13?17:[0,1,2,4,5,7,8,10,11,13,14,15,16][Math.max(0,Math.floor(g.goal))]||0}
+ return g}
 function tpl(){if(!TPL){const k=G;newGame();TPL=G;G=k}return TPL}
 function valid(o){const ty=x=>Array.isArray(x)?'a':x===null?'n':typeof x;if(ty(o)!=='object'||o.v!==1)return false;const t=tpl();
  for(const k in t){if(k==='eod'||k==='eco')continue;if(ty(t[k])!==ty(o[k]))return false;if(ty(t[k])==='object'&&k!=='f')for(const j in t[k])if(ty(t[k][j])!==ty(o[k][j]))return false}
  for(const id of FID)if(ty(o.f[id])!=='object')return false;if(typeof o.f.kon.bun!=='number')return false;
  if(!(o.day>=1)||!(o.t>=0&&o.t<1500)||typeof o.cash!=='number')return false;
  for(const k of MK)if(!(o.stk[k]>=0)||!(o.rez[k]>=0))return false;for(const k in t.dep)if(!(o.dep[k]>=0))return false;
- for(const x of o.ord.concat(o.tek))if(ty(x)!=='object'||!PRD[x.urun]||typeof x.ton!=='number'||typeof x.kalan!=='number'||typeof x.id!=='number')return false;
+ for(const x of o.ord.concat(o.tek))if(ty(x)!=='object'||!(PRD[x.urun]||x.tip===4&&MAT[x.urun])||typeof x.ton!=='number'||typeof x.kalan!=='number'||typeof x.id!=='number')return false;
  for(const id of ['mek','asf'])for(const x of o.q[id])if(ty(x)!=='object'||!PRD[x.urun]||typeof x.cap!=='number'||typeof x.yuk!=='number')return false;
  for(const x of o.yard.concat(o.sira))if(ty(x)!=='object'||!MAT[x.k])return false;
  for(const x of o.sevk)if(ty(x)!=='object'||!(x.k in t.dep)||typeof x.q!=='number')return false;
  for(const id of FID)for(const x of o.arz[id])if(ty(x)!=='object'||!FAC[id].ARZ[x.k])return false;
  return true}
 function mkRec(g,at){if(!g.gid)g.gid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);return{at:at||0,z:JSON.stringify(g),m:{day:g.day,t:g.t,cash:g.cash,rep:g.rep,gid:g.gid}}}
-function readRec(at,src){try{const g=clean(typeof src==='string'?JSON.parse(src):src);if(!valid(g))return null;delete g.eod;at=+at||0;return mkRec(g,at>0&&at<4e12?at:0)}catch(e){return null}}
+function readRec(at,src){try{const g=mig(clean(typeof src==='string'?JSON.parse(src):src));if(!valid(g))return null;delete g.eod;at=+at||0;return mkRec(g,at>0&&at<4e12?at:0)}catch(e){return null}}
 function readLocal(k){const t=lsGet(k);if(!t)return null;try{const o=JSON.parse(t);return o&&o.g&&typeof o.g==='object'?readRec(o.at,o.g):readRec(0,o)}catch(e){return null}}
 function putLocal(s,r){return lsSet(SKEY[s],'{"at":'+r.at+',"g":'+r.z+'}')}
 function best(s){const a=SV.loc[s],b=SV.cl[s];return a&&b?(b.at>a.at?b:a):a||b||null}
@@ -1926,7 +2092,9 @@ function intro(){modal(`<h2>Ocak ve Plent Patronu</h2><p>Bir taş ocağın, konk
 <li><b>Taş ocağı:</b> rok deler, ateşçi patlatır, ekskavatör yükler, kamyonlar taşı konkasöre taşır.</li>
 <li><b>Konkasör:</b> PDK 160, konikler, dik milli ve elekler taşı bypass, 0-5, 5-12, 12-19 ve 19-25 olarak stok sahasına döker.</li>
 <li><b>Mekanik plent:</b> stoktaki malzemeyi suyla karıştırıp plent-miks temel ve alttemel yapar, şantiye kamyonlarına yükler.</li>
-<li><b>Asfalt plenti:</b> agregayı kurutur, bitümle karıştırır; aşınma, binder ve bitümlü temel üretir.</li>
+<li><b>Asfalt plenti:</b> agregayı gazla kurutur, bitümle karıştırır; aşınma, binder, bitümlü temel ve taş mastik asfalt üretir.</li>
+<li><b>Tedarik:</b> her tesisin kumandasındaki Tedarik kartından bitüm, gaz, filler, su, mazot ve patlayıcı istersin; tanker yola çıkar, gelince boşaltır. Fiyatlar her gün oynar.</li>
+<li><b>İşler:</b> yama, ihale, şartnameli iş, gece serimi, agrega kontratı... Teklifi olduğu gibi alabilir ya da <b>pazarlık</b> edebilirsin.</li>
 <li><b>Sen:</b> haritanın altındaki düğmelerle bir tesise gir, <b>Kontrolü al</b> de ve kendin kullan. Diğer üçü otomatik çalışmaya devam eder. İşleri, stoğu, ekibi ve parayı sekmelerden yönet.</li></ul>
 <p>Fiyatlar gerçeğe yakın tutuldu ama piyasa rakamı değildir. Oyun birkaç saniyede bir kendini kaydeder; üstteki Kayıt düğmesinden ayrı kayıt alıp geri yükleyebilirsin.</p>${SV.note?`<p class="svn">${SV.note}</p>`:''}${appTip()}
 <div class="row">${had?`<button class="btn y big" data-a="closem">Kaldığım yerden devam · ${G.day}. gün ${hm(G.t)}</button><button class="btn" data-a="svnew">Yeni oyun</button>`:'<button class="btn y big" data-a="closem">İşe başla</button>'}<button class="btn" data-a="saves">Kayıtlar</button></div>`);SV.intro=1}
