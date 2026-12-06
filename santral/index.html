@@ -104,6 +104,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:3px 4px;t
 </div>
 <div class="ov" id="modal" hidden><div class="card" id="mcard"></div></div>
 <script src="three.min.js"></script>
+<script src="loder-model.js"></script>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0];
@@ -1029,7 +1030,7 @@ const T3=window.THREE||null;
 R3=T3?(()=>{
 const V=(x,y,z)=>new T3.Vector3(x||0,y||0,z||0),K=c=>new T3.Color(c),PI=Math.PI,TAU=PI*2,wr=a=>{a%=TAU;return a>PI?a-TAU:a<-PI?a+TAU:a};
 const v1=V(),v2=V(),v3=V(),vX=V(1,0,0),vY=V(0,1,0),m4=new T3.Matrix4(),q4=new T3.Quaternion(),e3=new T3.Euler(),k1=K(0),k2=K(0),k3=K(0);
-let rd=null,glc=null,ql=3,lockQ=0,ema=16,slowT=0,aniso=1,ready=false,camMode=0,PT3=null,pan0=0,pm0=0,rotB=0;
+let rd=null,glc=null,ql=3,lockQ=0,ema=16,slowT=0,aniso=1,ready=false,camMode=0,PT3=null,pan0=0,pm0=0,rotB=0,tcam=null;
 const tx={},MT={},GEO={},SC={},LBL=[],c3={d:900,td:900,yaw:0,ty:0,pit:.95,tp:.95,d0:900};
 const PCOL=[[.77,.67,.47],[.36,.36,.38],[.94,.94,.93],[.59,.78,.92],[.27,.24,.2],[.69,.7,.69],[1,.7,.29]],PH=[1.5,7,9,4,3,1.5,8],PV=[2.5,5,4,3,0,1,10];
 // ---- small builders ----
@@ -1169,7 +1170,31 @@ function mkTir(){const b=GB();cabG(b,'#1976d2',6.4);wheels(b,[-11,-7.6,-4.2,9],2
 function mkSilo(){const b=GB();cabG(b,'#1565c0',6.4);wheels(b,[-11,-7.6,9],2.5,1.55);b.box(21.5,1,2.8,'#2a3036',-2.4,2,0).cylx(2.8,15.6,'#d6dbe0',-4,5.9,0,14).sph(2.8,'#d6dbe0',3.8,5.9,0).sph(2.8,'#d6dbe0',-11.8,5.9,0);
  for(const x of [-9.2,-4,1.2])b.cyl(1.9,.5,2.2,'#aeb6bd',x,2.4,0,8).box(.25,.3,5.8,'#8f979e',x+2.6,5.8,0,0,0,0);
  const g=new T3.Group();g.add(b.mesh());return{g,type:'silo'}}
-function mkLoader(){const g=new T3.Group(),rb=GB();
+// ---- wheel loader from the supplied model (window.LDM): the textured mesh up close, a light vertex-coloured copy on the map.
+// The model is one fused shell plus a separate bucket, so only the bucket moves: it curls, rises a little and tips. The box loader below stays as the fallback.
+let LD=null;
+// The loader is a scanned model shipped as window.LDM: rear frame, front frame and bucket with one texture, plus a light
+// vertex-coloured copy for the small loaders on the map. If the data is missing or unreadable the drawn loader is used.
+function ldInit(){const D=window.LDM;if(LD!==null)return;LD=0;if(!D||D.v!==2||!D.hi||!D.lo)return;try{
+  const dec=(s,A)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new A(u.buffer)},PX=8.9,PY=1.7,PV=D.pv,
+   geo=(d,ox,oy,hi)=>{const q=dec(d.p,Uint16Array),n=q.length,p=new Float32Array(n),g=new T3.BufferGeometry();
+    for(let i=0;i<n;i++){const a=i%3;p[i]=D.mn[a]+q[i]/65535*(D.mx[a]-D.mn[a])-(a===0?ox:a===1?oy:0)}
+    g.setAttribute('position',new T3.BufferAttribute(p,3));g.setIndex(new T3.BufferAttribute(dec(d.i,Uint16Array),1));
+    if(hi){g.setAttribute('normal',new T3.BufferAttribute(dec(d.n,Int8Array),3,true));g.setAttribute('uv',new T3.BufferAttribute(dec(d.u,Uint16Array),2,true))}
+    else{g.setAttribute('color',new T3.BufferAttribute(dec(d.c,Uint8Array),3,true));g.computeVertexNormals()}return g};
+  const mat=lam(0xe2a21c),img=new Image(),t=new T3.Texture(img);t.flipY=false;t.anisotropy=aniso;img.onload=()=>{t.needsUpdate=true;mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true};img.src=D.tex;
+  // the heap in the bucket: a lumpy sheet from the top of the back wall (x=0) to the cutting edge, bulging along +y
+  const NS=6,NZ=8,HL=3.07,hp=[],hv=(i,j)=>{const s=i/NS,z=j/NZ*2-1,e=i&&j&&i<NS&&j<NZ?1:0,r=Math.sin(i*12.9898+j*78.233)*43758.5453;return[s*HL,(.78*Math.pow(Math.sin(PI*s),.8)*Math.sqrt(1-.9*z*z)+e*((r-Math.floor(r))-.5)*.3)-.04,z*3.42]};
+  for(let i=0;i<NS;i++)for(let j=0;j<NZ;j++){const A=hv(i,j),B=hv(i,j+1),C=hv(i+1,j),E=hv(i+1,j+1);hp.push(...A,...B,...C,...B,...E,...C)}
+  const lg=new T3.BufferGeometry();lg.setAttribute('position',new T3.BufferAttribute(new Float32Array(hp),3));lg.computeVertexNormals();
+  LD={PX,PY,PV,hi:{r:geo(D.hi.r,0,0,1),f:geo(D.hi.f,PV,0,1),k:geo(D.hi.k,PX,PY,1),m:mat},lo:{b:geo(D.lo.b,0,0,0),k:geo(D.lo.k,PX,PY,0),m:MT.v},lg}}catch(e){LD=0;console.warn('loder modeli okunamadı:',e&&e.message)}}
+function mkLoader(hi){ldInit();if(!LD)return mkLoaderP();const P=hi?LD.hi:LD.lo,g=new T3.Group(),bucket=new T3.Group(),load=new T3.Mesh(LD.lg,lam(0xa9a9a4)),bc=new T3.Mesh(new T3.BoxGeometry(.7,.5,.7),MT.beacon),
+  ms=x=>{const m=new T3.Mesh(x,P.m);m.castShadow=m.receiveShadow=true;return m};let front=null;
+ load.visible=false;load.position.set(.45,.35,0);load.rotation.z=-.838;bc.position.set(1.1,9.5,0);bucket.add(ms(P.k),load);
+ if(hi){front=new T3.Group();front.position.x=LD.PV;bucket.position.set(LD.PX-LD.PV,LD.PY+.34,0);front.add(ms(P.f),bucket);g.add(ms(P.r),front,bc)}
+ else{bucket.position.set(LD.PX,LD.PY+.34,0);g.add(ms(P.b),bucket,bc)}
+ return{g,bucket,load,front,ld:1,type:'lod'}}
+function mkLoaderP(){const g=new T3.Group(),rb=GB();
  rb.box(5.6,2.6,4.2,'#f5b400',-3,1.7,0).box(2.6,1.3,3.6,'#c98f00',-4.4,4.3,0).box(2.9,3,3.3,'#f0b400',-1.1,4.3,0).box(2.5,2,3.4,'#11161b',-1,4.9,0).box(3,.3,3.4,'#f0b400',-1.1,7.3,0).box(.4,2.4,4,'#1b1e22',-5.9,1.8,0).cyl(.22,.22,1.8,'#3a3f45',-4.9,5.6,1.1,6);
  for(const s of [-1,1])rb.cylz(1.75,1.6,'#111315',-3.2,1.75,s*2.5,12).cylz(.8,1.7,'#e0a400',-3.2,1.75,s*2.5,8);
  const bc=new T3.Mesh(new T3.BoxGeometry(.7,.5,.7),MT.beacon);bc.position.set(-1.1,7.9,0);
@@ -1178,7 +1203,7 @@ function mkLoader(){const g=new T3.Group(),rb=GB();
  const bucket=new T3.Group(),kb=GB().box(.4,2.7,6.6,'#2a2f35',.2,-1.1,0).box(2.8,.35,6.6,'#2a2f35',1.5,-1.2,0,0,0,-.1).box(2.8,2.2,.3,'#2a2f35',1.5,-1.2,3.3).box(2.8,2.2,.3,'#2a2f35',1.5,-1.2,-3.3);for(let i=0;i<6;i++)kb.box(.6,.25,.5,'#8a9097',3.1,-1.4,-2.7+i*1.08);
  const lg=new T3.SphereGeometry(1,10,7);lg.scale(1.4,1,3);lg.translate(1.5,0,0);const load=new T3.Mesh(lg,lam(0xa9a9a4));load.visible=false;
  bucket.position.set(5.3,-2,0);bucket.add(kb.mesh(),load);arm.position.set(1.3,4,0);arm.add(ab.mesh(),bucket);front.position.set(.4,0,0);front.add(fb.mesh(),arm);g.add(rb.mesh(),bc,front);return{g,front,arm,bucket,load,type:'lod'}}
-function poseLoader(M,steer,lift,roll,mat){M.front.rotation.y=-steer;M.arm.rotation.z=lift;M.bucket.rotation.z=-lift+roll;M.load.visible=!!mat;if(mat)M.load.material.color.set(MCOL[mat])}
+function poseLoader(M,steer,lift,roll,mat){let k=1;if(M.ld){const l=clamp(lift,0,.5);if(M.front)M.front.rotation.y=-steer*.8;M.bucket.position.y=LD.PY+.34+(l<.3?l*4:1.2+(l-.3)*8.5);M.bucket.rotation.z=Math.min(l,.3)*2.5+roll*1.25;k=clamp(1+roll*1.7,0,1);M.load.scale.y=Math.max(.02,k)}else{M.front.rotation.y=-steer;M.arm.rotation.z=lift;M.bucket.rotation.z=-lift+roll}M.load.visible=!!mat&&k>.04;if(mat)M.load.material.color.set(MCOL[mat])}
 function mkExc(){const g=new T3.Group(),up=new T3.Group();g.add(GB().box(8,1.6,1.8,'#1c1f22',0,0,2.6).box(8,1.6,1.8,'#1c1f22',0,0,-2.6).box(5,1,4,'#2a2f35',0,1,0).mesh());
  up.add(GB().box(6,3.2,5,'#f5b400',-.6,0,0).box(2.4,2.4,2.2,'#1d2329',1.4,1.4,1.3).beam(2,2,-1,8,7,-1,.9,'#e0a400').beam(8,7,-1,12,2.6,-1,.7,'#e0a400').box(1.8,1.6,1.6,'#2b3138',12,1,-1).mesh());up.position.y=2;g.add(up);return{g,up}}
 function mkBoom(S){const B={g:new T3.Group(),s:[]};for(let i=0;i<5;i++){const m=new T3.Mesh(GEO.seg,lam(i===4?0x22272c:i%2?0xd32f2f:0xf1f1ee));m.castShadow=true;B.s.push(m);B.g.add(m)}B.g.visible=false;S.scene.add(B.g);return B}
@@ -1251,7 +1276,7 @@ function buildMap(){const s=new T3.Scene(),S=SC.map={scene:s,VM:{},pend:[],lod:[
  b.box(22,.35,16,'#4b6f7e',X+91,.4,Y+42).box(.8,12,.8,'#8f979e',X+80.5,.4,Y+34.5).box(.8,12,.8,'#8f979e',X+80.5,.4,Y+49.5).box(.8,12,.8,'#8f979e',X+101.5,.4,Y+34.5).box(.8,12,.8,'#8f979e',X+101.5,.4,Y+49.5).box(22,.8,.8,'#8f979e',X+91,12,Y+34.5).box(22,.8,.8,'#8f979e',X+91,12,Y+49.5)
   .cyl(5,5,12,'#3f9a48',X+99,.4,Y+9,14).cyl(3.4,3.4,8,'#4aa3ff',X+17,.4,Y-30,12).cyl(3.4,3.4,8,'#4aa3ff',X+17,.4,Y-21,12);
  [['#c62828',0],['#eceff1',1],['#37474f',2]].forEach(([c,k])=>b.box(10,1.9,4.2,c,X-95,1.2,Y+8.5+k*10).box(5.4,1.6,3.8,'#27333f',X-95.5,3.1,Y+8.5+k*10).box(5.1,.3,3.7,c,X-95.5,4.7,Y+8.5+k*10));
- S.dots=inst(S,new T3.SphereGeometry(1.1,6,5),lam(0xffffff),10);for(let j=0;j<3;j++){const M=mkLoader();M.g.scale.setScalar(1.5);s.add(M.g);S.lod.push(M)}
+ S.dots=inst(S,new T3.SphereGeometry(1.1,6,5),lam(0xffffff),10);S.lodH=[];for(let j=0;j<6;j++){const M=mkLoader(j>2);M.g.scale.setScalar(1.5);M.g.visible=false;s.add(M.g);(j>2?S.lodH:S.lod).push(M)}
  // construction sites
  const STR={ye:[24,-40],av:[6,-38],vi:[0,0],os:[-26,-40],vl:[2,-30]};
  SITES.forEach((st,si)=>{const [sw,sh2]=SD[st.id],x0=st.x-sw/2,y0=st.y-sh2/2,l=lotR(st),T0=S.site[st.id]={},pl=new T3.Mesh(plane(l[2],l[3],30),MT.earth);pl.position.set(l[0]+l[2]/2,.36,l[1]+l[3]/2);pl.receiveShadow=true;MT.earth.polygonOffset=true;MT.earth.polygonOffsetFactor=0;MT.earth.polygonOffsetUnits=-8;s.add(pl);
@@ -1313,7 +1338,7 @@ function fMap(dt){const S=SC.map,s=S.scene,cm=S.cam,X=PL.x,Y=PL.y,open=$('modal'
  if(ldg)for(let j=0;j<10;j++){const u=(AT*.9+j/10)%1;setI(S.dots,j,lerp(X-30,X+30,u),lerp(7.8,32.8,u),lerp(Y+19,Y-6,u),0,1,1,1,MCOL[MK[j%3]])}upI(S.dots,ldg?10:0);MT.ind.color.set(ldg?0x58d68d:0x6b2d2a);
  if(ldg&&run&&Math.random()<dt*10)puff(X+42+rnd(-6,6),Y+24+rnd(-2,2),2,{r:1.5,gr:5,d:1.2,a:.2,vy:-3,h:11});
  const ns=G.cap.cim>=360?3:G.cap.cim>120?2:1,cf=clamp(G.stock.cim/G.cap.cim,0,1);S.silo.forEach((g,k)=>{g.g.visible=k<ns;g.lvl.scale.y=Math.max(.05,cf*32)});MT.lvl.color.set(G.stock.cim<12?0xef5350:0x1565c0);
- const nl=G.auto.loader?G.lod:0;for(let j=0;j<3;j++){const M=S.lod[j];M.g.visible=j<nl;if(j>=nl)continue;const tt=AT*.5+j*.77,ph=tt%2,i=(Math.floor(tt/2)+j)%3,ax=X-78+i*36+j*5,ay=Y-27-j*2,bx=X-74+i*17+j*4,by=Y,k=ph<1?ph:2-ph;M.g.position.set(lerp(ax,bx,k),.4,lerp(ay,by,k));M.g.rotation.y=-(Math.atan2(by-ay,bx-ax)+(ph<1?0:PI));poseLoader(M,0,ph<1?.34:.1,0,ph<1?MK[i]:'')}
+ const nl=G.auto.loader?G.lod:0,nr=ql>1&&c3.d<c3.d0*.5;for(let j=0;j<3;j++){const M=(nr?S.lodH:S.lod)[j];(nr?S.lod:S.lodH)[j].g.visible=false;M.g.visible=j<nl;if(j>=nl)continue;const tt=AT*.5+j*.77,ph=tt%2,i=(Math.floor(tt/2)+j)%3,ax=X-78+i*36+j*5,ay=Y-27-j*2,bx=X-74+i*17+j*4,by=Y,k=ph<1?ph:2-ph;M.g.position.set(lerp(ax,bx,k),.4,lerp(ay,by,k));M.g.rotation.y=-(Math.atan2(by-ay,bx-ax)+(ph<1?0:PI));poseLoader(M,0,ph<1?.34:.1,0,ph<1?MK[i]:'')}
  if(dark){for(const [lx,ly,r] of PLL)L3(S,lx,ly,r,nd);for(const l of S.lamps)L3(S,l[0],l[1],30,nd*.8)}
  lab(cm,X,54,Y,'SANTRAL',G.alert||`${G.plant.cap} m³/sa`,G.alert?'#ff8a80':'#f5b400');
  const VS={qi:0,cnt:{}},seen={},FX=[];S.sel.visible=false;
@@ -1357,11 +1382,11 @@ function buildYard(){const s=new T3.Scene(),S=SC.yard={scene:s,heap:{},bin:{},ai
  s.add(b.mesh());
  const TR=inst(S,GEO.tree,MT.v,90),PN=inst(S,GEO.pine,MT.v,50);let nt=0,np=0;for(let i=0;i<190;i++){const a=R()*TAU,d=150+R()*520,x=64+Math.cos(a)*d*1.2,z=26+Math.sin(a)*d;if(Math.abs(x-64)<150&&Math.abs(z-26)<108)continue;const sc=1.5+R()*1.3,g=.82+R()*.3;k1.setRGB(g,g+R()*.08,g*.92);if(R()<.35){if(np<50)setI(PN,np++,x,0,z,R()*TAU,sc,sc*1.15,sc,k1)}else if(nt<90)setI(TR,nt++,x,0,z,R()*TAU,sc,sc,sc,k1)}upI(TR,nt);upI(PN,np);
  const LP=[[50,-5,PI/2],[50,67,-PI/2],[-4,31,0],[70,-5,PI/2]],lp=inst(S,GEO.lampP,MT.v,LP.length),lh=inst(S,GEO.lampH,MT.lampH,LP.length,0);LP.forEach((l,i)=>{setI(lp,i,l[0],0,l[1],-l[2],.8);setI(lh,i,l[0],0,l[1],-l[2],.8)});upI(lp,LP.length);upI(lh,LP.length);
- S.L=mkLoader();S.L.g.scale.setScalar(.55);s.add(S.L.g);for(let j=0;j<2;j++){const M=mkLoader();M.g.scale.setScalar(.55);s.add(M.g);S.ai.push(M)}
+ S.L=mkLoader(1);S.L.g.scale.setScalar(.55);s.add(S.L.g);for(let j=0;j<2;j++){const M=mkLoader(1);M.g.scale.setScalar(.55);s.add(M.g);S.ai.push(M)}
  return S}
 function fYard(dt,st){const S=SC.yard,cm=S.cam,L=mini,now=performance.now()/1000,asp=W/Math.max(1,H);
  if(S.for!==L){S.for=L;S.ch=L.a;S.lift=0}S.ch+=wr(L.a-S.ch)*Math.min(1,dt*3.2);const ca=Math.cos(S.ch),sa=Math.sin(S.ch);cm.aspect=asp;cm.fov=54;
- if(camMode){const h=Math.max(126/asp,84);cm.position.set(50,h,31+h*.5);cm.lookAt(50,0,31)}else{const bk=asp<1?21:17;cm.position.set(L.x-ca*bk,asp<1?12:9.5,L.y-sa*bk);cm.lookAt(L.x+ca*9,2,L.y+sa*9)}cm.updateProjectionMatrix();cm.updateMatrixWorld();
+ if(camMode){const h=Math.max(126/asp,84);cm.position.set(50,h,31+h*.5);cm.lookAt(50,0,31)}else{const bk=asp<1?21:17;cm.position.set(L.x-ca*bk,asp<1?12:9.5,L.y-sa*bk);cm.lookAt(L.x+ca*9,2,L.y+sa*9)}if(tcam)tcam(cm,L);cm.updateProjectionMatrix();cm.updateMatrixWorld();
  const nd=applyEnv(S,L.x,L.y,camMode?95:75,cm);
  const dump=L.bk&&L.tl>0,tl=L.bk?(dump?.5:.3):L.tl>0?-.04:.1;S.lift=lerp(S.lift,tl,Math.min(1,dt*7));S.roll=lerp(S.roll,dump?-.9*Math.min(1,L.tl/st.need):0,Math.min(1,dt*9));
  S.L.g.position.set(L.x,0,L.y);S.L.g.rotation.y=-L.a;poseLoader(S.L,L.st||0,S.lift,S.roll,L.bk);
@@ -1459,7 +1484,7 @@ function frame(dt,dmT){const n=performance.now(),ms=n-(frame.l||n);frame.l=n;
 return {init,frame,resize,puff,ground,near,drag,gest,wheel,setQ,SC,c3,
  zf:()=>clamp(c3.d0/c3.d,.8,7),gr:()=>{pan0=0},closeUp:()=>{if(c3.td>c3.d0*.42)c3.td=c3.d0*.34},
  home:()=>{c3.td=c3.d0;c3.yaw=wr(c3.yaw);c3.ty=0;c3.tp=.95},rot:d=>{c3.ty+=d*PI/4},tilt:()=>{c3.tp=c3.tp>1.2?.6:c3.tp>.8?1.44:.95},camT:()=>{camMode=camMode?0:1},
- lock:q=>{lockQ=1;setQ(q)},info:()=>({ql,ema,ready,calls:rd?rd.info.render.calls:0,tris:rd?rd.info.render.triangles:0})}})():null;
+ lock:q=>{lockQ=1;setQ(q)},tcam:f=>{tcam=f},info:()=>({ql,ema,ready,ld:LD?1:0,calls:rd?rd.info.render.calls:0,tris:rd?rd.info.render.triangles:0})}})():null;
 function gfxFail(e){if(GFXERR)return;GFXERR=1;GFX=0;$('gl').hidden=true;PA.length=0;try{console.warn('3B kapandı:',e&&e.stack||e)}catch(x){}toast('3B grafik bu cihazda çalışmadı, 2B görünüme geçildi.','w');tools()}
 function setGfx(on){if(on){if(!R3||GFXERR)return false;try{R3.init()}catch(e){GFXERR=1;try{console.warn('3B açılamadı:',e&&e.message||e)}catch(x){}return false}}GFX=on?1:0;$('gl').hidden=!GFX;PA.length=0;if(GFX)R3.resize();return true}
 // ---------- loop ----------
