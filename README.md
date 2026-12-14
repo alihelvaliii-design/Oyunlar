@@ -5,6 +5,7 @@ Tarayıcıda çalışan, telefona ana ekrandan uygulama gibi kurulabilen oyunlar
 **Oyna:** https://alihelvaliii-design.github.io/Oyunlar/
 
 - [Boğaziçi Köprüsü Trafiği](https://alihelvaliii-design.github.io/Oyunlar/kopru/) — `kopru/` (oyun değil; 3 boyutlu trafik görselleştirmesi)
+- [İlay Dürüm](https://alihelvaliii-design.github.io/Oyunlar/durum/) — `durum/`
 - [İlay Burger](https://alihelvaliii-design.github.io/Oyunlar/burger/) — `burger/`
 - [Gırgır Reisi](https://alihelvaliii-design.github.io/Oyunlar/girgir/) — `girgir/`
 - [Ocak ve Plent Patronu](https://alihelvaliii-design.github.io/Oyunlar/tesis/) — `tesis/`
