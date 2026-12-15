@@ -91,6 +91,13 @@ details.gizli{border:1px solid rgba(234,106,85,.4);border-radius:var(--r);margin
 #toast.yok{opacity:0;pointer-events:none}
 .buyuk{font:700 26px/1.1 var(--bas);font-variant-numeric:tabular-nums}
 .iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.uc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.uc3 .buyuk{font-size:19px}.uc3 .sol{font-size:12px}
+.hk{padding:10px 0 9px;border-top:1px solid rgba(255,255,255,.07)}
+.hkb{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.lnk{background:none;border:0;border-radius:3px;padding:0;font-weight:600;font-size:13.5px;text-align:left;text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:3px;min-width:0}
+.hkd{font-size:12.5px;color:var(--tx2);margin:3px 0 8px;line-height:1.45}.hkd b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}.hkd b.kotu{color:var(--kotu)}.hkd b.uy{color:var(--uyari)}
+.hkc{display:flex;flex-wrap:wrap;gap:7px 9px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--cizgi);border-radius:8px;overflow:hidden;flex:none}.seg button{border:0;border-radius:0;padding:6px 10px;font-size:12.5px;background:var(--kart2)}.seg button+button{border-left:1px solid var(--cizgi)}.seg button.on{background:var(--pirinc);color:#1b1407;font-weight:600}.seg button:active{transform:none}
 /* phone portrait */
 @media (max-width:860px){
  #toast{left:50%;transform:translateX(-50%);bottom:auto;top:calc(96px + env(safe-area-inset-top));width:max-content}
@@ -235,11 +242,12 @@ function harca(x,kalem){const od=Math.max(0,Math.min(x,G.but.kal));G.but.kal-=od
 const sAcik=()=>G.D.reduce((s,d)=>s+(d.acik?d.delil:0),0),sGizli=()=>G.D.reduce((s,d)=>s+(d.acik?0:d.delil),0);
 const gmK=()=>G.fl.gm==='sadik'?.75:G.fl.gm==='liyakat'?1.25:1;
 function syncX(){(G.xp||[]).forEach(p=>{if(!PRJM[p.id]){PRJ.push(p);PRJM[p.id]=p}})}
+const KAM={otoyol:.07,yol:.05,yht:.06,demiryolu:.05,metro:.02,tunel:.02,kopru:.02,hava:.04,liman:.02,fiber:0,emniyet:0,kanal:.1};
 function yukHesap(){for(const f of FIRM)G.F[f.id].yuk=0;for(const id in G.P){const p=G.P[id];if(p.d==='insaat')G.F[p.firm].yuk+=(1-p.prog)*p.bedel/G.px}}
 
 function newGame(ad){
  G={v:1,k:1,t:0,rs:(Date.now()^0x5bd1e995)|0,ad:(ad||'Ali').slice(0,24),px:1,ind:{kul:60,mec:55,bas:18,liy:62,emn:56,servet:0},
-  bol:{mar:47,ege:46,akd:49,ica:52,kar:53,dog:47,gda:45},but:{yil:310,kal:310,bakim:3,borc:0,ek:0,h:{}},yid:YID0.map(y=>({...y})),
+  bol:{mar:47,ege:46,akd:49,ica:52,kar:53,dog:47,gda:45},but:{yil:310,kal:310,bakim:3,borc:0,ek:0,oto:true,h:{}},yid:YID0.map(y=>({...y})),
   P:{},F:{},T:[],D:[],ev:[],log:[],ap:3,nid:1,fl:{},xp:[],st:{acilan:0,eser:0,ihale:0,tenz:0,ymTop:0,temiz:0,gec:0},son:null,rica:null,acil:null,gel:[]};
  for(const id in PRJM)if(!G.xp.length&&PRJM[id].x)delete PRJM[id];
  for(let i=PRJ.length-1;i>=0;i--)if(PRJ[i].x)PRJ.splice(i,1);
@@ -247,8 +255,8 @@ function newGame(ad){
  HAZIR0.forEach(id=>{G.P[id].d='hazir';G.P[id].haz=1});
  FIRM.forEach(f=>G.F[f.id]={yakin:f.yakin,yuk:0,mali:f.mali,alacak:0,bat:0,den:{...f.den}});
  for(const id in DEVIR){const [f,pr,o,g]=DEVIR[id],D=PRJM[id],p=G.P[id],F=FIRMM[f];const c=.5+.2*(1-F.ver)+.012*D.zor;
-  Object.assign(p,{d:'insaat',firm:f,b0:o*D.ym,bedel:o*D.ym,mal:c*D.ym,prog:pr,gecen:g,sure:D.sure,haz:1,odenen:pr*o*D.ym,devir:1})}
- G.F.bozkir.mali=.2;yukHesap();
+  Object.assign(p,{d:'insaat',firm:f,b0:o*D.ym,bedel:o*D.ym,mal:c*D.ym,prog:pr,gecen:g,sure:D.sure,sure0:D.sure,haz:1,odenen:pr*o*D.ym,devir:1,bek:0,od:0,om:'tam',soz:'bf'})}
+ G.F.bozkir.mali=.2;yukHesap();odenekDagit();
  logla('Ulaştırma ve Altyapı Bakanlığı görevine başladın. Beş şantiye sürüyor, üç projenin dosyası ihaleye hazır.','bilgi');return G}
 
 // ---------- projects ----------
@@ -261,11 +269,39 @@ const acilVar=id=>!!(PRJM[id].acil||(G.acil&&G.t<=G.acil.til&&PRJM[id].bol.inclu
 const ilerleme=p=>p.pb?p.pb+(1-p.pb)*(p.prog||0):(p.prog||0);
 function kalanAy(id){const p=G.P[id],f=FIRMM[p.firm];const k=(.78+.42*(.5*f.kal+.5*f.ver))*(.75+.25*(p.haz==null?1:p.haz));return Math.ceil((1-p.prog)*p.sure/Math.max(.3,k))+(p.dur||0)}
 
+// ---------- project appropriations and progress payments ----------
+const sabitAy=()=>G.but.bakim*G.px+G.yid.reduce((a,y)=>a+y.gar,0)/12*G.px;
+const bekAy=p=>(p.bek||0)/Math.max(1e-6,p.bedel/p.sure);
+const topOd=()=>G.but.kal+Object.values(G.P).reduce((s,p)=>s+(p.od||0),0),topBek=()=>Object.values(G.P).reduce((s,p)=>s+(p.bek||0),0);
+const hakli=id=>{const p=G.P[id];return(p.d==='insaat'&&!p.yid)||(p.d==='bitti'&&p.bek>1e-6)};
+function ihtiyacOd(id,ay){const p=G.P[id];if(p.d!=='insaat'||p.yid)return p.bek||0;return Math.min((1-p.prog)*p.bedel,p.bedel/p.sure*ay*1.12)+(p.bek||0)}
+function odenekDagit(){const P=G.P,b=G.but,ay=12-G.t%12,ids=Object.keys(P).filter(hakli);for(const id of ids){b.kal+=P[id].od||0;P[id].od=0}
+ const av=Math.max(0,b.kal-sabitAy()*ay*1.06),need=ids.map(id=>Math.max(0,ihtiyacOd(id,ay))),top=need.reduce((x,y)=>x+y,0),k=top>av?av/top:1;ids.forEach((id,i)=>{const x=need[i]*k;P[id].od=x;b.kal-=x})}
+function aktar(id,x){const p=G.P[id],b=G.but;if(x>0)x=Math.min(x,Math.max(0,b.kal));else x=-Math.min(-x,p.od||0);p.od=(p.od||0)+x;b.kal-=x;return x}
+function ode(id,x){const p=G.P[id];x=Math.max(0,Math.min(x,p.bek||0,p.od||0));if(x<=0)return 0;p.od-=x;p.bek-=x;p.odenen=(p.odenen||0)+x;G.but.h.hak=(G.but.h.hak||0)+x;return x}
+function hesapKapat(id){const p=G.P[id];if(p.bek>0){ode(id,p.bek);if(p.bek>1e-6)G.but.borc+=p.bek}p.bek=0;G.but.kal+=p.od||0;p.od=0}
+function odemeler(){const t=G.t,P=G.P,b=G.but,rt={tam:1,yari:.5,bek:0},ay=12-t%12;for(const id in P)P[id].sonO=0;let L=Object.keys(P).filter(id=>hakli(id)&&P[id].bek>1e-6);
+ if(b.oto){let ser=Math.max(0,b.kal-sabitAy()*Math.min(ay,2));for(const id of L){const p=P[id],ek=p.bek*rt[p.om||'tam']-(p.od||0);if(ek>0&&ser>0){const x=aktar(id,Math.min(ek,ser));ser-=x}}}
+ const ist=id=>Math.min(P[id].bek*rt[P[id].om||'tam'],P[id].od||0);let cap=Infinity,es=1;
+ if(G.fl.nakit===t){if(G.fl.nakitS==='esit')es=.5;else{cap=L.reduce((x,id)=>x+ist(id),0)*.5;L.sort((x,y)=>G.fl.nakitS==='yakin'?G.F[P[y].firm].yakin-G.F[P[x].firm].yakin:G.F[P[x].firm].mali-G.F[P[y].firm].mali)}}
+ let tamN=0,bekN=0;for(const id of L){const x=Math.min(ist(id)*es,cap);cap-=x;P[id].sonO=ode(id,x)}
+ for(const id in P){const p=P[id];if(p.d==='bitti'&&p.od>0&&!(p.bek>1e-6)){b.kal+=p.od;p.od=0}if(p.d!=='insaat'||p.yid)continue;const ga=bekAy(p),s=G.F[p.firm];p.ga=ga;
+  if(ga<.3)tamN++;if(ga>1.5)s.mali=clamp(s.mali-.008*Math.min(ga,4),0,1);if(ga>2)s.yakin=clamp(s.yakin-1.5,0,100);
+  if(ga>3){const fz=p.bek*.012;p.bek+=fz;p.bedel+=fz;p.faiz=(p.faiz||0)+fz}
+  if(ga>=3&&((p.om||'tam')!=='tam'||(!b.oto&&b.kal>p.bek*.5)))bekN++;
+  if(ga>=4&&t-(p.ihtT==null?-9:p.ihtT)>=4&&!G.ev.some(e=>e.k==='ihtar'&&e.pid===id)){p.ihtT=t;G.ev.push({k:'ihtar',pid:id})}}
+ if(bekN&&tamN){G.fl.ayrim=(G.fl.ayrim||0)+1;if(G.fl.ayrim>=6){G.fl.ayrim=0;dosyaEk(-4,'Hakediş ödemelerinde firmalar arasında ayrım yapıldı',4,'Hakediş ödemeleri');ind('bas',3);logla('Müteahhitler Birliği, bazı firmaların hakedişinin aylardır bekletildiğini basına taşıdı.','kotu')}}}
+function fesih(id){const p=G.P[id],D=PRJM[id];if(p.d!=='insaat')return '';const s=G.F[p.firm],f=FIRMM[p.firm],kusur=p.gecen>(p.sure0||p.sure)&&bekAy(p)<2;let m;s.yakin=clamp(s.yakin-20,0,100);
+ if(kusur){const tm=.06*p.b0;G.but.kal+=tm;s.yasak=G.t+12;s.mali=clamp(s.mali-.1,0,1);m='Yüklenici kusurlu bulundu: '+mr(tm)+' kesin teminat gelir kaydedildi, '+f.ad+' bir yıl ihalelerden yasaklandı.'}
+ else{const tz=.04*p.bedel*(1-p.prog);harca(tz,'diger');if(p.tid)dosyaEk(p.tid,'Sözleşme haklı neden olmadan feshedildi',3,D.ad);m='Fesih için haklı neden yoktu: yükleniciye '+mr(tz)+' tazminat ödendi.'}
+ tasfiye(id,'idare kararı');yukHesap();logla(m,kusur?'bilgi':'kotu');save();return m}
+function qTah(id){const p=G.P[id],f=FIRMM[p.firm],marj=(p.bedel-p.mal)/p.bedel;return f.kal-(marj<-.05?.15:0)+(p.denN?.08:0)-(p.kotu||0)-(p.hizli?.05:0)}
+
 // ---------- tenders ----------
-function ihaleVars(id){const D=PRJM[id];return{p:id,usul:'acik',oran:.7,tanim:'std',jv:true,kisa:false,asiri:'red',hedef:'',ozel:false,sizdir:false,anlas:false,davet:[],gar:'orta'}}
+function ihaleVars(id){const D=PRJM[id];return{p:id,usul:'acik',oran:.7,tanim:'std',jv:true,kisa:false,asiri:'red',hedef:'',ozel:false,sizdir:false,anlas:false,davet:[],gar:'orta',soz:'bf'}}
 function tanimDen(o,fid,g){const s=G.F[fid];return o.tanim==='genis'?Math.max(0,...Object.values(s.den)):(s.den[g]||0)}
 function ihtiyac(o,id){const ymR=G.P[id].ym/G.px;if(o.usul==='yid')return .5*ymR;if(o.usul==='paz')return .5*ymR;return o.oran*ymR*(o.tanim==='dar'?1.3:1)}
-function yeterlik(o,id,fid,ozelsiz){const D=PRJM[id],f=FIRMM[fid],s=G.F[fid],g=TUR[D.tur].g;if(s.bat)return{ok:0,n:'Faaliyette değil'};
+function yeterlik(o,id,fid,ozelsiz){const D=PRJM[id],f=FIRMM[fid],s=G.F[fid],g=TUR[D.tur].g;if(s.bat)return{ok:0,n:'Faaliyette değil'};if(s.yasak>G.t)return{ok:0,n:'İhalelerden yasaklı ('+tarih(s.yasak)+' tarihine kadar)'};
  if(o.usul==='paz'&&!o.davet.includes(fid))return{ok:0,n:'Davet edilmedi'};
  if(o.usul==='yid'&&f.mali<.68)return{ok:0,n:'Finansman gücü yetmiyor'};
  const den=tanimDen(o,fid,g);let need=ihtiyac(o,id);
@@ -284,6 +320,7 @@ function ayarRisk(o){let d=0;const n=[],k=gmK(),ek=(x,t)=>{d+=x;n.push([t,x])};
 function ihaleAc(o){const p=G.P[o.p],D=PRJM[o.p];if(!(p.d==='hazir'||(p.d==='etut'&&p.haz>=.4)))return 'Proje ihaleye hazır değil.';
  if(o.usul==='paz'&&o.davet.length<3)return 'Pazarlık usulünde en az üç firma davet edilmeli.';
  if(o.usul==='yid'&&!D.yid)return 'Bu proje yap-işlet-devret modeline uygun değil.';
+ if(o.soz==='at'&&o.usul!=='yid'&&p.d==='etut')return 'Anahtar teslim götürü bedel sözleşme için uygulama projesi bitmiş olmalı.';
  if(!o.hedef){o.ozel=o.sizdir=o.anlas=false}
  const r=ayarRisk(o),T=Object.assign({},o,{id:G.nid++,st:'ilan',kalan:Math.max(1,USUL[o.usul].ay-(o.kisa&&o.usul!=='paz'?1:0)),delil:r.d,notlar:r.n.filter(x=>x[1]>0).map(x=>x[0]),t0:G.t,davet:o.davet.slice(),haz0:p.d==='hazir'?1:p.haz});
  if(p.d==='etut'){T.notlar.push('Uygulama projesi bitmeden, avan projeyle ihaleye çıkıldı');T.avan=1}
@@ -294,7 +331,7 @@ function sinirDeger(rs){const a=rs.filter(r=>r>=.4&&r<=1.2);if(!a.length)return 
  const K=C<.6?C:C<=1?(3.2*C-C*C-.6)/(C+1):1;return K*t2/(C*1.2)}
 function sdDetay(rs){const a=rs.filter(r=>r>=.4&&r<=1.2);if(!a.length)return null;const av=x=>x.reduce((s,v)=>s+v,0)/x.length,t1=av(a),sg=a.length>1?Math.sqrt(a.reduce((s,v)=>s+(v-t1)*(v-t1),0)/(a.length-1)):0,b=a.filter(r=>r>=t1-sg-1e-9&&r<=t1+sg+1e-9),t2=av(b.length?b:a),C=t2,K=C<.6?C:C<=1?(3.2*C-C*C-.6)/(C+1):1;return{n:a.length,t1,sg,t2,C,K,sd:K*t2/(C*1.2)}}
 function teklifTopla(T){const D=PRJM[T.p],p=G.P[T.p],g=TUR[D.tur].g,ymR=p.ym/G.px;let L=[];
- for(const f of FIRM){const s=G.F[f.id];if(s.bat)continue;const y=yeterlik(T,T.p,f.id),y0=T.ozel?yeterlik(T,T.p,f.id,1):y,hed=T.hedef===f.id;
+ for(const f of FIRM){const s=G.F[f.id];if(s.bat||s.yasak>G.t)continue;const y=yeterlik(T,T.p,f.id),y0=T.ozel?yeterlik(T,T.p,f.id,1):y,hed=T.hedef===f.id;
   if(T.usul==='paz'&&!T.davet.includes(f.id))continue;
   if(!hed){if(s.yuk+ymR*.6>f.kap*1.05)continue;if(ymR>f.kap*1.3)continue;if(!chance(f.bol?(D.bol.some(b=>f.bol.includes(b))?.95:.3):.82)&&T.usul!=='paz')continue}
   if(!y.ok){if(y0.ok||(y.den>=y.need*.75&&chance(.4)))L.push({f:f.id,st:y0.ok?'ozel':'yet'});continue}
@@ -306,7 +343,7 @@ function teklifTopla(T){const D=PRJM[T.p],p=G.P[T.p],g=TUR[D.tur].g,ymR=p.ym/G.p
   if(chance(pc)){s.alacak++;if(chance(.5))b.st='cekildi';else b.cover=1}else if(f.dur>=.65&&chance(.4)&&!T.ihbar){T.ihbar=1;T.delil+=8;T.notlar.push(f.ad+', kendisine yapılan "çekil" telkinini kayda geçirdi')}}
  L=L.filter(b=>b.st!=='cekildi');const nGer=L.filter(b=>b.st==='ok'&&!b.cover).length;
  for(const b of L){const f=FIRMM[b.f],s=G.F[b.f],load=s.yuk/f.kap;
-  let c=.5+.2*(1-f.ver)+.012*D.zor+rnd(-.025,.025)+(1-(T.haz0==null?1:T.haz0))*.03+(b.jv?.01:0)-(f.bol&&D.bol.some(x=>f.bol.includes(x))?.02:0);
+  let c=.5+.2*(1-f.ver)+.012*D.zor+rnd(-.025,.025)+(1-(T.haz0==null?1:T.haz0))*.03+(b.jv?.01:0)+(T.soz==='at'&&T.usul!=='yid'?.022:0)-(f.bol&&D.bol.some(x=>f.bol.includes(x))?.02:0);
   let m=.04+.1*(1-f.agr)+(nGer<=2?.17:nGer<=4?.07:0)+(load>.7?.05:load<.2?-.03:0)-(f.agr>.9?.08:0)+(T.usul==='paz'?.08:0)+(T.usul==='yid'?.1:0);
   b.c=c;b.r=b.cover?rnd(.9,.985):clamp(c*(1+m),.45,.995)}
  const noSD=T.usul==='paz'||T.usul==='yid',hb=L.find(b=>b.f===T.hedef&&b.st==='ok');
@@ -332,7 +369,9 @@ function ihaleOnay(T,pct){const D=PRJM[T.p],p=G.P[T.p],b=T.bids.find(x=>x.f===T.
   else{G.ind.servet+=pct*bedel*1000;T.delil+=10+Math.round(pct*300);T.kom=pct;T.notlar.push('Sözleşme bedelinin '+yz(pct)+' kadarı kayıt dışı ödendi')}}
  if(T.usul!=='yid'&&T.usul!=='paz'&&1-b.r<.1){T.delil+=4;T.notlar.push('Yaklaşık maliyete çok yakın bedelle ('+yz(1-b.r)+' kırım) sonuçlandı')}
  if(ok.length<=2&&T.usul!=='paz'){T.delil+=3;T.notlar.push('İhale '+ok.length+' geçerli teklifle sonuçlandı')}
- Object.assign(p,{d:'insaat',firm:b.f,b0:bedel,bedel,mal:(b.c*(rnd(.96,1.09)-(f.kal-.6)*.06)+(pct||0))*p.ym,prog:0,gecen:0,sure:p.pb?Math.ceil(D.sure*(1-p.pb))+2:D.sure,tid:T.id,yid:T.usul==='yid',odenen:0,dur:0,artis:0,artN:0,borc:0,denN:0});
+ Object.assign(p,{d:'insaat',firm:b.f,b0:bedel,bedel,mal:(b.c*(rnd(.96,1.09)-(f.kal-.6)*.06)+(pct||0))*p.ym,prog:0,gecen:0,sure:p.pb?Math.ceil(D.sure*(1-p.pb))+2:D.sure,tid:T.id,yid:T.usul==='yid',odenen:0,dur:0,artis:0,artN:0,bek:0,od:0,om:'tam',denN:0,soz:T.usul==='yid'?'':(T.soz||'bf'),sureE:0,kab:0,ihtT:null,zemin:0,hizli:0,acik:0,kotu:0});p.sure0=p.sure;
+ if(!p.pb&&KAM[D.tur]){const kc=p.ym*KAM[D.tur],ko=harca(kc,'kamu');if(ko<kc-1e-6){G.but.borc+=kc-ko;p.dur=2;msg=(msg?msg+' ':'')+'Kamulaştırma bedelinin tamamı ödenemedi; yer teslimi iki ay gecikecek.'}}
+ if(!p.yid){const ay=12-G.t%12;aktar(T.p,Math.min(ihtiyacOd(T.p,ay),Math.max(0,G.but.kal-sabitAy()*ay)))}
  if(p.yid){p.gar=T.gar;p.garK=b.r/.8}s.yakin=clamp(s.yakin+(b.f===T.hedef?8:3),0,100);if(s.alacak>0)s.alacak--;
  if(G.rica&&G.rica.pid===T.p){if(b.f===G.rica.fid){ind('kul',6);logla('Külliye, '+D.ad+' işinin '+f.ad+' firmasına kalmasından memnun.','iyi')}else{ind('kul',-7);logla('Külliye\'den soğuk bir telefon geldi: '+D.ad+' işi beklenen firmaya gitmedi.','kotu')}G.rica=null}
  if(G.fl.hibe===T.p){if(T.delil>=8){G.fl.hibe=0;G.but.kal-=Math.min(G.but.kal,20*G.px);ind('bas',6);logla('Uluslararası kredi kuruluşu, ihale sürecindeki usulsüzlük şüphesiyle '+D.ad+' kredisini iptal etti.','kotu')}else G.fl.hibe=0}
@@ -344,9 +383,9 @@ function ihaleOnay(T,pct){const D=PRJM[T.p],p=G.P[T.p],b=T.bids.find(x=>x.f===T.
  logla(D.ad+' sözleşmesi '+f.ad+' ile imzalandı: '+mr(bedel)+' ('+yz(1-b.r)+' kırım). Temel atıldı.','iyi');return msg}
 
 // ---------- construction ----------
-function tasfiye(id,neden){const p=G.P[id],D=PRJM[id];p.pb=ilerleme(p);p.ym=Math.max((1-p.pb)*D.ym*G.px*1.1,D.ym*.05*G.px);p.d='hazir';p.haz=1;p.firm='';p.prog=0;p.dur=0;p.tasf=(p.tasf||0)+1;
+function tasfiye(id,neden){const p=G.P[id],D=PRJM[id];hesapKapat(id);p.pb=ilerleme(p);p.ym=Math.max((1-p.pb)*D.ym*G.px*1.1,D.ym*.05*G.px);p.d='hazir';p.haz=1;p.firm='';p.prog=0;p.dur=0;p.tasf=(p.tasf||0)+1;
  bolEt(D.bol,-2);ind('bas',3);logla(D.ad+' sözleşmesi feshedildi'+(neden?' ('+neden+')':'')+'. Kalan iş yeniden ihale edilecek.','kotu')}
-function acilis(id,erken){const p=G.P[id],D=PRJM[id],f=FIRMM[p.firm],s=G.F[p.firm],marj=(p.bedel-p.mal)/p.bedel;const gec=Math.max(0,p.gecen-p.sure),k=(gec>8?.75:1)*(erken?.85:1)*(G.t<=T_GENEL&&G.t>=T_GENEL-6?1.3:1);
+function acilis(id,erken){const p=G.P[id],D=PRJM[id],f=FIRMM[p.firm],s=G.F[p.firm],marj=(p.bedel-p.mal)/p.bedel;const gec=Math.max(0,p.gecen-(p.sure0||p.sure)),k=(gec>8?.75:1)*(erken?.85:1)*(G.t<=T_GENEL&&G.t>=T_GENEL-6?1.3:1);
  p.acT=G.t;p.q=f.kal-(marj<-.05?.15:0)-(erken?.12:0)+(p.denN?.08:0)-(p.kotu||0)-(p.hizli?.05:0);
  bolEt(D.bol,D.fayda*(D.bol.length>3?.3:D.bol.length>1?.62:.95)*k);ind('kul',D.siy*1.1*k);ind('mec',.5);if(D.tur==='emniyet')ind('emn',id==='sinyal'?16:12);if(D.tur==='fiber')ind('kul',2);
  if(p.yid){const go={dusuk:.05,orta:.08,yuksek:.11}[p.gar||'orta'];G.yid.push({ad:D.ad,gar:p.ym/G.px*go*(p.garK||1),bit:G.t+144});bolEt(D.bol,-D.fayda*.15)}
@@ -355,13 +394,14 @@ function acilis(id,erken){const p=G.P[id],D=PRJM[id],f=FIRMM[p.firm],s=G.F[p.fir
  if(!erken){p.d='bitti';s.den[TUR[D.tur].g]=Math.max(s.den[TUR[D.tur].g]||0,D.ym*(p.pb?1-p.pb:1))}else p.acik=1}
 function insaatAy(id){const D=PRJM[id],p=G.P[id],f=FIRMM[p.firm],s=G.F[p.firm];p.gecen++;if(p.dur>0){p.dur--;return}
  const perf=.5*f.kal+.5*f.ver,marj=(p.bedel-p.mal)/p.bedel;let k=(.78+.42*perf)*rnd(.85,1.1)*(.75+.25*(p.haz==null?1:p.haz));
- if(marj<-.1)k*=.6;else if(marj<-.03)k*=.82;if(s.mali<.2)k*=.6;if(p.borc>.01)k*=.7;if(s.yuk>f.kap*1.05)k*=.88;if(p.denet){k*=1.12;p.denet=0}if(p.hizli)k*=1.25;
+ if(marj<-.1)k*=.6;else if(marj<-.03)k*=.82;if(s.mali<.2)k*=.6;{const ga=bekAy(p);if(ga>3)k*=.55;else if(ga>1.5)k*=.8}if(p.cezaH)k*=1.08;if(s.yuk>f.kap*1.05)k*=.88;if(p.denet){k*=1.12;p.denet=0}if(p.hizli)k*=1.25;
  const dp=Math.min(k/p.sure,1-p.prog),hak=dp*p.bedel;
- if(!p.yid){const od=harca(hak,'hak');if(od<hak-1e-6){p.borc=(p.borc||0)+hak-od;G.but.borc+=hak-od;s.mali=clamp(s.mali-.02,0,1)}p.odenen+=od}
+ p.sonH=hak;if(!p.yid)p.bek=(p.bek||0)+hak;
  p.prog+=dp;const e=enfAy();p.bedel*=1+(1-p.prog)*e*.9;p.mal*=1+(1-p.prog)*e;s.mj=(s.mj||0)+marj*(1-p.prog)*p.bedel;
- if(p.gecen>p.sure&&!p.acik)bolEt(D.bol,-.2);
- if(p.prog>=.9999){if(p.acik){p.d='bitti';s.den[TUR[D.tur].g]=Math.max(s.den[TUR[D.tur].g]||0,D.ym)}else acilis(id);return}
- if(p.prog>.1&&p.prog<.85&&(p.artN||0)<2&&(p.artis||0)<.19&&!p.yid&&chance(.012+.05*(1-(p.haz==null?1:p.haz))+(marj<0?.035:0)+D.zor*.003)){p.artN=(p.artN||0)+1;G.ev.push({k:'artis',pid:id,a:Math.min(rnd(.08,.2),.2-(p.artis||0))})}
+ if(p.gecen>(p.sure0||p.sure)&&!p.acik)bolEt(D.bol,-.2);
+ if(p.gecen===p.sure+1&&p.prog<.97&&!p.sureE){p.sureE=1;G.ev.push({k:'sure',pid:id})}
+ if(p.prog>=.9999){if(p.acik){p.d='bitti';s.den[TUR[D.tur].g]=Math.max(s.den[TUR[D.tur].g]||0,D.ym)}else if(!p.kab&&qTah(id)<.58){p.kab=1;p.prog=.985;G.ev.push({k:'kabul',pid:id})}else acilis(id);return}
+ if(p.prog>.1&&p.prog<.85&&(p.artN||0)<2&&(p.artis||0)<(p.soz==='at'?.09:.19)&&!p.yid&&chance((.012+.05*(1-(p.haz==null?1:p.haz))+(marj<0?.035:0)+D.zor*.003)*(p.soz==='at'?.3:1))){p.artN=(p.artN||0)+1;G.ev.push({k:'artis',pid:id,a:p.soz==='at'?Math.min(rnd(.04,.1),.1-(p.artis||0)):Math.min(rnd(.08,.2),.2-(p.artis||0))})}
  else if(D.zor>=3&&!p.zemin&&p.prog<.7&&chance(.004*D.zor)){p.zemin=1;G.ev.push({k:'zemin',pid:id})}}
 
 // ---------- events ----------
@@ -372,7 +412,7 @@ const EV={
  kik:{b:e=>'Kamu İhale Kurulu\'na itiraz',m:e=>{const T=ihale(e.tid);return fa(e.fid)+', '+pa(T.p)+' ihalesinin sonucuna itirazen şikâyet başvurusu yaptı. Kurul dosyayı inceledi.'+(e.kabul?' Karar: şikâyet haklı bulundu, düzeltici işlem istendi.':' Karar: başvuru reddedildi.')},
   hazirla(e){const T=ihale(e.tid),b=T.bids.find(x=>x.f===e.fid);e.kabul=chance(clamp(.15+T.delil/45+(b&&b.st==='elendi'?.15:0),.1,.92))?1:0},
   s:e=>{const T=ihale(e.tid),p=G.P[T.p],D=PRJM[T.p];if(!e.kabul)return[sec('Tamam','Dosya hafifler',()=>{const d=G.D.find(x=>x.tid===T.id);if(d)d.delil=Math.max(0,d.delil-3);return 'İhale sonucu kesinleşti.'})];
-   return[sec('Kararı uygula','İhale iptal edilir, iş yeniden ihale edilir',()=>{const d=dosyaEk(T.id,'KİK şikâyeti haklı buldu',4,D.ad);d.acik=1;ind('bas',5);if(p.d==='insaat'&&p.tid===T.id&&p.prog<.2){G.F[p.firm].yakin=clamp(G.F[p.firm].yakin-10,0,100);p.d='hazir';p.firm='';p.prog=0;p.iptal=(p.iptal||0)+1;yukHesap();return D.ad+' sözleşmesi feshedildi; iş yeniden ihale edilecek.'}return 'Sözleşme ilerlediği için fesih mümkün olmadı; bulgular dosyaya girdi.'}),
+   return[sec('Kararı uygula','İhale iptal edilir, iş yeniden ihale edilir',()=>{const d=dosyaEk(T.id,'KİK şikâyeti haklı buldu',4,D.ad);d.acik=1;ind('bas',5);if(p.d==='insaat'&&p.tid===T.id&&p.prog<.2){G.F[p.firm].yakin=clamp(G.F[p.firm].yakin-10,0,100);hesapKapat(T.p);p.d='hazir';p.firm='';p.prog=0;p.iptal=(p.iptal||0)+1;yukHesap();return D.ad+' sözleşmesi feshedildi; iş yeniden ihale edilecek.'}return 'Sözleşme ilerlediği için fesih mümkün olmadı; bulgular dosyaya girdi.'}),
     sec('Karara diren, işe devam et','Dosya ↑↑ · Basın ↑',()=>{const d=dosyaEk(T.id,'KİK kararına rağmen sözleşme sürdürüldü',14,D.ad);d.acik=1;ind('bas',9);ind('liy',-2);return 'Karar yargıya taşındı. İş sürüyor, tartışma da.'})]}},
  artis:{b:e=>'İş artışı talebi',m:e=>fa(G.P[e.pid].firm)+', '+pa(e.pid)+' işinde projede öngörülmeyen imalatlar çıktığını söylüyor ve sözleşme bedelinde '+yz(e.a)+' iş artışı ('+mr(e.a*G.P[e.pid].bedel)+') istiyor.'+((G.P[e.pid].haz==null?1:G.P[e.pid].haz)<1?' Müsteşar notu: iş avan projeyle ihale edildiği için talep haksız sayılmaz.':''),
   s:e=>{const p=G.P[e.pid],s=G.F[p.firm];return[
@@ -385,7 +425,7 @@ const EV={
  batik:{b:e=>'Yüklenici batıyor',m:e=>fa(e.fid)+' ödemelerini yapamıyor; şantiyelerde işçiler ve taşeronlar alacaklı. Firma konkordato ilan etmek üzere.',
   s:e=>{const s=G.F[e.fid],ps=Object.keys(G.P).filter(id=>G.P[id].d==='insaat'&&G.P[id].firm===e.fid);const kal=ps.reduce((a,id)=>a+(1-G.P[id].prog)*G.P[id].bedel,0);return[
    sec('Sözleşmeleri feshet','İşler yeniden ihale edilir',()=>{ps.forEach(id=>tasfiye(id,'yüklenici iflası'));s.bat=1;yukHesap();return fa(e.fid)+' tasfiye edildi.'}),
-   sec('Avans ver, ayakta tut',mr(kal*.06)+' · Dosya ↑',()=>{if(G.but.kal<kal*.06)return 'Ödenek yetmedi; avans verilemedi.';harca(kal*.06,'diger');s.mali=.42;ps.forEach(id=>G.P[id].mal*=.94);dosyaEk(-1,fa(e.fid)+' firmasına sözleşme dışı avans verildi',5,'Genel işlemler');ind('bas',2);return 'Firma nefes aldı.'}),
+   sec('Avans ver, ayakta tut',mr(kal*.06)+' · Dosya ↑',()=>{if(G.but.kal<kal*.06)return 'Yedek ödenek yetmedi; avans verilemedi.';harca(kal*.06,'diger');s.mali=.42;ps.forEach(id=>G.P[id].mal*=.94);dosyaEk(-1,fa(e.fid)+' firmasına sözleşme dışı avans verildi',5,'Genel işlemler');ind('bas',2);return 'Firma nefes aldı.'}),
    sec('İşleri başka firmaya devrettir','Maliyet +%12 · Dosya ↑',()=>{ps.forEach(id=>{const p=G.P[id],g=TUR[PRJM[id].tur].g;const c=FIRM.filter(f=>f.id!==e.fid&&!G.F[f.id].bat&&(G.F[f.id].den[g]||0)>0).sort((a,b)=>G.F[b.id].yakin-G.F[a.id].yakin)[0];if(!c){tasfiye(id);return}p.firm=c.id;p.bedel*=1.12;p.mal=p.bedel*.95;p.dur=1;dosyaEk(p.tid||-1,'İş ihalesiz devredildi: '+c.ad,6,pa(id))});s.bat=1;yukHesap();return 'İşler devredildi.'})]}},
  cokme:{b:e=>'Yeni açılan yapıda hasar',m:e=>pa(e.pid)+' hizmete girdikten kısa süre sonra hasar gördü: kaplamada çökme ve şevlerde kayma var. Görüntüler sosyal medyada dolaşıyor.',
   hazirla(e){ind('bas',10);bolEt(PRJM[e.pid].bol,-4)},
@@ -454,10 +494,27 @@ const EV={
  grev:{b:e=>'Şantiyede iş bırakma',m:e=>pa(e.pid)+' şantiyesinde işçiler üç aydır ücret alamadıklarını söyleyip iş bıraktı.',
   s:e=>{const p=G.P[e.pid];return[sec('Hakedişten kes, işçiye doğrudan öde','Firma küser',()=>{G.F[p.firm].yakin=clamp(G.F[p.firm].yakin-6,0,100);bolEt(PRJM[e.pid].bol,1);return 'Ücretler ödendi, iş başladı.'}),
    sec('Karışma','Şantiye 2 ay durur',()=>{p.dur=(p.dur||0)+2;bolEt(PRJM[e.pid].bol,-1);return 'Şantiye sessiz.'})]}},
+ sure:{b:e=>'Sözleşme süresi doldu: '+pa(e.pid),m:e=>{const p=G.P[e.pid];return pa(e.pid)+' işinde sözleşme süresi bitti; iş %'+Math.round(ilerleme(p)*100)+' seviyesinde. '+fa(p.firm)+' süre uzatımı istiyor. Sözleşmeye göre gecikilen her gün için ceza kesilebilir.'+(bekAy(p)>1.5?' Müsteşar notu: hakedişleri geç ödediğimiz için firma süre uzatımında haklı.':'')},
+  s:e=>{const p=G.P[e.pid],s=G.F[p.firm],hk=bekAy(p)>1.5||p.zemin;return[
+   sec('Süre uzatımı ver',hk?'Firma haklı: iz bırakmaz':'Cezasız uzatım dosyada iz bırakır',()=>{p.sure=p.gecen+kalanAy(e.pid);if(!hk&&p.tid)dosyaEk(p.tid,'Gecikmeye rağmen cezasız süre uzatımı verildi',3,pa(e.pid));s.yakin=clamp(s.yakin+4,0,100);return 'Süre '+tarih(G.t+kalanAy(e.pid))+' tarihine uzatıldı.'}),
+   sec('Gecikme cezası kes','Bedelden %3 kesinti · firma hızlanır ama zorlanır',()=>{const c=p.bedel*.03;p.bedel-=c;p.bek=Math.max(0,(p.bek||0)-c);p.cezaH=1;p.sure=p.gecen+kalanAy(e.pid);s.mali=clamp(s.mali-.05,0,1);s.yakin=clamp(s.yakin-9,0,100);ind('liy',1);return mr(c)+' gecikme cezası kesildi.'}),
+   sec('Sözleşmeyi feshet','Teminat gelir kaydedilir · firma yasaklanır · iş yeniden ihale edilir',()=>fesih(e.pid))]}},
+ kabul:{b:e=>'Geçici kabul heyeti raporu: '+pa(e.pid),m:e=>pa(e.pid)+' işi bitti, ama kabul heyeti eksik ve kusurlu imalatlar saptadı: '+e.x+'. '+fa(G.P[e.pid].firm)+' "açılıştan sonra tamamlarız" diyor.',
+  hazirla(e){e.x=pick(['bozuk kaplama ve eksik drenaj','korumasız şevler ve eksik bariyerler','tamamlanmamış sinyalizasyon testleri','derzlerde su sızıntısı'])},
+  s:e=>{const p=G.P[e.pid],s=G.F[p.firm];return[sec('Eksikleri tamamlat, sonra kabul et','Açılış 2 ay gecikir · kalite artar',()=>{p.dur=2;p.kotu=(p.kotu||0)-.14;s.mali=clamp(s.mali-.03,0,1);return 'Kabul ertelendi; eksikler tamamlanıyor.'}),
+   sec('Kabul et, aç','Hemen açılır · kusurlar kalır · dosyada iz',()=>{if(p.tid)dosyaEk(p.tid,'Eksik ve kusurlu işin geçici kabulü yapıldı',4,pa(e.pid));p.prog=1;acilis(e.pid);return 'Kabul tutanağı imzalandı.'})]}},
+ ihtar:{b:e=>'İhtarname: '+pa(e.pid),m:e=>{const p=G.P[e.pid];return fa(p.firm)+', '+pa(e.pid)+' işinde '+mr(p.bek)+' hakedişinin '+Math.round(bekAy(p))+' aydır ödenmediğini bildirip noterden ihtar çekti. Ödeme yapılmazsa işi durduracak ve gecikme faizi isteyecek.'},
+  s:e=>{const p=G.P[e.pid],s=G.F[p.firm];return[sec('Yedek ödenekten aktar ve öde','Yedek: '+mr(G.but.kal),()=>{aktar(e.pid,Math.max(0,p.bek-(p.od||0)));const x=ode(e.pid,p.bek);p.om='tam';return x>.01?mr(x)+' ödendi.'+(p.bek>.01?' Ödenek yetmedi, '+mr(p.bek)+' hâlâ bekliyor.':''):'Ödenek yok; ödeme yapılamadı.'}),
+   sec('Yarısını öde, kalanı takvime bağla','Firma işe devam eder ama küser',()=>{aktar(e.pid,Math.max(0,p.bek/2-(p.od||0)));ode(e.pid,p.bek/2);s.yakin=clamp(s.yakin-4,0,100);p.ihtT=G.t+2;return 'Ödeme takvimi imzalandı.'}),
+   sec('Beklesinler','Şantiye 3 ay durur · faiz işler',()=>{p.dur=(p.dur||0)+3;s.mali=clamp(s.mali-.05,0,1);s.yakin=clamp(s.yakin-10,0,100);p.ihtN=(p.ihtN||0)+1;if(p.ihtN>=2){const tz=.05*p.bedel*(1-p.prog);G.but.borc+=tz;tasfiye(e.pid,'yüklenici ödeme alamadığı için sözleşmeyi feshetti');yukHesap();ind('bas',4);return 'Firma sözleşmeyi feshetti ve '+mr(tz)+' tazminat davası açtı.'}return 'Şantiye durdu.'})]}},
+ nakit:{b:e=>'Hazine nakit kısıtı',m:e=>'Hazine bu ay nakit talebimizin yarısını serbest bıraktı. Ödeneği olsa bile hakedişlerin ancak yarısı ödenebilecek. Kime ödeneceğine sen karar vereceksin.',
+  s:e=>[sec('Herkese yarı yarıya öde','Adil · herkes biraz bekler',()=>{G.fl.nakit=G.t;G.fl.nakitS='esit';return 'Bu ay bütün hakedişler yarım ödenecek.'}),
+   sec('Önce kasası zayıf firmalara öde','Batma riskini azaltır',()=>{G.fl.nakit=G.t;G.fl.nakitS='zayif';return 'Ödeme sırası mali durumu zayıf olandan başlayacak.'}),
+   sec('Önce sana yakın firmalara öde','Yakınlar memnun · dosyada iz',()=>{G.fl.nakit=G.t;G.fl.nakitS='yakin';dosyaEk(-4,'Nakit kısıtında ödemeler yakın firmalara öncelikli yapıldı',4,'Hakediş ödemeleri');return 'Ödeme sırası yakınlığa göre kuruldu.'})]},
  kis:{b:e=>'Kar esareti',m:e=>'Doğu ve İç Anadolu\'da yoğun kar yüzünden yüzlerce köy yolu ve iki ana aks kapandı. Araçlar yolda mahsur.',
   s:e=>[sec('Tüm makine parkını sahaya sür','1,5 mr ₺ · Halk ↑',()=>{harca(1.5*G.px,'bakim');bolEt(['dog','ica'],2);return 'Yollar iki günde açıldı.'}),sec('Bölge müdürlükleri halletsin','Halk ↓',()=>{bolEt(['dog','ica'],-2.5);ind('bas',3);return 'Yollar bir haftada açılabildi.'})]}
 };
-function evHazirla(){G.ev=G.ev.filter(e=>{if(['artis','zemin','grev','direktif'].includes(e.k))return G.P[e.pid].d==='insaat';if(e.k==='batik')return !G.F[e.fid].bat;if(e.k==='cokme')return !!G.P[e.pid].firm;return true});for(const e of G.ev)if(!e.hz){e.hz=1;const d=EV[e.k];if(d&&d.hazirla)d.hazirla(e)}}
+function evHazirla(){G.ev=G.ev.filter(e=>{if(['artis','zemin','grev','direktif','sure','kabul','ihtar'].includes(e.k))return G.P[e.pid].d==='insaat';if(e.k==='batik')return !G.F[e.fid].bat;if(e.k==='cokme')return !!G.P[e.pid].firm;return true});for(const e of G.ev)if(!e.hz){e.hz=1;const d=EV[e.k];if(d&&d.hazirla)d.hazirla(e)}}
 function evSec(i,j){const e=G.ev[i];if(!e||e.k==='sonuc')return '';const r=EV[e.k].s(e)[j].yap(e)||'';const ix=G.ev.indexOf(e);if(ix>=0)G.ev.splice(ix,1);if(r)logla(EV[e.k].b(e)+': '+r,'bilgi');evHazirla();sonKontrol();save();return r}
 function rastgeleOlay(){const t=G.t,L=[],P=G.P,ins=Object.keys(P).filter(id=>P[id].d==='insaat'),ek=(w,f)=>{if(w>0)L.push([w,f])},son=(k,n)=>t-(G.fl['t_'+k]||-99)>n;
  if(son('rica',5)){const c=Object.keys(P).filter(id=>(P[id].d==='hazir'||(P[id].d==='etut'&&P[id].haz>=.5))&&PRJM[id].ym>=20);if(c.length)ek(4,()=>{const pid=pick(c),o=ihaleVars(pid);o.oran=.5;const fs=FIRM.filter(f=>f.bag>=3&&yeterlik(o,pid,f.id).ok);if(!fs.length)return null;return{k:'rica',pid,fid:pick(fs).id}})}
@@ -470,6 +527,7 @@ function rastgeleOlay(){const t=G.t,L=[],P=G.P,ins=Object.keys(P).filter(id=>P[i
  if(!G.fl.hibeT){const c=Object.keys(P).filter(id=>P[id].d==='etut'&&TUR[PRJM[id].tur].g==='ray');if(c.length)ek(1.5,()=>{G.fl.hibeT=1;return{k:'hibe',pid:pick(c)}})}
  if(son('baskan',12)&&t>T_YEREL){const c=['istmetro','ankmetro','izmirban'].filter(id=>P[id].d==='fikir'&&PRJM[id].bol.some(b=>(G.fl.muh||[]).includes(b)));if(c.length)ek(2,()=>({k:'baskan',pid:pick(c)}))}
  if(son('grev',10)){const c=ins.filter(id=>G.F[P[id].firm].mali<.35);if(c.length)ek(2,()=>({k:'grev',pid:pick(c)}))}
+ if(son('nakit',9)&&ins.filter(id=>!P[id].yid).length>=3)ek(1.8,()=>({k:'nakit'}));
  if(son('kis',11)&&[11,0,1].includes(t%12))ek(2,()=>({k:'kis'}));
  if(!L.length||!chance(.5))return;let w=L.reduce((s,x)=>s+x[0],0)*rand();for(const x of L){w-=x[0];if(w<=0){const e=x[1]();if(e){G.fl['t_'+e.k]=t;G.ev.push(e)}return}}}
 
@@ -496,7 +554,8 @@ function aySonu(){if(G.son)return 'Oyun bitti.';if(G.ev.length)return 'Önce bek
  for(const id in P){const p=P[id];if(p.d==='etut'){p.et--;p.haz=1-Math.max(0,p.et)/p.etTop;if(p.et<=0){p.d='hazir';p.haz=1;logla(pa(id)+' projesi tamamlandı, ihaleye hazır.','iyi')}}
   else if(p.d==='ihale'){const T=ihale(p.tid);if(T&&T.avan&&p.et>0){p.et--}}}
  for(const id in P)if(P[id].d==='insaat')insaatAy(id);
- if(G.but.borc>0&&G.but.kal>0){const od=Math.min(G.but.borc,G.but.kal);G.but.kal-=od;G.but.h.hak=(G.but.h.hak||0)+od;const k=1-od/G.but.borc;G.but.borc-=od;for(const id in P)if(P[id].borc>0){P[id].odenen+=P[id].borc*(1-k);P[id].borc*=k}}
+ odemeler();
+ if(G.but.borc>0&&G.but.kal>0){const od=Math.min(G.but.borc,G.but.kal);G.but.kal-=od;G.but.h.diger=(G.but.h.diger||0)+od;G.but.borc-=od}
  const bk=G.but.bakim*G.px,bo=harca(bk,'bakim');ind('emn',(G.but.bakim*(bo/bk)-3.2)*.5-.15);
  G.yid=G.yid.filter(y=>y.bit>t);const yg=G.yid.reduce((s,y)=>s+y.gar,0)/12*G.px,yo=harca(yg,'yid');if(yo<yg-1e-6){ind('kul',-1.5);if(!G.fl.yidUy||t-G.fl.yidUy>5){G.fl.yidUy=t;logla('Ödenek bittiği için geçiş garantisi ödemelerini Hazine üstlendi. Külliye rahatsız.','kotu')}}
  const e=enfAy();G.px*=1+e;for(const id in P)if(['fikir','gizli','etut','hazir','ihale'].includes(P[id].d))P[id].ym*=1+e;
@@ -515,9 +574,9 @@ function aySonu(){if(G.son)return 'Oyun bitti.';if(G.ev.length)return 'Önce bek
  if(n%12===0)yeniYil();if(n%12===1&&n>1&&G.yid.length)G.ev.push({k:'zam'});
  if(n===T_GENEL)genelSecim();if(n===T_YEREL)yerelSecim();if(n%6===0&&n%12!==0)kulliyeKarne();
  evHazirla();sonKontrol();if(n>=TSON&&!G.son)G.son='donem';save();return ''}
-function yeniYil(){const y=Math.floor(G.t/12),b=G.but,art=b.kal/b.yil;const k=clamp(.89+G.ind.kul/800+(G.ind.mec-50)/800-Math.max(0,art-.05)*.3,.86,1.06)*(y===1?1.05:1);
- const yeni=(b.yil-(b.ekT||0))*(1+ENF[Math.min(ENF.length-1,y-1)])*k;G.ev.push({k:'bilgi',b:(Y0+y)+' bütçesi',m:'Meclis '+(Y0+y)+' yılı bütçesini kabul etti. Bakanlığın yatırım ödeneği '+mr(yeni)+'.'+(art>.05?' Geçen yıl kullanılmayan '+mr(b.kal)+' ödenek iptal oldu; Hazine bunu gerekçe gösterip payını kıstı.':'')+(b.borc>0?' Müteahhitlere birikmiş '+mr(b.borc)+' hakediş borcu ilk iş ödenecek.':'')});
- b.yil=yeni;b.kal=yeni;b.h={};b.ek=0;b.ekT=0}
+function yeniYil(){const y=Math.floor(G.t/12),b=G.but,eski=topOd(),art=eski/b.yil;const k=clamp(.89+G.ind.kul/800+(G.ind.mec-50)/800-Math.max(0,art-.05)*.3,.86,1.06)*(y===1?1.05:1);
+ const yeni=(b.yil-(b.ekT||0))*(1+ENF[Math.min(ENF.length-1,y-1)])*k;G.ev.push({k:'bilgi',b:(Y0+y)+' bütçesi',m:'Meclis '+(Y0+y)+' yılı bütçesini kabul etti. Bakanlığın yatırım ödeneği '+mr(yeni)+'.'+(art>.05?' Geçen yıl kullanılmayan '+mr(eski)+' ödenek iptal oldu; Hazine bunu gerekçe gösterip payını kıstı.':'')+(b.borc+topBek()>1?' Müteahhitlere birikmiş '+mr(b.borc+topBek())+' borç var; yeni ödenekten ilk iş bunlar karşılanacak.':'')+' Müsteşar, ödeneği süren işlere ihtiyaçlarına göre dağıttı; Bütçe sekmesinden değiştirebilirsin.'});
+ for(const id in G.P)G.P[id].od=0;b.yil=yeni;b.kal=yeni;b.h={};b.ek=0;b.ekT=0;if(b.borc>0){const od=Math.min(b.borc,b.kal);b.kal-=od;b.borc-=od;b.h.diger=od}odenekDagit()}
 function genelSecim(){const h=halk(),oy=44+(h-46)*.55+rnd(-3,3);let m='Genel seçim yapıldı. İktidar ittifakı oyların %'+oy.toFixed(1).replace('.',',')+' kadarını aldı. ';
  if(oy>=48){ind('mec',(oy-48)*1.2+3);ind('kul',3);m+='Meclis çoğunluğu korundu.'}else{ind('mec',-10);ind('kul',-4);m+='Meclis\'te çoğunluk daraldı; her oylama pazarlıkla geçecek.'}
  if(G.fl.direktif){const p=G.P[G.fl.direktif];if(p.d==='bitti'||p.acik){ind('kul',7);m+=' '+pa(G.fl.direktif)+' seçimden önce açıldı; Külliye memnun.'}else{ind('kul',-6);m+=' '+pa(G.fl.direktif)+' seçime yetişmedi; bunu unutmayacaklar.'}}
@@ -540,11 +599,13 @@ const SON={azil:['Görevden alındın','Resmî Gazete\'de tek satır: "Ulaştır
  donem:['Dönem tamamlandı','Beş yılın sonunda devir teslim töreni yapıldı. Geride açılan yollar, süren şantiyeler ve arşive giren dosyalar kaldı.']};
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(G))}catch(e){}}
 function load(){try{const s=localStorage.getItem(SAVE);if(!s)return false;const d=JSON.parse(s);if(!d||d.v!==1||!d.P)return false;G=d;migrate();return true}catch(e){return false}}
-function migrate(){G.xp=G.xp||[];G.gel=G.gel||[];syncX();for(const p of PRJ)if(!G.P[p.id])G.P[p.id]={d:'fikir',ym:p.ym*G.px};for(const f of FIRM)if(!G.F[f.id])G.F[f.id]={yakin:f.yakin,yuk:0,mali:f.mali,alacak:0,bat:0,den:{...f.den}}}
+function migrate(){G.xp=G.xp||[];G.gel=G.gel||[];if(G.but.oto==null)G.but.oto=true;let es=0;for(const id in G.P){const p=G.P[id];if(p.d==='insaat'){if(!p.sure0)p.sure0=p.sure;if(p.bek==null){p.bek=p.borc||0;G.but.borc=Math.max(0,(G.but.borc||0)-(p.borc||0));delete p.borc;p.od=0;p.om='tam';if(!p.soz&&!p.yid)p.soz='bf';es=1}}}if(es)odenekDagit();syncX();for(const p of PRJ)if(!G.P[p.id])G.P[p.id]={d:'fikir',ym:p.ym*G.px};for(const f of FIRM)if(!G.F[f.id])G.F[f.id]={yakin:f.yakin,yuk:0,mali:f.mali,alacak:0,bat:0,den:{...f.den}}}
+
+function simdiOde(id){const p=G.P[id],ek=(p.bek||0)-(p.od||0);if(ek>0)aktar(id,ek);return ode(id,p.bek||0)}
 
 // ===== interface =====
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const UI={tab:'gundem',mod:'bolge',havuz:false,sel:null,il:null,flt:'aktif',o:null,kom:0,gAc:false,tt:0,mk:null};
+const UI={bs:'genel',bg:'firma',tab:'gundem',mod:'bolge',havuz:false,sel:null,il:null,flt:'aktif',o:null,kom:0,gAc:false,tt:0,mk:null};
 const DUR={fikir:['Havuzda',''],gizli:['',''],etut:['Etütte',''],hazir:['İhaleye hazır','p'],ihale:['İlanda','uy'],insaat:['İnşaatta','uy'],bitti:['Açıldı','iyi']};
 const SIRA={insaat:0,ihale:1,hazir:2,etut:3,fikir:4,bitti:5,gizli:9};
 const SEHIR=['istanbul','ankara','izmir','antalya','erzurum','diyarbakir','trabzon','adana','van','konya','samsun','bursa','sivas','gaziantep','kayseri','edirne'];
@@ -559,13 +620,13 @@ function lerp(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
 function renkM(v){const t=clamp((v-28)/36,0,1),c=t<.5?lerp([170,62,54],[98,96,86],t*2):lerp([98,96,86],[58,150,100],(t-.5)*2);return 'rgb('+c.join(',')+')'}
 
 // ---------- top bar ----------
-function ust(){$('tarih').textContent=tarih(G.t)+' · '+Math.max(0,TSON-G.t)+' ay kaldı';const h=halk(),b=G.but,o=b.kal/b.yil*100;
+function ust(){$('tarih').textContent=tarih(G.t)+' · '+Math.max(0,TSON-G.t)+' ay kaldı';const h=halk(),b=G.but,tod=topOd(),o=tod/b.yil*100;
  const L=[['halk','Halk',h,pct(h),renk(h)],['kul','Külliye',G.ind.kul,Math.round(G.ind.kul),renk(G.ind.kul)],['mec','Meclis',G.ind.mec,Math.round(G.ind.mec),renk(G.ind.mec)],
-  ['bas','Basın',G.ind.bas,Math.round(G.ind.bas),G.ind.bas>60?'var(--kotu)':G.ind.bas>35?'var(--uyari)':'var(--iyi)'],['emn','Emniyet',G.ind.emn,Math.round(G.ind.emn),renk(G.ind.emn)],['but','Ödenek',o,Math.round(b.kal)+'<span class="mrx"> mr</span>','var(--pirinc)']];
+  ['bas','Basın',G.ind.bas,Math.round(G.ind.bas),G.ind.bas>60?'var(--kotu)':G.ind.bas>35?'var(--uyari)':'var(--iyi)'],['emn','Emniyet',G.ind.emn,Math.round(G.ind.emn),renk(G.ind.emn)],['but','Ödenek',o,Math.round(tod)+'<span class="mrx"> mr</span>','var(--pirinc)']];
  $('gos').innerHTML=L.map(x=>'<button class="g" data-a="gos" data-k="'+x[0]+'"><i>'+x[1]+' <b class="num">'+x[3]+'</b></i>'+cub(x[2],x[4])+'</button>').join('');
  const a=$('ayB');if(G.son){a.textContent='Karne';a.className='pri'}else if(G.ev.length){a.textContent=G.ev.length+' karar bekliyor';a.className='bek'}else{a.textContent='Ay sonu ▸';a.className='pri'}}
 const GOS={halk:'Halk desteği: yedi bölgedeki memnuniyetin nüfusa göre ortalaması. Açılan işler yükseltir; gecikme, kaza ve skandal düşürür.',kul:'Külliye\'nin sana güveni. 10\'un altına düşerse görevden alınırsın. Siyasi önemi yüksek işler ve brifingler yükseltir.',
- mec:'Meclis grubunun desteği. Bütçeni ve soruşturma önergelerinin sonucunu belirler.',bas:'Basın baskısı. Yükseldikçe gizli dosyaların açığa çıkma ihtimali artar.',emn:'Yol ve demiryolu emniyeti. Düşerse kaza riski artar. Bakım ödeneği ve emniyet paketleri yükseltir.',but:'Bu yılın kalan yatırım ödeneği (milyar ₺). Yıl sonunda kullanılmayan ödenek yanar.'};
+ mec:'Meclis grubunun desteği. Bütçeni ve soruşturma önergelerinin sonucunu belirler.',bas:'Basın baskısı. Yükseldikçe gizli dosyaların açığa çıkma ihtimali artar.',emn:'Yol ve demiryolu emniyeti. Düşerse kaza riski artar. Bakım ödeneği ve emniyet paketleri yükseltir.',but:'Bu yılın kalan yatırım ödeneği (milyar ₺): yedek ile işlere ayrılanın toplamı. Yıl sonunda kullanılmayan ödenek yanar.'};
 
 // ---------- map ----------
 function mapInit(){let h='<g id="iller">';for(const k in IL)h+='<path d="'+IL[k].d+'" data-a="il" data-il="'+k+'"><title>'+IL[k].ad+'</title></path>';$('map').innerHTML=h+'</g><g id="hatlar"></g><g id="sehirler" class="sehir"></g>'}
@@ -598,13 +659,16 @@ function ipuclari(){const L=[],P=G.P,hz=Object.keys(P).filter(id=>P[id].d==='haz
  const bos=etutMax()-etutSay();if(bos>0&&Object.values(P).some(p=>p.d==='fikir'))L.push('Proje dairelerinde '+bos+' boş masa var. Havuzdaki bir projenin etüdünü başlatabilirsiniz; etüdü bitmeyen iş ihaleye çıkmaz.');
  if(G.rica)L.push('Külliye, <b>'+esc(pa(G.rica.pid))+'</b> işini <b>'+esc(fa(G.rica.fid))+'</b> firmasına istiyor.');
  if(G.acil&&G.t<=G.acil.til)L.push(BOL[G.acil.bol].ad+' Bölgesi\'nde acil hâl '+(G.acil.til-G.t+1)+' ay daha geçerli: oradaki işlerde pazarlık usulü gerekçeli sayılır.');
- const ay=12-G.t%12,gid=aylikGider();if(gid*ay>G.but.kal*1.15)L.push('Bu harcama hızıyla ödenek yıl bitmeden tükenir (ayda yaklaşık '+mr(gid)+'). Hakedişler gecikirse şantiyeler yavaşlar.');
- if(G.but.borc>1)L.push('Müteahhitlere '+mr(G.but.borc)+' hakediş borcumuz var.');
+ const ay=12-G.t%12,gid=aylikGider();if(gid*ay>topOd()*1.15)L.push('Bu harcama hızıyla ödenek yıl bitmeden tükenir (ayda yaklaşık '+mr(gid)+'). Hakedişler gecikirse şantiyeler yavaşlar.');
+ {const tb=topBek();let mx=0,mi='';for(const id in P){const q=P[id];if(q.d==='insaat'&&!q.yid){const g=bekAy(q);if(g>mx){mx=g;mi=id}}}
+  if(tb>1&&mx>=1.5)L.push('Müteahhitlerin '+mr(tb)+' hakedişi ödeme bekliyor; en eskisi '+Math.round(mx)+' aylık ('+esc(fa(P[mi].firm))+', '+esc(pa(mi))+'). <b>Bütçe › Hakediş ve ödenek</b> bölümünden kime ödeneceğini ayarlayabilirsin.');
+  const bit=Object.keys(P).filter(id=>P[id].d==='insaat'&&!P[id].yid&&(P[id].od||0)<P[id].bedel/P[id].sure*.4);if(!G.but.oto&&bit.length)L.push(bit.length+' işin ödeneği bitti: '+bit.slice(0,3).map(id=>esc(pa(id))).join(', ')+(bit.length>3?'…':'')+'. Yedekten aktarmazsan hakedişleri bekleyecek.');
+  if(G.but.borc>1)L.push('Kamulaştırma ve tazminatlardan '+mr(G.but.borc)+' borç birikti; ödenek geldikçe ilk bu kesilecek.')}
  if(G.ind.emn<45)L.push('Yol ve demiryolu emniyeti düşük. Bakım ödeneğini artırmazsak kaza riski büyür.');
  if(sAcik()>=30)L.push('Açıktaki dosyalar birikti ('+Math.round(sAcik())+'). 45\'i geçerse muhalefet Meclis soruşturması isteyebilir.');
  if(G.t<T_GENEL&&T_GENEL-G.t<=6)L.push('Genel seçime '+(T_GENEL-G.t)+' ay kaldı. Seçimden önce açılan işler daha çok ses getirir.');
  if(G.t<T_YEREL&&G.t>T_GENEL&&T_YEREL-G.t<=5)L.push('Yerel seçime '+(T_YEREL-G.t)+' ay kaldı.');
- return L.slice(0,4)}
+ return L.slice(0,5)}
 function aylikGider(){let s=G.but.bakim*G.px+G.yid.reduce((a,y)=>a+y.gar,0)/12*G.px;for(const id in G.P){const p=G.P[id];if(p.d==='insaat'&&!p.yid)s+=p.bedel/p.sure}return s}
 function tGundem(){let h='';
  if(G.ev.length){h+='<div class="kart alarm"><div class="kb"><h3>Masandaki kararlar</h3><small>'+G.ev.length+' dosya</small></div>';G.ev.forEach((e,i)=>{h+='<button class="sat" data-a="ev" data-i="'+i+'"><span class="rz" style="background:var(--kotu);color:#fff">!</span><span class="o"><b>'+esc(evBaslik(e))+'</b><small>'+(e.k==='sonuc'?'Teklifler açıldı, karar senin':'Kararını bekliyor')+'</small></span><span class="hap kotu">Aç</span></button>'});h+='</div>'}
@@ -636,12 +700,35 @@ function tIhale(){const hz=Object.keys(G.P).filter(id=>G.P[id].d==='hazir'||(G.P
 function durTx(d){return d>=.75?'İlkeli':d>=.45?'Ölçülü':'Esnek'}
 function tFirma(){return FIRM.map(f=>{const s=G.F[f.id],is=Object.keys(G.P).filter(id=>G.P[id].d==='insaat'&&G.P[id].firm===f.id),den=Object.entries(s.den).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>GRP[x[0]]+' '+Math.round(x[1])).join(' · ');
   return '<div class="kart"'+(s.bat?' style="opacity:.5"':'')+'><div class="kb"><h3>'+esc(f.ad)+'</h3><small>'+IL[f.il].ad+(f.bag>=3?' · <span class="uy">Külliye\'ye çok yakın</span>':f.bag===2?' · Külliye\'de tanınır':'')+'</small></div><p class="not">'+esc(f.not)+'</p>'+
-   (s.bat?'<p class="kotu">Tasfiye edildi.</p>':'<p class="not">Benzer iş (mr ₺): '+den+' · tavır: <b>'+durTx(f.dur)+'</b></p>'+olc('Kalite',f.kal*100,Math.round(f.kal*10)+'/10','var(--mavi)')+olc('Verim',f.ver*100,Math.round(f.ver*10)+'/10','var(--mavi)')+olc('Mali güç',s.mali*100,Math.round(s.mali*10)+'/10',renk(s.mali*100+10))+olc('İş yükü',s.yuk/f.kap*100,Math.round(s.yuk)+'/'+f.kap,s.yuk>f.kap?'var(--kotu)':'var(--pirinc)')+olc('Yakınlık',s.yakin,Math.round(s.yakin),'var(--pirinc2)')+
-   (is.length?'<p class="not" style="margin-top:6px">Elindeki işler: '+is.map(id=>esc(pa(id))+' ('+pct(ilerleme(G.P[id])*100)+')').join(', ')+'</p>':'')+'<div class="btns"><button class="kucuk" data-a="actArg" data-k="firma" data-v="'+f.id+'"'+(G.ap<=0?' disabled':'')+'>Patronuyla görüş (1 takvim)</button></div>')+'</div>'}).join('')}
-function tButce(){const b=G.but,h=b.h,K=[['hak','Hakediş ödemeleri'],['bakim','Bakım ve onarım'],['yid','Geçiş garantileri'],['etut','Etüt ve proje'],['diger','Diğer']],top=K.reduce((s,k)=>s+(h[k[0]]||0),0),ay=12-G.t%12,gid=aylikGider(),y=Math.floor(G.t/12);
- let o='<div class="kart"><div class="kb"><h3>'+(Y0+y)+' yatırım ödeneği</h3><small>enflasyon '+pct(ENF[Math.min(ENF.length-1,y)]*100)+'</small></div><div class="iki"><div><div class="sol">Kalan</div><div class="buyuk">'+mr(b.kal)+'</div></div><div><div class="sol">Yıllık</div><div class="buyuk">'+mr(b.yil)+'</div></div></div>'+cub(b.kal/b.yil*100)+
-  '<p class="not" style="margin-top:8px">Aylık gider tahmini '+mr(gid)+'. Yıl sonuna '+ay+' ay var: gereken '+mr(gid*ay)+'. '+(gid*ay>b.kal*1.1?'<span class="kotu">Ödenek yetmeyecek.</span>':b.kal>gid*ay*1.5?'<span class="uy">Yıl sonunda ödenek artacak; kullanılmayan kısım yanar.</span>':'<span class="iyi">Dengede.</span>')+'</p>'+(b.borc>.5?'<p class="kotu">Ödenmemiş hakediş: '+mr(b.borc)+'</p>':'')+
-  '<div class="btns"><button class="kucuk" data-a="act" data-k="hazine"'+(G.ap<=0||ACT.hazine.kos()?' disabled':'')+'>Ek ödenek iste (1 takvim)</button></div></div>';
+   (s.bat?'<p class="kotu">Tasfiye edildi.</p>':(s.yasak>G.t?'<p class="kotu">İhalelerden yasaklı: '+tarih(s.yasak)+' tarihine kadar.</p>':'')+'<p class="not">Benzer iş (mr ₺): '+den+' · tavır: <b>'+durTx(f.dur)+'</b></p>'+olc('Kalite',f.kal*100,Math.round(f.kal*10)+'/10','var(--mavi)')+olc('Verim',f.ver*100,Math.round(f.ver*10)+'/10','var(--mavi)')+olc('Mali güç',s.mali*100,Math.round(s.mali*10)+'/10',renk(s.mali*100+10))+olc('İş yükü',s.yuk/f.kap*100,Math.round(s.yuk)+'/'+f.kap,s.yuk>f.kap?'var(--kotu)':'var(--pirinc)')+olc('Yakınlık',s.yakin,Math.round(s.yakin),'var(--pirinc2)')+
+   (is.length?'<p class="not" style="margin-top:6px">Elindeki işler: '+is.map(id=>esc(pa(id))+' ('+pct(ilerleme(G.P[id])*100)+')').join(', ')+'</p>':'')+(fBek(f.id)>.05?'<p class="not">Bekleyen hakedişi: <b class="'+(fGa(f.id)>=3?'kotu':fGa(f.id)>=1.5?'uy':'')+'">'+mr(fBek(f.id))+'</b></p>':'')+'<div class="btns"><button class="kucuk" data-a="actArg" data-k="firma" data-v="'+f.id+'"'+(G.ap<=0?' disabled':'')+'>Patronuyla görüş (1 takvim)</button>'+(is.some(id=>!G.P[id].yid)?'<button class="kucuk" data-a="hakGit">Hakedişleri</button>':'')+'</div>')+'</div>'}).join('')}
+const OMAD={tam:'Tam',yari:'Yarım',bek:'Beklet'};
+const fIs=f=>Object.keys(G.P).filter(id=>hakli(id)&&G.P[id].firm===f),fBek=f=>fIs(f).reduce((s,id)=>s+(G.P[id].bek||0),0),fGa=f=>fIs(f).reduce((m,id)=>Math.max(m,bekAy(G.P[id])),0);
+function segOm(a,ek,cur){return '<span class="seg" role="group" aria-label="Ödeme emri">'+['tam','yari','bek'].map(k=>'<button data-a="'+a+'" '+ek+' data-v="'+k+'" class="'+(cur===k?'on':'')+'">'+OMAD[k]+'</button>').join('')+'</span>'}
+function hakIs(id,firmali){const p=G.P[id],D=PRJM[id],ah=p.bedel/p.sure,ga=bekAy(p),od=p.od||0,bk=p.bek||0,ins=p.d==='insaat',yet=ah>0?od/ah:0;
+ return '<div class="hk"><div class="hkb"><button class="lnk" data-a="prj" data-id="'+id+'">'+esc(D.ad)+'</button><span class="sol">'+(ins?pct(ilerleme(p)*100):'kesin hesap')+'</span></div>'+
+  '<div class="hkd">'+(firmali?esc(fa(p.firm))+' · ':'')+'bekleyen <b class="'+(ga>=3?'kotu':ga>=1.5?'uy':'')+'">'+mr(bk)+'</b>'+(ga>=1.5?' ('+Math.round(ga)+' aylık)':'')+' · iş ödeneği <b class="'+(od<bk-.01?'kotu':'')+'">'+mr(od)+'</b>'+(ins?' · ayda yaklaşık '+mr(ah)+(yet<12&&od>.01?' ('+(yet<1?'1 aydan az':Math.floor(yet)+' ay')+' yeter)':''):'')+(p.sonO>.005?' · geçen ay ödenen '+mr(p.sonO):'')+(p.faiz>.01?' · <span class="kotu">gecikme faizi '+mr(p.faiz)+'</span>':'')+'</div>'+
+  '<div class="hkc">'+segOm('om','data-id="'+id+'"',p.om||'tam')+'<span class="seg" role="group" aria-label="İş ödeneği"><button data-a="od" data-id="'+id+'" data-v="-1" aria-label="Ödenekten bir aylık geri al"'+(od<.005?' disabled':'')+'>− 1 ay</button><button data-a="od" data-id="'+id+'" data-v="1" aria-label="Yedekten bir aylık ödenek aktar"'+(G.but.kal<.005?' disabled':'')+'>+ 1 ay</button><button data-a="od" data-id="'+id+'" data-v="tam">Yıl sonuna kadar</button></span>'+(bk>.01?'<button class="kucuk" data-a="odeS" data-id="'+id+'">Şimdi öde</button>':'')+'</div></div>'}
+function tHak(){const b=G.but,P=G.P,ids=Object.keys(P).filter(hakli),ay=12-G.t%12,sb=sabitAy(),tb=topBek(),ay1=ids.reduce((s,id)=>s+(P[id].d==='insaat'?P[id].bedel/P[id].sure:0),0);
+ let o='<div class="kart"><div class="kb"><h3>Hakediş ve ödenek</h3><small>'+tarih(G.t)+'</small></div><div class="uc3"><div><div class="sol">Yedek ödenek</div><div class="buyuk">'+mr(b.kal)+'</div></div><div><div class="sol">İşlere ayrılan</div><div class="buyuk">'+mr(topOd()-b.kal)+'</div></div><div><div class="sol">Bekleyen hakediş</div><div class="buyuk'+(tb>ay1*2&&tb>1?' kotu':'')+'">'+mr(tb)+'</div></div></div>'+
+  '<p class="not" style="margin-top:8px">Hakediş her ay sonunda ödenir: önce senin ödeme emrine, sonra o işin ödeneğine bakılır. Ödeneği biten işin hakedişi bekler; bekleyen firma işi yavaşlatır, üç aydan sonra faiz işler, dördüncü ayda ihtar çeker. Şantiyeler ayda yaklaşık '+mr(ay1)+' hakediş üretiyor.</p>'+
+  (b.kal<sb*ay*.98?'<p class="uy">Yedek, yıl sonuna kadarki bakım ve garanti ödemelerine ('+mr(sb*ay)+') yetmiyor.</p>':'<p class="not">Yedekten her ay '+mr(sb)+' bakım ve garanti ödemesi çıkar; yıl sonuna '+ay+' ay var.</p>')+
+  '<label class="tik"><input type="checkbox" data-k="oto"'+(b.oto?' checked':'')+'><span>Ödeneği biten işe yedekten kendiliğinden aktar<small>Kapalıyken her işe ne kadar ödenek gideceğine yalnız sen karar verirsin.</small></span></label>'+
+  '<div class="hkc" style="margin-top:8px"><span class="sol">Hepsine:</span>'+segOm('omF','data-f="*"',ids.length&&ids.every(id=>(P[id].om||'tam')===(P[ids[0]].om||'tam'))?P[ids[0]].om||'tam':'')+'</div>'+
+  '<div class="btns"><button class="kucuk" data-a="dagit">Müsteşar dağıtsın</button><button class="kucuk" data-a="odeF" data-f="*"'+(tb<.01?' disabled':'')+'>Bekleyenlerin hepsini öde</button></div></div>';
+ if(!ids.length)return o+'<div class="kart"><p class="not">Hakediş ödenen iş yok. Yap-işlet-devret işlerinde hakediş ödenmez.</p></div>';
+ o+='<div class="cips"><button class="cip '+(UI.bg==='firma'?'on':'')+'" data-a="bg" data-v="firma">Firma firma</button><button class="cip '+(UI.bg==='is'?'on':'')+'" data-a="bg" data-v="is">İş iş (ödenek)</button></div>';
+ if(UI.bg==='is')return o+'<div class="kart">'+ids.sort((x,y)=>bekAy(P[y])-bekAy(P[x])).map(id=>hakIs(id,1)).join('')+'</div>';
+ const fs=[...new Set(ids.map(id=>P[id].firm))].sort((x,y)=>fBek(y)-fBek(x));
+ return o+fs.map(f=>{const L=fIs(f),s=G.F[f],bk=fBek(f),ort=L.every(id=>(P[id].om||'tam')===(P[L[0]].om||'tam'))?P[L[0]].om||'tam':'';
+  return '<div class="kart"><div class="kb"><h3>'+esc(fa(f))+'</h3><small>bekleyen '+mr(bk)+'</small></div><p class="not">'+L.length+' iş · mali güç '+Math.round(s.mali*10)+'/10 · yakınlık '+Math.round(s.yakin)+'</p><div class="hkc" style="margin:6px 0 2px"><span class="sol">Firmaya:</span>'+segOm('omF','data-f="'+f+'"',ort)+(bk>.01?'<button class="kucuk" data-a="odeF" data-f="'+f+'">Bekleyeni öde</button>':'')+'</div>'+L.map(id=>hakIs(id)).join('')+'</div>'}).join('')}
+function tButce(){const b=G.but,h=b.h,K=[['hak','Hakediş ödemeleri'],['kamu','Kamulaştırma'],['bakim','Bakım ve onarım'],['yid','Geçiş garantileri'],['etut','Etüt ve proje'],['diger','Diğer']],top=K.reduce((s,k)=>s+(h[k[0]]||0),0),ay=12-G.t%12,gid=aylikGider(),y=Math.floor(G.t/12),tod=topOd(),tb=topBek();
+ const cp='<div class="cips"><button class="cip '+(UI.bs==='genel'?'on':'')+'" data-a="bs" data-v="genel">Genel</button><button class="cip '+(UI.bs==='hak'?'on':'')+'" data-a="bs" data-v="hak">Hakediş ve ödenek'+(tb>1?' · '+Math.round(tb)+' mr bekliyor':'')+'</button></div>';
+ if(UI.bs==='hak')return cp+tHak();
+ let o=cp+'<div class="kart"><div class="kb"><h3>'+(Y0+y)+' yatırım ödeneği</h3><small>enflasyon '+pct(ENF[Math.min(ENF.length-1,y)]*100)+'</small></div><div class="iki"><div><div class="sol">Kalan</div><div class="buyuk">'+mr(tod)+'</div></div><div><div class="sol">Yıllık</div><div class="buyuk">'+mr(b.yil)+'</div></div></div>'+cub(tod/b.yil*100)+
+  '<dl class="kv" style="margin-top:8px"><dt>Yedekte</dt><dd>'+mr(b.kal)+'</dd><dt>İşlere ayrılan</dt><dd>'+mr(tod-b.kal)+'</dd><dt>Bekleyen hakediş</dt><dd'+(tb>1?' class="uy"':'')+'>'+mr(tb)+'</dd>'+(b.borc>.5?'<dt>Kamulaştırma ve tazminat borcu</dt><dd class="kotu">'+mr(b.borc)+'</dd>':'')+'</dl>'+
+  '<p class="not" style="margin-top:8px">Aylık gider tahmini '+mr(gid)+'. Yıl sonuna '+ay+' ay var: gereken '+mr(gid*ay+tb)+'. '+(gid*ay+tb>tod*1.1?'<span class="kotu">Ödenek yetmeyecek: kime ödeneceğini seçmen gerekecek.</span>':tod>(gid*ay+tb)*1.5?'<span class="uy">Yıl sonunda ödenek artacak; kullanılmayan kısım yanar.</span>':'<span class="iyi">Dengede.</span>')+'</p>'+
+  '<div class="btns"><button class="kucuk" data-a="bs" data-v="hak">Hakediş ve ödenek</button><button class="kucuk" data-a="act" data-k="hazine"'+(G.ap<=0||ACT.hazine.kos()?' disabled':'')+'>Ek ödenek iste (1 takvim)</button></div></div>';
  o+='<div class="kart"><div class="kb"><h3>Bu yıl harcanan</h3><small>'+mr(top)+'</small></div>'+K.map(k=>olc(k[1],top?(h[k[0]]||0)/top*100:0,Math.round(h[k[0]]||0),'var(--pirinc)')).join('').replace(/class="olc"/g,'class="olc gen"')+'</div>';
  o+='<div class="kart"><div class="kb"><h3>Bakım ödeneği</h3><small>ayda '+mr(b.bakim*G.px)+'</small></div><input type="range" min="1" max="8" step="0.5" value="'+b.bakim+'" data-k="bakim" aria-label="Aylık bakım ödeneği"><p class="not">Emniyet ayda '+((b.bakim-3.2)*.5-.15>=0?'+':'')+((b.bakim-3.2)*.5-.15).toFixed(1).replace('.',',')+' puan değişir. Şu an '+Math.round(G.ind.emn)+'.</p></div>';
  o+='<div class="kart"><div class="kb"><h3>Yap-işlet-devret garantileri</h3><small>yılda '+mr(G.yid.reduce((s,y)=>s+y.gar,0)*G.px)+'</small></div>'+(G.yid.map(y=>'<div class="olc" style="grid-template-columns:1fr auto"><span style="color:var(--tx)">'+esc(y.ad)+'</span><span>'+mr(y.gar*G.px)+' · '+tarih(y.bit)+'</span></div>').join('')||'<p class="not">Garanti ödemesi yok.</p>')+'<p class="not">Geçiş sayısı garantinin altında kaldıkça aradaki farkı Bakanlık öder.</p></div>';
@@ -665,19 +752,20 @@ function mPrj(id){const p=G.P[id],D=PRJM[id],T=TUR[D.tur];UI.sel=id;mapCiz();let
  else if(p.d==='hazir'){h+='<div class="bolum"><p>'+(p.pb?'Önceki yüklenici işin '+pct(p.pb*100)+' kadarını yaptı. Kalan iş yeniden ihale edilecek.':'Dosya hazır. İhale şartlarını sen belirleyeceksin.')+'</p></div>';b+='<button class="pri" data-a="ihaleForm" data-id="'+id+'">İhaleye çık</button>'}
  else if(p.d==='ihale'){const t=ihale(p.tid);h+='<div class="bolum"><p>'+USUL[t.usul].ad+' usulüyle ilanda. '+(t.st==='sonuc'?'Teklifler açıldı.':'Teklifler '+t.kalan+' ay sonra açılacak.')+'</p>'+(t.notlar.length?'<p class="not">Dosyadaki izler: '+t.notlar.map(esc).join('; ')+'.</p>':'')+'</div>';b+=t.st==='sonuc'?'<button class="pri" data-a="sonuc" data-id="'+t.id+'">Teklifleri gör</button>':'<button class="teh" data-a="ilanIptal" data-id="'+t.id+'" data-onay="1">İhaleyi iptal et</button>'}
  else if(p.d==='insaat'){const f=FIRMM[p.firm],s=G.F[p.firm],pr=ilerleme(p),gec=p.gecen-p.sure,marj=(p.bedel-p.mal)/p.bedel;
-  h+='<div class="bolum">'+olc('İlerleme',pr*100,pct(pr*100),T.c)+'<dl class="kv" style="margin-top:8px"><dt>Yüklenici</dt><dd>'+esc(f.ad)+'</dd><dt>Sözleşme bedeli</dt><dd>'+(p.yid?'yap-işlet-devret':mr(p.bedel)+(p.b0&&p.bedel>p.b0*1.01?' <span class="sol">(ilk '+mr(p.b0)+')</span>':''))+'</dd><dt>Ödenen</dt><dd>'+(p.yid?'—':mr(p.odenen||0))+'</dd><dt>Süre</dt><dd>'+p.gecen+' / '+p.sure+' ay'+(gec>0?' <span class="kotu">('+gec+' ay gecikme)</span>':'')+'</dd><dt>Tahmini bitiş</dt><dd>'+tarih(G.t+kalanAy(id))+'</dd>'+(p.artis?'<dt>İş artışı</dt><dd>'+pct(p.artis*100)+'</dd>':'')+(p.borc>.01?'<dt>Ödenmeyen hakediş</dt><dd class="kotu">'+mr(p.borc)+'</dd>':'')+(p.dur>0?'<dt>Şantiye</dt><dd class="kotu">'+p.dur+' ay durdu</dd>':'')+'</dl>'+
+  h+='<div class="bolum">'+olc('İlerleme',pr*100,pct(pr*100),T.c)+'<dl class="kv" style="margin-top:8px"><dt>Yüklenici</dt><dd>'+esc(f.ad)+'</dd><dt>Sözleşme bedeli</dt><dd>'+(p.yid?'yap-işlet-devret':mr(p.bedel)+(p.b0&&p.bedel>p.b0*1.01?' <span class="sol">(ilk '+mr(p.b0)+')</span>':''))+'</dd><dt>Ödenen</dt><dd>'+(p.yid?'—':mr(p.odenen||0))+'</dd><dt>Süre</dt><dd>'+p.gecen+' / '+p.sure+' ay'+(p.sure0&&p.sure>p.sure0?' <span class="sol">('+(p.sure-p.sure0)+' ay uzatım)</span>':'')+(gec>0?' <span class="kotu">('+gec+' ay gecikme)</span>':'')+'</dd><dt>Tahmini bitiş</dt><dd>'+tarih(G.t+kalanAy(id))+'</dd>'+(p.artis?'<dt>İş artışı</dt><dd>'+pct(p.artis*100)+'</dd>':'')+(p.yid?'':'<dt>Sözleşme</dt><dd>'+(p.soz==='at'?'Anahtar teslim götürü bedel':'Birim fiyat')+'</dd><dt>Bekleyen hakediş</dt><dd class="'+(bekAy(p)>=3?'kotu':bekAy(p)>=1.5?'uy':'')+'">'+mr(p.bek||0)+(bekAy(p)>=1.5?' ('+Math.round(bekAy(p))+' aylık)':'')+'</dd><dt>İş ödeneği</dt><dd>'+mr(p.od||0)+'</dd><dt>Ödeme emri</dt><dd>'+({tam:'Tam ödenir',yari:'Yarısı ödenir',bek:'Bekletiliyor'})[p.om||'tam']+'</dd>'+(p.faiz>.01?'<dt>Gecikme faizi</dt><dd class="kotu">'+mr(p.faiz)+'</dd>':''))+(p.dur>0?'<dt>Şantiye</dt><dd class="kotu">'+p.dur+' ay durdu</dd>':'')+'</dl>'+
    (p.gor!=null&&G.t-p.gor<=6?'<p class="not" style="margin-top:8px">Müfettiş notu: yüklenici bu işte '+(marj>.03?'<span class="iyi">kâr ediyor</span>':marj>-.03?'başa baş çalışıyor':'<span class="kotu">zararına çalışıyor</span>')+'; imalat kalitesi '+(f.kal-(p.kotu||0)>=.75?'iyi':f.kal-(p.kotu||0)>=.55?'orta':'<span class="kotu">zayıf</span>')+'; firmanın kasası '+(s.mali>=.5?'sağlam':s.mali>=.25?'sıkışık':'<span class="kotu">tükenmek üzere</span>')+'.</p>':'<p class="not" style="margin-top:8px">Şantiyeyi denetlersen yüklenicinin gerçek durumunu görürsün.</p>')+(p.acik?'<p class="iyi">Kısmen trafiğe açıldı.</p>':'')+'</div>';
-  b+='<button data-a="actArg" data-k="denet" data-v="'+id+'"'+(G.ap<=0?' disabled':'')+'>Şantiyeyi denetle (1 takvim)</button>';if(pr>=.85&&!p.acik)b+='<button data-a="erken" data-id="'+id+'">Erken aç</button>';b+='<button class="teh" data-a="fesih" data-id="'+id+'" data-onay="1">Sözleşmeyi feshet</button>'}
- else if(p.d==='bitti')h+='<div class="bolum"><p class="iyi">'+tarih(p.acT)+' tarihinde hizmete girdi.</p>'+(p.firm?'<p class="not">Yapan: '+esc(fa(p.firm))+(p.b0?' · '+mr(p.bedel):'')+'</p>':'')+'</div>';
+  b+='<button data-a="actArg" data-k="denet" data-v="'+id+'"'+(G.ap<=0?' disabled':'')+'>Şantiyeyi denetle (1 takvim)</button>';if(!p.yid)b+='<button data-a="hakGit">Hakediş ve ödenek</button>';if(pr>=.85&&!p.acik)b+='<button data-a="erken" data-id="'+id+'">Erken aç</button>';b+='<button class="teh" data-a="fesih" data-id="'+id+'" data-onay="1">Sözleşmeyi feshet</button>'}
+ else if(p.d==='bitti')h+='<div class="bolum"><p class="iyi">'+tarih(p.acT)+' tarihinde hizmete girdi.</p>'+(p.firm?'<p class="not">Yapan: '+esc(fa(p.firm))+(p.b0?' · '+mr(p.bedel):'')+'</p>':'')+(p.bek>.01?'<p class="uy">Kesin hesaptan '+mr(p.bek)+' hakediş ödeme bekliyor.</p>':'')+'</div>';
  modal(h+'<div class="btns">'+b+'<button data-a="kapat">Kapat</button></div>','prj:'+id)}
 
 // ---------- tender file ----------
 function mIhale(){const o=UI.o,id=o.p,p=G.P[id],D=PRJM[id],g=TUR[D.tur].g,need=ihtiyac(o,id),acil=acilVar(id),sh=$('sheet'),sc=UI.mk==='ihale'?sh.scrollTop:0;
  const rb=(k,v,ad,ac,dis)=>'<button data-a="o" data-k="'+k+'" data-v="'+v+'" class="'+(String(o[k])===String(v)?'on':'')+'"'+(dis?' disabled':'')+'><b>'+ad+'</b><small>'+ac+'</small></button>';
- let h='<div class="ust">İhale dosyası</div><h2>'+esc(D.ad)+'</h2><p class="not">Yaklaşık maliyet '+mr(p.ym)+' (isteklilere açıklanmaz) · yapım süresi '+D.sure+' ay'+(p.d==='etut'?' · <span class="uy">proje '+pct(p.haz*100)+' hazır: avan projeyle çıkıyorsun</span>':'')+'</p>';
+ let h='<div class="ust">İhale dosyası</div><h2>'+esc(D.ad)+'</h2><p class="not">Yaklaşık maliyet '+mr(p.ym)+' (isteklilere açıklanmaz) · yapım süresi '+D.sure+' ay'+(!p.pb&&KAM[D.tur]?' · kamulaştırma '+mr(p.ym*KAM[D.tur])+' (sözleşme imzalanınca ödenir)':'')+(p.d==='etut'?' · <span class="uy">proje '+pct(p.haz*100)+' hazır: avan projeyle çıkıyorsun</span>':'')+'</p>';
  if(G.rica&&G.rica.pid===id)h+='<p class="uy">Külliye bu işi '+esc(fa(G.rica.fid))+' firmasına istiyor.</p>';
  if(G.fl.hibe===id)h+='<p class="uy">Bu işin kredisi temiz ve açık ihale şartına bağlı.</p>';
  h+='<div class="bolum"><h3>İhale usulü</h3><div class="rad">'+rb('usul','acik',USUL.acik.ad,USUL.acik.ac)+rb('usul','belli',USUL.belli.ad,USUL.belli.ac)+rb('usul','paz',USUL.paz.ad,USUL.paz.ac+(acil?' Bu iş için acil hâl gerekçesi var.':' Gerekçe yoksa dosyada iz bırakır.'))+rb('usul','yid',USUL.yid.ad,D.yid?USUL.yid.ac:'Bu iş gelir getirmediği için uygun değil.',!D.yid)+'</div></div>';
+ if(o.usul!=='yid')h+='<div class="bolum"><h3>Sözleşme türü</h3><div class="rad">'+rb('soz','bf','Birim fiyat','Yapılan iş kadar ödenir. İş artışı %20\'ye kadar çıkabilir.')+rb('soz','at','Anahtar teslim götürü bedel',p.d==='etut'?'Uygulama projesi bitmeden kullanılamaz.':'Fiyat sabit, iş artışı zor. Firmalar riski fiyata koyar: teklifler biraz yüksek gelir.',p.d==='etut')+'</div></div>';
  if(o.usul==='acik'||o.usul==='belli'){h+='<div class="bolum"><h3>Yeterlik</h3><p class="not">İş deneyimi: teklif verenin daha önce bitirdiği benzer işin, yaklaşık maliyete oranı.</p><div class="olc" style="grid-template-columns:1fr 150px"><input type="range" min="50" max="100" step="10" value="'+Math.round(o.oran*100)+'" data-k="oran" aria-label="İş deneyim oranı"><span><b>'+pct(o.oran*100)+'</b> · en az '+Math.round(need)+' mr</span></div>'+
    '<p class="not" style="margin-top:10px">Benzer iş tanımı</p><div class="rad uc">'+Object.keys(TANIM).map(k=>rb('tanim',k,TANIM[k].ad,TANIM[k].ac)).join('')+'</div><label class="tik"><input type="checkbox" data-k="jv"'+(o.jv?' checked':'')+' style="accent-color:var(--pirinc)"><span>Ortak girişime izin ver<small>Deneyimi tek başına yetmeyen firmalar ortaklık kurup girebilir.</small></span></label></div>';
   h+='<div class="bolum"><h3>İlan ve değerlendirme</h3><div class="rad">'+rb('asiri','red','Sınır değerin altını reddet','Aşırı düşük teklifler açıklama istenmeden elenir.')+rb('asiri','acik','Açıklama iste','Sınır değerin altındaki teklif, açıklaması yeterliyse kazanabilir. Ucuz ama riskli.')+'</div><label class="tik"><input type="checkbox" data-k="kisa"'+(o.kisa?' checked':'')+' style="accent-color:var(--pirinc)"><span>İlan süresini kısalt<small>Teklifler bir ay erken gelir; dosyada küçük bir iz kalır.</small></span></label></div>'}
@@ -714,7 +802,7 @@ function mSec(bas,alt,L){modal('<h2>'+bas+'</h2><p class="not">'+alt+'</p><div c
 function mSon(){const k=karne(),s=SON[G.son];modal('<div class="ust">'+tarih(G.t)+' · '+esc(G.ad)+'</div><h2>'+s[0]+'</h2><p style="margin-top:8px">'+s[1]+'</p><div class="kart vurgu" style="margin-top:12px"><div class="kb"><h3>'+k.un+'</h3><small>'+k.puan+' / 100</small></div>'+olc('Eser',k.eser,k.eser,'var(--pirinc)')+olc('Halk',k.h,pct(k.h),renk(k.h))+olc('Emniyet',G.ind.emn,Math.round(G.ind.emn),renk(G.ind.emn))+olc('Temizlik',k.temiz,k.temiz,renk(k.temiz))+
  '<dl class="kv" style="margin-top:10px"><dt>Açılan iş</dt><dd>'+k.acilan+'</dd><dt>Sonuçlanan ihale</dt><dd>'+k.ihale+' ('+k.temizN+' temiz)</dd><dt>Ortalama kırım</dt><dd>'+pct(k.tz*100)+'</dd><dt>Toplam gecikme</dt><dd>'+k.gec+' ay</dd><dt>Dosyalardaki iz</dt><dd>'+k.top+'</dd><dt>Kişisel servet</dt><dd>'+Math.round(k.sv).toLocaleString('tr-TR')+' mn ₺</dd></dl></div><div class="btns"><button class="pri" data-a="yeni">Yeni dönem</button><button data-a="kapat">Haritaya bak</button></div>','son')}
 function mGiris(){modal('<div class="ust">Ankara · Ocak '+Y0+'</div><h2>Ulaştırma ve Altyapı Bakanlığı</h2><p style="margin-top:8px">Kararname çıktı: beş yıl boyunca ülkenin yolları, demiryolları, limanları ve havalimanları senden sorulacak.</p><p>Her ay masana kararlar gelir. Havuzdan proje seçer, etüdünü yaptırır, ihalesini kurarsın: usul, yeterlik, sınır değer senin elinde. İşi kimin alacağına karışmak da mümkün; ama her müdahale dosyada iz bırakır ve o dosyayı bir gün biri açar.</p><p>Külliye açılış ister, vekiller memleketine yol ister, müteahhit iş artışı ister, halk hepsini izler.</p><p class="not">Bu bir oyundur. Kişiler ve firmalar hayal ürünüdür; rakamlar oyun değeridir.</p><label class="not" for="adI">Adın</label><br><input type="text" id="adI" maxlength="24" value="Ali" autocomplete="off"><div class="btns"><button class="pri" data-a="basla">Göreve başla</button></div>','giris')}
-function mMenu(){modal('<h2>Nasıl oynanır</h2><p style="margin-top:8px"><b>1.</b> Projeler sekmesinde havuzdan iş seç, etüdünü başlat. Hazır olan işi ihaleye çıkar.</p><p><b>2.</b> İhale dosyasında usulü ve yeterliği belirle. Teklifler açılınca sınır değerin üstündeki en düşük teklif kazanır; sözleşmeyi imzalarsın.</p><p><b>3.</b> Her ay üç işlik takvimin var: denetim, brifing, basın, ziyaret. Sonra <b>Ay sonu</b>.</p><p><b>4.</b> Ödenek yıllıktır: biterse hakedişler gecikir, artarsa yanar. Kırım yüksekse aynı parayla daha çok iş yaparsın; ama çok kıran firma işi bitiremeyebilir.</p><p><b>5.</b> "Kapalı kapılar ardında" bölümleri işi istediğin firmaya yönlendirmeni sağlar. İzler Dosyalar sekmesinde birikir.</p><p class="not">Oyun her ay kendiliğinden kaydedilir. Kişiler ve firmalar hayal ürünüdür.</p><div class="btns"><button data-a="kapat" class="pri">Devam et</button><button class="teh" data-a="yeni" data-onay="1">Yeni oyun</button></div>','menu')}
+function mMenu(){modal('<h2>Nasıl oynanır</h2><p style="margin-top:8px"><b>1.</b> Projeler sekmesinde havuzdan iş seç, etüdünü başlat. Hazır olan işi ihaleye çıkar.</p><p><b>2.</b> İhale dosyasında usulü ve yeterliği belirle. Teklifler açılınca sınır değerin üstündeki en düşük teklif kazanır; sözleşmeyi imzalarsın.</p><p><b>3.</b> Her ay üç işlik takvimin var: denetim, brifing, basın, ziyaret. Sonra <b>Ay sonu</b>.</p><p><b>4.</b> Ödenek yıllıktır: biterse hakedişler gecikir, artarsa yanar. <b>Bütçe › Hakediş ve ödenek</b> bölümünde hangi firmaya, hangi işe ne kadar ödeneceğini sen ayarlarsın; parası ödenmeyen firma işi yavaşlatır, faiz ister, ihtar çeker. Kırım yüksekse aynı parayla daha çok iş yaparsın; ama çok kıran firma işi bitiremeyebilir.</p><p><b>5.</b> "Kapalı kapılar ardında" bölümleri işi istediğin firmaya yönlendirmeni sağlar. İzler Dosyalar sekmesinde birikir.</p><p class="not">Oyun her ay kendiliğinden kaydedilir. Kişiler ve firmalar hayal ürünüdür.</p><div class="btns"><button data-a="kapat" class="pri">Devam et</button><button class="teh" data-a="yeni" data-onay="1">Yeni oyun</button></div>','menu')}
 
 // ---------- input ----------
 const A={
@@ -740,16 +828,21 @@ const A={
   else{const r=eylem(d.k);if(G.son){ciz();mSon();return}ciz();toast(r)}},
  actArg(d){const r=eylem(d.k,d.k==='temizle'?+d.v:d.v);if(G.son){ciz();mSon();return}if(UI.mk&&UI.mk.startsWith('prj:')&&d.k==='denet'){ciz();mPrj(d.v)}else{kapat();ciz()}toast(r)},
  erken(d){const r=erkenAc(d.id);if(r)toast(r);else{ciz();mPrj(d.id);toast('Kurdele kesildi.')}},
- fesih(d){fesih(d.id);kapat();ciz();toast('Sözleşme feshedildi.')},
+ fesih(d){const m=fesih(d.id);kapat();ciz();toast(m||'Sözleşme feshedildi.')},
  basla(){const ad=($('adI').value||'Ali').trim()||'Ali';newGame(ad);save();kapat();UI.tab='gundem';ciz()},
- yeni(){UI.sel=null;mGiris()}
+ yeni(){UI.sel=null;mGiris()},
+ bs(d){UI.bs=d.v;UI.tabD=1;sekme();govde()},bg(d){UI.bg=d.v;UI.tabD=1;govde()},hakGit(){UI.tab='butce';UI.bs='hak';UI.tabD=1;kapat();ciz()},
+ om(d){G.P[d.id].om=d.v;save();govde()},omF(d){for(const id in G.P)if(hakli(id)&&(d.f==='*'||G.P[id].firm===d.f))G.P[id].om=d.v;save();govde()},
+ od(d){const p=G.P[d.id];const x=d.v==='tam'?aktar(d.id,ihtiyacOd(d.id,12-G.t%12)-(p.od||0)):aktar(d.id,+d.v*p.bedel/p.sure);save();ust();govde();toast(Math.abs(x)<.005?(d.v==='-1'?'Bu işte geri alınacak ödenek yok.':d.v==='tam'?'İşin ödeneği zaten yıl sonuna yetiyor.':'Yedekte ödenek kalmadı.'):x>0?mr(x)+' yedekten bu işe aktarıldı.':mr(-x)+' yedeğe geri alındı.')},
+ odeS(d){const x=simdiOde(d.id);save();ust();govde();toast(x>.005?mr(x)+' ödendi.':'Ödeyecek ödenek yok.')},
+ odeF(d){let x=0;for(const id of Object.keys(G.P).filter(hakli).sort((a,b)=>bekAy(G.P[b])-bekAy(G.P[a])))if(d.f==='*'||G.P[id].firm===d.f)x+=simdiOde(id);save();ust();govde();toast(x>.005?mr(x)+' ödendi.'+(d.f!=='*'&&fBek(d.f)>.01||d.f==='*'&&topBek()>.01?' Ödenek yetmedi, kalan bekliyor.':''):'Ödeyecek ödenek yok.')},
+ dagit(){odenekDagit();save();ust();govde();toast('Ödenek, işlerin yıl sonuna kadarki ihtiyacına göre dağıtıldı.')}
 };
 function tikla(e){if(e.target.id==='modal'){if(['prj','ihale','sec','menu','son'].includes((UI.mk||'').split(':')[0])){kapat();ciz()}return}
  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;if(b.dataset.onay&&!b.dataset.emin){b.dataset.emin=1;b.dataset.eski=b.textContent;b.textContent='Emin misin? Bir daha dokun';setTimeout(()=>{if(b.isConnected){delete b.dataset.emin;b.textContent=b.dataset.eski}},3500);return}
  if(b.dataset.a==='sonuc')UI.sonT=+b.dataset.id;const f=A[b.dataset.a];if(f)f(b.dataset,b)}
-function degis(e){const k=e.target.dataset.k;if(!k)return;if(k==='bakim'){bakimAyar(+e.target.value);save();ust();govde();return}if(!UI.o)return;
+function degis(e){const k=e.target.dataset.k;if(!k)return;if(k==='bakim'){bakimAyar(+e.target.value);save();ust();govde();return}if(k==='oto'){G.but.oto=e.target.checked;save();govde();return}if(!UI.o)return;
  if(e.target.type==='checkbox'){UI.o[k]=e.target.checked;UI.gAc=['ozel','sizdir','anlas'].includes(k)||UI.gAc}else if(k==='oran')UI.o.oran=+e.target.value/100;else if(k==='hedef'){UI.o.hedef=e.target.value;UI.gAc=true;if(!e.target.value)UI.o.ozel=UI.o.sizdir=UI.o.anlas=false}mIhale()}
-function fesih(id){const p=G.P[id];if(p.d!=='insaat')return;const s=G.F[p.firm];s.yakin=clamp(s.yakin-20,0,100);if(p.gecen<=p.sure&&p.tid)dosyaEk(p.tid,'Sözleşme süresi dolmadan feshedildi',3,pa(id));tasfiye(id,'idare kararı');yukHesap();save()}
 function boot(){const H=window.claude&&window.claude.hot;if(H&&H.ready)H.ready(d=>start(d));else start(H&&H.data)}
 function start(d){let had=false;if(d&&d.v===1&&d.P){G=d;migrate();had=true}else had=load();mapInit();document.addEventListener('click',tikla);document.addEventListener('change',degis);
  document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('gizli'))UI.gAc=e.target.open},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&UI.mk&&!['giris','ev','son'].includes(UI.mk)){kapat();ciz()}});
