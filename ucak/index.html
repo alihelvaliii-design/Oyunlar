@@ -1,16 +1,16 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="Boeing ve Airbus uçaklarıyla gerçek Türkiye haritası üstünde üç boyutlu yolcu uçağı simülatörü">
+<meta name="description" content="Yolcu uçağından gösteri jetine on uçakla, gerçek Türkiye haritası üstünde üç boyutlu uçuş simülatörü">
 <meta name="theme-color" content="#0d2b45">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="İlay Airlines">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
 <title>İlay Airlines</title>
-<meta name="claude:search" content="İlay Airlines, tarayıcıda oynanan Türkçe bir 3B uçak simülatörü oyunudur. Oyuncu yolculu Boeing ve Airbus uçaklarıyla Türkiye'nin gerçek arazisi üzerinde kalkar, uçar ve iner; kariyer seferleri, hızlı iniş, serbest uçuş ve zor senaryolar vardır. Koyu gece mavisi ve ay sarısı bir görünümü, kokpiti, kabini, telsizi ve yardımcı pilotu olan bir flight simulator.">
+<meta name="claude:search" content="İlay Airlines, tarayıcıda oynanan Türkçe bir 3B uçak simülatörü oyunudur. Oyuncu A380 ve 747'den ATR 72'ye, iş jetinden Cessna 172'ye ve gösteri jetine on farklı uçakla Türkiye'nin gerçek arazisi üzerinde kalkar, uçar ve iner; canlı hava trafiği, kariyer seferleri, hızlı iniş, serbest uçuş, senaryolar ve iniş tekrarı vardır. Koyu gece mavisi ve ay sarısı bir görünümü, kokpiti, kabini, telsizi ve yardımcı pilotu olan bir flight simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=B612:wght@400;700&family=Saira:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=B612:wght@400;700&family=Saira:wdth,wght@75..100,400..700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   color-scheme:dark;
@@ -72,7 +72,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 #s-ana nav button.l svg{color:var(--moon);opacity:.9}
 #s-ana nav button.l:hover{color:var(--moon)}
 #s-ana .foot{position:absolute;right:calc(var(--sr) + 22px);bottom:calc(var(--sb) + 12px);display:flex;gap:6px}
-#s-ana .foot button{min-height:44px;padding:0 12px;color:#cfdeeb;font-size:14.5px}
+#s-ana .foot button{min-height:44px;white-space:nowrap;padding:0 12px;color:#cfdeeb;font-size:14.5px}
 #s-ana .foot button:hover{color:var(--moon)}
 
 /* departures board */
@@ -91,7 +91,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .rank b{color:var(--ink);font-weight:600;font-size:19px;margin-left:6px}
 
 /* first aircraft */
-.first{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;align-items:start}.fc canvas{width:100%;height:clamp(96px,26vh,230px);display:block}.fc h3{font-size:23px;font-weight:620;margin-top:8px}.fc p{color:var(--dim);font-size:15.5px;margin:4px 0 10px;min-height:4.2em}.fc dl{display:flex;gap:26px;margin:0 0 14px}
+.first{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 34px;align-items:start}.fc canvas{width:100%;height:clamp(96px,26vh,230px);display:block}.fc h3{font-size:23px;font-weight:620;margin-top:8px}.fc p{color:var(--dim);font-size:15.5px;margin:4px 0 10px;min-height:4.2em}.fc dl{display:flex;gap:26px;margin:0 0 14px}
 
 /* briefing: boarding pass and map */
 .brief{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:stretch}
@@ -125,7 +125,7 @@ dt{font-size:13px;color:var(--dim)}dd{margin:0;font-size:17px;font-weight:550;li
 .pick button[aria-pressed=true]{background:var(--moon);color:#0b2136}.pick button[aria-pressed=true] small{color:#0b2136bb}
 .set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 46px}
 .set .r{display:flex;align-items:center;gap:10px 18px;min-height:66px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;justify-content:space-between}
-.set .r>div:first-child{flex:1 1 170px}.set .r b{font-weight:550}.set .r p{font-size:14px;color:var(--dim);line-height:1.3}
+.set .r>div:first-child{flex:1 1 150px}.set .r b{font-weight:550}.set .r p{font-size:14px;color:var(--dim);line-height:1.3}
 .set .w{grid-column:1/-1}
 input[type=range]{-webkit-appearance:none;appearance:none;width:190px;height:44px;background:none;margin:0}
 input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--n3)}
@@ -163,7 +163,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 .mid{margin:auto;width:min(560px,100%);max-height:100%;overflow:auto;padding:4px}
 .mid h2{font-size:38px;font-weight:640;line-height:1.05;margin-bottom:6px}
 .mid>p{color:#d3e0ec;font-size:17px;margin-bottom:18px}
-.mid .stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mid .stack .cta{grid-column:1/-1}#du-e{grid-column:1/-1}#ck-m:has(+[hidden]){grid-column:1/-1}
+.mid .stack .ghost{padding:0 10px;font-size:15.5px}.mid .stack{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mid .stack .cta{grid-column:1/-1}#du-e{grid-column:1/-1}#ck-m:has(+[hidden]){grid-column:1/-1}
 #s-cakilma{background:linear-gradient(0deg,rgba(40,9,6,.92),rgba(12,14,22,.8))}
 #s-cakilma dl{display:flex;gap:34px;margin:0 0 20px}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 38px;margin-bottom:18px}.how h3{font-size:19px;font-weight:600;color:var(--moon)}.how ol{margin:6px 0 0;padding-left:21px;font-size:15.5px;line-height:1.42;color:#dbe6ef}.how li{margin-bottom:6px;padding-left:3px}.how li::marker{color:var(--dim)}#ty-h{font-size:19px;font-weight:600;color:var(--moon);margin-bottom:4px}
@@ -174,8 +174,8 @@ kbd{font:400 13.5px var(--mono);background:rgba(150,190,222,.16);border-radius:6
 
 /* loading */
 #s-yukle{z-index:60;justify-content:flex-end;background:linear-gradient(0deg,rgba(5,15,26,.92),rgba(5,15,26,.35))}
-#s-yukle .t{font-size:24px;font-weight:600}#s-yukle .d{color:var(--dim);margin-bottom:12px;font-size:15.5px;min-height:1.5em}
-#s-yukle .pb{height:4px;border-radius:2px;background:rgba(166,198,226,.2);overflow:hidden;margin-bottom:3vh;max-width:620px}#s-yukle .pb i{display:block;height:100%;width:0;background:var(--moon);transition:width .3s}
+#s-yukle .t{font-size:24px;font-weight:600}#yk-r{align-self:flex-start;margin:6px 0 4vh}#s-yukle .d{color:var(--dim);margin-bottom:12px;font-size:15.5px;min-height:1.5em}
+#s-yukle .pb{height:4px;border-radius:2px;background:rgba(166,198,226,.2);overflow:hidden;margin-bottom:16px;max-width:620px}#s-yukle .pb i{display:block;height:100%;width:0;background:var(--moon);transition:width .3s}
 
 /* ------------------------------------------------ in-flight HUD */
 #hud{position:absolute;inset:0;z-index:20;pointer-events:none;display:grid;gap:var(--gap);
@@ -357,7 +357,7 @@ kbd{font:400 13.5px var(--mono);background:rgba(150,190,222,.16);border-radius:6
 @media (max-width:760px) and (orientation:portrait){
   #s-ana{background:linear-gradient(0deg,rgba(5,15,26,.92) 30%,rgba(5,15,26,.25) 62%,rgba(5,15,26,.05))}
   #s-ana h1{font-size:min(56px,13.4vw)}#s-ana{padding-left:20px;padding-right:20px;padding-bottom:calc(var(--sb) + 62px)}
-  #s-ana nav{gap:0 20px}#s-ana .foot{left:12px;right:12px;justify-content:space-between}
+  #s-ana nav{gap:0 20px}#s-ana .foot{left:14px;right:14px;gap:0;justify-content:space-between}#s-ana .foot button{padding:0 6px;font-size:14px}#kr .seg{flex-wrap:nowrap}#kr .seg button{padding:4px 5px;font-size:14px}
   .board .h{display:none}.board td{padding:0 7px;font-size:16px;height:58px}.board th{padding:8px 7px}.board td.s{font-size:14.5px;white-space:normal;line-height:1.2}
   .board tr td:first-child,.board tr th:first-child{padding-left:13px}.board tr td:last-child,.board tr th:last-child{padding-right:13px}
   .pass{grid-template-columns:minmax(0,1fr)}.pass .m{padding:16px 17px;-webkit-mask:none;mask:none}.pass .stub{-webkit-mask:none;mask:none;border-left:0;border-top:2px dashed #0d2b4555;padding:13px 17px}.stub dl{grid-template-columns:repeat(4,auto)}
@@ -380,8 +380,7 @@ kbd{font:400 13.5px var(--mono);background:rgba(150,190,222,.16);border-radius:6
   .hang .sp p{display:none}.hang .sp dl{gap:4px 20px}.hang .sp dt,.hang .sp dd{white-space:nowrap}.hang .pic{min-height:96px}
   .rep .sk{height:158px}.mid h2{font-size:29px}.mid>p{font-size:15.5px;margin-bottom:12px}
   #hint{font-size:14px;padding:6px 13px}#hint button{margin:-6px -13px -6px 4px}
-  #radio{font-size:13.5px;line-height:1.24}#toasts div{font-size:14px;padding:6px 13px}#toasts div:nth-last-child(n+3){display:none}
-}
+  #radio{font-size:13.5px;line-height:1.24}#toasts div{font-size:14px;padding:6px 13px}}
 @media (min-width:1000px) and (min-height:561px){.scr:not(#s-ana){padding-left:calc(var(--sl) + 44px);padding-right:calc(var(--sr) + 44px);padding-top:26px}.board td{height:60px}.brief .map{min-height:min(52vh,560px)}.pass .m,.pass .stub{padding-top:26px;padding-bottom:24px}.pass .m{display:flex;flex-direction:column;justify-content:space-between}.pass{grid-template-columns:minmax(0,1fr) 170px}.pass dd{font-size:18.5px}.pass .stub dd{font-size:25px}.stub dl{gap:18px}dl.f{gap:20px 16px}.legs .c{font-size:clamp(50px,5.4vw,76px)}.body>.wrap{padding-bottom:20px}}
 @media (max-height:960px) and (min-width:761px){#qk-go{position:fixed;z-index:3;top:calc(var(--st) + 24px);right:calc(var(--sr) + 46px);margin:0}#s-hizli>header p{margin-right:190px}}
 #qk>div:first-child{display:flex;flex-direction:column}.plan{flex:1;min-height:230px}@media (max-width:760px) and (orientation:portrait),(max-height:560px){.plan{display:none}}
@@ -392,7 +391,7 @@ kbd{font:400 13.5px var(--mono);background:rgba(150,190,222,.16);border-radius:6
 @media (max-width:760px) and (orientation:portrait){#pan{position:absolute;left:0;bottom:calc(100% + var(--dk,74px))}}
 /* phones: only the buttons that make sense now — brakes on the ground, wheels and spoiler in the air */
 @media (max-height:560px),(max-width:760px) and (orientation:portrait){#hud.air #b-park,#hud.air #b-brk,#hud.gnd #b-gear,#hud.gnd #b-spd{display:none}.how,.first{grid-template-columns:minmax(0,1fr)}.fc p{min-height:0}.fc canvas{height:104px}.first{gap:22px}.fc .cta{width:100%;min-height:48px}}
-@media (max-height:560px) and (orientation:landscape){.first{grid-template-columns:1fr 1fr}.how{display:block;columns:2;column-gap:34px}.how section{margin-bottom:12px}.how h3{break-after:avoid}.how li{break-inside:avoid}.fc p{min-height:3.9em;font-size:14.5px;margin-bottom:6px}.fc canvas{height:92px}.fc .cta{width:auto}.fc dl{margin-bottom:8px}.fc h3{font-size:19px;margin-top:4px}}
+@media (max-height:560px) and (orientation:landscape){.first{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 22px}.fc dl{gap:14px!important}.fc dt{font-size:12px}.fc dd{font-size:15px;white-space:nowrap}.how{display:block;columns:2;column-gap:34px}.how section{margin-bottom:12px}.how h3{break-after:avoid}.how li{break-inside:avoid}.fc p{min-height:3.9em;font-size:14.5px;margin-bottom:6px}.fc canvas{height:92px}.fc .cta{width:auto}.fc dl{margin-bottom:8px}.fc h3{font-size:19px;margin-top:4px}}
 /* small screens: the main button of a long page stays in reach */
 @media (max-height:560px){.scr .cta.fix.fix{position:fixed;z-index:3;top:calc(var(--st) + 8px);right:calc(var(--sr) + 22px);min-height:46px;font-size:16.5px;margin:0}#s-brif>header p,#s-hizli>header p,#s-rapor>header p{display:none}dl.f{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px) and (orientation:portrait){.scr .cta.fix{position:fixed;z-index:3;left:16px;right:16px;bottom:calc(var(--sb) + 14px);width:auto;margin:0;box-shadow:0 0 0 14px var(--n0),0 -18px 26px 14px var(--n0)}#s-brif .wrap,#s-hizli .wrap,#s-rapor .wrap{padding-bottom:86px}.strip span{font-stretch:75%;gap:4px}.strip>div{padding-left:6px!important}}
@@ -400,6 +399,85 @@ kbd{font:400 13.5px var(--mono);background:rgba(150,190,222,.16);border-radius:6
 .opts>div:first-child{flex:0 1 440px}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
 .hgs{color:var(--dim)}.hgb{display:flex;flex-wrap:wrap;gap:10px}.cta.sec{background:var(--glass2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.vbar button{height:44px}
+/* aircraft choice with pictures, grouped by class */
+.pk{display:grid;gap:10px}.pk h4{margin:0 0 5px;font-size:13.5px;font-weight:500;color:var(--dim)}
+.pk section>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.pk button{min-height:74px;border-radius:11px;background:rgba(150,190,222,.1);padding:5px 6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px}
+.pk button:hover{background:rgba(150,190,222,.19)}.pk canvas{width:100%;height:44px;display:block}.pk span{font-size:14px;font-weight:550;line-height:1.2;white-space:nowrap}
+.pk button[aria-pressed=true]{background:var(--n3);box-shadow:inset 0 0 0 2px var(--moon)}.pk button[aria-pressed=true] span{color:var(--moon)}.pk button.lk span{color:var(--dim)}
+.pk.row{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:2px;position:relative}.pk.row::-webkit-scrollbar{display:none}.pk.row section{flex:none}.pk.row section>div{display:flex}.pk.row button{width:112px}
+/* scenarios */
+#zr h3,#kr h3{font-size:18px;font-weight:600;color:var(--moon);margin:20px 0 2px}#zr h3:first-child{margin-top:0}
+.ys{font-style:normal;color:var(--moon);font-size:14px;margin-left:7px;letter-spacing:1px}
+.scn button em .zd{display:inline-flex;gap:3px;margin-right:7px;vertical-align:1px}.zd u{width:7px;height:7px;border-radius:50%;background:rgba(166,198,226,.25)}.zd u.on{background:var(--coral)}
+/* briefing extras */
+.hik{margin:14px 0 0;font-size:15.5px;color:#dbe6ef;max-width:80ch}.hik b{font-weight:600;color:var(--ink)}
+.atis{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;margin-top:12px}.atis h4{margin:0 0 2px;font-size:14px;font-weight:500;color:var(--dim)}.atis p{font-size:15px;line-height:1.4;color:#cfdeeb}.atis b{font-weight:600;color:var(--ink)}
+/* pilot's pages */
+.news{display:flex;align-items:center;gap:12px;min-height:48px;width:100%;text-align:left;padding:4px 2px;margin-bottom:10px;color:#dbe6ef;font-size:15.5px;line-height:1.3}.news svg{color:var(--moon)}.news em{margin-left:auto;font-style:normal;color:var(--moon);white-space:nowrap;font-weight:550}
+.hds{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:4px 38px}.hd:has(>i){display:grid;gap:3px;padding:11px 0;border-bottom:1px solid var(--line)}.hds .hd b{font-size:17px;font-weight:600}.hds .hd span{color:var(--dim);font-size:15px}.hds .hd i{height:5px;border-radius:3px;background:var(--n3);overflow:hidden;margin:4px 0 2px}.hds .hd i u{display:block;height:100%;background:var(--moon)}.hds .hd em{font-style:normal;font-size:14px;color:#cfdeeb}.hds .hd.ok i u{background:var(--ok)}.hds .hd.ok em{color:var(--ok)}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 30px;margin-top:14px}.ach>div{display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:9px 0;opacity:.5}.ach svg{grid-row:1/3;width:30px;height:30px;stroke:none;fill:rgba(166,198,226,.35);margin-top:3px}.ach b{font-weight:600}.ach span{font-size:14.5px;color:var(--dim);line-height:1.3}.ach .on{opacity:1}.ach .on svg{fill:var(--moon)}
+#kr table{border-collapse:collapse;width:100%;font-size:15.5px}#kr td{padding:9px 0;border-top:1px solid var(--line)}#kr td:last-child{text-align:right;white-space:nowrap;padding-left:12px}#kr td small{display:block;color:var(--dim);font-size:13.5px}.dft{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 38px}
+.gzt{font-size:21px;line-height:1.35;font-weight:550;margin:18px 0 12px;max-width:44ch}.esk{color:var(--dim);font-size:15.5px;margin-bottom:6px}.esk b{font-weight:550;color:#cfdeeb}
+.rep .bs{font-size:22px;margin-bottom:8px}.rep .fg small{display:block;color:var(--dim);font-size:13.5px;font-family:var(--ui)}.mk{font-size:17px}
+/* systems panel */
+.ariza{background:rgba(143,33,21,.32);border-radius:13px;padding:8px 12px;margin-bottom:12px}#dr .ariza h4{display:flex;align-items:center;gap:8px;color:#ffc9bd;font-size:16.5px;font-weight:620;margin:2px 0 4px}.ariza .ck:last-child{border:0}
+.sg{display:flex;align-items:center;gap:11px;width:100%;min-height:50px;font-size:16.5px;font-weight:550;text-align:left;border-bottom:1px solid var(--line)}.sg svg{margin-left:auto;color:var(--dim);transition:transform .15s}.sg.on svg{transform:rotate(180deg)}.sg>i{width:9px;height:9px;border-radius:50%;background:rgba(147,226,180,.75)}.sg.bad>i{background:var(--coral)}
+.sy>*{display:flex;align-items:center;gap:11px;width:100%;min-height:48px;padding:3px 0 3px 3px;text-align:left;font-size:15.5px;line-height:1.2}.sy>*>i{width:11px;height:11px;border-radius:50%;flex:none;background:rgba(166,198,226,.18)}.sy .l1>i{background:var(--ok)}.sy .l2>i{background:var(--coral);box-shadow:0 0 9px var(--coral)}.sy .l3>i{background:#6fc3ff}.sy .l4>i{background:var(--amber)}.sy small{display:block;font-size:13.5px;color:var(--dim)}.sy small:empty{display:none}.sy .info{min-height:36px;color:var(--dim)}.sy .info b{margin-left:auto;font-weight:500;color:var(--ink);text-align:right}
+.sy .sw>u{margin-left:auto;width:50px;height:28px;border-radius:14px;background:rgba(166,198,226,.22);position:relative;flex:none}.sy .sw>u:after{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:#dbe6ef;transition:left .14s}.sy .sw.on>u{background:#2c7d55}.sy .sw.on>u:after{left:26px;background:#fff}.sy .btn{justify-content:center;background:rgba(150,190,222,.14);border-radius:11px;font-weight:550;margin:5px 0}.sy .btn>i{display:none}.sy .btn.on{background:var(--moon);color:#0b2136}
+.mt{margin-bottom:12px}.mt label{display:grid;grid-template-columns:20px 1fr 48px;align-items:center;gap:10px}.mt input{width:100%}.mt b{text-align:right;font-weight:400;font-size:14.5px}.mt span{color:var(--dim)}
+.ck.fig b{margin-left:auto;color:var(--ok);font-weight:400}.ck.fig.now i{box-shadow:inset 0 0 0 2px var(--moon)}.ck.fig.now{color:var(--moon)}
+#dr>header .seg{flex-wrap:nowrap}#dr>header .seg button{padding:4px 4px;font-size:14.5px}
+/* an open drawer is being read: messages stay behind it */
+#dr:not([hidden])~#toasts{z-index:40}
+/* the news line of the board: the text wraps, the link keeps its place */
+#bd-n{max-width:100%;min-width:0}#bd-n span{flex:1;min-width:0}#bd-n em{flex:none;white-space:nowrap}@media (max-width:480px){#bd-n{flex-wrap:wrap}#bd-n em{flex-basis:100%;padding-left:32px;text-align:left}}
+/* strips under the top row: collision warning, watched aircraft, display programme */
+#tcas{display:grid;grid-template-columns:auto minmax(110px,190px) auto;align-items:center;gap:7px 13px;border-radius:13px;padding:7px 14px;background:#7b4a08;font-size:15.5px;line-height:1.2;max-width:min(100%,560px)}#tcas b{font-weight:620}#tcas.ra{background:var(--red)}#tcas.ra.ok{background:#16593a}
+#tcas>i{position:relative;height:16px;border-radius:8px;background:#5a120b;overflow:hidden}#tcas>i u{position:absolute;top:0;bottom:0;background:#46d17f}#tcas>i s{position:absolute;top:-1px;bottom:-1px;width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1.5px #000}
+#tcas button{min-height:44px;margin:-2px -8px -2px 0;padding:0 13px;background:rgba(0,0,0,.3);font-weight:600;border-radius:10px;white-space:nowrap}
+#trf{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;width:min(100%,430px);text-align:center;line-height:1.25;padding:5px 0}#trf button{height:52px;display:grid;place-items:center}#trf b{display:block;font-weight:600;font-size:16px}#trf span{display:block;font-size:13.5px;color:#d5e2ee}#trf b,#trf span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#gor{display:flex;align-items:center;gap:14px;min-height:44px;padding:3px 15px;font-size:15px;line-height:1.1}#gr-g b{font:400 21px var(--mono);color:var(--moon);margin-right:6px}#gr-g small{font-size:12.5px;color:var(--dim)}#gr-g.hi b{color:#ff8b75}#gr-t{font-weight:600}
+#izle{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:13px;background:var(--moon);color:#0b2136;font-weight:600;font-size:15.5px}
+.sq.need{box-shadow:0 0 0 2px var(--coral)}#thr.norev .tr u{display:none}#thr.ab .n1 span{color:var(--coral)}#thr.dev .n1 span{font-size:12px}#thr .n1{max-width:36px;text-align:right;font-size:13.5px}
+.h-t .g,#bar,.bts,#mini{transition:opacity .35s}
+#hud.idle .h-t .g,#hud.idle #bar{opacity:0;pointer-events:none!important}#hud.idle .h-t .g *,#hud.idle #bar *{pointer-events:none!important}#hud.idle .bts{opacity:.4}
+/* two-line label where the row is short; the lamp colour says on or off when even the switch has no room */
+#bar.nar #t-cop{white-space:pre;line-height:1.12;font-size:13.5px;text-align:left}#bar.nar>button{padding:0 10px;gap:7px}#bar.nar2 #b-cop .sw{display:none}#bar.nar2{gap:5px}#bar.nar2>button{padding:0 9px}
+#b-tav{position:absolute;right:calc(var(--sr) + var(--pad));top:calc(var(--st) + var(--pad) + 54px);height:44px;padding:0 13px 0 9px;font-size:14px;font-weight:550;transition:opacity .35s}#b-tav svg{width:18px;height:18px;transition:transform .2s}#b-tav.act svg{transform:rotate(180deg)}
+@media (max-height:560px) and (orientation:landscape){#hud.kok #stick,#hud.kok #rud{opacity:.62}#hud.kok #stick:active,#hud.kok #rud:active{opacity:1}#hud.kok .bt:not(.act):not(.mv),#hud.kok .cfg,#hud.kok #bar>button:not(.act),#hud.kok #thr{background:rgba(7,23,38,.5);-webkit-backdrop-filter:none;backdrop-filter:none}#hud.kok .h-c{gap:4px}}
+#hud.idle #b-tav{opacity:0;pointer-events:none!important}@media (min-width:1000px) and (min-height:561px){#b-tav{top:calc(var(--st) + var(--pad) + 64px)}}
+@media (max-width:760px) and (orientation:portrait){#b-tav{top:auto;right:0;bottom:calc(100% + var(--dk,74px))}}
+/* low screen, one display enlarged: a plain hint without a button does not lie on it */
+#hint{transition:opacity .3s}#hud.ekr #hint:not(.k):not(:has(button)){opacity:0}
+/* small phone held sideways: the whole target altitude fits, and the hint stays clear of the panel button */
+@media (max-width:760px) and (orientation:landscape){.strip{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.14fr) minmax(0,1fr)}.strip>div{padding:3px 0 0 6px}.strip span{gap:3px;font-stretch:75%}.strip .v{font-size:17.5px;line-height:1.28}#hud.kok .h-m{padding:0 142px 0 96px}}
+#b-smk.act{background:var(--sm)}
+@media (max-height:560px){#qk-go.cta{top:calc(var(--st) + 8px);right:calc(var(--sr) + 22px)}}
+#toasts div{transition:opacity .24s;text-align:center;max-width:100%}#toasts .out{opacity:0}
+.ats{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.6;color:#cfdeeb}.legs.one{grid-template-columns:1fr;margin-bottom:18px}.legs.one>div{text-align:left}.legs.one .c{font-size:clamp(28px,3.4vw,42px);line-height:1.08}.tr3 b{font-weight:550}
+.sgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 26px;flex:1 1 420px}.sgr label{font-size:14.5px;color:#cfdeeb}.sgr span{display:block;margin-bottom:-7px}.sgr input{width:100%}
+/* replay and photo */
+#app[data-scr=foto] #toasts,#app[data-scr=tekrar] #toasts{bottom:auto!important;top:calc(var(--st) + 76px)!important}
+.flm{padding:0;pointer-events:none;animation:none}.flm>*{transition:opacity .3s}.flm button,.flm .on,.flb{pointer-events:auto}
+.flc{position:absolute;top:calc(var(--st) + 10px);left:calc(var(--sl) + 14px);right:calc(var(--sr) + 10px);display:flex;align-items:center;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.6)}.flc b{font-size:21px;font-weight:620;line-height:1.15}.flc span{display:block;font-size:14px;color:#dbe6ef;min-height:1.3em}.flc>div{margin-right:auto}
+.flb{position:absolute;left:calc(var(--sl) + 10px);right:calc(var(--sr) + 10px);bottom:calc(var(--sb) + 10px);margin:0 auto;max-width:900px;padding:4px 10px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 8px;align-items:center}
+.flb .ln{grid-column:1/-1;display:flex;align-items:center;gap:10px}.flb .ln .sq{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#tk-s{position:relative;flex:1;height:44px;touch-action:none;cursor:pointer}#tk-s:before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:rgba(200,220,238,.3)}#tk-s i{position:absolute;left:0;top:20px;height:4px;border-radius:2px;background:var(--moon)}#tk-s s{position:absolute;top:13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--moon)}#tk-s u{position:absolute;top:11px;width:3px;height:22px;margin-left:-1px;background:var(--coral);border-radius:2px}
+#tk-z{font-size:13.5px;color:#d5e2ee;white-space:nowrap}
+#tk-m{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}#tk-m::-webkit-scrollbar{display:none}#tk-m button,#tk-h button,#tk-a{flex:none;min-height:44px;min-width:44px;padding:0 11px;border-radius:10px;font-size:14.5px;font-weight:500;color:#d5e2ee}#tk-m .act,#tk-h .act,#tk-a.act{background:var(--n3);color:var(--moon)}#tk-h{display:flex}#tk-h button{padding:0 6px}
+#s-tekrar.sak>*{opacity:0;pointer-events:none}#s-tekrar.sak *{pointer-events:none}
+#ft-n{font-size:14px;color:#e6eef5}#ft-k{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 16px)}
+#ft-i{position:absolute;right:calc(var(--sr) + 12px);top:calc(var(--st) + 66px);width:min(210px,42vw);background:rgba(9,28,45,.95);border-radius:12px;padding:6px;font-size:13px;line-height:1.3;color:#d5e2ee}#ft-i img{width:100%;display:block;border-radius:8px;margin-bottom:5px;-webkit-touch-callout:default}#ft-i button{min-height:44px;width:100%;font-weight:550;color:var(--moon)}
+#dron{position:absolute;z-index:36;left:calc(var(--sl) + 14px);right:calc(var(--sr) + 14px);bottom:74px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}#dron>*{pointer-events:auto}
+#dr-j{position:relative;width:124px;height:124px;border-radius:50%;touch-action:none;background:rgba(7,23,38,.5);box-shadow:inset 0 0 0 1.5px rgba(190,214,234,.3)}#dr-j i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px;border-radius:50%;background:linear-gradient(#f6fafd,#b9cddd)}
+#dron .sd{display:flex;gap:8px;align-items:flex-end}#dr-u,#dron .sc{display:grid;gap:8px}#dron .sq{width:52px;height:52px;touch-action:none}
+#yk-i{position:relative;max-width:46ch;color:#dbe6ef;font-size:16px;line-height:1.4;margin:0 0 3vh;min-height:2.8em}
+@media (min-width:1240px) and (min-height:561px){#b-view{display:flex!important}}
+@media (max-width:760px){.atis{grid-template-columns:1fr}}@media (max-width:760px) and (orientation:portrait){#tcas{grid-template-columns:minmax(0,1fr) auto}#tcas b{grid-column:1/-1;text-align:center}.board td.fl{white-space:normal;line-height:1.15}#apx{padding:6px 4px}#apx .mo{gap:4px}}@media (min-width:1024px) and (min-height:561px){#apx{width:min(100%,680px)}#apx .vc{grid-template-columns:44px minmax(0,1fr) 44px}}@media (max-width:830px) and (max-height:560px) and (orientation:landscape){#s-ana .foot{gap:0;right:calc(var(--sr) + 8px)}#s-ana .foot button{padding:0 8px;font-size:13px}#s-ana nav{width:min(370px,51vw)}}
+@media (max-height:560px){.pk.row button{min-height:66px;width:104px}.pk.row canvas{height:38px}.pk.row h4{display:none}#tcas{font-size:14.5px;padding:6px 12px}#trf{padding:2px 0;width:min(100%,400px)}#trf #tf-c{display:none}#trf button{height:46px}#gor{min-height:44px;font-size:14px}#yk-i{font-size:15px;margin-bottom:8px;min-height:0}.hang .sp p.hgs{display:block;font-size:14px;line-height:1.25;margin:0}}
+@media (max-width:760px) and (orientation:portrait){.flb{grid-template-columns:minmax(0,1fr) auto}.flb #tk-m{grid-column:1/-1}#tk-h{grid-row:3}.pk.row button{width:104px}#hud.air .bts.az{align-content:end}.hgb .cta{font-size:16.5px;padding:0 12px}}
 </style></head><body>
 
 
@@ -421,7 +499,7 @@ kbd{font:400 13.5px var(--mono);background:rgba(150,190,222,.16);border-radius:6
       </div>
       <div class="g"><div class="vbar gl" id="vbar" role="group" aria-label="Görünüm"></div><button class="sq" id="b-view" aria-label="Görünüm seç"><i data-i="cam"></i></button><button class="sq" id="b-map" aria-label="Harita"><i data-i="map"></i></button><button class="sq" id="b-more" aria-label="Kumandalar"><i data-i="sliders"></i></button></div>
     </div>
-    <div class="h-m"><div id="warn" role="alert" hidden></div><div id="hint" class="gl on" role="status" hidden></div><div id="turn" class="gl" hidden><i></i><b></b><span></span></div></div>
+    <div class="h-m"><div id="warn" role="alert" hidden></div><div id="hint" class="gl on" role="status" hidden></div><div id="tcas" class="on" role="alert" hidden><b></b><i><u></u><s></s></i><button id="tc-b">Otopilot kaçsın</button></div><button id="gor" class="gl" hidden><span id="gr-g"><b>1,0</b><small></small></span><span id="gr-t"></span></button><div id="trf" class="gl" hidden><button data-n="-1" aria-label="Önceki uçak"><i data-i="back"></i></button><div><b id="tf-a"></b><span id="tf-b"></span><span id="tf-c"></span></div><button data-n="1" aria-label="Sonraki uçak"><i data-i="nextp"></i></button></div><div id="turn" class="gl" hidden><i></i><b></b><span></span></div><button id="izle" hidden><i data-i="film"></i>İnişini izle</button></div>
     <div class="h-l">
       <button id="mini" aria-label="Göstergeleri büyüt"><canvas width="200" height="200"></canvas></button>
       <div id="pan"><canvas id="cv-pfd"></canvas><canvas id="cv-nd"></canvas></div>
@@ -441,11 +519,12 @@ kbd{font:400 13.5px var(--mono);background:rgba(150,190,222,.16);border-radius:6
       </div>
     </div>
     <div class="h-r">
+      <button class="sq" id="b-tav" hidden><i data-i="up"></i><span>Tavan paneli</span></button>
       <div class="bts">
         <div class="cfg gl"><span>Flap</span><b id="v-flap">UP</b></div>
         <button class="bt" id="b-fm"><i data-i="flapu"></i>Flap −</button><button class="bt" id="b-fp"><i data-i="flapd"></i>Flap +</button>
         <button class="bt" id="b-gear"><i data-i="gear"></i><span>Tekerlek</span></button><button class="bt" id="b-spd"><i data-i="spoil"></i><span>Spoyler</span></button>
-        <button class="bt" id="b-park"><i data-i="park"></i><span>Park fr.</span></button><button class="bt" id="b-brk"><i data-i="brake"></i><span>Fren</span></button>
+        <button class="bt" id="b-smk" hidden><i data-i="duman"></i><span>Duman</span></button><button class="bt" id="b-park"><i data-i="park"></i><span>Park fr.</span></button><button class="bt" id="b-brk"><i data-i="brake"></i><span>Fren</span></button>
       </div>
       <div id="thr" class="gl on" role="slider" aria-label="Gaz kolu" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" tabindex="0">
         <div class="tr"><u></u><s></s></div><span class="mk" id="mk-to">Tam</span><span class="mk" id="mk-cl">Tırman</span><span class="mk" id="mk-id">Rölanti</span><span class="mk" id="mk-rv">Ters</span>
@@ -453,6 +532,7 @@ kbd{font:400 13.5px var(--mono);background:rgba(150,190,222,.16);border-radius:6
       </div>
     </div>
   </div>
+  <div id="dron" hidden><div id="dr-j" role="application" aria-label="Kamerayı gezdir"><i></i></div><div></div><div class="sd"><div class="sc"><button class="sq" id="dr-c" aria-label="Fotoğraf"><i data-i="cam"></i></button><button class="sq" id="dr-b" aria-label="Uçakla birlikte git"><i data-i="link"></i></button></div><div id="dr-u"><button class="sq" data-u="1" aria-label="Yüksel"><i data-i="up"></i></button><button class="sq" data-u="-1" aria-label="Alçal"><i data-i="dn"></i></button></div></div></div>
   <div id="call" aria-hidden="true"></div>
   <div id="pop" class="pop" hidden></div>
   <aside id="dr" hidden></aside>
@@ -464,46 +544,56 @@ kbd{font:400 13.5px var(--mono);background:rgba(150,190,222,.16);border-radius:6
     <nav>
       <button class="cta" data-go="tahta"><i data-i="plane"></i>Sefere çık<small id="cta-s">Kariyer</small></button>
       <button class="l" data-quick="inis"><i data-i="land"></i>Hızlı iniş</button><button class="l" data-quick="kalkis"><i data-i="toff"></i>Hızlı kalkış</button>
-      <button class="l" data-quick="serbest"><i data-i="free"></i>Serbest uçuş</button><button class="l" data-go="zor"><i data-i="storm"></i>Zor senaryolar</button>
+      <button class="l" data-quick="serbest"><i data-i="free"></i>Serbest uçuş</button><button class="l" data-go="zor"><i data-i="storm"></i>Senaryolar</button>
       <button class="l" data-go="hangar"><i data-i="hangar"></i>Uçaklar</button><button class="l" data-go="ayar"><i data-i="sliders"></i>Ayarlar</button>
     </nav>
-    <div class="foot"><button data-go="tus">Nasıl uçulur?</button><button data-go="kunye">Künye</button><button id="b-full">Tam ekran</button></div>
+    <div class="foot"><button data-go="tus">Nasıl uçulur?</button><button data-go="kar">Pilot defteri</button><button data-go="kunye">Künye</button><button id="b-full">Tam ekran</button></div>
   </section>
 
   <section class="scr veil" id="s-ilk" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>İlk uçağın hangisi olsun?</h2><p>Şirketin bu uçakla başlıyor. Diğerlerini sonra filona katarsın.</p></header><div class="body"><div class="wrap first" id="ik"></div></div></section>
-  <section class="scr veil" id="s-tahta" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Kalkışlar</h2><p class="num" id="bd-clk"></p></header><div class="body"><div class="wrap"><div class="rank" id="bd-rank"></div><div class="board"><table><thead><tr><th>Saat</th><th>Sefer</th><th>Varış</th><th class="h">Uçak</th><th class="h">Kapı</th><th class="h">Hava</th><th class="p">Kazanç</th></tr></thead><tbody id="bd"></tbody></table></div></div></div></section>
+  <section class="scr veil" id="s-tahta" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Kalkışlar</h2><p class="num" id="bd-clk"></p></header><div class="body"><div class="wrap"><div class="rank" id="bd-rank"></div><button class="news" id="bd-n" data-go="kar"><i data-i="book"></i><span></span><em>Hedefler ve defter</em></button><div class="board"><table><thead><tr><th>Saat</th><th>Sefer</th><th>Varış</th><th class="h">Uçak</th><th class="h">Kapı</th><th class="h">Hava</th><th class="p">Kazanç</th></tr></thead><tbody id="bd"></tbody></table></div></div></div></section>
   <section class="scr veil" id="s-brif" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Uçuş brifingi</h2><p>Kapılar kapanmadan önce son bir bakış</p></header><div class="body"><div class="wrap" id="bf"></div></div></section>
   <section class="scr veil" id="s-hizli" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2 id="qk-t">Hızlı iniş</h2><p id="qk-d"></p></header><div class="body"><div class="wrap form" id="qk"></div></div></section>
-  <section class="scr veil" id="s-zor" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Zor senaryolar</h2><p>Hazır olduğunda gel. Yardımcı pilot burada da yanında.</p></header><div class="body"><div class="wrap scn" id="zr"></div></div></section>
+  <section class="scr veil" id="s-zor" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Senaryolar</h2><p>Kısa görevler, geziler, dersler ve hava gösterisi</p></header><div class="body"><div class="wrap" id="zr"></div></div></section>
   <section class="scr veil" id="s-hangar" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Uçaklar</h2><p id="hg-p"></p></header><div class="body"><div class="wrap hang" id="hg"></div></div></section>
+  <section class="scr veil" id="s-kar" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Pilot defteri</h2></header><div class="body"><div class="wrap" id="kr"></div></div></section>
   <section class="scr veil" id="s-ayar" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Ayarlar</h2><p>Değişiklikler hemen geçerli olur</p></header><div class="body"><div class="wrap set" id="ay"></div></div></section>
   <section class="scr veil" id="s-tus" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Nasıl uçulur?</h2><p>Üç dakikada oku, gerisini uçarak öğren</p></header><div class="body"><div class="wrap"><div class="how" id="nas"></div><h3 id="ty-h">Tuşlar</h3><div class="keys" id="ty"></div></div></div></section>
   <section class="scr veil" id="s-kunye" hidden><header><button class="back" data-back aria-label="Geri"><i data-i="back"></i></button><h2>Künye</h2></header><div class="body"><div class="wrap"><pre class="cred" id="kn"></pre></div></div></section>
   <section class="scr veil" id="s-rapor" hidden><header><h2 id="rp-t">Uçuş raporu</h2><p id="rp-d"></p></header><div class="body"><div class="wrap rep" id="rp"></div></div></section>
-  <section class="scr veil" id="s-dur" hidden><div class="mid"><h2>Duraklatıldı</h2><p id="du-p"></p><div class="stack"><button class="cta" id="du-go">Uçuşa dön</button><button class="ghost" id="du-e" hidden>Uçuşu bitir, raporu gör</button><button class="ghost" data-go="ayar">Ayarlar</button><button class="ghost" data-go="tus">Nasıl uçulur?</button><button class="ghost" id="du-re">Baştan başla</button><button class="ghost warn" id="du-q">Ana menüye çık</button></div></div></section>
-  <section class="scr" id="s-cakilma" hidden><div class="mid"><h2>Uçuş burada bitti</h2><p id="ck-p"></p><dl id="ck-d"></dl><div class="stack"><button class="cta" id="ck-re">Yeniden dene</button><button class="ghost" id="ck-e">Daha kolay dene</button><button class="ghost" id="ck-r" hidden>Raporu gör</button><button class="ghost" id="ck-m">Ana menü</button></div></div></section>
-  <section class="scr" id="s-yukle"><div class="t">İlay Airlines</div><div class="d" id="yk-d">Motorlar ısınıyor</div><div class="pb"><i id="yk-b"></i></div></section>
+  <section class="scr veil" id="s-dur" hidden><div class="mid"><h2>Duraklatıldı</h2><p id="du-p"></p><div class="stack"><button class="cta" id="du-go">Uçuşa dön</button><button class="ghost" id="du-e" hidden>Uçuşu bitir, raporu gör</button><button class="ghost" id="du-i"><i data-i="film"></i><span>İnişini izle</span></button><button class="ghost" id="du-f"><i data-i="cam"></i>Fotoğraf çek</button><button class="ghost" data-go="ayar">Ayarlar</button><button class="ghost" data-go="tus">Nasıl uçulur?</button><button class="ghost" id="du-re">Baştan başla</button><button class="ghost warn" id="du-q">Ana menüye çık</button></div></div></section>
+  <section class="scr" id="s-cakilma" hidden><div class="mid"><h2>Uçuş burada bitti</h2><p id="ck-p"></p><dl id="ck-d"></dl><div class="stack"><button class="cta" id="ck-re">Yeniden dene</button><button class="ghost" id="ck-i">Son anları izle</button><button class="ghost" id="ck-e">Daha kolay dene</button><button class="ghost" id="ck-r" hidden>Raporu gör</button><button class="ghost" id="ck-m">Ana menü</button></div></div></section>
+  <section class="scr" id="s-yukle"><div class="t">İlay Airlines</div><div class="d" id="yk-d">Motorlar ısınıyor</div><div class="pb"><i id="yk-b"></i></div><p id="yk-i"></p></section>
+  <section class="scr flm" id="s-tekrar" hidden><div class="flc"><div><b id="tk-t">İnişin</b><span id="tk-c"></span></div><button class="sq" id="tk-f" aria-label="Fotoğraf"><i data-i="cam"></i></button><button class="sq" id="tk-x"><i data-i="x"></i>Kapat</button></div>
+    <div class="flb gl"><div class="ln"><button class="sq" id="tk-p" aria-label="Oynat"></button><div id="tk-s" class="on" role="slider" aria-label="Filmde gez" aria-valuemin="0" aria-valuemax="100"><i></i><u></u><s></s></div><span class="num" id="tk-z"></span></div><div id="tk-m" role="group" aria-label="Kamera"></div><div id="tk-h" role="group" aria-label="Hız"></div><button id="tk-a">Ağır çekim</button></div></section>
+  <section class="scr flm" id="s-foto" hidden><div class="flc"><div><b>Fotoğraf</b><span id="ft-n"></span></div><button class="sq" id="ft-x"><i data-i="x"></i>Kapat</button></div><div id="ft-i" class="on" hidden><img alt="Çektiğin fotoğraf">İndirme başlamadıysa resme basılı tutup kaydet.<button>Tamam</button></div><button class="cta" id="ft-k"><i data-i="cam"></i>Kaydet</button></section>
 
   <div id="tut" hidden><div class="hole"></div><div class="cardt" role="dialog" aria-modal="true"></div></div>
   <div id="toasts" aria-live="polite"></div>
 </div>
-<script src="three.min.js"></script>
-<script src="js/core.js"></script>
-<script src="js/meta.js"></script>
-<script src="js/apts.js"></script>
-<script src="js/fdm.js"></script>
-<script src="js/ap.js"></script>
-<script src="js/ops.js"></script>
-<script src="js/atc.js"></script>
-<script src="js/planes.js"></script>
-<script src="js/instr.js"></script>
-<script src="js/cockpit.js"></script>
-<script src="js/world.js"></script>
-<script src="js/airport.js"></script>
-<script src="js/cabin.js"></script>
-<script src="js/snd.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/main.js"></script>
-<script>const CREDITS="İlay Airlines — veri kaynakları / data credits\n\nSatellite colour and land cover\n  ESA WorldCover 10 m 2021 v200 (land cover map and Sentinel-2 RGBNIR annual composite).\n  © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.\n  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ — https://esa-worldcover.org\n  Changes made: resampled, colour graded, gaps filled, open sea replaced by a depth-based colour, classes reduced to water / built-up / trees.\n  Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.E., Xu, P., Ramoino, F., Arino, O., 2022. ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221\n\nElevation and sea depth\n  Terrain Tiles (Mapzen / Linux Foundation project Tilezen), hosted on AWS Open Data — https://registry.opendata.aws/terrain-tiles/\n  Attribution list: https://github.com/tilezen/joerd/blob/master/docs/attribution.md. Main sources for this region:\n  - SRTM and GMTED2010 elevation data courtesy of the U.S. Geological Survey.\n  - ETOPO1 bathymetry and global relief: DOC/NOAA/NESDIS/NCEI, National Centers for Environmental Information, NOAA, U.S. Department of Commerce.\n  - EU-DEM: Produced using Copernicus data and information funded by the European Union - EU-DEM layers.\n  Changes made: resampled, spikes removed, lakes flattened, sea set to a constant level. Not for navigation.\n\nAirports and runways\n  OurAirports (https://ourairports.com/data/), public domain.\n\nBoeing and Airbus are named only to identify aircraft types. İlay Airlines is a fictional airline. Simulation only, not for real-world navigation.\n";MAIN.boot();</script>
+<script>const ASSET_V={"bulut.webp":"e0d8bcde","cls.webp":"d750c1b2","col.webp":"60ced9aa","dem.webp":"79667409","ist_cls.webp":"e4ce97c0","ist_col.webp":"7e168cbc","ist_dem.webp":"26747a4b","ist_kiyi.webp":"df7abfa9","kiyi.webp":"60731cf8","ltac_cls.webp":"51bef26b","ltac_col.webp":"92faaf43","ltac_dem.webp":"8f11826d","ltac_in.webp":"9736465f","ltac_kiyi.webp":"07084866","ltai_cls.webp":"4e4d45cc","ltai_col.webp":"ba6b19d3","ltai_dem.webp":"7dfea1e8","ltai_in.webp":"579245c0","ltai_kiyi.webp":"910a5322","ltaj_cls.webp":"9b4ca705","ltaj_col.webp":"02bfca28","ltaj_dem.webp":"19a582b3","ltaj_in.webp":"4d166892","ltaj_kiyi.webp":"feaf0a65","ltaz_cls.webp":"e6bf61b2","ltaz_col.webp":"7ab50d68","ltaz_dem.webp":"7c2c7e0f","ltaz_in.webp":"c40bdb74","ltaz_kiyi.webp":"3ba6d69c","ltbj_cls.webp":"b2c1da16","ltbj_col.webp":"1e3ab5a3","ltbj_dem.webp":"4df7cc47","ltbj_in.webp":"179fa846","ltbj_kiyi.webp":"20b47fc3","ltbs_cls.webp":"48b29396","ltbs_col.webp":"590e10dd","ltbs_dem.webp":"92a7960c","ltbs_in.webp":"90ae411d","ltbs_kiyi.webp":"fd6999a5","ltcg_cls.webp":"9eed3eb5","ltcg_col.webp":"5271a0c3","ltcg_dem.webp":"9888aee6","ltcg_in.webp":"89e99b97","ltcg_kiyi.webp":"2391e51b","ltci_cls.webp":"dd9b7e12","ltci_col.webp":"b724b9ba","ltci_dem.webp":"70c9ca6b","ltci_in.webp":"bb8b1098","ltci_kiyi.webp":"8f27359d","ltfe_cls.webp":"7d7fc3cc","ltfe_col.webp":"8518fa6c","ltfe_dem.webp":"17f42e4e","ltfe_in.webp":"ed9019d4","ltfe_kiyi.webp":"814e43eb","ltfj_cls.webp":"0efa5bc5","ltfj_dem.webp":"dc92d56e","ltfj_in.webp":"fed7c990","ltfm_cls.webp":"19daeff5","ltfm_dem.webp":"283e6be2","ltfm_in.webp":"ea632e92","ltfo_cls.webp":"d0486453","ltfo_col.webp":"99666e2f","ltfo_dem.webp":"5d0fc8f3","ltfo_in.webp":"e0f181a3","ltfo_kiyi.webp":"e055c3f3"};</script>
+<script src="three.min.js?v=7a7802bf"></script>
+<script src="js/core.js?v=6c281f9c"></script>
+<script src="js/meta.js?v=f75dffd6"></script>
+<script src="js/apts.js?v=8f1eb29b"></script>
+<script src="js/fdm.js?v=abe78899"></script>
+<script src="js/ap.js?v=db4c561a"></script>
+<script src="js/ops.js?v=c413b9b4"></script>
+<script src="js/atc.js?v=51770f47"></script>
+<script src="js/planes.js?v=c243ff8b"></script>
+<script src="js/instr.js?v=ef4db0f6"></script>
+<script src="js/cockpit.js?v=ef67f46b"></script>
+<script src="js/cockpit2.js?v=e3f87117"></script>
+<script src="js/world.js?v=ced935ff"></script>
+<script src="js/airport.js?v=0cb246b9"></script>
+<script src="js/crafts.js?v=63f95d9c"></script>
+<script src="js/traffic.js?v=7dbed8dc"></script>
+<script src="js/sys.js?v=a8c8f863"></script>
+<script src="js/cabin.js?v=cd235307"></script>
+<script src="js/snd.js?v=dad2bc19"></script>
+<script src="js/replay.js?v=63da383c"></script>
+<script src="js/ui.js?v=43a251fc"></script>
+<script src="js/main.js?v=8cff0410"></script>
+<script>const CREDITS="İlay Airlines — veri kaynakları / data credits\n\nSatellite colour and land cover\n  ESA WorldCover 10 m 2021 v200 (land cover map and Sentinel-2 RGBNIR annual composite).\n  © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.\n  Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ — https://esa-worldcover.org\n  Changes made: resampled, colour graded, gaps filled, open sea replaced by a depth-based colour, classes reduced to water / built-up / trees.\n  Zanaga, D., Van De Kerchove, R., Daems, D., De Keersmaecker, W., Brockmann, C., Kirches, G., Wevers, J., Cartus, O., Santoro, M., Fritz, S., Lesiv, M., Herold, M., Tsendbazar, N.E., Xu, P., Ramoino, F., Arino, O., 2022. ESA WorldCover 10 m 2021 v200. https://doi.org/10.5281/zenodo.7254221\n\n  Surroundings of the twelve airports: Sentinel-2 Level-2A Cloud-Optimized GeoTIFFs hosted on AWS Open Data — https://registry.opendata.aws/sentinel-2-l2a-cogs/\n  Contains modified Copernicus Sentinel data (2024–2025).\n  Changes made: median of several cloud-free scenes, resampled, matched in colour to the annual composite.\n\nElevation and sea depth\n  Terrain Tiles (Mapzen / Linux Foundation project Tilezen), hosted on AWS Open Data — https://registry.opendata.aws/terrain-tiles/\n  Attribution list: https://github.com/tilezen/joerd/blob/master/docs/attribution.md. Main sources for this region:\n  - SRTM and GMTED2010 elevation data courtesy of the U.S. Geological Survey.\n  - ETOPO1 bathymetry and global relief: DOC/NOAA/NESDIS/NCEI, National Centers for Environmental Information, NOAA, U.S. Department of Commerce.\n  - EU-DEM: Produced using Copernicus data and information funded by the European Union - EU-DEM layers.\n  Changes made: resampled, spikes removed, lakes flattened, sea set to a constant level. Not for navigation.\n\nAirports and runways\n  OurAirports (https://ourairports.com/data/), public domain.\n\nBoeing and Airbus are named only to identify aircraft types. İlay Airlines is a fictional airline. Simulation only, not for real-world navigation.\n";MAIN.boot();</script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body></html>

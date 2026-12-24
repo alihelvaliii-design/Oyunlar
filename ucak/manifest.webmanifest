@@ -1,7 +1,7 @@
 {
  "name": "İlay Airlines",
  "short_name": "İlay Airlines",
- "description": "Boeing ve Airbus uçaklarıyla gerçek Türkiye haritası üstünde üç boyutlu yolcu uçağı simülatörü",
+ "description": "Yolcu uçağından gösteri jetine on uçakla, gerçek Türkiye haritası üstünde üç boyutlu uçuş simülatörü",
  "lang": "tr",
  "start_url": "./",
  "scope": "./",
