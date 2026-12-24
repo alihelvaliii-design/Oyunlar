@@ -1,0 +1,30 @@
+{
+ "name": "İlay Airlines",
+ "short_name": "İlay Airlines",
+ "description": "Boeing ve Airbus uçaklarıyla gerçek Türkiye haritası üstünde üç boyutlu yolcu uçağı simülatörü",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#0d2b45",
+ "theme_color": "#0d2b45",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

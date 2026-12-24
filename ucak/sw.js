@@ -1,0 +1,10 @@
+// İlay Airlines: keeps the game available without internet once it has been opened
+const V='ilh-df92ba41c0',SHELL=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','three.min.js','js/core.js','js/meta.js','js/apts.js','js/fdm.js','js/ap.js','js/ops.js','js/atc.js','js/planes.js','js/instr.js','js/cockpit.js','js/world.js','js/airport.js','js/cabin.js','js/snd.js','js/ui.js','js/main.js','a/cls.webp','a/col.webp','a/dem.webp','a/ltac_cls.webp','a/ltac_col.webp','a/ltac_dem.webp','a/ltac_in.webp','a/ltai_cls.webp','a/ltai_col.webp','a/ltai_dem.webp','a/ltai_in.webp','a/ltaj_cls.webp','a/ltaj_col.webp','a/ltaj_dem.webp','a/ltaj_in.webp','a/ltbj_cls.webp','a/ltbj_col.webp','a/ltbj_dem.webp','a/ltbj_in.webp','a/ltcg_cls.webp','a/ltcg_col.webp','a/ltcg_dem.webp','a/ltcg_in.webp','a/ltci_cls.webp','a/ltci_col.webp','a/ltci_dem.webp','a/ltci_in.webp','a/ltfe_cls.webp','a/ltfe_col.webp','a/ltfe_dem.webp','a/ltfe_in.webp','a/ltfm_cls.webp','a/ltfm_col.webp','a/ltfm_dem.webp','a/ltfm_in.webp'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf('ilh-')===0&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url),own=u.origin===location.origin,font=u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';if(!own&&!font)return;
+ if(own&&(r.mode==='navigate'||/(\/|index\.html)$/.test(u.pathname))){
+  // newest game when the network answers quickly, the stored copy otherwise
+  const net=fetch(r).then(x=>{if(x.ok){const c=x.clone();caches.open(V).then(k=>k.put('index.html',c))}return x});
+  e.respondWith(Promise.race([net,new Promise((f,j)=>setTimeout(j,3500))]).catch(()=>caches.match('index.html').then(x=>x||net)));return}
+ e.respondWith(caches.match(r).then(h=>h||fetch(r).then(x=>{if(x.ok||x.type==='opaque'){const c=x.clone();caches.open(V).then(k=>k.put(r,c))}return x})))});
