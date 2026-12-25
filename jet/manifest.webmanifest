@@ -1,0 +1,30 @@
+{
+ "name": "Çelik Kanatlar",
+ "short_name": "Çelik Kanatlar",
+ "description": "KAAN, F-22, Su-57, J-20 ve altı jet daha: hayalî bir dünyada üç boyutlu hava savaşı",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#0b1118",
+ "theme_color": "#0b1118",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

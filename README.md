@@ -4,6 +4,7 @@ Tarayıcıda çalışan, telefona ana ekrandan uygulama gibi kurulabilen oyunlar
 
 **Oyna:** https://alihelvaliii-design.github.io/Oyunlar/
 
+- [Çelik Kanatlar](https://alihelvaliii-design.github.io/Oyunlar/jet/) — `jet/`
 - [İlay Airlines](https://alihelvaliii-design.github.io/Oyunlar/ucak/) — `ucak/`
 - [Ameliyathane](https://alihelvaliii-design.github.io/Oyunlar/cerrah/) — `cerrah/`
 - [Boğaziçi Köprüsü Trafiği](https://alihelvaliii-design.github.io/Oyunlar/kopru/) — `kopru/` (oyun değil; 3 boyutlu trafik görselleştirmesi)
