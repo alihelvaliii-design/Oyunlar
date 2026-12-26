@@ -3,7 +3,7 @@ const SILAH = (() => {
 const YAR = {
 kolay:  { vur: 1.45, al: .34, fv: .74, fg: .62, fk: 2, ara: 6.5, bas: 11, yer: 2, nef: 26, flak: 2.6, ryi: .72, koni: 1.5, kil: 1.7, mik: 5, sac: .6, don: 1.35, fis: 1.2, iz: 2, oto: true, uclu: 2.6 },
 orta:   { vur: 1.12, al: .56, fv: .9, fg: .76, fk: 3, ara: 4, bas: 8, yer: 4, nef: 16, flak: 1.6, ryi: .82, koni: 1.18, kil: 1.25, mik: 1.8, sac: .85, don: 1.12, fis: 1.12, iz: 1.3, oto: false, uclu: 1.5 },
-gercek: { vur: 1, al: 1, fv: 1, fg: 1, fk: 9, ara: .5, bas: 0, yer: 12, nef: 9, flak: 1, ryi: .9, koni: 1, kil: 1, mik: 0, sac: 1, don: 1, fis: 1, iz: 1, oto: false, uclu: 1 }
+gercek: { vur: 1, al: .8, fv: 1, fg: 1, fk: 4, ara: 2, bas: 5, yer: 12, nef: 9, flak: 1, ryi: .9, koni: 1, kil: 1, mik: 0, sac: 1, don: 1, fis: 1, iz: 1, oto: false, uclu: 1 }
 };
 const EK = {
 isi:      { yan: 2.6, c: 1.25e-4, fov: 48, ucus: 'hava' },
@@ -41,6 +41,11 @@ let A = YAR.kolay, dtN = 1 / 60, tik = 0, lastT = 0;
 const JL = [], GL = [], ML = [], PL = [];               // living aircraft, ground units, flying weapons, parachutes: refilled every tick
 const G = { son: -99, n: 0, sans: 1, yer: 0, yerT: -99, nef: -99 };                           // missiles at the player: last launch, number in the air; sans: after own misses the next one is better (kolay)
 const fxOn = n => typeof FX !== 'undefined' && FX[n];
+let kzN = 4711; const Z_ = () => (kzN = kzN * 16807 % 2147483647) / 2147483647, z2 = () => Z_() * 2 - 1;
+const gen = e => (e.J && e.J.span || e.r * 1.4) / 2;
+const yanOf = e => e.kopukYan || (rng((e.id || 1) * 977 + 5)() < .5 ? 1 : -1);
+const YB = [0, 0, 0], yR = [0, 0, 0], yF = [0, 0, 0];
+function yerle(t, dx, dy, dz, wx, wy, wz) { if (!t.q || !isAir(t)) return; const s = st(t); Q.rot(t.q, 1, 0, 0, yR); Q.rot(t.q, 0, 0, -1, yF); s.yx = clamp((dx * yR[0] + dy * yR[1] + dz * yR[2]) / gen(t), -1, 1); s.yz = -(dx * yF[0] + dy * yF[1] + dz * yF[2]); s.on = wx * yF[0] + wy * yF[1] + wz * yF[2] < 0; s.yT = W.t; }
 const boom = (k, x, y, z, size, e) => { if (fxOn('boom')) FX.boom(k, x, y, z, { size, vx: e ? e.vx : 0, vy: e ? e.vy : 0, vz: e ? e.vz : 0 }); };
 function st(e) {
 return e._s || (e._s = { g0: -99, g1: -99, gb: -99, p: 0, hl: [], los: true, losT: -9, bulut: 0, tF: 0, bayT: -9, tFl: -9, flN: 0, flT: 0, elT: -99, elW: -99, yer: {}, taraf: 1, son: null, sonT: -9, acc: 0, cnd: [], cndT: -9, tp: 0, tpT: 0, tby: null, tw: 'top', yan: 0, vur: [], sonHit: -99, sonBy: null, h: null, iz: 0, ates: 0, atesT: 0, tFt: 0, kapali: -1, kay: 0, rw: [], rd: [], rdT: -9, hk: [], cc: null, ccT: -9, ld: { x: 0, y: 0, z: 0, t: 0 }, ryok: 0, dolT: 0, err: [0, 0, 0], lk: false, mw: false, magT: null, muz: 0 });
@@ -94,7 +99,7 @@ else if (u.ucus === 'suzul') { const h = Math.max(0, -y); Z.max = Math.min(w.men
 else if (w.id === 'radarsav') Z.max = w.menzil * (.5 + .5 * clamp(e.y / 9000, 0, 1)); else Z.max = w.menzil; return Z;
 }
 function engel(e, t, ir) { const s = st(e); if (W.t - s.losT > .24 || s.losH !== t) { s.losT = W.t; s.losH = t; s.los = gorus(e, t); s.bulut = ir ? bulutVar(e, t) : 0; } return !s.los ? 1 : ir && s.bulut > .62 ? 2 : 0; }
-const SOZ = { ates: 'ATEŞ', yak: 'YAKLAŞ', uzak: 'ÇOK YAKIN', top: 'TOP KULLAN', burun: 'BURNUNU ÇEVİR', kil: 'KİLİTLENİYOR', yok: 'HEDEF YOK', bos: 'CEPHANE BİTTİ', engel: 'ENGEL VAR', bulut: 'BULUT VAR', yolda: 'FÜZE YOLDA', nokta: 'NİŞANI GETİR', kapali: 'RADARI KAPALI' };
+const SOZ = { ates: 'ATEŞ', yak: 'YAKLAŞ', uzak: 'ÇOK YAKIN', top: 'TOP KULLAN', burun: 'BURNUNU ÇEVİR', kil: 'KİLİT ALINIYOR', yok: 'HEDEF YOK', bos: 'CEPHANE BİTTİ', engel: 'ENGEL VAR', bulut: 'BULUT VAR', yolda: 'FÜZE YOLDA', nokta: 'NİŞANI GETİR', kapali: 'RADARI KAPALI' };
 function silahSec(e, id) { const L = e.sil.list, i = L.findIndex(g => g.id === id && g.n > 0); if (i < 0) return false; if (L[e.sil.sec] !== L[i]) { e.sil.sec = i; st(e).hlT = -9; e.kilit.p = 0; } return true; }
 const varMi = (e, id) => { for (const g of e.sil.list) if (g.id === id && g.n > 0) return true; return false; };
 function otoSilah(e) {
@@ -206,7 +211,7 @@ if (direkt && by === W.me && isAir(direkt)) G.sans = 1; if (direkt && direkt.ali
 for (let k = 0; k < 2; k++) { const L = k ? GL : JL; for (let i = 0; i < L.length; i++) { const t = L[i]; if (t === direkt || !t.alive) continue; const R0 = S.r + t.r, dx = t.x - x; if (dx > R0 || dx < -R0) continue; const dz = t.z - z; if (dz > R0 || dz < -R0) continue; const d = Math.sqrt(dx * dx + dz * dz + (k ? 0 : (t.y - y) * (t.y - y))), f = pay(S, t, d); if (f > 0) hasar(t, S.pts * f * (k ? .85 : .5), by, why === 'fuze' && !k ? 'fuze' : 'patlama'); } }
 }
 function patla(m, x, y, z, t, d) {
-const S = m.S, hava = t && isAir(t), yer = !hava; m.x = x; m.y = y; m.z = z; m.bitti = true; const deniz = yer && GEO.sea(x, z) && !(t && isYer(t)); boom(deniz ? 'su' : hava ? 'fuze' : S.pts > 330 ? 'agir' : S.pts > 100 ? 'bomba' : 'kucuk', x, y, z, S.r * (hava ? .8 : .9), hava ? t : null);
+const S = m.S, hava = t && isAir(t), yer = !hava; m.x = x; m.y = y; m.z = z; m.bitti = true; if (hava) yerle(t, x - t.x, y - t.y, z - t.z, m.vx - t.vx, m.vy - t.vy, m.vz - t.vz); const deniz = yer && GEO.sea(x, z) && !(t && isYer(t)); boom(deniz ? 'su' : hava ? 'fuze' : S.pts > 330 ? 'agir' : S.pts > 100 ? 'bomba' : 'kucuk', x, y, z, S.r * (hava ? .8 : .9), hava ? t : null);
 patlat(x, y, z, S, m.by, m.tr, m.k === 'bomba' ? 'bomba' : m.type === 'roket' ? 'roket' : 'fuze', t, d); W.del(m);
 }
 const LP = [0, 0, 0];
@@ -309,15 +314,15 @@ if (fxOn('tracer') && (S.gun & (me ? 1 : 3)) === 0) FX.tracer(X, Y, ZZ, vx, vy, 
 if ((s.muz -= dt) < 0) { s.muz = .045; if (fxOn('muzzle')) FX.muzzle(e); }
 }
 const FLO = { t: 4 }, TR = [{ t: 1.7, tr: 0, big: false }, { t: 1.7, tr: 1, big: false }], TRA = { t: 3, tr: 1, big: true }, TRF = { t: 3, tr: 0, big: true };
-function degdi(i, t, dt, k) { const wx = B[i + 3] - t.vx, wy = B[i + 4] - t.vy, wz = B[i + 5] - t.vz, sx = t.x - t.vx * dt - B[i], sy = t.y - t.vy * dt - B[i + 1], sz = t.z - t.vz * dt - B[i + 2], tc = clamp((sx * wx + sy * wy + sz * wz) / (wx * wx + wy * wy + wz * wz), 0, dt), dx = sx - wx * tc, dy = sy - wy * tc, dz = sz - wz * tc, r = isYer(t) ? t.r * .7 : t.r * .52 * k; return dx * dx + dy * dy + dz * dz < r * r; }
+function degdi(i, t, dt, k) { const wx = B[i + 3] - t.vx, wy = B[i + 4] - t.vy, wz = B[i + 5] - t.vz, sx = t.x - t.vx * dt - B[i], sy = t.y - t.vy * dt - B[i + 1], sz = t.z - t.vz * dt - B[i + 2], tc = clamp((sx * wx + sy * wy + sz * wz) / (wx * wx + wy * wy + wz * wz), 0, dt), dx = sx - wx * tc, dy = sy - wy * tc, dz = sz - wz * tc, r = isYer(t) ? t.r * .7 : t.r * .52 * k; YB[0] = -dx; YB[1] = -dy; YB[2] = -dz; return dx * dx + dy * dy + dz * dz < r * r; }
 function vurgu(t, pts, by, why) { const s = st(t); s.tp += pts; s.tby = by; s.tw = why; if (!s.tpT) s.tpT = W.t; }
 function mermiler(dt) {
 for (let n = bn - 1; n >= 0; n--) {
 const i = n * 8, o = BO[n], c = BT[n]; let hit = null, son = false; if (c) { if (c.alive && degdi(i, c, dt, 1)) hit = c; } else { const C = st(o).cnd, k = o === W.me ? (A.oto ? 1.45 : 1.1) : 1; for (let j = 0; j < C.length; j++) if (C[j].alive && degdi(i, C[j], dt, k)) { hit = C[j]; break; } }
-if (hit) { son = true; vurgu(hit, B[i + 7] * (c ? 1 : clamp(.35 + (B[i + 6] - .5) * 1.1, .35, 1)), o, c ? 'ucaksavar' : 'top'); if (fxOn('hit')) { const u = R(); FX.hit(lerp(B[i], hit.x, .7) + gs() * hit.r * .2, lerp(B[i + 1], hit.y, .7) + u, lerp(B[i + 2], hit.z, .7) + gs() * hit.r * .2, KM); } }
+if (hit) { son = true; yerle(hit, YB[0], YB[1], YB[2], B[i + 3], B[i + 4], B[i + 5]); vurgu(hit, B[i + 7] * (c ? 1 : clamp(.35 + (B[i + 6] - .5) * 1.1, .35, 1)), o, c ? 'ucaksavar' : 'top'); if (fxOn('hit')) { const u = R(), a = gs(), b = gs(); if (isAir(hit) && fxOn('vurus')) { const s = st(hit), g = gen(hit), L = (hit.J && hit.J.len || hit.r * 1.6) * .42, xx = clamp(s.yx * .9 + z2() * .22, -.92, .92), zz = L * (Math.abs(xx) > .3 ? .15 + .35 * Z_() : s.on ? -1 + 1.4 * Z_() : 1 - 1.3 * Z_()), p = Q.rot(hit.q, xx * g, .35 * z2() + .2, zz, T4); FX.vurus(hit, hit.x + p[0], hit.y + p[1], hit.z + p[2], hit === W.me ? 1.4 : 1); } else { const x = hit.x + a * hit.r * .3, y = Math.max(hit.y, 0) + u * (hit.top || hit.r * .5) * .8, z = hit.z + b * hit.r * .3; FX.hit(x, y, z, KM); if ((B[i + 4] < 0 || hit.k === 'gemi') && Z_() < .3 && fxOn('sekme')) FX.sekme(x, y, z, B[i + 3], B[i + 4], B[i + 5]); } } }
 else {
 B[i] += B[i + 3] * dt; B[i + 1] += B[i + 4] * dt; B[i + 2] += B[i + 5] * dt; B[i + 4] -= G0 * dt; if ((B[i + 6] -= dt) <= 0) son = true;
-else if (((n + tik) & 3) === 0 && B[i + 1] < 5200) { const h = GEO.h(B[i], B[i + 2]); if (B[i + 1] < h) { son = true; if (fxOn('hit') && !c) FX.hit(B[i], h, B[i + 2], GEO.sea(B[i], B[i + 2]) ? KS : KY); } }
+else if (((n + tik) & 3) === 0 && B[i + 1] < 5200) { const h = GEO.h(B[i], B[i + 2]); if (B[i + 1] < h) { son = true; if (fxOn('hit') && !c) { const su = GEO.sea(B[i], B[i + 2]); FX.hit(B[i], h, B[i + 2], su ? KS : KY); if (!su && fxOn('sekme') && Z_() < .09 && -B[i + 4] < .6 * Math.hypot(B[i + 3], B[i + 5])) FX.sekme(B[i], h, B[i + 2], B[i + 3], B[i + 4], B[i + 5]); } } }
 }
 if (son) { bn--; if (n !== bn) { const l = bn * 8; for (let q = 0; q < 8; q++) B[i + q] = B[l + q]; BO[n] = BO[bn]; BT[n] = BT[bn]; } BO[bn] = BT[bn] = null; }
 }
@@ -325,20 +330,22 @@ if (son) { bn--; if (n !== bn) { const l = bn * 8; for (let q = 0; q < 8; q++) B
 const FK = []; for (let i = 0; i < 48; i++) FK.push({ t: -1, x: 0, y: 0, z: 0, by: null });
 function flakAt(t, x, y, z, by) { for (const f of FK) if (f.t < 0) { f.t = t; f.x = x; f.y = y; f.z = z; f.by = by; return; } }
 function flaklar(dt) { for (const f of FK) if (f.t >= 0 && (f.t -= dt) < 0) { f.t = -1; boom('flak', f.x, f.y, f.z, 9); for (const a of JL) if (hostile(a, f.by)) { const d = Math.hypot(a.x - f.x, a.y - f.y, a.z - f.z); if (d < 42) hasar(a, 11 * (1 - d / 42) + 1, f.by, 'ucaksavar'); } } }
-const ISIM = ['motor', 'kanat', 'kuyruk', 'sensor'];
+const ISIM = ['motor', 'kanat', 'kuyruk', 'sensor']; let yerAd = '';
+function kopma(e, k) { const s = st(e); if (s[k + 'K']) return; s[k + 'K'] = 1; const yan = yanOf(e) * (k === 'kanat' ? 1 : -1); if (e.hasar && !(e.hasar[k] > .8)) e.hasar[k] = .8; if (k === 'kanat') { e.kopukYan = yan; if (e.hasar) e.hasar.yan = yan; } if (fxOn('kopar')) FX.kopar(e, yan, { k }); BUS.emit('kopma', { e, k, yan }); }
+function yonOf(e, by) { if (!by || by === e || by.x === undefined) return null; let a = Math.atan2(by.x - e.x, -(by.z - e.z)) * R2D - (e.hdg || 0); a = ((a + 540) % 360 + 360) % 360 - 180; return a; }
 function hasar(e, pts, by, why) {
 if (!e || !e.alive || !(pts > 0)) return false; const s = st(e), me = e === W.me, kaza = why === 'yer' || why === 'carpisma' || why === 'yangin';
 if (by && by !== e && by.tr === e.tr && !kaza) { if (A.oto) return false; pts *= .3; }
 if (!kaza) { if (me) pts *= A.al; else if (by && by === W.me) pts *= A.vur * mod(by, 'vur'); else if (e.tr === 0 && A.oto) pts *= .6; pts /= mod(e, 'zirh'); }
 if (e.tr === 2 && e.k !== 'parasut' && by && !s.siv) { s.siv = true; BUS.emit('sivil', { e, by }); setTimeoutSim(s); }
-let oran = pts / (e.hpMax || 100); if (!(e.hp >= 0)) e.hp = 1;
+yerAd = ''; let oran = pts / (e.hpMax || 100); if (!(e.hp >= 0)) e.hp = 1;
 if (e.hasar && !kaza) {                                                // points go to a part; sometimes a critical hit
-const r = R(), k = why === 'fuze' && r < .45 ? 0 : r < .5 ? 1 : r < .72 ? 2 : r < .84 ? 3 : 0, n = ISIM[k]; let kr = R() < (why === 'top' ? .05 : .12); if (me && A.oto) kr = false; e.hasar[n] = Math.min(1, e.hasar[n] + oran * (.7 + .7 * R()) * (kr ? 2 : 1)); if (kr) { oran *= 1.3; BUS.emit('kritik', { e, by, n }); }
+const r = R(), yT = s.yT > W.t - .2, lx = yT ? Math.abs(s.yx) : 0, k0 = why === 'fuze' && r < .45 ? 0 : r < .5 ? 1 : r < .72 ? 2 : r < .84 ? 3 : 0, /* where it struck decides: far out it can only be the wing, in the middle the hull */ k = !yT ? k0 : lx > .45 ? 1 : k0 === 1 && lx < .16 ? (s.on ? 3 : 2) : k0, n = ISIM[k]; yerAd = n; const once = e.hasar[n]; let kr = R() < (why === 'top' ? .05 : .12); if (me && A.oto) kr = false; e.hasar[n] = Math.min(1, e.hasar[n] + oran * (.7 + .7 * R()) * (kr ? 2 : 1)); if (k === 1 && yT && lx > .1 && !s.kanatK) e.hasar.yan = s.yx < 0 ? -1 : 1; /* fdm: this wing hangs */ if (me && A.oto && k > 0 && k < 3) e.hasar[n] = Math.min(e.hasar[n], .74); /* with help on the wing stays on */ if (once <= .75 && e.hasar[n] > .75 && (k === 1 || k === 2)) kopma(e, n); if (kr) { oran *= 1.3; BUS.emit('kritik', { e, by, n }); }
 if (e.hasar.motor > .5 && !s.yan && R() < .35 + oran) { s.yan = me && A.oto ? 4 : 9; e.yanik = true; }
 }
 if (e.hpMin > 0 && why !== 'yer' && why !== 'carpisma') oran = Math.min(oran, Math.max(0, e.hp - e.hpMin)); /* a duel of the story: no salvo ends it before its time */
 e.hp -= oran; s.sonHit = W.t; if (by && by !== e) { s.sonBy = by; let v = null; for (const q of s.vur) if (q.e === by) v = q; if (v) { v.p += pts; v.t = W.t; } else s.vur.push({ e: by, p: pts, t: W.t }); }
-if (me && fxOn('shake') && why !== 'yangin') FX.shake(clamp(oran * 3, .15, 1)); if (why !== 'yangin') BUS.emit('hit', { e, by, pts, why }); if (e.hp <= 1e-6) { oldur(e, by, why, oran); return true; } return false;
+if (me && fxOn('shake') && why !== 'yangin') FX.shake(clamp(oran * 3, .15, 1)); if (why !== 'yangin') BUS.emit('hit', { e, by, pts, why, yer: yerAd, yan: s.yT > W.t - .2 ? s.yx : 0, yon: me ? yonOf(e, by) : null }); if (e.hp <= 1e-6) { oldur(e, by, why, oran); return true; } return false;
 }
 const setTimeoutSim = s => { s.sivT = W.t; };
 const SEC = []; const sonra = (t, f) => { SEC.push({ t: W.t + t, f }); };
@@ -352,19 +359,37 @@ function havaOlum(e, why, oran, s) {
 const buyuk = e.r > 14, me = e === W.me; if (why === 'yer') { const su = GEO.sea(e.x, e.z), h = Math.max(0, GEO.h(e.x, e.z)); boom(su ? 'su' : 'agir', e.x, h, e.z, e.r * 3); if (!su && fxOn('fire')) FX.fire(e.x, h, e.z, e.r); e.dus = null; sonra(.1, () => { if (!e.del && e !== W.me) W.del(e); }); return; }
 const parca = !buyuk && (e.r < 3 || why === 'carpisma' || R() < (me ? .12 : oran > .9 ? .5 : why === 'fuze' ? .33 : .12)); boom('hava', e.x, e.y, e.z, e.r * (parca ? 4.2 : 2.7), e); if (fxOn('debris')) FX.debris(e);
 if (parca) { e.dus = null; sonra(.1, () => { if (!e.del && e !== W.me) W.del(e); }); }
-else { const a = R() < .5 ? -1 : 1; e.dus = { k: 'dus', t: 0, rx: gs() * .5 - .25, ry: gs() * .5, rz: a * (buyuk ? .35 + .3 * R() : 1.4 + 3.4 * R()), son: buyuk ? .8 : 99 }; if (fxOn('trail')) FX.trail(e, 'duman'); }
-if (!pilotsuz(e) && e.k !== 'heli' && e.y - GEO.h(e.x, e.z) > 70 && (me || R() < .85)) sonra(parca ? .15 : .7 + .5 * R(), () => { if (e.del && !parca) return; const p = mkE({ k: 'parasut', type: 'parasut', ad: e.pilotAd || 'Pilot', tr: 2, kim: e, tr0: e.tr, x: e.x, y: e.y + 6, z: e.z, vx: e.vx * .5, vy: Math.max(8, e.vy * .3 + 22), vz: e.vz * .5, r: 3, hpMax: 1e9, t: 0 }); W.add(p); BUS.emit('eject', e); });
+else {
+const a = R() < .5 ? -1 : 1, g1 = gs(), g2 = gs(), r1 = R(), H = e.hasar, z = Z_(), jet = e.k === 'jet' && !!e.J, d = e.dus = { k: 'dus', t: 0, a, rx: g1 * .5 - .25, ry: g2 * .5, rz: a * (buyuk ? .3 + .25 * r1 : .9 + 2.2 * r1), wx: 0, wy: 0, wz: (e.pq || 0) * D2R, son: buyuk ? .8 : 99, kop: 0, al: .05, kl: .55 };
+if (e.k === 'heli') { d.k = 'viril'; d.vir = a * 4.4; d.dal = .15; }
+else if (jet && !buyuk) { const kn = H ? H.kanat : 0, ky = H ? H.kuyruk : 0; if (st(e).kanatK || z < .34 + kn * .3) { d.k = 'kanat'; d.a = yanOf(e); kopma(e, 'kanat'); d.rz = d.a * (3.4 + 3.2 * r1); d.al = .075; d.kl = .4; } else if (st(e).kuyrukK || z < .52 + ky * .2) { d.k = 'kuyruk'; kopma(e, 'kuyruk'); d.rx = (g1 < 0 ? -1 : 1) * (2.2 + 1.8 * r1); d.rz = a * .8; d.kl = .25; } else if (z < .74 && e.tas < 260) { d.k = 'viril'; d.vir = a * (1.9 + 1.1 * r1); d.dal = .3 + .25 * Z_(); d.kl = .1; } if (Z_() < .45) d.son = 1.1 + 3 * Z_(); }
+if (fxOn('trail')) FX.trail(e, 'duman');
+}
+if (!pilotsuz(e) && e.k !== 'heli' && e.y - GEO.h(e.x, e.z) > 70 && (me || R() < .85)) sonra(parca ? .15 : .7 + .5 * R(), () => { if (e.del && !parca) return; const p = mkE({ k: 'parasut', type: 'parasut', ad: e.pilotAd || 'Pilot', tr: 2, kim: e, tr0: e.tr, x: e.x, y: e.y + 6, z: e.z, vx: e.vx * .5, vy: Math.max(8, e.vy * .3 + 22), vz: e.vz * .5, r: 3, hpMax: 1e9, t: 0 }); if (e.q) { const u = Q.rot(e.q, 0, 1, 0, T4), g = u[1] > -.2 ? 12 : 0; p.vx += u[0] * g; p.vz += u[2] * g; } W.add(p); if (fxOn('trail')) { FX.trail(p, 'bayrak'); p.rok = .55; } if (fxOn('light')) FX.light(p.x, p.y - 3, p.z, 0xffc080, 3, .4); BUS.emit('eject', e); });
 }
 function enkaz(e, dt) {
-const d = e.dus; d.t += dt; const v = Math.hypot(e.vx, e.vy, e.vz), k = 1 - .00035 * v * dt; e.vx *= k; e.vz *= k; e.vy = e.vy * k - G0 * dt * (e.r > 14 ? .55 : .9); e.x += e.vx * dt; e.y += e.vy * dt; e.z += e.vz * dt; const f = Math.min(1, d.t * .7) * dt * .5; DQ[0] = d.rx * f; DQ[1] = d.ry * f; DQ[2] = -d.rz * f; DQ[3] = 1; Q.mul(e.q, DQ, DR); e.q[0] = DR[0]; e.q[1] = DR[1]; e.q[2] = DR[2]; e.q[3] = DR[3]; Q.norm(e.q); Q.att(e); e.tas = v; e.ias = v / KT * Math.sqrt(AIR.rho(e.y)); e.alt = e.y / FT;
-if ((d.son -= dt) < 0) { d.son = .7 + R() * 1.4; boom('hava', e.x + gs() * e.r, e.y, e.z + gs() * e.r, e.r * .7, e); }
-const h = GEO.h(e.x, e.z); e.ra = e.y - h; if (e.y < Math.max(0, h) + 1 || d.t > 45) { const su = GEO.sea(e.x, e.z); boom(su ? 'su' : 'agir', e.x, Math.max(0, h), e.z, e.r * 2.6); if (!su && fxOn('fire')) FX.fire(e.x, h, e.z, clamp(e.r * .9, 5, 16)); e.y = Math.max(0, h); e.dus = null; BUS.emit('dustu', e); if (e !== W.me) sonra(.05, () => { if (!e.del) W.del(e); }); }
+const d = e.dus, big = e.r > 14, q = e.q; d.t += dt; const v = Math.hypot(e.vx, e.vy, e.vz) || 1, rho = AIR.rho(e.y) / 1.225, rg = Q.rot(q, 1, 0, 0, T3), up = Q.rot(q, 0, 1, 0, T4), fw = Q.rot(q, 0, 0, -1, T5), vr = (e.vx * rg[0] + e.vy * rg[1] + e.vz * rg[2]) / v, vu = (e.vx * up[0] + e.vy * up[1] + e.vz * up[2]) / v, vf = (e.vx * fw[0] + e.vy * fw[1] + e.vz * fw[2]) / v, al = Math.atan2(-vu, vf), be = Math.atan2(vr, vf), vk = clamp(v * Math.sqrt(rho) / 170, .25, 1.5);
+let hx = 0, hy = 0, hz = 0;
+if (d.k === 'viril') { const c = d.vir; hx = c * rg[1] - 1.8 * (fw[1] + d.dal + .14 * Math.sin(d.t * 2.6)); hy = c * up[1]; hz = c * fw[1] + 1.8 * rg[1]; }
+else if (d.k === 'kuyruk') { hx = d.rx * vk; hz = d.rz; hy = d.ry; }
+else { const w = (big ? .55 : d.k === 'kanat' ? 1.5 : .95) * vk; hx = clamp(d.al - al, -1, 1) * w; hy = -clamp(be, -1, 1) * w; hz = d.rz * vk * Math.min(1, .35 + d.t * (big ? .12 : .5)); }
+const kk = Math.min(1, dt * (big ? .9 : 2.4)); d.wx = (d.wx || 0) + (hx - (d.wx || 0)) * kk; d.wy = (d.wy || 0) + (hy - (d.wy || 0)) * kk; d.wz = (d.wz || 0) + (hz - (d.wz || 0)) * kk;
+const sa = 1 - clamp(vf, 0, 1) ** 2, dr = rho * v * (.00016 + (big ? .0012 : .0017) * sa) * dt, L = clamp(rho * v * v * .0095 * clamp(al, -.35, .35) * (d.kl || .3), -40, 40) * dt; e.vx += up[0] * L - e.vx * dr; e.vy += up[1] * L - e.vy * dr - G0 * dt * (big ? .7 : .95); e.vz += up[2] * L - e.vz * dr;
+e.x += e.vx * dt; e.y += e.vy * dt; e.z += e.vz * dt; const f = dt * .5; DQ[0] = d.wx * f; DQ[1] = d.wy * f; DQ[2] = -d.wz * f; DQ[3] = 1; Q.mul(e.q, DQ, DR); e.q[0] = DR[0]; e.q[1] = DR[1]; e.q[2] = DR[2]; e.q[3] = DR[3]; Q.norm(e.q); Q.att(e); e.tas = v; e.ias = v / KT * Math.sqrt(AIR.rho(e.y)); e.alt = e.y / FT; e.ab = 0; e.g = 1; e.vort = 0; e.pq = d.wz * R2D; e.qq = d.wx * R2D;
+if ((d.son -= dt) < 0) {
+if (big) { d.son = .7 + R() * 1.4; boom('hava', e.x + gs() * e.r, e.y, e.z + gs() * e.r, e.r * .7, e); if (!d.kop && d.t > 3 && Z_() < .3) { d.kop = 1; d.rz = (d.a || 1) * 1.7; if (fxOn('kopar')) FX.kopar(e, d.a || 1, { k: 'kanat' }); } }
+else { d.son = 99; const p = Q.rot(q, 0, 0, e.r * .4, T3); boom('hava', e.x + p[0], e.y + p[1], e.z + p[2], e.r * 1.5, e); if (fxOn('debris')) FX.debris(e); if (d.k !== 'kanat' && e.hasar && !st(e).kanatK) { d.k = 'kanat'; d.a = yanOf(e); kopma(e, 'kanat'); d.rz = d.a * (4 + 2 * Z_()); d.al = .07; } else if (d.k === 'kanat') { d.k = 'kuyruk'; d.rx = z2() < 0 ? -3.4 : 3.4; d.rz = (d.a || 1) * 2.5; } }
+}
+const h = GEO.h(e.x, e.z); e.ra = e.y - h; if (e.y < Math.max(0, h) + 1 || d.t > 80) { const su = GEO.sea(e.x, e.z); boom(su ? 'su' : 'agir', e.x, Math.max(0, h), e.z, e.r * 2.6); if (!su && fxOn('fire')) FX.fire(e.x, h, e.z, clamp(e.r * .9, 5, 16)); e.y = Math.max(0, h); e.dus = null; BUS.emit('dustu', e); if (e !== W.me) sonra(.05, () => { if (!e.del) W.del(e); }); }
 }
 const DQ = [0, 0, 0, 1], DR = [0, 0, 0, 1];
 function yerOlum(e, by, s) {
 const yk = /yakit|petrol|tanker/.test(e.type), mh = /depo|cephane|sam|gemi/.test(e.type), y = e.y + (e.top || e.r * .5) * .4; boom(yk ? 'yakit' : e.k === 'bina' ? 'yikim' : e.k === 'gemi' ? 'agir' : 'yer', e.x, y, e.z, clamp(e.r * 2.2, 14, 70)); if (fxOn('fire') && !GEO.sea(e.x, e.z)) FX.fire(e.x, e.y, e.z, clamp(e.r * .8, 5, 24));
 if (yk || mh) { const n = 2 + (R() * 3 | 0); let t = 0; for (let i = 0; i < n; i++) { t += .45 + R() * 1.7; sonra(t, () => { const x = e.x + gs() * e.r, z = e.z + gs() * e.r; boom(yk ? 'yakit' : 'yer', x, y, z, clamp(e.r * (.9 + R()), 10, 45)); IK.pts = yk ? 75 : 55; IK.r = clamp(e.r * 1.6, 25, 75); patlat(x, y, z, IK, by, e.tr, 'patlama', null, 0); }); } }
+if (mh || e.type === 'tank' || e.k === 'gemi') pisme(e, mh ? 16 : e.k === 'gemi' ? 12 : 6, y); if (e.k !== 'bina' && e.k !== 'gemi' && e.r < 14 && fxOn('debris')) FX.debris(e);
 }
+function pisme(e, n, y) { let t = .5; for (let i = 0; i < n; i++) { t += .12 + Z_() * Z_() * 1.5; sonra(t, () => { const m = W.me; if (m && Math.abs(m.x - e.x) + Math.abs(m.z - e.z) > 14000) return; const x = e.x + z2() * e.r * .5, z = e.z + z2() * e.r * .5, k = 1 + (Z_() * 3 | 0); if (fxOn('tracer')) for (let j = 0; j < k; j++) { const a = Z_() * 6.283, v = 90 + 190 * Z_(), el = .25 + 1.1 * Z_(); FX.tracer(x, y + 2, z, Math.cos(a) * Math.cos(el) * v, Math.sin(el) * v, Math.sin(a) * Math.cos(el) * v, PIS); } if (Z_() < .3) boom('kucuk', x, y + 1, z, 4 + 5 * Z_()); }); } }
+const PIS = { t: 1.6, tr: 0, big: false };
 const IK = { pts: 60, r: 40 };
 function yaralar(e, dt) {
 const s = st(e), me = e === W.me; if (s.yan > 0) { s.yan -= dt; if (!(me && A.oto && e.hp < .2)) { e.hp -= dt * .012; if (e.hp <= 0) { oldur(e, s.sonBy, 'yangin', 0); return; } } if (s.yan <= 0) { s.yan = 0; e.yanik = false; } }
@@ -444,7 +469,7 @@ for (let i = 0; i < GL.length; i++) { const e = GL[i], X = atisi(e); if (!X || !
 kuyruk(); for (let i = 0; i < ML.length; i++) if (ML[i].alive) fuzeAdim(ML[i], dt); if (bn) mermiler(dt); flaklar(dt);
 if (tik % 5 === 0) for (let k = 0; k < 2; k++) for (const t of k ? GL : JL) { const s = t._s; if (s && s.tp > 0 && t.alive) { const p = s.tp; s.tp = 0; hasar(t, p, s.tby, s.tw); } }
 if (tik % 3 === 0) carpismalar();
-for (const p of PL) { p.t += dt; const g = Math.max(0, GEO.h(p.x, p.z)); if (p.y <= g + .5) { p.y = g; p.vx = p.vy = p.vz = 0; p.yerde = true; p.kal = (p.kal || 0) + dt; if (p.kal > 25) W.del(p); continue; } const w = typeof WORLD !== 'undefined' && WORLD.env && WORLD.env.wind || [0, 0], k = Math.min(1, dt * (p.t > .8 ? 1.6 : .4)); p.vx += ((w[0] || 0) - p.vx) * k; p.vz += ((w[1] || 0) - p.vz) * k; p.vy += (-5.5 - p.vy) * k; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; Q.hpr(p.t * 12, 6 * Math.sin(p.t * 1.1), 7 * Math.sin(p.t * .8), p.q); }
+for (const p of PL) { p.t += dt; const g = Math.max(0, GEO.h(p.x, p.z)); if (p.y <= g + .5) { p.y = g; p.vx = p.vy = p.vz = 0; p.yerde = true; p.kal = (p.kal || 0) + dt; if (p.kal > 25) W.del(p); continue; } const w = typeof WORLD !== 'undefined' && WORLD.env && WORLD.env.wind || [0, 0], ac = clamp((p.t - .5) / 1.1, 0, 1), k = Math.min(1, dt * (p.t > .8 ? 1.6 : .4)); if (p.rok > 0 && (p.rok -= dt) <= 0 && fxOn('trail')) FX.trail(p, 'bayrak', false); p.vx += ((w[0] || 0) - p.vx) * k; p.vz += ((w[1] || 0) - p.vz) * k; p.vy += (-5.5 - p.vy) * k; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; const sg = ac * (5 + 26 * Math.exp(-p.t * .22) + 3 * Math.sin(p.t * .37)), kk = (1 - ac) * 60; Q.hpr(p.t * 14, sg * Math.sin(p.t * 1.55) + kk * Math.sin(p.t * 5), sg * .8 * Math.sin(p.t * 1.31 + .7), p.q); }
 if (ds) for (let i = W.list.length - 1; i >= 0; i--) { const e = W.list[i]; if (e && e.dus) enkaz(e, dt); } for (let i = SEC.length - 1; i >= 0; i--) if (SEC[i].t <= W.t) { const f = SEC[i].f; SEC.splice(i, 1); f(); }
 }
 function next(e, d) { const L = e.sil && e.sil.list; if (!L || !L.length) return; const s = st(e); let i = e.sil.sec; for (let q = 0; q < L.length; q++) { i = (i + (d || 1) + L.length) % L.length; if (L[i].n > 0 && SIL[L[i].id].tur !== 'tank') break; } if (i !== e.sil.sec) { e.sil.sec = i; e.kilit.p = 0; } s.elW = W.t; s.hlT = -9; const w = eldeki(e), t = e.kilit.hedef; if (w && w.tur !== 'tank' && (!t || !uygun(w, t))) { const h = listele(e)[0]; if (h && uygun(w, h)) { e.kilit.hedef = h; e.kilit.p = 0; s.elT = -99; } } BUS.emit('silah', { e, id: L[i].id }); }
