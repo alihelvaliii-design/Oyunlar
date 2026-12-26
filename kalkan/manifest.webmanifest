@@ -1,0 +1,30 @@
+{
+ "name": "Kalkan Hattı",
+ "short_name": "Kalkan Hattı",
+ "description": "SİPER, HİSAR, Patriot, S-400, HQ-9 ile hava savunması; Atmaca, Tayfun, Tomahawk, İskender ile karşılık: üç boyutlu simülasyon",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#0b1118",
+ "theme_color": "#0b1118",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
