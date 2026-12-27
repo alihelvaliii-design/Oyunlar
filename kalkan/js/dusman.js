@@ -31,7 +31,7 @@ clear() { cizelge = []; n = 0; aktif = false; JL.length = RL.length = 0; }, hazi
 tick(dt) {
 const t = W.t - T0; while (cizelge.length && cizelge[0].t <= t) { const c = cizelge.shift(); try { c.f(); } catch (x) { console.error('dalga', x); } }
 for (let i = JL.length - 1; i >= 0; i--) { const e = JL[i]; if (!e.alive) { JL.splice(i, 1); continue; } const son = EGRI.tas(e, dt); e.ab = e.et > e.bt ? .8 : .1; e.thrN = .9; if (!e.birak && e.et > e.bt) { e.birak = 1; birak(e); } if (son) { W.del(e); JL.splice(i, 1); } }
-if (aktif && !cizelge.length && t > 6 && !JL.some(e => !e.birak) && !W.list.some(e => e.alive && e.tr === 1 && e.k === 'fuze' && e.rol === 'taarruz')) { if (!JL.length || t > 60 && JL.every(e => e.birak)) { aktif = false; BUS.emit('dalga', { n, k: 'bit' }); BUS.emit('siren', { on: false }); } }
+if (aktif && !cizelge.length && t > 6 && !JL.some(e => !e.birak) && !W.list.some(e => e.alive && e.tr === 1 && e.k === 'fuze' && e.rol === 'taarruz')) { if (!JL.length || t > 60 && JL.every(e => e.birak)) { aktif = false; BUS.emit('dalga', { n, k: 'bit' }); if (!(OPS.S && OPS.S.sirElle)) BUS.emit('siren', { on: false }); } }
 }
 };
 })();

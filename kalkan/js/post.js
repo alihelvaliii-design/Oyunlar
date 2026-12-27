@@ -160,7 +160,7 @@ function isit() { for (const m of q > 0 ? [M.dar0, M.dar, M.gen, M.isin, M.goz, 
 function pas(m, rt) { tri.material = m; R.setRenderTarget(rt); R.render(scn, cam); }
 const S = { t: 0, ox: 0, oy: 0, oz: 0, q: new Q4(), has: false, v: new V3(), w: new V3(), dam: 0, goz: 0, film: 0, bant: 0, dof: 0, od: 50, h: 0, sh: 0, gz: 0, cins: '', nT: 0, son: 0 }, qa = new Q4(), va = new V3(), vb = new V3(), GR = { con: .3, sat: 1.06, exp: 1, lo: [1, 1, 1], hi: [1, 1, 1], gr: 0, vig: .16 };
 const mixA = (o, a, b, k) => { for (let i = 0; i < 3; i++) o[i] = a[i] + (b[i] - a[i]) * k; };
-const GRD = { gun: [.50, 1.04, 1.03, [.95, 1.01, 1.03], [1.02, 1.005, .97]], altin: [.42, 1.0, .98, [.88, 1.0, 1.10], [1.045, 1.0, .93]], gece: [.62, .96, 1.04, [.88, 1.0, 1.07], [1.04, 1.0, .95]], kapali: [.62, 1.0, 1.04, [.88, .99, 1.08], [.985, 1.005, 1.01]], kum: [.50, .92, .97, [1.0, .985, .955], [1.025, 1.0, .935]], sis: [.62, 1.0, 1.42, [.95, 1.0, 1.04], [1.0, 1.0, 1.0]], kar: [.72, 1.02, 1.46, [.93, 1.0, 1.08], [1.01, 1.0, 1.0]], hangar: [.34, 1.06, 1.0, [.92, 1.02, 1.04], [1.05, 1.0, .92]] };
+const GRD = { gun: [.50, 1.04, 1.03, [.95, 1.01, 1.03], [1.02, 1.005, .97]], altin: [.42, 1.0, .98, [.88, 1.0, 1.10], [1.045, 1.0, .93]], gece: [.62, .96, 1.04, [.88, 1.0, 1.07], [1.04, 1.0, .95]], kapali: [.62, 1.0, 1.04, [.88, .99, 1.08], [.985, 1.005, 1.01]], kum: [.50, .92, .97, [1.0, .985, .955], [1.025, 1.0, .935]], sis: [.62, 1.0, 1.42, [.95, 1.0, 1.04], [1.0, 1.0, 1.0]], kar: [.80, 1.04, 1.30, [.91, 1.0, 1.10], [1.01, 1.0, 1.0]], hangar: [.34, 1.06, 1.0, [.92, 1.02, 1.04], [1.05, 1.0, .92]] };
 const LO = [1, 1, 1], HI = [1, 1, 1], GK = [0, 0, 0]; function kat(a, k) { if (k <= 0) return; for (let i = 0; i < 3; i++) GK[i] += (a[i] - GK[i]) * k; mixA(LO, LO, a[3], k); mixA(HI, HI, a[4], k); }
 function derece(hangar, dt) {
 let vig = .17, sis = 0, blm = 1; const a = GRD.gun; GK[0] = a[0]; GK[1] = a[1]; GK[2] = a[2]; mixA(LO, a[3], a[3], 0); mixA(HI, a[4], a[4], 0); let gren = 0, kn = 1.25, kn2 = .7; const e = typeof WORLD !== 'undefined' && WORLD.env;
@@ -197,7 +197,8 @@ u.uDirt.value = AY.mercek * (.08 + .28 * film) * tk * (u.uSun.value.z > 0 ? 1 : 
 if (q > 0 && tam) {
 if (AY.pus) { let a = null, b = null, ad = 1100, bd = 1100; const L = W.list; for (let i = 0; i < L.length; i++) { const e = L[i]; if (!e.alive || !(e.k === 'fuze' && e.yanma > .08 || e.J && (e.thrN > .2 || e.ab > 0))) continue; const d = hypot(e.x - V.org.x, e.y - V.org.y, e.z - V.org.z); if (d < ad) { b = a; bd = ad; a = e; ad = d; } else if (d < bd) { b = e; bd = d; } } if (a) pusla(a, u.uH0, u.uHr0, as); if (b) pusla(b, u.uH1, u.uHr1, as); }
 const e = WORLD.env; if (agl < 160 && e && !(e.rain > .1) && !(e.snow > .1) && !(e.night > .5)) u.uYer.value = .0010 * AY.pus * sstep(160, 20, agl) * sstep(8, 32, e.el);
-const yag = e && V.org.y < (e.base || 1500) + 600 ? e.rain || 0 : 0, ac = film > .3 || v === 'batarya' || v === 'yer' ? 1 : 0; S.dam += (ac * (yag * .7 + ic * .25) - S.dam) * (1 - exp(-dt * .8)); u.uDam.value = S.dam > .03 ? min(1, S.dam) * AY.mercek : 0;
+const yag = e && V.org.y < (e.base || 1500) + 600 ? e.rain || 0 : 0, ac = film > .3 || v === 'batarya' || v === 'yer' ? 1 : 0; { const hv = typeof WORLD !== 'undefined' && WORLD.env ? WORLD.env.wx : ''; if (S.hv !== hv) { S.hv = hv; S.dam = 0; } /* another day, a dry lens */ }
+S.dam += (ac * (yag * .7 + ic * .25) - S.dam) * (1 - exp(-dt * .8)); u.uDam.value = S.dam > .03 ? min(1, S.dam) * AY.mercek : 0;
 }
 }
 function render(draw, kip) {

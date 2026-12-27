@@ -158,3 +158,4 @@ const g = e.egri; e.et = (e.et || 0) + dt; e.t = (e.t || 0) + dt; const a = EGRI
 if (!c) { e.vx = (b.x - a.x) / .12; e.vy = (b.y - a.y) / .12; e.vz = (b.z - a.z) / .12; } const v = Math.hypot(e.vx, e.vy, e.vz); if (v > .5) { const h = Math.atan2(e.vx, -e.vz) * R2D, y = wrap180(h - (e.hdg || h)); e.yat = (e.yat || 0) + (clamp(y / Math.max(dt, .001) * 3, -55, 55) - (e.yat || 0)) * Math.min(1, dt * 1.5); Q.hpr(h, Math.asin(clamp(e.vy / v, -1, 1)) * R2D, e.k === 'jet' ? e.yat : 0, e.q); e.hdg = wrap360(h); } e.h = v; e.tas = v; e.mach = v / 330; return e.et >= g.T;
 }
 };
+const KOM = (k, d) => { if (typeof KOMUT === 'undefined') return d; const v = KOMUT.e(k, d); return typeof v === 'number' && isFinite(v) ? v : d; };

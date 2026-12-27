@@ -62,8 +62,8 @@ const BGZ = { x: YER.kumkapi.x, z: YER.kumkapi.z, kx: 0, kz: 1, w: 330, hdg: 180
 let YAK = [];
 function yaklas(x, z, h) {
 for (let i = 0; i < YAK.length; i++) {
-const r = YAK[i], qx = x - r.x, qz = z - r.z; if (qx > 14500 || qx < -14500 || qz > 14500 || qz < -14500) continue; const f = qx * r.sx + qz * r.sz, k = (f < 0 ? -f : f) - r.l; if (k < -400 || k > 12000) continue;
-const c = r.e + 4 + (k > 0 ? k : 0) * .047, u = h - c; if (u <= 0) continue; const s = qx * r.sz - qz * r.sx, a = (s < 0 ? -s : s) - 330 - (k > 0 ? k * .06 : 0), K = Math.max(ss(0, r.g, a), ss(8200, 12000, k)); if (K >= 1) continue;
+const r = YAK[i], qx = x - r.x, qz = z - r.z; if (qx > 14500 || qx < -14500 || qz > 14500 || qz < -14500) continue; const f = qx * r.sx + qz * r.sz, k = (f < 0 ? -f : f) - r.l; if (k < -1500 || k > 12000) continue;
+const c = r.e + 4 + (k > 0 ? k : 0) * .047, u = h - c; if (u <= 0) continue; const s = qx * r.sz - qz * r.sx, a = (s < 0 ? -s : s) - 330 - (k > 0 ? k * .06 : 0), K = Math.max(ss(0, r.g, a), ss(8200, 12000, k), ss(-300, -1500, k)); if (K >= 1) continue;
 h = c + u * K * K + (1 - K) * 34 * ss(0, 2600, k) * u / (u + 160);
 }
 return h;
@@ -99,63 +99,78 @@ const m0 = [0, 0, 0, 0, 0, 0, 0];
 const ayna = u => { const n = MN - 1.001; u = Math.abs(u); const k = F(u / n); u -= k * n; return k & 1 ? n - u : u; };
 function macro(x, z) { let u = (x + B) / MC, v = (z + B) / MC; if (u < 0 || v < 0 || u > MN - 1.001 || v > MN - 1.001) { u = ayna(u); v = ayna(v); } const i = u | 0, j = v | 0, k = (j * MN + i) * CH, l = k + MN * CH, a = u - i, b = v - j, w0 = (1 - a) * (1 - b), w1 = a * (1 - b), w2 = (1 - a) * b, w3 = a * b; for (let q = 0; q < CH; q++) m0[q] = M[k + q] * w0 + M[k + CH + q] * w1 + M[l + q] * w2 + M[l + CH + q] * w3; return m0; }
 let gH = 0, gW = -1e9, gL = 0, gU = 0, gZ = 0, dogal = false;                                    // ground or sea bed, water level there (or -1e9), coast distance, share of a flat place, canyon walls 0..1; dogal: without places and lakes
-function lines(x, z) { hD.fill(1e9); const u = F((x - C0) / CC), v = F((z - C0) / CC); if (u < 0 || v < 0 || u >= CN || v >= CN) return -1; const c = v * CN + u, a = cS[c], b = cS[c + 1]; for (let i = a; i < b; i++) { const k = cL[i], wx = x - S9[k], wz = z - S9[k + 1]; let t = (wx * S9[k + 2] + wz * S9[k + 3]) * S9[k + 4]; t = t < 0 ? 0 : t > 1 ? 1 : t; const qx = wx - S9[k + 2] * t, qz = wz - S9[k + 3] * t, d = qx * qx + qz * qz, h = S9[k + 7]; if (d < hD[h]) { hD[h] = d; hF[h] = S9[k + 5] + S9[k + 6] * t; hS[h] = S9[k + 8] + S9[k + 9] * t; hX[h] = wx * S9[k + 3] - wz * S9[k + 2]; } } return b > a ? c : -2 - c; }
+function lines(x, z) { hD.fill(1e9); const u = F((x - C0) / CC), v = F((z - C0) / CC); if (u < 0 || v < 0 || u >= CN || v >= CN) return -1; const c = v * CN + u, a = cS[c], b = cS[c + 1]; for (let i = a; i < b; i++) { const k = cL[i], wx = x - S9[k], wz = z - S9[k + 1]; let t = (wx * S9[k + 2] + wz * S9[k + 3]) * S9[k + 4]; t = t < 0 ? 0 : t > 1 ? 1 : t; const qx = wx - S9[k + 2] * t, qz = wz - S9[k + 3] * t, d = qx * qx + qz * qz, h = S9[k + 7]; if (d < hD[h]) { hD[h] = d; hF[h] = S9[k + 5] + S9[k + 6] * t; hS[h] = S9[k + 8] + S9[k + 9] * t; hX[h] = wx * S9[k + 3] - wz * S9[k + 2]; } }
+for (let h = 0; h < NH; h++) if (hD[h] < HAT[h].R * HAT[h].R * 1.02) yumusat(x, z, a, b, h);
+return b > a ? c : -2 - c; }
+function yumusat(x, z, a, b, h) {
+const su = HAT[h].su, d0 = Math.sqrt(hD[h]), R = 260 * ss(su * 2.6, su * 6, d0); if (R < 1) return;
+let w = 0, f = 0, s = 0; for (let i = a; i < b; i++) {
+const k = cL[i]; if (S9[k + 7] !== h) continue;
+const wx = x - S9[k], wz = z - S9[k + 1]; let t = (wx * S9[k + 2] + wz * S9[k + 3]) * S9[k + 4]; t = t < 0 ? 0 : t > 1 ? 1 : t;
+const qx = wx - S9[k + 2] * t, qz = wz - S9[k + 3] * t, e = 1 - (Math.sqrt(qx * qx + qz * qz) - d0) / R; if (e <= 0) continue;
+const g = e * e; w += g; f += g * (S9[k + 5] + S9[k + 6] * t); s += g * (S9[k + 8] + S9[k + 9] * t);
+}
+hF[h] = f / w; hS[h] = s / w;
+}
 const HGEN = HAT.map(H => H.gen || 0);
 const suya = (c, s) => HAT[c].su * (1 + HGEN[c] * ss(42000, 24000, s));
+const esik = w => w < .012 ? 0 : (w - .012) / .988;
 function at(x, z, lod) {
 gW = -1e9; gU = 0; gZ = 0;
-const m = macro(x, z); let L = m[0]; const wO = m[1], wK = m[2], wZ = m[3], A = m[4], G = m[5], E = m[6];
+const m = macro(x, z); let L = m[0]; const wO = esik(m[1]), wK = esik(m[2]), wZ = esik(m[3]), A = m[4], G = m[5], E = m[6];
 if (L < -9000) { gL = L; gH = SEA; gW = 0; return; }
-if (L < 14000) { const k = 1 - .38 * ss(.42, .58, wO); let e = 1900 * k * n2(x / 5200 + 11, z / 5200 + 3); if (lod < 900) e += 620 * k * n2(x / 1900, z / 1900 + 19); if (L < 3500 && lod < 330) { e += 190 * n2(x / 640 + 7, z / 640); if (lod < 110) e += 62 * n2(x / 190, z / 190) + (lod < 30 ? 14 * n2(x / 47, z / 47) : 0); } L += e * (1 - ss(5000, 14000, L)); }
-const u = F((x - C0) / CC), v = F((z - C0) / CC), ce = u < 0 || v < 0 || u >= CN || v >= CN ? -1 : v * CN + u; let p = null, pw = 1, pd = 0;
-if (ce >= 0 && !dogal) for (let q = cP[ce], s = 0; q >= 0 && s < 2; q = cP2[ce], s++) { const a = PL[q], d = Math.sqrt((x - a.x) * (x - a.x) + (z - a.z) * (z - a.z)); if (d < a.out) { p = a; pd = d; pw = ss(a.r * 1.02, a.out, d); break; } if (cP2[ce] < 0) break; }
+if (L < 14000) { const k = 1 - .38 * ss(.42, .58, wO); let e = 1900 * k * n2(x / 5200 + 11, z / 5200 + 3); if (lod < 900) e += 620 * k * n2(x / 1900, z / 1900 + 19); if (L < 3500 && lod < 330) { let c = 190 * n2(x / 640 + 7, z / 640); if (lod < 110) c += 62 * n2(x / 190, z / 190) + (lod < 30 ? 14 * n2(x / 47, z / 47) : 0); e += c * ss(3500, 2500, L); } L += e * (1 - ss(5000, 14000, L)); }
+const u = F((x - C0) / CC), v = F((z - C0) / CC), ce = u < 0 || v < 0 || u >= CN || v >= CN ? -1 : v * CN + u; let p = null, pw = 1, pd = 0, p2 = null, p2w = 1;
+if (ce >= 0 && !dogal) for (let q = cP[ce], s = 0; q >= 0 && s < 2; q = cP2[ce], s++) { const a = PL[q], d = Math.sqrt((x - a.x) * (x - a.x) + (z - a.z) * (z - a.z)); if (d < a.out) { if (p) { p2 = a; p2w = ss(a.r * 1.02, a.out, d); break; } p = a; pd = d; pw = ss(a.r * 1.02, a.out, d); } if (cP2[ce] < 0) break; }
 if (p && p.off) { const s = p.off - ((x - p.x) * p.sx + (z - p.z) * p.sz); L = s + (L - s) * pw; } else if (p && L < 400 && p.k !== 'radar') { const s = p.r + 700 - pd; if (s > L) L = s + (L - s) * pw; }
 { const qx = x - BGZ.x, qz = z - BGZ.z, a = qx * BGZ.kx + qz * BGZ.kz; if (a > -2200 && a < 2200) { const c = Math.abs(-qx * BGZ.kz + qz * BGZ.kx); if (c < 9000) { const s = Math.abs(a + 90 * n2(x / 700, z / 700) * ss(500, 1200, c)) - BGZ.w - ss(1200, 7000, c) * 700; if (s < L) L = s + (L - s) * ss(1350, 2200, Math.abs(a)); /* runs out softly, no ruler edge in the bay */ } } }
 gL = L; let h, plate = 0;
 if (L <= 0) { gW = 0; const d = -L; h = d < 180 ? -d * .022 : -4 - (d - 180) * .02; if (wO > .3) { let q = d < 420 ? -d * .013 : -5.5 - (d - 420) * .03; q += lod < 200 ? 1.3 * n2(x / 210, z / 210) * ss(60, 500, d) : 0; h += (q - h) * ss(.3, .5, wO); } if (h > -d * .006) h = -d * .006; if (h < SEA) h = SEA; if (p && p.off && pw < .5) { const q = -13 * ss(0, 5, d); if (q < h) h = q + (h - q) * pw * 2; } }
 else {
 h = E > 1 ? E * (1 - .1 * ss(-.2, .3, n2(x / 3300 + 4, z / 3300))) : 0;
-if (wK > .01) { const wx = x + 900 * n2(x / 6100, z / 6100), wz = z + 900 * n2(x / 6100 + 9, z / 6100 + 5), f = .34 * rid(wx, wz, 16500, 3, lod) + .68 * rid(wz + 9000, wx, 8800, 8, lod), e = ero(x + 5000, z, 5200, 6, lod), r = ss(0, 5200, L), k = n2(x / 12500 + 40, z / 12500 + 3) * .5 + .5; h += wK * (r * (30 + 90 * ss(3000, 30000, L) + A * (.10 + .34 * k * k + f * f * 1.35 + .30 * k * f) + (130 + A * .13) * (e + .22)) + 6 * ss(0, 400, L)); }
-if (wO > .01) { const e = ero(x, z, 3900, 7, lod), f = rid(x + 3000, z, 5200, 7, lod), cl = ss(-.12, .16, n2(x / 1700 + 5, z / 1700 + 2)), r = ss(cl * -60 + 60, 420 + 1500 * (1 - cl), L), mid = ss(200, 5200, L); h += wO * (Math.min(L * .03, 3.2) + r * Math.max(4, (cl * 34 + A * (.16 + mid * .62) * (f * 1.45) + (30 + A * .13) * (e + .2)))); }
-if (wZ > .01) { const a = ss(0, 4600, L); let q = 60 + 250 * ss(1500, 26000, L) + 70 * ero(x, z, 9000, 6, lod); if (A > 5) q += A * (.25 + rid(x + 7000, z, 11000, 8, lod) * 1.25) * ss(5, 200, A);
+if (wK > 0) { const wx = x + 900 * n2(x / 6100, z / 6100), wz = z + 900 * n2(x / 6100 + 9, z / 6100 + 5), f = .34 * rid(wx, wz, 16500, 3, lod) + .68 * rid(wz + 9000, wx, 8800, 8, lod), e = ero(x + 5000, z, 5200, 6, lod), r = ss(0, 5200, L), k = n2(x / 12500 + 40, z / 12500 + 3) * .5 + .5; h += wK * (r * (30 + 90 * ss(3000, 30000, L) + A * (.10 + .34 * k * k + f * f * 1.35 + .30 * k * f) + (130 + A * .13) * (e + .22)) + 6 * ss(0, 400, L)); }
+if (wO > 0) { const e = ero(x, z, 3900, 7, lod), f = rid(x + 3000, z, 5200, 7, lod), cl = ss(-.12, .16, n2(x / 1700 + 5, z / 1700 + 2)), r = ss(cl * -60 + 60, 420 + 1500 * (1 - cl), L), mid = ss(200, 5200, L); h += wO * (Math.min(L * .03, 3.2) + r * Math.max(4, (cl * 34 + A * (.16 + mid * .62) * (f * 1.45) + (30 + A * .13) * (e + .2)))); }
+if (wZ > 0) { const a = ss(0, 4600, L); let q = 60 + 250 * ss(1500, 26000, L) + 70 * ero(x, z, 9000, 6, lod); if (A > 5) q += A * (.25 + rid(x + 7000, z, 11000, 8, lod) * 1.25) * ss(5, 200, A);
 const s = n2(x / 6800 + 2, z / 6800 + 13) + .34 * n2(x / 2300, z / 2300 + 3) + (lod < 220 ? .10 * n2(x / 520, z / 520) + (lod < 60 ? .035 * n2(x / 130, z / 130) : 0) : 0), k = 1 - G; plate = (ss(.18, .215, s) * 88 + ss(.27, .295, s) * 64 + ss(.41, .44, s) * 105) * k; gZ = plate > 1 ? .4 : 0; q += plate;
 if (G > .02) { const dx = x + 330 * n2(x / 1900, z / 1900) + 90 * n2(x / 520 + 8, z / 520), t = dx / 690 + z / 3900 + .6 * n2(x / 4700, z / 4700 + 6), w = t - F(t), y = w < .68 ? ss(0, .68, w) : 1 - ss(.68, 1, w), o = .55 + .6 * n2(x / 2600 + 4, z / 1500 + 2); q += G * (lod < 260 ? y * 46 * (o < 0 ? 0 : o) : 20) + G * 22 * n2(x / 3100, z / 3100); }
 h += wZ * a * q + wZ * Math.min(L * .02, 4); }
-const wH = 1 - wK - wO - wZ; if (wH > .01) { const e = ero(x, z, 7600, 8, lod), r = ss(0, 3400, L), c = .35 + .65 * ss(-.1, .25, n2(x / 2600 + 15, z / 2600)); h += wH * (Math.min(L * .02, 3) + r * c * 20 + r * (12 + 46 * ss(2000, 30000, L) + A * (.12 + e * 1.5 + .85 * rid(x + 9000, z + 4000, 10500, 7, lod)) + 60 * (e + .2))); }
+const wH = esik(1 - wK - wO - wZ); if (wH > 0) { const e = ero(x, z, 7600, 8, lod), r = ss(0, 3400, L), c = .35 + .65 * ss(-.1, .25, n2(x / 2600 + 15, z / 2600)); h += wH * (Math.min(L * .02, 3) + r * c * 20 + r * (12 + 46 * ss(2000, 30000, L) + A * (.12 + e * 1.5 + .85 * rid(x + 9000, z + 4000, 10500, 7, lod)) + 60 * (e + .2))); }
 if (h < .4) h = .4;
 }
 let nf = -1e9, nd2 = 0;                                                                        // river that runs through a town: floor, distance
 if (ce >= 0 && L > -350 && cS[ce + 1] > cS[ce] && (!p || pw > .001 || p.nehir)) {
 lines(x, z); for (let c = 0; c < NH; c++) {
-const q = hD[c], H = HAT[c]; if (q >= H.R * H.R) continue; let d = Math.sqrt(q); const f = hF[c];
+const q = hD[c], H = HAT[c]; if (q >= H.R * H.R) continue; let d = Math.sqrt(q), f = hF[c]; if (L < 1500 && f > 0) f *= ss(-150, 1500, L); /* rivers come down to the level of the sea, also where the shore lies beside them */
 if (H.kan) { // canyon: stepped walls through a raised plateau; near its upper end it runs out into the plain
 d += (lod < 160 ? 46 * n2(x / 420, z / 420 + 8) + (lod < 50 ? 17 * n2(x / 120, z / 120) : 0) : 0); const en = 1 - ss(H.len - 9000, H.len - 1500, hS[c]), up = ss(3000, 16000, hS[c]) * en, wall = f + 210 + 110 * n2(x / 5200, z / 5200) + plate * .5; if (d < H.R) h = Math.max(h, h + (Math.max(h, wall) - h) * (1 - ss(700, H.R, d)) * up);
 const w = H.hw * (1 + .35 * n2(x / 2600 + 30, z / 2600)), e = d - w; if (e < 420) { const a = e < 0 ? 0 : e, t = f + (a < 55 ? a * 1.7 : a < 120 ? 93.5 + (a - 55) * .16 : a < 178 ? 104 + (a - 120) * 1.75 : a < 260 ? 205.5 + (a - 178) * .2 : 222 + (a - 260) * 1.9) + (lod < 40 ? 3 * n2(x / 34, z / 34) : 0) * ss(0, 60, a) + ss(0, w, d) * 5; if (t < h) { if (a > 0) gZ = 1; h = t; } else if (e < 0 && h < f) h = f; }
-if (d < H.su * 3) { const b = f - 2.2 + ss(H.su * .6, H.su * 2.2, Math.sqrt(q)) * 3.4; if (b < h) h = b; gW = Math.max(gW, f - .9); }
+if (d < H.su * 3) { const b = f - 2.2 + ss(H.su * .6, H.su * 2.2, Math.sqrt(q)) * 3.4; if (b < h) h = b + (h - b) * ss(H.su * 2, H.su * 3, d); gW = Math.max(gW, f - .9); }
 } else {
 const D = H.dik, big = D ? ss(D[0], D[1], hS[c]) : 0, w = H.hw * (1 + .3 * n2(x / 3100 + 12, z / 3100)), e = d - w, a = e < 0 ? 0 : e, su = HGEN[c] ? suya(c, hS[c]) : H.su, rg = a < 1 || big <= 0 ? 0 : 60 * n2(x / 620 + 5, z / 620 + c) + 27 * n2(x / 270, z / 270) + (lod < 60 ? 12 * n2(x / 120, z / 120) + 5 * n2(x / 52, z / 52) : 0);
 let hi = a * .05 + a * a * .00022; if (big > 0) hi += ((a * .44 + a * a * .00015) * (1 + .3 * n2(x / 1500 + 9, z / 1500 + c)) + rg * ss(0, 420, a) - hi) * big; hi += f + 7 * ss(0, w, d); const fade = ss(H.R, H.R * .55, d); let t = h; if (hi < h) t = hi + (h - hi) * (1 - fade);
-if (L > 0) { if (big > 0) { const lo = f + a * .16; if (lo > t) t += (lo - t) * fade * ss(0, 2500, L) * big * ss(H.len, H.len - 7000, hS[c]); } if (big < 1) { const lo = f + 1.2; if (lo > t) t += (lo - t) * ss(H.R * .6, H.R * .2, d) * (1 - big); } }
-h = t; if (p && p.nehir) { nf = f; nd2 = d; } if (d < su * 3) { const b = f - 2.6 + ss(su * .55, su * 2, d) * 4.6; if (b < h) h = b; gW = Math.max(gW, f - .9); }
+if (L > 0) { if (big > 0) { const lo = f + a * .16; if (lo > t) t += (lo - t) * fade * ss(0, 2500, L) * big * ss(H.len, H.len - 7000, hS[c]); } if (big < 1) { const lo = f + 1.2; if (lo > t) t += (lo - t) * ss(H.R * .6, H.R * .2, d) * (1 - big) * ss(0, 600, L); } }
+h = t; if (p && p.nehir) { nf = f; nd2 = d; } if (d < su * 3) { const b = f - 2.6 + ss(su * .55, su * 2, d) * 4.6; if (b < h) h = b + (h - b) * ss(su * 1.7, su * 3, d); gW = Math.max(gW, f - .9); }
 }
 }
-if (hD[0] < 9e6) { const qx = x - BR.x, qz = z - BR.z, a = qx * BR.ax + qz * BR.az, c0 = Math.abs(-qx * BR.az + qz * BR.ax), rv = Math.sqrt(hD[0]), c = a > 40 && rv < c0 ? c0 + (rv - c0) * ss(40, 330, a) : c0; if (a > -16000 && a < 1600 && c < 2600) { const near2 = ss(1500, 260, Math.abs(a)), rk = n2(x / 170, z / 170) * 14 * ss(BR.yari, BR.yari + 160, c), y = (a > 0 ? Math.min(BR.kot, hF[0] + .6) : BR.kot) + 7 * ss(0, 150, c), side = BR.tac + 14 + (c - BR.yari) * .62 + rk, gorge = c < BR.yari - 70 ? y : c < BR.yari ? y + (side - y) * ss(BR.yari - 70, BR.yari, c) : side; if (c < 1500) { h += ((c < BR.yari ? gorge : Math.max(gorge, h)) - h) * near2 * ss(1500, 700, c); }
-if (a > 24 && a < 1600) { const s0 = HAT[0].su, pl = 1 + 1.5 * ss(200, 60, a), b = hF[0] - 2.6 + ss(s0 * .55 * pl, s0 * 2 * pl, rv) * 4.6; if (rv < s0 * 3 * pl) { if (b < h) h = b; gW = Math.max(gW, hF[0] - .9); } }
+if (hD[0] < 9e6) { const qx = x - BR.x, qz = z - BR.z, a = qx * BR.ax + qz * BR.az, c0 = Math.abs(-qx * BR.az + qz * BR.ax), rv = Math.sqrt(hD[0]), c = a > 40 && rv < c0 ? c0 + (rv - c0) * ss(40, 330, a) : c0; /* the lake goes on up its bent valley as far as the ground lies below its level: cut at 2600 m it stood there as a wall of water */
+const kol = a < -8 && c >= 2600 && hF[0] < BR.gol; if (a > -16000 && a < 1600 && (c < 2600 || kol)) { const near2 = ss(1500, 260, Math.abs(a)), rk = n2(x / 170, z / 170) * 14 * ss(BR.yari, BR.yari + 160, c), y = (a > 0 ? Math.min(BR.kot, hF[0] + .6) : BR.kot) + 7 * ss(0, 150, c), side = BR.tac + 14 + (c - BR.yari) * .62 + rk, gorge = c < BR.yari - 70 ? y : c < BR.yari ? y + (side - y) * ss(BR.yari - 70, BR.yari, c) : side; if (c < 1500) { h += ((c < BR.yari ? gorge : Math.max(gorge, h)) - h) * near2 * ss(1500, 700, c); }
+if (a > 24 && a < 1600) { const s0 = HAT[0].su, pl = 1 + 1.5 * ss(200, 60, a), b = hF[0] - 2.6 + ss(s0 * .55 * pl, s0 * 2 * pl, rv) * 4.6; if (rv < s0 * 3 * pl) { if (b < h) h = b + (h - b) * ss(s0 * 1.7 * pl, s0 * 3 * pl, rv); gW = Math.max(gW, hF[0] - .9); } }
 if (a < -8 && h < BR.gol + 40 && hF[0] < BR.gol) { gW = BR.gol; if (h < BR.gol && a < -30) h = Math.min(h, BR.gol - 1.5); } } }
 }
 if (dogal) { gH = h > 2700 ? 2700 + 1150 * (h - 2700) / (h - 2700 + 1150) : h; return; }
 if (L > 0) h = yaklas(x, z, h);
-if (ce >= 0 && cG[ce] >= 0) { const i = cG[ce], g = GOL[i], qx = x - g.x, qz = z - g.z, R = g.r * 2.4, d0 = Math.sqrt(qx * qx + qz * qz); if (d0 < R) { const an = 1 + .38 * n2(qx / g.r / .9 + i * 7, qz / g.r / .9) + .16 * n2(x / 620, z / 620 + i) + (lod < 100 ? .04 * n2(x / 170, z / 170) : 0), d = d0 * an; if (d < R) { const e = d - g.r, t = e < 0 ? g.y + Math.max(-24, e * .06) : g.y + e * .03, k = ss(R, g.r * 1.2, d); h += (t - h) * k; if (e < 60) gW = Math.max(gW, g.y); } } }
-if (p) { gU = 1 - pw; if (p.off) { if (L > 0) { const e = p.e * ss(-1, 2, L); h = e + (h - e) * pw; } } else { h = p.e + (h - p.e) * pw; if (pw < .35) gW = -1e9;
-if (nf > -1e8 && nd2 < 700) { const su = suya(0, hS[0]), b = nf - 2.6 + ss(su * .75, su * 1.12, nd2) * 9; if (nd2 < su * 1.3 && b < h) h = b; if (nd2 < su * 1.6) { gW = Math.max(gW, nf - .9); if (nd2 > su * 1.12) gW = -1e9; } } } }
-else if (ce >= 0 && cM[ce] >= 0) for (let q = cM[ce], s = 0; q >= 0 && s < 3; s++) { const a = PAD[q], qx = x - a.x, qz = z - a.z, d2 = qx * qx + qz * qz; if (d2 < a.out * a.out) { if (a.e < -1e5) break; const k = ss(a.out, a.r, Math.sqrt(d2)); h += (a.e - h) * k; if (gW < 0 && gW > -1e8 && a.e > 0) gW = -1e9; break; } q = a.iki === undefined ? -1 : a.iki; }
+if (ce >= 0 && cG[ce] >= 0) { const i = cG[ce], g = GOL[i], qx = x - g.x, qz = z - g.z, R = g.r * 2.4, d0 = Math.sqrt(qx * qx + qz * qz); if (d0 < R) { const an = 1 + .38 * n2(qx / g.r / .9 + i * 7, qz / g.r / .9) + .16 * n2(x / 620, z / 620 + i) + (lod < 100 ? .04 * n2(x / 170, z / 170) : 0), d = d0 * an; if (d < R) { const e = d - g.r, t = e < 0 ? g.y + Math.max(-24, e * .06) : g.y + e * .03, k = ss(R, g.r * 1.2, d) * ss(R, R * .8, d0); h += (t - h) * k; if (e < 60) gW = Math.max(gW, g.y); } } }
+if (p2 && !p2.off && L > 0) h = p2.e + (h - p2.e) * p2w;
+if (p) { gU = 1 - pw * p2w; if (p.off) { if (L > 0) { const e = p.e * ss(-1, 2, L); h = e + (h - e) * pw; } } else { h = p.e + (h - p.e) * pw; if (pw < .35) gW = -1e9;
+if (nf > -1e8 && nd2 < 700) { const su = suya(0, hS[0]), b = nf - 2.6 + ss(su * .75, su * 1.12, nd2) * 9; if (nd2 < su * 2.2 && b < h) h = b + (h - b) * ss(su * 1.12, su * 2.2, nd2); if (nd2 < su * 1.6) { gW = Math.max(gW, nf - .9); if (nd2 > su * 1.12) gW = -1e9; } } } }
+if (ce >= 0 && cM[ce] >= 0) for (let q = cM[ce], s = 0; q >= 0 && s < 3; s++) { const a = PAD[q], qx = x - a.x, qz = z - a.z, d2 = qx * qx + qz * qz; if (d2 < a.out * a.out) { if (a.e < -1e5) break; const k = ss(a.out, a.r, Math.sqrt(d2)) * pw * p2w; h += (a.e - h) * k; if (gW < 0 && gW > -1e8 && a.e > 0) gW = -1e9; break; } q = a.iki === undefined ? -1 : a.iki; }
 gH = h > 2700 ? 2700 + 1150 * (h - 2700) / (h - 2700 + 1150) : h;
 }
 { const ort = (x, z, r) => { let s = 0, w = 0; for (let i = 0; i < 13; i++) { const d = i ? r * (i & 1 ? .5 : .95) : 0, a = i * 2.399; dogal = true; at(x + Math.cos(a) * d, z + Math.sin(a) * d, 200); if (gL <= 0) continue; s += gH; w++; } dogal = false; return w ? s / w : 3; }, enaz = (x, z, r) => { let m = 1e9; for (let i = 0; i < 16; i++) { dogal = true; at(x + Math.cos(i * .3927) * r, z + Math.sin(i * .3927) * r, 200); if (gH < m) m = gH; } dogal = false; return m; };
 for (const p of PL) { if (!p.off) p.e = YER[p.id].kot || Math.round(ort(p.x, p.z, p.r)); if (p.nehir) { lines(p.x, p.z); p.e = Math.round(hF[0] + 6.4); } KOT[p.id] = p.e; YER[p.id].y = p.e; }
 for (const g of GOL) g.y = Math.max(2, Math.round(enaz(g.x, g.z, g.r * 1.1) + 1));
 YAK = PL.filter(p => p.k === 'us').map(p => { const y = YER[p.id], a = y.hdg * D2R; return { x: y.x, z: y.z, sx: Math.sin(a), sz: -Math.cos(a), l: y.len / 2, e: p.e, g: 3200 }; });
-for (const p of PAD) { let s = 0; for (let i = 0; i < 9; i++) { const d = i ? p.r * .7 : 0, a = i * .785; at(p.x + Math.cos(a) * d, p.z + Math.sin(a) * d, 60); s += gH; } p.eN = s / 9; } for (const p of PAD) { p.e = Math.round(p.eN * 10) / 10; YER[p.id].y = p.e; }
+for (const p of PAD) { let s = 0; for (let i = 0; i < 9; i++) { const d = i ? p.r * .7 : 0, a = i * .785; at(p.x + Math.cos(a) * d, p.z + Math.sin(a) * d, 60); s += gH; } p.eN = s / 9; } for (const p of PAD) { p.e = Math.round(p.eN * 10) / 10; } for (const p of PAD) { at(p.x, p.z, 0); YER[p.id].y = Math.round(gH * 10) / 10; }
 YER.karasu.y = BR.tac; YER.kumkapi.y = 0; for (const k in KOPRU) YER[k].y = KOPRU[k].y; for (const k in YER) if (YER[k].y === undefined) { at(YER[k].x, YER[k].z, 60); YER[k].y = Math.round(gH); } }
 const YERPAD = (x, z) => { const u = F((x - C0) / CC), v = F((z - C0) / CC), q = u < 0 || v < 0 || u >= CN || v >= CN ? -1 : cM[v * CN + u]; for (let k = q, s = 0; k >= 0 && s < 3; s++) { const a = PAD[k], dx = x - a.x, dz = z - a.z, r = a.r === 90 ? 42 : 250; if (dx * dx + dz * dz < r * r) return true; k = a.iki === undefined ? -1 : a.iki; } return false; };
 const wood = (x, z, lod) => { if (m0[3] > .5 || gU > .02 || gH < gW + 1.5) return 0; if (YERPAD(x, z)) return 0; const alt = m0[2] > .5 ? ss(1750, 1450, gH) : ss(1500, 1200, gH); return alt <= 0 ? 0 : ss(.40, .56, m0[5] * .62 + n2(x / 1500 + 9, z / 1500) * .42 + (lod < 400 ? n2(x / 420, z / 420 + 3) * .22 + (lod < 90 ? n2(x / 105, z / 105) * .10 : 0) : 0)) * alt * (Math.abs(x - BR.x) < 700 && Math.abs(z - BR.z) < 700 ? ss(330, 450, Math.hypot(x - BR.x + BR.ax * -190, z - BR.z + BR.az * -190)) : 1); };

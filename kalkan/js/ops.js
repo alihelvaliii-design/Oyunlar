@@ -1,6 +1,17 @@
 'use strict';
 const OPS = (() => {
-const S = { t: 0, faz: '', m: null, para: 0, cfg: null, ad: '' }; let end = null, iSay = 0; const zor = () => S.cfg && S.cfg.zorluk || typeof UI !== 'undefined' && UI.opt && UI.opt.zorluk || 'kolay';
+const S = { t: 0, faz: '', m: null, para: 0, cfg: null, ad: '' }; let end = null, iSay = 0, sirVar = false; const ZS = ['kolay', 'orta', 'gercek'], zor = () => S.cfg && S.cfg.zorluk || typeof UI !== 'undefined' && UI.opt && UI.opt.zorluk || 'kolay';
+function zorIzle(c) {
+const z = typeof UI !== 'undefined' && UI.opt && UI.opt.zorluk; if (c && ZS.includes(z) && c.zorluk !== z) c.zorluk = z;
+if (c === S.cfg) S.zorAlt = Math.min(S.zorAlt === undefined ? 2 : S.zorAlt, Math.max(0, ZS.indexOf(zor())));
+}
+function sustur() {
+S.sirElle = false; S.hal = 'beyaz';
+if (S.karart) { S.karart = false; BUS.emit('karartma', { on: false }); }
+if (sirVar) BUS.emit('siren', { on: false });
+}
+BUS.on('siren', d => { sirVar = !!(d && d.on); });
+BUS.on('view', v => { if (v === 'menu' && !W.on) sustur(); });
 const GOREV = [
 ['ilk', 'İlk uyarı', 'aydinkale', 'iha', 1, 'gunduz', 'acik', ['hisaro', 'korkut', 'sungur'], [], 2, 'Sınırdan motosiklet sesli küçük uçaklar geçti, Aydınkale yönüne geliyorlar. İlk gelenleri HİSAR-O ile karşıla, yaklaşanları KORKUT ile vur.'],
 ['alcak', 'Alçaktan gelenler', 'korfez', 'seyir', 1, 'aksam', 'parcali', ['hisaro', 'hisara', 'korkut'], ['atmaca'], 2, 'Seyir füzeleri vadilerin içinden limana süzülüyor. Radarların göremediği yerlere kısa menzilli batarya koy.'],
@@ -29,14 +40,14 @@ const MADALYA = [
 ['kayipsiz', 'Eksiksiz Tabur', 'Zor bir görevi araç kaybetmeden bitir.', () => S.kayip === 0 && (S.cfg.seviye || 1) >= 3],
 ['firtina', 'Fırtınada Nöbet', 'Fırtınalı bir görevi kazan.', () => S.cfg.wx === 'firtina'],
 ['yuzluk', 'Yüzler Kulübü', 'Toplam yüz hedef düşür.', () => KR.ist.vurulan >= 100],
-['usta', 'Gerçekçi', 'Gerçekçi zorlukta bir görev kazan.', () => zor() === 'gercek'],
+['usta', 'Gerçekçi', 'Gerçekçi zorlukta bir görev kazan.', () => S.zorAlt === 2],
 ['cephe', 'Cephenin Bekçisi', 'Bütün seferi tamamla.', () => GOREV.every(g => KR.yildiz[g[0]])]];
 const rutbeNo = () => { let i = 0; while (i < RUTBE.length - 1 && KR.puan >= RUTBE[i + 1][1]) i++; return i; };
 function kariyerSon(k, puan) {
 const I = KR.ist, r0 = rutbeNo();
 I.vurulan += S.vur; I.atilan += S.atis; I.kayip += S.kayip; I.elle += S.elleV; I.hedef += TAARRUZ.rapor.filter(r => r.hasar > .95).length;
 if (k) I.gorev++;
-KR.puan += Math.round(max0(puan) * (k ? 1 : .3) * { kolay: 1, orta: 1.4, gercek: 1.9 }[zor()]);
+KR.puan += Math.round(max0(puan) * (k ? 1 : .3) * [1, 1.4, 1.9][S.zorAlt || 0]);
 const yeni = k ? MADALYA.filter(m => !KR.madalya[m[0]] && m[3]()) : [];
 for (const m of yeni) KR.madalya[m[0]] = 1;
 end.terfi = rutbeNo() > r0 ? RUTBE[rutbeNo()][0] : '';
@@ -68,7 +79,7 @@ let DEV = [];
 function devriye(dt) {
 if (!DEV.length && S.hal !== 'kirmizi' && S.t > 3 && !S.devSon) {
 const tip = ['f16', 'kaan', 'f16'][(S.m.x | 0) % 3], H = 3600 + Math.max(0, GEO.h(S.m.x, S.m.z)), R = 9000;
-for (let i = 0; i < 2; i++) { const P = []; for (let k = 0; k <= 20; k++) { const a = k / 20 * 6.283 + i * .05 + 2; P.push([S.m.x + Math.sin(a) * (R + i * 70), H + i * 35 + Math.sin(a * 2) * 150, S.m.z - Math.cos(a) * (R + i * 70)]); } const g = EGRI.kur(P, 1); g.T = g.m / 215; const e = mkJet(tip, { tr: 0, x: P[0][0], y: P[0][1], z: P[0][2], egri: g, et: i * -.4, devriye: 1 }); e.thrN = .8; e.et = 0; W.add(e); DEV.push(e); }
+for (let i = 0; i < 2; i++) { const P = []; for (let k = 0; k <= 20; k++) { const a = k / 20 * 6.283 + i * .05 + 2; P.push([S.m.x + Math.sin(a) * (R + i * 70), H + i * 35 + Math.sin(a * 2) * 150, S.m.z - Math.cos(a) * (R + i * 70)]); } const g = EGRI.kur(P, 1); g.T = g.m / 215; const e = mkJet(tip, { tr: 0, x: P[0][0], y: P[0][1], z: P[0][2], egri: g, et: i * -.4, devriye: 1 }); e.thrN = .8; e.et = 0; if (typeof KOMUT !== 'undefined' && KOMUT.K.kart.devriye && S.cfg.sefer) { e.liv = 'kirik'; e.muttefik = 1; e.ad = 'Müttefik devriye'; } W.add(e); DEV.push(e); }
 }
 for (let i = DEV.length - 1; i >= 0; i--) {
 const e = DEV[i];
@@ -89,11 +100,11 @@ const k = DUSMAN.aktif ? 'kirmizi' : S.faz === 'savunma' ? 'sari' : S.faz === 'a
 if (DUSMAN.aktif) S.halT = S.t;
 hal(k);
 const h = { beyaz: .04, sari: .55, kirmizi: .97 }[S.hal];
-S.siginak += clamp(h - S.siginak, -dt * .02, dt * .05);
+S.siginak += clamp(Math.max(h, S.sirElle ? .9 : 0) - S.siginak, -dt * .02, dt * .05 * KOM('sigHiz', 1));
 if (S.faz === 'ara' && S.hal === 'beyaz' && Math.random() < dt / 30) soz('sag', 'Karargâh');
 if (S.faz === 'ara') { // the repair crews of the place use the pause
 const v = TAARRUZ.kir[S.m.id];
-if (v !== undefined && v < 1 && S.onar < .14) { const d = Math.min(dt * .004, 1 - v); TAARRUZ.kir[S.m.id] = v + d; S.onar += d; }
+const ok = KOM('onarim', 1); if (v !== undefined && v < 1 && S.onar < .14 * ok) { const d = Math.min(dt * .004 * ok, 1 - v); TAARRUZ.kir[S.m.id] = v + d; S.onar += d; }
 } else S.onar = 0;
 devriye(dt);
 }
@@ -106,27 +117,51 @@ return { baslik: g ? g[1] : 'Hızlı savunma', yer: y.ad, saat: TOD_AD[c.tod] ||
 }
 const kariyer = { get rutbe() { return rutbeNo(); }, get ad() { return RUTBE[rutbeNo()][0]; }, get puan() { return KR.puan; }, get sonraki() { const q = RUTBE[rutbeNo() + 1]; return q ? { ad: q[0], puan: q[1], kalan: q[1] - KR.puan, oran: clamp((KR.puan - RUTBE[rutbeNo()][1]) / (q[1] - RUTBE[rutbeNo()][1]), 0, 1) } : null; }, get ist() { return Object.assign({}, KR.ist); }, get madalya() { return MADALYA.map(m => ({ id: m[0], ad: m[1], txt: m[2], var: !!KR.madalya[m[0]] })); } };
 function seferSon(k, y) { const c = S.cfg; if (!c || !c.sefer) { try { localStorage.setItem('kh-kariyer', JSON.stringify(api.save())); } catch (e) { } return; } if (k) { const i = GOREV.findIndex(g => g[0] === c.sefer); KR.yildiz[c.sefer] = Math.max(KR.yildiz[c.sefer] || 0, y); KR.para = Math.min(250000, S.para + 6000 + y * 3000 + i * 800); for (const q in TAARRUZ.kir) if (YER[q].u !== 'vatan') { const v = Math.min(1, TAARRUZ.kir[q] + .2); if (v < 1) KR.kir[q] = +v.toFixed(2); else delete KR.kir[q]; } } try { localStorage.setItem('kh-kariyer', JSON.stringify(api.save())); } catch (e) { } }
+const HAFIF = { cevap: { gercek: .2 }, muttefik: { orta: .35, gercek: .3 }, dogu: { orta: .2, gercek: .4 }, kuzey: { orta: .3, gercek: .3 }, uzun: { kolay: 1, orta: .8, gercek: .4 }, son: { kolay: 1.1, orta: 1, gercek: .6 } };
 const DUZEN = [[1500, 300], [2600, -1800], [-900, 700], [-2600, 1500], [900, 900], [3400, 1900], [-3000, -2200], [600, -3000], [-400, 3000]];
 function faz(k, d = {}) { S.faz = k; BUS.emit('faz', Object.assign({ k }, d)); }
-function bitir(k, baslik, txt) { if (end) return; const kal = S.can, y = !k ? 0 : kal > .85 ? 3 : kal > .55 ? 2 : 1; S.faz = 'bitti'; end = { kazandi: k, baslik, txt, puan: max0(S.puan), yildiz: y, satir: [[S.m.kisa || S.m.ad, '%' + Math.round(kal * 100) + ' sağlam'], ['Dalga', `${S.n} / ${S.N}`], ['Kalan bütçe', nfmt(S.para) + ' kr'], ['Yıkılan düşman hedefi', String(TAARRUZ.rapor.filter(r => r.hasar > .95).length)]] }; end.satir.push(['Sığınağa inenler', '%' + Math.round(S.sigMax * 100)]); kariyerSon(k, S.puan + y * 500 + (k ? S.N * 300 : 0)); seferSon(k, y); BUS.emit('end0', end); }
+const teselli = () => S.cfg.sefer && KOM('takviye', 0) > 0 ? ' Başkent mühimmat gönderiyor, sıradaki baskın daha hafif olacak.' + (zor() !== 'kolay' ? ' İstersen ayarlardan zorluğu düşür.' : '') : '';
+function bitir(k, baslik, txt) { if (end) return; if (!k) txt += teselli(); const kal = S.can, y = !k ? 0 : kal > .85 ? 3 : kal > .55 ? 2 : 1; S.faz = 'bitti'; end = { kazandi: k, baslik, txt, puan: max0(S.puan), yildiz: y, satir: [[S.m.kisa || S.m.ad, '%' + Math.round(kal * 100) + ' sağlam'], ['Dalga', `${S.n} / ${S.N}`], ['Kalan bütçe', nfmt(S.para) + ' kr'], ['Yıkılan düşman hedefi', String(TAARRUZ.rapor.filter(r => r.hasar > .95).length)]] }; end.satir.push(['Sığınağa inenler', '%' + Math.round(S.sigMax * 100)]); kariyerSon(k, S.puan + y * 500 + (k ? S.N * 300 : 0)); seferSon(k, y); if (typeof KOMUT !== 'undefined') { KOMUT.gunBitti(end); try { localStorage.setItem('kh-kariyer', JSON.stringify(api.save())); } catch (e) { } } BUS.emit('end0', end); }
 const max0 = v => Math.max(0, Math.round(v));
 BUS.on('puan', d => { if (W.on) S.puan = (S.puan || 0) + d.n; }); BUS.on('onle', d => { if (W.on && d.e && d.e.tr === 1) S.para += zor() === 'gercek' ? 150 : 400; }); BUS.on('sivil', () => { S.sivil = (S.sivil || 0) + 1; if (S.sivil >= 2) bitir(false, 'Görevden alındın', 'Füzeler sivil yerleşime düştü. Komuta elinden alındı.'); else BUS.emit('radio', { who: 'k', ad: 'Karargâh', txt: 'Sivil yerleşim vuruldu! Bir daha olursa görev biter.', pr: 3 }); });
 const api = {
 sefer, kariyer, brif, gunluk, get end() { return end; }, KAR: {}, hedefler: [], hint: '', S,
 start(cfg = {}) {
-end = null; W.clear(); RADAR.clear(); SAVUN.clear(); TAARRUZ.clear(); DUSMAN.clear(); W.rnd = rng(cfg.tohum || 7); W.on = true; const id = YER[cfg.merkez] ? cfg.merkez : 'aydinkale', y = YER[id]; if (!y.id) y.id = id; Object.assign(S, { t: 0, m: y, cfg, ad: y.ad, puan: 0, n: 0, N: cfg.dalga || 3, can: 1, para: cfg.para === undefined ? (cfg.sefer ? KR.para : { kolay: 45000, orta: 30000, gercek: 16000 }[zor()] || 45000) : cfg.para, tur: cfg.tur || 'karma', sivil: 0, bek: 0, kopru: false, hal: 'beyaz', halT: 0, siginak: 0, sigMax: 0, vur: 0, atis: 0, gecen: 0, kayip: 0, elleV: 0, devSon: 0, onar: 0, bas: 0, oy: 0 }); gunluk.length = 0; DEV = []; sozT = 0; yaz(`${y.ad} savunması başladı`);
-const L = cfg.bat && cfg.bat.length ? cfg.bat : [['siper'], ['hisaro'], ['korkut'], ['patriot'], ['pantsir']]; L.forEach((b, i) => { const q = DUZEN[i % 9], r = (y.r || 800) * .55, dx = b[1] === undefined ? q[0] + Math.sign(q[0]) * r : b[1], dz = b[2] === undefined ? q[1] + Math.sign(q[1]) * r : b[2]; SAVUN.kur(b[0], y.x + dx, y.z + dz, b[3] === undefined ? 320 : b[3], { tr: 0, hazir: 1, tec: rutbeNo() / 7 }); }); if (cfg.sefer) Object.assign(TAARRUZ.kir, KR.kir); DUSMAN.hazirla(); RADAR.isit(); if (cfg.hazirlik) S.faz = 'hazirlik'; else { S.faz = 'savunma'; S.bek = 7; }
+sustur(); zorIzle(cfg); S.cfg = cfg; S.zorAlt = undefined; zorIzle(cfg);
+end = null; W.clear(); RADAR.clear(); SAVUN.clear(); TAARRUZ.clear(); DUSMAN.clear(); W.rnd = rng(cfg.tohum || 7); W.on = true; const id = YER[cfg.merkez] ? cfg.merkez : 'aydinkale', y = YER[id]; if (!y.id) y.id = id; Object.assign(S, { t: 0, m: y, cfg, ad: y.ad, puan: 0, n: 0, N: cfg.dalga || 3, can: 1, para: cfg.para === undefined ? (cfg.sefer ? KR.para : { kolay: 45000, orta: 30000, gercek: 16000 }[zor()] || 45000) : cfg.para, tur: cfg.tur || 'karma', sivil: 0, bek: 0, kopru: false, hal: 'beyaz', halT: 0, siginak: 0, sigMax: 0, vur: 0, atis: 0, gecen: 0, kayip: 0, elleV: 0, devSon: 0, onar: 0, bas: 0, oy: 0, yarali: 0, karart: false, sirElle: false, tut: 0 }); gunluk.length = 0; DEV = []; sozT = 0; yaz(`${y.ad} savunması başladı`);
+const L = cfg.bat && cfg.bat.length ? cfg.bat : [['siper'], ['hisaro'], ['korkut'], ['patriot'], ['pantsir']]; L.forEach((b, i) => { const q = DUZEN[i % 9], r = (y.r || 800) * .55, dx = b[1] === undefined ? q[0] + Math.sign(q[0]) * r : b[1], dz = b[2] === undefined ? q[1] + Math.sign(q[1]) * r : b[2]; SAVUN.kur(b[0], y.x + dx, y.z + dz, b[3] === undefined ? 320 : b[3], { tr: 0, hazir: 1, tec: rutbeNo() / 7 }); }); if (cfg.sefer) Object.assign(TAARRUZ.kir, KR.kir); DUSMAN.hazirla(); if (typeof KOMUT !== 'undefined') KOMUT.savasBasla(cfg); RADAR.isit(); if (cfg.hazirlik) S.faz = 'hazirlik'; else { S.faz = 'savunma'; S.bek = 7 + KOM('bek', 0); }
 },
-hazir() { if (S.faz !== 'hazirlik') return; faz('savunma'); S.bek = 7; BUS.emit('dalga', { n: 1, k: 'uyari', txt: 'İstihbarat: ' + (DUSMAN.AD[S.tur] || 'karışık baskın') }); },
-devam() { if (S.faz !== 'ara') return; faz('savunma'); S.bek = 6; BUS.emit('dalga', { n: S.n + 1, k: 'uyari' }); },
+paraEkle(n) { if (W.on && !end && S.m) S.para = Math.max(0, S.para + n); else KR.para = clamp(KR.para + n, 0, 250000); },
+hazir() { if (S.faz !== 'hazirlik') return; faz('savunma'); S.bek = 7 + KOM('bek', 0); BUS.emit('dalga', { n: 1, k: 'uyari', txt: 'İstihbarat: ' + (DUSMAN.AD[S.tur] || 'karışık baskın') }); },
+devam() { if (S.faz !== 'ara') return; faz('savunma'); S.bek = 6 + KOM('bek', 0); BUS.emit('dalga', { n: S.n + 1, k: 'uyari' }); },
 al(k) {
 const s = SIS[k], F = TAR[k], f = s ? s.fiyat : F ? F.fiyat * 4 : 1e9; if (f > S.para) return 'Bütçen yetmiyor'; const B = SAVUN.bat.filter(b => b.tr === 0 && b.durum !== 'yok'); if (s && B.length >= 9) return 'Dokuz bataryadan fazlasını tek ağ taşımaz'; let en = null; for (let i = 0; i < 40; i++) { const a = i * 2.4, d = (S.m.r || 800) * .6 + 1200 + i * 110, x = S.m.x + Math.sin(a) * d, z = S.m.z - Math.cos(a) * d; if (GEO.h(x, z) < 2 || GEO.water(x, z) || SAVUN.kuru(x, z)[0] > 8 || B.some(b => Math.hypot(b.x - x, b.z - z) < 500) || TAARRUZ.rampa.some(r => r.tr === 0 && Math.hypot(r.e.x - x, r.e.z - z) < 400)) continue; en = [x, z]; break; } if (!en) return 'Yakında boş yer yok'; S.para -= f; if (s) SAVUN.kur(k, en[0], en[1], 320, { tr: 0, hazir: 0, tec: rutbeNo() / 9 }); else TAARRUZ.kur(k, en[0], en[1], 0, { tr: 0, n: 1 }); return true;
 },
+oneriAl() {
+if (S.faz !== 'ara' && S.faz !== 'hazirlik') return 'Bunun için dalga arasını bekle'; let doldu = 0; const alinan = [], B = () => SAVUN.bat.filter(b => b.tr === 0 && b.durum !== 'yok'), say = L => B().filter(b => L.includes(b.key)).length;
+for (const b of B()) { let i = 0; while (i++ < 9 && SAVUN.doldur(b) === true) if (i === 1) doldu++; if (b.S.fuze.length && b.yedek < b.S.hucre * b.S.rampa) { const n = b.S.hucre * b.S.rampa, f = Math.round(n * ONL[b.S.fuze[0]].fiyat * .5); if (S.para > f + 4000) { S.para -= f; b.yedek += n; alinan.push(b.ad + ' için yedek füze'); } } }
+const son = S.n + 1 >= S.N && S.tur === 'karma' ? 'doygun' : S.tur, UST = ['patriot', 'siper', 's400', 'hq9'], ORTA = ['hisaro', 'hq16'], YAKIN = ['korkut', 'pantsir', 'hisara', 'gokberk'], IST = { iha: [YAKIN, YAKIN, ORTA], seyir: [ORTA, YAKIN, ORTA], balistik: [UST, UST], hava: [UST, ORTA], arh: [ORTA, YAKIN], gemi: [ORTA, YAKIN, ORTA], karma: [ORTA, YAKIN, UST], doygun: [ORTA, YAKIN, UST, YAKIN] }[son] || [ORTA, YAKIN];
+const p0 = S.para, sonra = S.n + 1 < S.N; let bat = 0;
+for (const g of IST) { if (B().length >= 8 || bat && sonra && S.para < p0 * .3) break; const k = g.slice().sort((a, b) => say([a]) - say([b])).find(q => SIS[q].fiyat <= S.para * (g === UST ? 1 : .8)); if (k && api.al(k) === true) { alinan.push(SIS[k].ad); bat++; } }
+if (!bat) for (const b of B()) { if (!b.S.fuze.length || !IST.some(g => g.includes(b.key))) continue; const n = b.S.hucre * b.S.rampa, f = Math.round(n * ONL[b.S.fuze[0]].fiyat * .5); if (b.yedek < n * 2 && S.para > f + 3000) { S.para -= f; b.yedek += n; const t = b.ad + ' için yedek füze'; if (!alinan.includes(t)) alinan.push(t); } }
+return { doldu, alinan, kalan: S.para };
+},
 tick(dt) {
-if (end || !S.m) return; S.t += dt; yasam(dt); S.sigMax = Math.max(S.sigMax, S.siginak); S.can = TAARRUZ.can(S.m.id); if (S.can <= .02) return bitir(false, 'Hat yarıldı', (S.m.kisa || S.m.ad) + ' artık çalışmıyor. En yakın hedefe önce ateş et, dalga arasında rampaları doldur ve ikmalden yeni batarya al.'); if (!SAVUN.bat.some(b => b.tr === 0 && b.durum !== 'yok')) return bitir(false, 'Batarya kalmadı', 'Bütün bataryalar vuruldu.');
-if (S.faz === 'savunma' && !DUSMAN.aktif) { if (S.bek > 0) { if ((S.bek -= dt) <= 0) { S.n++; DUSMAN.dalga({ seviye: Math.min(10, (S.cfg.seviye || 1) - (S.cfg.sefer === 'son' ? .4 : 0) + (S.n - 1) * { kolay: .36, orta: .5, gercek: .5 }[zor()]), hedef: S.m, tur: S.n > 1 && S.tur === 'karma' && S.n === S.N ? 'doygun' : S.tur }); S.bas = 1; } }
+if (end || !S.m) return; zorIzle(S.cfg); S.t += dt; yasam(dt); if (typeof KOMUT !== 'undefined') KOMUT.tick(dt); S.sigMax = Math.max(S.sigMax, S.siginak); S.can = TAARRUZ.can(S.m.id); if (S.can <= .02) return bitir(false, 'Hat yarıldı', (S.m.kisa || S.m.ad) + ' artık çalışmıyor. En yakın hedefe önce ateş et, dalga arasında rampaları doldur ve ikmalden yeni batarya al.'); if (!SAVUN.bat.some(b => b.tr === 0 && b.durum !== 'yok')) return bitir(false, 'Batarya kalmadı', 'Bütün bataryalar vuruldu.');
+if (S.faz === 'savunma' && !DUSMAN.aktif) { if (S.bek > 0) { if ((S.bek -= dt) <= 0) { S.n++; DUSMAN.dalga({ seviye: Math.min(10, (S.cfg.seviye || 1) - ((HAFIF[S.cfg.sefer] || {})[zor()] || 0) + (S.n - 1) * { kolay: .36, orta: .5, gercek: .5 }[zor()] + KOM('seviye', 0) - KOM('takviye', 0)), hedef: S.m, tur: S.n > 1 && S.tur === 'karma' && S.n === S.N ? 'doygun' : S.tur }); S.bas = 1; } }
 else if (S.bas && (!TAARRUZ.mesgul() || (S.oy = (S.oy || 0) + dt) > 150)) { S.bas = 0; S.oy = 0; S.para += 3000 * S.n; if (S.n >= S.N) bitir(true, 'Hat tutuldu', S.can > .995 && !S.gecen ? 'Gökyüzünden hiçbir şey geçemedi. Komutan seninle gurur duyuyor.' : S.can > .85 ? 'Ufak sıyrıklar dışında zarar yok. Komutan senden memnun.' : 'Yara aldık ama hat ayakta.'); else { faz('ara', { txt: 'Rampaları doldur, istersen karşılık ver.' }); sozT = -99; soz('ara', 'Karargâh', 1); } } }
 },
-save: () => ({ v: 1, yildiz: KR.yildiz, para: KR.para, kir: KR.kir, puan: KR.puan, ist: KR.ist, madalya: KR.madalya }), load(d) { if (!d || typeof d !== 'object') return; if (d.yildiz && typeof d.yildiz === 'object') KR.yildiz = d.yildiz; if (isFinite(d.para)) KR.para = +d.para; if (isFinite(d.puan)) KR.puan = Math.max(0, +d.puan); else if (d.yildiz) KR.puan = Object.values(d.yildiz).reduce((a, b) => a + (+b || 0) * 700, 0); if (d.ist) for (const k in KR.ist) if (isFinite(d.ist[k])) KR.ist[k] = +d.ist[k]; if (!d.ist && d.yildiz) KR.ist.gorev = Object.keys(d.yildiz).length; if (d.madalya && typeof d.madalya === 'object') for (const m of MADALYA) if (d.madalya[m[0]]) KR.madalya[m[0]] = 1; if (d.kir && typeof d.kir === 'object') { KR.kir = {}; for (const k in d.kir) if (YER[k] && isFinite(d.kir[k])) KR.kir[k] = +d.kir[k]; } }
+save: () => ({ v: 1, yildiz: KR.yildiz, para: KR.para, kir: KR.kir, puan: KR.puan, ist: KR.ist, madalya: KR.madalya, kom: typeof KOMUT !== 'undefined' ? KOMUT.save() : undefined }), load(d) {
+const say = (v, y, a, b) => typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : y, nesne = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, kom = typeof KOMUT !== 'undefined';
+d = nesne(d); if (kom) KOMUT.load(d.kom);
+if (d.yildiz) { const q = nesne(d.yildiz); KR.yildiz = {}; for (const g of GOREV) { const v = Math.round(say(q[g[0]], 0, 0, 3)); if (v) KR.yildiz[g[0]] = v; } }
+KR.para = say(d.para, KR.para, 0, 250000);
+const y = Object.values(KR.yildiz), eski = d.puan === undefined && d.yildiz;
+KR.puan = eski ? y.reduce((a, b) => a + b * 700, 0) : say(d.puan, KR.puan, 0, 1e9);
+const I = nesne(d.ist); for (const k in KR.ist) KR.ist[k] = say(I[k], KR.ist[k], 0, 1e9); if (!d.ist && d.yildiz) KR.ist.gorev = y.length;
+const M = nesne(d.madalya); for (const m of MADALYA) if (M[m[0]]) KR.madalya[m[0]] = 1;
+if (d.kir) { const q = nesne(d.kir); KR.kir = {}; for (const k in q) if (YER[k] && YER[k].u !== 'vatan') { const v = say(q[k], 1, 0, 1); if (v < 1) KR.kir[k] = v; } }
+if (kom && !d.kom && y.length) KOMUT.eski(y.length, !!KR.yildiz.son);
+}
 }; return api;
 })();
