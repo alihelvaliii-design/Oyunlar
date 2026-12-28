@@ -150,12 +150,12 @@ yay(a, b, c, d, T, us = 1, n = 28) { const P = []; for (let i = 0; i <= n; i++) 
 at(g, t, o = { x: 0, y: 0, z: 0 }) {
 const P = g.P, L = g.L, n = P.length - 1, s = Math.pow(clamp(t / g.T, 0, 1), g.us) * g.m; let a = 0, b = n; while (b - a > 1) { const c = (a + b) >> 1; if (L[c] <= s) a = c; else b = c; }
 const l = L[b] - L[a] || 1, u = (s - L[a]) / l, p = P[a], q = P[b], m0 = a > 0 ? P[a - 1] : p, m1 = b < n ? P[b + 1] : q, l0 = a > 0 ? L[b] - L[a - 1] : l, l1 = b < n ? L[b + 1] - L[a] : l, u2 = u * u, u3 = u2 * u, h0 = u3 - 2 * u2 + u, h1 = u3 - u2, w0 = 3 * u2 - 2 * u3;
-o.x = p[0] + (q[0] - p[0]) * w0 + ((q[0] - m0[0]) / l0 * h0 + (m1[0] - p[0]) / l1 * h1) * l; o.y = p[1] + (q[1] - p[1]) * w0 + ((q[1] - m0[1]) / l0 * h0 + (m1[1] - p[1]) / l1 * h1) * l; o.z = p[2] + (q[2] - p[2]) * w0 + ((q[2] - m0[2]) / l0 * h0 + (m1[2] - p[2]) / l1 * h1) * l; return o;
+o.x = p[0] + (q[0] - p[0]) * w0 + ((q[0] - m0[0]) / l0 * h0 + (m1[0] - p[0]) / l1 * h1) * l; const dz = Math.abs(q[1] - p[1]) < .01; /* a level piece stays level: no dip under the runway before the climb */ o.y = p[1] + (q[1] - p[1]) * w0 + ((dz || Math.abs(p[1] - m0[1]) < .01 ? 0 : (q[1] - m0[1]) / l0) * h0 + (dz || Math.abs(m1[1] - q[1]) < .01 ? 0 : (m1[1] - p[1]) / l1) * h1) * l; o.z = p[2] + (q[2] - p[2]) * w0 + ((q[2] - m0[2]) / l0 * h0 + (m1[2] - p[2]) / l1 * h1) * l; return o;
 },
 _a: { x: 0, y: 0, z: 0 }, _b: { x: 0, y: 0, z: 0 },
 tas(e, dt) {
-const g = e.egri; e.et = (e.et || 0) + dt; e.t = (e.t || 0) + dt; const a = EGRI.at(g, e.et, EGRI._a), b = EGRI.at(g, Math.min(g.T, e.et + .12), EGRI._b), c = e.et + .12 >= g.T; e.x = a.x; e.y = a.y; e.z = a.z;
-if (!c) { e.vx = (b.x - a.x) / .12; e.vy = (b.y - a.y) / .12; e.vz = (b.z - a.z) / .12; } const v = Math.hypot(e.vx, e.vy, e.vz); if (v > .5) { const h = Math.atan2(e.vx, -e.vz) * R2D, y = wrap180(h - (e.hdg || h)); e.yat = (e.yat || 0) + (clamp(y / Math.max(dt, .001) * 3, -55, 55) - (e.yat || 0)) * Math.min(1, dt * 1.5); Q.hpr(h, Math.asin(clamp(e.vy / v, -1, 1)) * R2D, e.k === 'jet' ? e.yat : 0, e.q); e.hdg = wrap360(h); } e.h = v; e.tas = v; e.mach = v / 330; return e.et >= g.T;
+const g = e && e.egri; if (!g || !g.P || g.P.length < 2) return true; e.et = (e.et || 0) + dt; e.t = (e.t || 0) + dt; const a = EGRI.at(g, e.et, EGRI._a), b = EGRI.at(g, Math.min(g.T, e.et + .12), EGRI._b), c = e.et + .12 >= g.T; e.x = a.x; e.y = a.y; e.z = a.z;
+if (!c) { e.vx = (b.x - a.x) / .12; e.vy = (b.y - a.y) / .12; e.vz = (b.z - a.z) / .12; } const v = Math.hypot(e.vx, e.vy, e.vz); if (v > .5) { const h = Math.atan2(e.vx, -e.vz) * R2D, y = wrap180(h - (e.hdg || h)); e.yat = (e.yat || 0) + (clamp(y / Math.max(dt, .001) * 3, -55, 55) - (e.yat || 0)) * Math.min(1, dt * 1.5); Q.hpr(h, Math.asin(clamp(e.vy / v, -1, 1)) * R2D + (e.k === 'jet' && e.alfa || 0), e.k === 'jet' ? e.yat : 0, e.q); e.hdg = wrap360(h); } e.h = v; e.tas = v; e.mach = v / 330; return e.et >= g.T;
 }
 };
 const KOM = (k, d) => { if (typeof KOMUT === 'undefined') return d; const v = KOMUT.e(k, d); return typeof v === 'number' && isFinite(v) ? v : d; };

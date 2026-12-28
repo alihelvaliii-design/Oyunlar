@@ -2,8 +2,8 @@
 const POST = (() => {
 const { min, max, abs, exp, hypot, tan, floor, sin, cos } = Math, V3 = THREE.Vector3, V4 = THREE.Vector4, Q4 = THREE.Quaternion;
 const api = { on: false, neden: '', samples: 0, kip: 'dunya' };
-const AY = { bloom: 1, huzme: 1, bulan: 1, pus: 1, mercek: 1, keskin: 1, gren: 1, renk: 1 }, KR = { stil: 0, dof: 0, od: 50, film: 0, bant: 0, blur: 0, poz: 1 };
-let V = null, R = null, gl = null, q = 1, W0 = 0, H0 = 0, kirli = true, hf = 0, rtS = null, rtB = [], rtR = [], rtG = [], gi = 0, sm = 4, scn = null, tri = null, cam = null, tN = null, tK = null, son = null;
+const AY = { bloom: 1, huzme: 1, bulan: 1, pus: 1, mercek: 1, keskin: 1, gren: 1, renk: 1, temas: 1 }, KR = { stil: 0, dof: 0, od: 50, film: 0, bant: 0, blur: 0, poz: 1 };
+let V = null, R = null, gl = null, q = 1, W0 = 0, H0 = 0, kirli = true, hf = 0, rtS = null, rtB = [], rtR = [], rtG = [], rtT = [], tem = false, gi = 0, sm = 4, /* Ultra: more points than 1080 lines, so many more steps of the glow; it stays as wide as on a small screen */ ek = 0, scn = null, tri = null, cam = null, tN = null, tK = null, son = null;
 const TRI = 'varying vec2 vUv;\nvoid main(){ vUv = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }';
 const M = {};
 const fs = (name, frag, uni, o = {}) => M[name] = new THREE.ShaderMaterial(Object.assign({ name: 'post-' + name, uniforms: uni, vertexShader: TRI, fragmentShader: frag, depthTest: false, depthWrite: false, blending: THREE.NoBlending, toneMapped: false, fog: false }, o));
@@ -12,7 +12,7 @@ tS: { value: null }, tB: { value: null }, tR: { value: null }, tM: { value: null
 uUp: { value: new V3(0, 1, 0) }, uVel: { value: new V3() }, uOm: { value: new V3() }, uAgl: { value: 1000 }, uBl: { value: 0 }, uJet: { value: new V4(.5, .5, .1, .1) },
 uSun: { value: new V4(.5, .5, 0, 0) }, uSunC: { value: new THREE.Color(1, 1, 1) }, uBloom: { value: .6 }, uBn: { value: 1 }, uShaft: { value: 0 }, uFlare: { value: 0 }, uDirt: { value: 0 },
 uExp: { value: 1 }, uLo: { value: new V3(1, 1, 1) }, uHi: { value: new V3(1, 1, 1) }, uGr: { value: new V4(.3, 1.05, .16, 0) }, uDof: { value: new V4(0, 50, .5, 1e5) }, tD: { value: null }, tA: { value: null }, uStil: { value: 0 }, uBant: { value: 0 }, uPoz: { value: 1 },
-uH0: { value: new V4() }, uH1: { value: new V4() }, uHr0: { value: new V4() }, uHr1: { value: new V4() }, uYer: { value: 0 }, uDam: { value: 0 }, uT: { value: 0 }, uRn: { value: new THREE.Vector2() }, uKes: { value: 0 }, uEye: { value: new V3(.5, .5, .2) }, tL: { value: null }, uYt: { value: new V4(.35, .17, .8, 1.6) }, uGec: { value: 0 }, uKa: { value: .03 }
+uH0: { value: new V4() }, uH1: { value: new V4() }, uHr0: { value: new V4() }, uHr1: { value: new V4() }, uHz: { value: new THREE.Vector2() }, uYer: { value: 0 }, uDam: { value: 0 }, uT: { value: 0 }, uRn: { value: new THREE.Vector2() }, uKes: { value: 0 }, uEye: { value: new V3(.5, .5, .2) }, tL: { value: null }, uYt: { value: new V4(.35, .17, .8, 1.6) }, uGec: { value: 0 }, uKa: { value: .03 }, uGs: { value: 1 }, tT: { value: null }, uTem: { value: 0 }, uYes: { value: 0 }
 };
 const ORTAK = 'precision highp float;\nvarying vec2 vUv;\nfloat lum(vec3 c){ return dot(c, vec3(.2126, .7152, .0722)); }\n';
 function malzeme() {
@@ -25,6 +25,19 @@ fs('gen', ORTAK + `uniform sampler2D tB; uniform vec2 uP; uniform float uK;
 void main(){ vec2 h = uP * .5; vec3 c = texture2D(tB, vUv + vec2(-uP.x, 0.)).rgb + texture2D(tB, vUv + vec2(uP.x, 0.)).rgb + texture2D(tB, vUv + vec2(0., uP.y)).rgb + texture2D(tB, vUv - vec2(0., uP.y)).rgb; c += (texture2D(tB, vUv + h).rgb + texture2D(tB, vUv - h).rgb + texture2D(tB, vUv + vec2(h.x, -h.y)).rgb + texture2D(tB, vUv - vec2(h.x, -h.y)).rgb) * 2.; gl_FragColor = vec4(c / 12. * uK, 1.); }`, { tB: { value: null }, uP: { value: new THREE.Vector2() }, uK: { value: 1 } }, { blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, blendEquationAlpha: THREE.AddEquation, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, transparent: true });
 fs('isin', ORTAK + `uniform sampler2D tB; uniform vec4 uSun; uniform vec3 uI;
 void main(){ vec2 d = (uSun.xy - vUv) * uI.x; vec2 p = vUv; vec3 c = vec3(0.); float w = 1., t = 0.; if (uI.y > 1.5) p += d * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); for (int i = 0; i < 16; i++) { if (uI.y < 1.5 && i > 7) break; vec3 s = min(texture2D(tB, clamp(p, .002, .998)).rgb, vec3(2.6)); if (uI.y > .5) { vec2 r = (p - uSun.xy) * vec2(uSun.w, 1.); float k = max(0., 1. - length(r) * 1.25); s *= k * k; } c += s * w; t += w; w *= uI.z; p += d; } gl_FragColor = vec4(c / t, 1.); }`, { tB: { value: null }, uSun: U.uSun, uI: { value: new V3() } });
+const DER = 'float uzk(vec2 p){ float z = texture2D(tD, p).r; return uDf.x * uDf.y / (uDf.y - z * (uDf.y - uDf.x)); }\n';
+fs('temas', ORTAK + `uniform sampler2D tD; uniform vec2 uDf, uPj, uOf, uP; uniform vec4 uTe; ${DER}
+vec3 yr(vec2 p, float d){ return vec3((p * 2. - 1. + uOf) / uPj * d, -d); }
+void main(){
+float d = uzk(vUv); if (d > uTe.z || !(d > 0.)) { gl_FragColor = vec4(1., min(d, 6e4), 0., 1.); return; }
+vec3 C = yr(vUv, d); float a = uzk(vUv - vec2(uP.x, 0.)), b = uzk(vUv + vec2(uP.x, 0.)), e = uzk(vUv - vec2(0., uP.y)), f = uzk(vUv + vec2(0., uP.y));
+vec3 X = abs(a - d) < abs(b - d) ? C - yr(vUv - vec2(uP.x, 0.), a) : yr(vUv + vec2(uP.x, 0.), b) - C, Y = abs(e - d) < abs(f - d) ? C - yr(vUv - vec2(0., uP.y), e) : yr(vUv + vec2(0., uP.y), f) - C, N = normalize(cross(X, Y)); if (dot(N, C) > 0.) N = -N;
+float R = clamp(d * uTe.y, uTe.x, uTe.w), rp = min(R * uPj.y * .5 / d, .10), as = uPj.x / uPj.y, s = 0., an = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.2832, bi = .02 * R + d * .0012; C += N * d * .0006;
+if (rp < uP.y * 1.2) { gl_FragColor = vec4(1., d, 0., 1.); return; }
+for (int i = 0; i < 12; i++) { float k = (float(i) + .5) / 12., t = an + float(i) * 2.39996; vec2 p = vUv + vec2(cos(t) * as, sin(t)) * rp * sqrt(k); if (p.x < 0. || p.y < 0. || p.x > 1. || p.y > 1.) continue; vec3 v = yr(p, uzk(p)) - C; float q = dot(v, v), n = dot(v, N) - bi; s += max(n, 0.) / (sqrt(q) + bi) * smoothstep(R * R * 1.6, R * R * .15, q); }
+gl_FragColor = vec4(mix(1. - clamp(s / 12. * 2.1, 0., 1.), 1., smoothstep(uTe.z * .55, uTe.z, d)), d, 0., 1.); }`, { tD: U.tD, uDf: { value: new THREE.Vector2(1, 1000) }, uPj: U.uPj, uOf: { value: new THREE.Vector2() }, uP: { value: new THREE.Vector2() }, /* radius at least, per metre of distance, end of the effect, radius at most */ uTe: { value: new V4(.9, .026, 1500, 9) } });
+fs('duz', ORTAK + `uniform sampler2D tB; uniform vec2 uP;
+void main(){ vec2 c = texture2D(tB, vUv).xy; float s = c.x, w = 1.; for (int j = -2; j < 3; j++) for (int i = -2; i < 3; i++) { if (i == 0 && j == 0) continue; vec2 v = texture2D(tB, vUv + vec2(float(i), float(j)) * uP).xy; float k = max(0., 1. - abs(v.y - c.y) / (.06 * c.y + .05)); s += v.x * k; w += k; } gl_FragColor = vec4(s / w, c.y, 0., 1.); }`, { tB: { value: null }, uP: { value: new THREE.Vector2() } });
 fs('dene', 'precision highp float;\nvoid main(){ gl_FragColor = vec4(.5, .25, 2., 1.); }', {});
 fs('goz', ORTAK + `uniform sampler2D tM, tP; uniform vec2 uK;
 void main(){ vec4 m = vec4(0.); float w = 0.; for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) { vec2 p = (vec2(float(i), float(j)) + .5) / 4.; float k = (i == 1 || i == 2 ? 1.5 : 1.) * (j == 3 ? .7 : 1.2); m += texture2D(tM, p) * k; w += k; } m /= w; vec2 n = vec2(dot(m.rgb, vec3(.3, .5, .2)), m.a), o = texture2D(tP, vec2(.5)).xy; if (!(abs(o.x) + abs(o.y) < 1e4)) o = n; vec2 e = vec2(mix(o.x, n.x, n.x > o.x ? uK.x * .6 : uK.y), mix(o.y, n.y, n.y > o.y ? uK.x : uK.y * .55)); if (!(abs(e.x) + abs(e.y) < 1e4)) e = abs(n.x) + abs(n.y) < 1e4 ? n : vec2(0., -2.5); /* never remembers a broken number */ gl_FragColor = vec4(e, 0., 1.); }`, { tM: U.tM, tP: { value: null }, uK: { value: new THREE.Vector2(1, 1) } });
@@ -39,7 +52,7 @@ if (uSun.z > .001) { float s = 0.; for (int i = 0; i < 5; i++) { vec2 o = i == 0
 #endif
 gl_Position = vec4(position.xy, 0., 1.); }`;
 const SF = `precision highp float;
-uniform sampler2D tS, tB, tR, tN, tK, tD, tL, tM; uniform vec4 uYt; uniform float uGec, uKa; uniform vec2 uPx, uPj, uRn; uniform vec3 uUp, uVel, uOm, uLo, uHi, uSunC; uniform vec4 uJet, uSun, uGr, uDof, uH0, uH1, uHr0, uHr1; uniform float uAgl, uBl, uBloom, uBn, uShaft, uFlare, uDirt, uExp, uYer, uDam, uT, uKes, uStil, uBant, uPoz;
+uniform sampler2D tS, tB, tR, tN, tK, tD, tL, tM; uniform vec4 uYt; uniform float uGec, uKa, uGs, uTem, uYes; uniform sampler2D tT; uniform vec2 uPx, uPj, uRn; uniform vec3 uUp, uVel, uOm, uLo, uHi, uSunC; uniform vec4 uJet, uSun, uGr, uDof, uH0, uH1, uHr0, uHr1; uniform vec2 uHz; uniform float uAgl, uBl, uBloom, uBn, uShaft, uFlare, uDirt, uExp, uYer, uDam, uT, uKes, uStil, uBant, uPoz;
 varying vec2 vUv; varying vec3 vR; varying float vS, vA, vO;
 float lum(vec3 c){ return dot(c, vec3(.2126, .7152, .0722)); }
 vec3 al(vec2 p){ vec3 c = texture2D(tS, p).rgb; if (c.r + c.g + c.b >= 0.) return min(c, vec3(200.));
@@ -73,9 +86,11 @@ void main(){
 vec2 uv = vUv, asp = vec2(uSun.w, 1.), hp = uv * asp; vec3 c; float jt = ign(gl_FragCoord.xy + uRn * 61.), ek = 0.;
 #if QL > 0 && KIP == 0
 vec3 d = normalize(vR); float ust = dot(d, uUp);
-float hz = uHr0.w > .5 ? duman(hp, uH0, uHr0) : 0.; if (uHr1.w > .5) hz += duman(hp, uH1, uHr1);
-if (uYer > .001) hz += uYer * smoothstep(-.085, -.012, ust) * smoothstep(.022, -.002, ust);
-if (hz > .0004) { vec2 n = texture2D(tN, hp * 1.9 + vec2(uT * .23, -uT * 1.35)).rg + texture2D(tN, hp * 4.3 - vec2(uT * .31, uT * 2.1)).gr - 1.; uv += n * hz / asp; }
+float hz = uHr0.w > .5 ? duman(hp, uH0, uHr0) : 0., h2 = uHr1.w > .5 ? duman(hp, uH1, uHr1) : 0., sik = clamp(.09 / max(max(uHr0.y * step(.5, uHr0.w), uHr1.y * step(.5, uHr1.w)), .01), 1., 3.2);
+if (uHz.x > 0. && hz + h2 > .0004) { float z = texture2D(tD, uv).r; z = uDof.z * uDof.w / (uDof.w - z * (uDof.w - uDof.z)); hz *= smoothstep(uHz.x - 1., uHz.x + 5., z); h2 *= smoothstep(uHz.y - 1., uHz.y + 5., z); } /* what stands in front of the hot gas keeps its shape */ hz += h2; float yz = 0.;
+if (uYer > .001) yz = uYer * smoothstep(-.085, -.012, ust) * smoothstep(.022, -.002, ust);
+if (yz > .0004) { sik = mix(1., sik, step(yz, hz)); hz += yz; }
+if (hz > .0004) { vec2 n = texture2D(tN, hp * 1.9 * sik + vec2(uT * .23, -uT * 1.35)).rg + texture2D(tN, hp * 4.3 * sik - vec2(uT * .31, uT * 2.1)).gr - 1.; uv += n * hz / asp; }
 if (uDam > .01) { vec3 a = damla(hp * 7., 0., uDam * .55) + damla(hp * 15. + 3.7, 5., uDam * .42); uv -= a.xy * a.z * .055 / asp; ek = a.z; }
 float yol = 0.; if (uBl > 0.) {
 vec3 m = -(uVel * (max(0., -ust) / uAgl) + cross(uOm, d)); vec2 v = (m.xy * -d.z + d.xy * m.z) / (d.z * d.z) * uPj * .5 * uBl; vec2 e = (vUv - uJet.xy) / uJet.zw; float k = smoothstep(.9, 2.1, length(e)); vec2 o = vUv - .5; k *= .35 + .65 * smoothstep(.04, .3, dot(o, o)); v *= k; float l = length(v * asp); v *= min(1., .05 / max(l, 1e-5)); yol = l;
@@ -86,14 +101,18 @@ else c = al(uv);
 c = al(uv); float yol = 0.;
 #endif
 #if QL > 0
-if (uDof.x > 0. && yol < .004) { // focus: looks on a spiral, a sharp thing never bleeds into the soft ground behind it
-float k0 = bulan(uv), R0 = k0 * uDof.x; if (R0 > uPx.y * .7) { vec3 t = c; float w = 1., a = jt * 6.2832; for (int i = 0; i < ND; i++) { float r = sqrt((float(i) + .5) / float(ND)) * R0; a += 2.39996; vec2 p = uv + vec2(cos(a), sin(a)) * r / asp; float k = min(bulan(p), k0 * 1.1) * uDof.x; float g = smoothstep(r * .55, r * .95 + uPx.y * .5, k); vec3 s = al(p); g *= 1. + min(lum(s), 6.) * .35; t += s * g; w += g; } c = t / w; } }
+float net = 1.; if (uDof.x > 0. && yol < .004) { // focus: looks on a spiral, a sharp thing never bleeds into the soft ground behind it
+float k0 = bulan(uv), R0 = k0 * uDof.x; if (R0 > uPx.y * .7) { net = 1. - smoothstep(uPx.y * .7, uPx.y * 1.6, R0); /* no sharpening where the lens is soft: it drew a dark ring into every lamp */ vec3 t = c; float w = 1., a = jt * 6.2832, jr = fract(jt * 7.13 + .37); /* the radius is shifted from point to point, else every lamp becomes a ring of beads */ for (int i = 0; i < ND; i++) { float r = sqrt((float(i) + jr) / float(ND)) * R0; a += 2.39996; vec2 p = uv + vec2(cos(a), sin(a)) * r / asp; float k = min(bulan(p), k0 * 1.1) * uDof.x; float g = smoothstep(r * .55, r * .95 + uPx.y * .5, k); vec3 s = al(p); g *= 1. + min(lum(s), 6.) * .35; t += s * g; w += g; } c = t / w; } }
 #endif
 #if QL < 2
 c *= 1. + (jt - .5) * vec3(.014, .014, .028); // steps of the small colour format
 #endif
 #if QL > 1
-if (yol < .004 && uKes > 0.) { vec3 a = al(uv + vec2(uPx.x, 0.)), b = al(uv - vec2(uPx.x, 0.)), e = al(uv + vec2(0., uPx.y)), g = al(uv - vec2(0., uPx.y)); vec3 lo = min(c, min(min(a, b), min(e, g))), hi = max(c, max(max(a, b), max(e, g))); c = clamp(c + (c - (a + b + e + g) * .25) * uKes, lo * .92, hi * 1.06); }
+if (yol < .004 && uKes * net > .002) { vec3 a = al(uv + vec2(uPx.x, 0.)), b = al(uv - vec2(uPx.x, 0.)), e = al(uv + vec2(0., uPx.y)), g = al(uv - vec2(0., uPx.y)); vec3 lo = min(c, min(min(a, b), min(e, g))), hi = max(c, max(max(a, b), max(e, g))); c = clamp(c + (c - (a + b + e + g) * .25) * uKes * net, lo * .92, hi * 1.06); }
+#endif
+#if QL > 1 && KIP == 0
+if (uTem > 0.) c *= 1. - uTem * (1. - texture2D(tT, uv).x);
+if (uYes > 0.) { float gf = max(c.g - max(c.r, c.b), 0.) * uYes; c += gf * vec3(.27, -.05, .11); }
 #endif
 #if QL > 0
 vec3 bl = texture2D(tB, uv).rgb * uBn; bl /= 1. + lum(bl) * (.10 + .20 * uExp); c += bl * uBloom;
@@ -114,7 +133,7 @@ c *= (1. - .12 * vS) * vA;
 c *= uPoz; float l;
 #if QL > 0
 if (uStil > .5 && uStil < 1.5) { // thermal: ground in quiet greys round the middle brightness, cold sky, everything warm is white
-vec2 g = uPx * 1.1; vec3 b = al(uv + g) + al(uv - g) + al(uv + vec2(g.x, -g.y)) + al(uv - vec2(g.x, -g.y)); b = (b * .8 + al(uv) * .8) / 4.; float e = lum(b), up = dot(normalize(vR), uUp), zd = texture2D(tD, uv).r, z = max(step(.999998, zd), smoothstep(1500., 7000., uDof.z * uDof.w / (uDof.w - zd * (uDof.w - uDof.z))) * smoothstep(.004, .03, up)), n = texture2D(tN, gl_FragCoord.xy / 128. + uRn).a - .5, q = fract(sin(floor(gl_FragCoord.y / 2.) * 12.9898 + floor(uT * 30.)) * 43758.5) - .5;
+vec2 g = uPx * 1.1; vec3 b = al(uv + g) + al(uv - g) + al(uv + vec2(g.x, -g.y)) + al(uv - vec2(g.x, -g.y)); b = (b * .8 + al(uv) * .8) / 4.; float e = lum(b), up = dot(normalize(vR), uUp), zd = texture2D(tD, uv).r, z = max(step(.999998, zd), smoothstep(1500., 7000., uDof.z * uDof.w / (uDof.w - zd * (uDof.w - uDof.z))) * smoothstep(.004, .03, up)), n = texture2D(tN, gl_FragCoord.xy * uGs / 128. + uRn).a - .5, q = fract(sin(floor(gl_FragCoord.y / 2.) * 12.9898 + floor(uT * 30.)) * 43758.5) - .5;
 float t = clamp(log2(max(e, 1e-4) / vO), -4., 4.), v = mix(.43 + t * .105, .10 + .04 * t + .08 * smoothstep(.5, 1.1, 1. - up), z), h = smoothstep(.55, 1.9, e); v = mix(v, .64 + .19 * smoothstep(1.6, 3.4, e) + .17 * smoothstep(3.6, 7., e), h); /* warm things keep their relief, only motors are plain white */ v += lum(bl) * .05; v += n * .055 + q * .012; vec2 o = (vUv - .5) * vec2(1.05, 1.); v *= 1. - .32 * smoothstep(.12, .6, dot(o, o)); v = clamp(v, 0., 1.); gl_FragColor = vec4(v * vec3(.965, 1., .985) + vec3(0., .006, .008), 1.); return; }
 if (uStil > 1.5 && uStil < 2.5) { // image intensifier: every bit of light is made bright, lamps and flames bloom, the dark sparkles
 float e = lum(c) + lum(bl) * 1.6, gn = min(.17 / vO, 90.), v = e * gn; v = v * (1. + v * .06) / (1. + v); v = pow(v, .84); float n = texture2D(tN, gl_FragCoord.xy / 96. + uRn).a + texture2D(tN, gl_FragCoord.yx / 151. - uRn).a - 1.; v += n * .16 * (1. - v) * (.35 + .65 * smoothstep(.02, .002, vO)); vec2 o = (vUv - .5) * vec2(uSun.w, 1.); v *= 1. - .55 * smoothstep(.30, .80, dot(o, o)); v = clamp(v, 0., 1.05); gl_FragColor = vec4(mix(vec3(.02, .075, .045), vec3(.70, 1.02, .74), v) * smoothstep(0., .5, v + .22), 1.); return; }
@@ -124,8 +143,8 @@ if (uGec > .001) { l = lum(c); c = mix(c, l * vec3(.70, .96, 1.34), uGec * (1. -
 c = egri(c); c = max(c - uKa * (1. - c), vec3(0.)); l = lum(c); // the darkest things are really dark
 c *= mix(uLo, uHi, smoothstep(.12, .82, l)); c = mix(c, c * c * (3. - 2. * c), uGr.x); l = lum(c); c = mix(vec3(l), c, uGr.y * (1. - .34 * smoothstep(.66, .97, l)));
 vec2 o = (vUv - .5) * vec2(1.12, 1.); float r2 = dot(o, o); c *= 1. - uGr.z * smoothstep(.10, .62, r2);
-if (uStil > 2.5) { l = lum(c); c = mix(vec3(l) * vec3(.97, 1.01, .98), c, .30); c = mix(c, c * c * (3. - 2. * c), .45); c += (texture2D(tN, gl_FragCoord.xy / 128. + uRn).a - .5) * .05; }
-if (uGr.w > .001) c += (texture2D(tN, gl_FragCoord.xy / 128. + uRn).a - .5) * uGr.w * (1. - .75 * l);
+if (uStil > 2.5) { l = lum(c); c = mix(vec3(l) * vec3(.97, 1.01, .98), c, .30); c = mix(c, c * c * (3. - 2. * c), .45); c += (texture2D(tN, gl_FragCoord.xy * uGs / 128. + uRn).a - .5) * .05; }
+if (uGr.w > .001) c += (texture2D(tN, gl_FragCoord.xy * uGs / 128. + uRn).a - .5) * uGr.w * (1. - .75 * l);
 if (uBant > 0.) { float b = uBant * max(0., .5 - .5 * uSun.w / 2.25); c *= smoothstep(b - uPx.y, b + uPx.y, min(vUv.y, 1. - vUv.y)); }
 c += (jt - .5) / 255.; gl_FragColor = vec4(c, 1.);
 }`;
@@ -142,7 +161,7 @@ g.lineCap = 'round'; for (let i = 0; i < 26; i++) { const x = rn() * 512, y = rn
 tK = new THREE.CanvasTexture(c); tK.generateMipmaps = false; tK.minFilter = THREE.LinearFilter; U.tN.value = tN; U.tK.value = tK;
 }
 const hedef = (w, h, o) => new THREE.WebGLRenderTarget(w, h, Object.assign({ type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, depthBuffer: false, stencilBuffer: false }, o));
-function birak() { if (rtS) { rtS.depthBuffer = rtS.stencilBuffer = true; rtS.dispose(); rtS = null; } for (const r of rtB) r.dispose(); for (const r of rtR) r.dispose(); rtB = []; rtR = []; }
+function birak() { if (rtS) { rtS.depthBuffer = rtS.stencilBuffer = true; rtS.dispose(); rtS = null; } for (const r of rtB) r.dispose(); for (const r of rtR) r.dispose(); for (const r of rtT) r.dispose(); rtB = []; rtR = []; rtT = []; U.tT.value = null; }
 /** the picture needs the depth afterwards */ let derin = false;
 const tmp2 = new THREE.Vector2(), BIC = {}; // BIC: what was tried on this device, 'r11|2' → true or false
 function sahne(w, h, s, k) {
@@ -157,7 +176,7 @@ pas(M.dene, t); const f = R.properties.get(t).__webglFramebuffer, px = new Float
 function kur() {
 R.getDrawingBufferSize(tmp2); const w = max(2, tmp2.x | 0), h = max(2, tmp2.y | 0); if (!kirli && rtS && w === W0 && h === H0) return true; birak(); W0 = w; H0 = h; kirli = false; gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 const az = q < 2 && !!gl.getExtension('EXT_color_buffer_float'), n = q < 2 ? min(2, sm) : sm; rtS = az && sahne(w, h, n, true) || sahne(w, h, n, false) || sm > n && sahne(w, h, sm, false) || sahne(w, h, 0, false); if (!rtS) return false;
-U.tS.value = rtS.texture; U.tD.value = rtS.depthTexture; if (!sina(w, h)) { const kk = api.bicim === 'r11'; birak(); if (!kk) return false; for (const s of [0, 1, 2, 3, 4]) BIC['r11|' + s] = false; kirli = true; return kur(); } if (!rtG.length) { const n = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }; rtG = [hedef(1, 1, n), hedef(1, 1, n)]; } S.goz = 0; U.uPx.value.set(1 / w, 1 / h); let a = (w + 3) >> 2, b = (h + 3) >> 2; if (q > 0) { for (let i = 0; i < (q > 1 ? 6 : 4) && min(a, b) >= 3; i++) { rtB.push(hedef(a, b)); a = (a + 1) >> 1; b = (b + 1) >> 1; } const e = rtB[1]; rtR.push(hedef(e.width, e.height)); if (q > 1) rtR.push(hedef(e.width, e.height)); U.tB.value = rtB[ALT()].texture; U.tR.value = rtR[rtR.length - 1].texture; U.tM.value = rtB[rtB.length - 1].texture; U.tL.value = rtB[min(3, rtB.length - 1)].texture; } return true;
+U.tS.value = rtS.texture; U.tD.value = rtS.depthTexture; if (!sina(w, h)) { const kk = api.bicim === 'r11'; birak(); if (!kk) return false; for (const s of [0, 1, 2, 3, 4]) BIC['r11|' + s] = false; kirli = true; return kur(); } if (!rtG.length) { const n = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }; rtG = [hedef(1, 1, n), hedef(1, 1, n)]; } S.goz = 0; U.uPx.value.set(1 / w, 1 / h); let a = (w + 3) >> 2, b = (h + 3) >> 2; if (q > 0) { ek = V.ultra ? max(0, Math.round(Math.log2(h / 1080))) : 0; for (let i = 0; i < (q > 1 ? 6 + ek : 4) && min(a, b) >= 3; i++) { rtB.push(hedef(a, b)); a = (a + 1) >> 1; b = (b + 1) >> 1; } const e = rtB[min(1 + ek, rtB.length - 1)]; rtR.push(hedef(e.width, e.height)); if (q > 1) rtR.push(hedef(e.width, e.height)); U.tB.value = rtB[ALT()].texture; U.tR.value = rtR[rtR.length - 1].texture; U.tM.value = rtB[rtB.length - 1].texture; U.tL.value = rtB[min(3 + ek, rtB.length - 1)].texture; } return true;
 }
 function sina(w, h) {
 const ad = 'yol|' + api.bicim; if (BIC[ad] !== undefined) return BIC[ad]; let ok = true;
@@ -194,10 +213,10 @@ const SES = { ox: 0, oy: 0, oz: 0 };
 function pusla(e, H, K, as) {
 K.value.w = 0; const J = e.J, F = J ? null : ONL[e.type] || TAR[e.type]; if (!J && !F) return; const L = J ? J.len : F.boy * 2.6, gaz = J ? .5 * (e.thrN || 0) + .6 * (e.ab || 0) : 1.15 * (e.yanma || 0), p = e.q, bx = 2 * (p[0] * p[2] + p[3] * p[1]), by = 2 * (p[1] * p[2] - p[3] * p[0]), bz = 1 - 2 * (p[0] * p[0] + p[1] * p[1]), nx = e.x - V.org.x, ny = e.y - V.org.y, nz = e.z - V.org.z, dd = hypot(nx, ny, nz) || 1, arka = -(nx * bx + ny * by + nz * bz) / dd, ka = sstep(.45, .9, arka), gor = J ? lerp(.45, 1, ka) * sstep(-.45, .05, arka) : .8; // arka 1: seen from behind
 if (gor < .02) return; const a = J ? L * lerp(.60, .47, ka) : F.boy * .55; if (!yerle(e.x + bx * a, e.y + by * a, e.z + bz * a)) return; const d0 = PR.d; if (d0 > 1100) return; H.value.x = PR.x * as; H.value.y = PR.y; let u = L * (.9 + .8 * gaz) * (J ? 1 : 1.8); for (let i = 0; i < 7; i++) { if (yerle(e.x + bx * (a + u), e.y + by * (a + u), e.z + bz * (a + u)) && PR.d > d0 * .42) break; u *= .7; if (i === 6) return; }
-H.value.z = PR.x * as; H.value.w = PR.y; const f = V.cam.projectionMatrix.elements[5] * .5, r = L * .062; K.value.set(r * lerp(1, 1.5, ka) * f / d0, r * (J ? 2.6 : 4.2) * f / PR.d, min(.02, (.003 + .014 * gaz) * min(1, L * 1.6 / d0) * AY.pus * gor), 1 + .3 * (1 - ka));
+H.value.z = PR.x * as; H.value.w = PR.y; const f = V.cam.projectionMatrix.elements[5] * .5, r = L * .062; K.value.set(r * lerp(1, 1.5, ka) * f / d0, r * (J ? 2.6 : 4.2) * f / PR.d, min(.02, (.003 + .014 * gaz) * (J ? .62 : 1) * min(1, L * 1.6 / d0) * AY.pus * gor), 1 + .3 * (1 - ka));
 }
 function durum(dt, hangar) {
-const c = V.cam, u = U, as = W0 / H0, tam = hf ? 0 : 1; S.t = (S.t + dt) % 600; u.uT.value = S.t; u.uRn.value.set((S.nT = (S.nT + .61803) % 1), (S.nT * 7.37) % 1); u.uSun.value.w = as; u.uSun.value.z = 0; u.uBl.value = 0; u.uHr0.value.w = u.uHr1.value.w = 0; u.uYer.value = 0; u.uDam.value = 0; u.uShaft.value = u.uFlare.value = 0; u.uKes.value = AY.keskin * (V.olcek < .97 ? .5 : .32);
+const c = V.cam, u = U, as = W0 / H0, tam = hf ? 0 : 1; S.t = (S.t + dt) % 600; u.uT.value = S.t; u.uRn.value.set((S.nT = (S.nT + .61803) % 1), (S.nT * 7.37) % 1); u.uSun.value.w = as; u.uSun.value.z = 0; u.uBl.value = 0; u.uHr0.value.w = u.uHr1.value.w = 0; u.uYer.value = 0; u.uDam.value = 0; u.uShaft.value = u.uFlare.value = 0; { const ss = V.ultra ? max(1, V.px / min(devicePixelRatio || 1, 2)) : 1; u.uGs.value = 1 / ss; /* grain of the film and the sharpening belong to the points of the screen, not to the finer ones behind them */ u.uKes.value = AY.keskin * (V.olcek < .97 ? .5 : .32 + .36 * (ss - 1)); }
 const yv = 1 - exp(-dt * 5); S.film += (KR.film - S.film) * yv; S.bant += (KR.bant - S.bant) * (S.has ? 1 - exp(-dt * 4) : 1); if (S.bant < .003) S.bant = 0; u.uBant.value = S.bant; u.uStil.value = q > 0 ? KR.stil : KR.stil === 3 ? 3 : 0; u.uPoz.value = KR.poz || 1; derece(hangar, dt); yerelAyar(hangar);
 { const od = clamp(KR.od || 50, .5, 60000); S.od = S.has ? S.od * Math.pow(od / S.od, 1 - exp(-dt * 6)) : od; S.dof += (KR.dof * tam - S.dof) * (S.has ? yv : 1); if (!derin) S.dof = 0; const ne = c.near, fa = c.far; /* a lens that looks hundreds of metres far has no depth of field: with it a town would look like a toy */ const uz = 1 - sstep(140, 520, S.od); u.uDof.value.set(S.dof * uz > .02 ? S.dof * uz * .0115 : 0, S.od, ne, fa); }
 u.uIP.value.copy(c.projectionMatrixInverse); u.uPj.value.set(c.projectionMatrix.elements[0], c.projectionMatrix.elements[5]); qa.copy(c.quaternion).conjugate(); u.uUp.value.set(0, 1, 0).applyQuaternion(qa); if (hangar) { u.uDirt.value = 0; S.has = true; S.cins = 'vitrin'; return; }
@@ -213,20 +232,24 @@ if (va.z < -.08 && sd.y > -.03 && kap < .95 && !(G && G.moon)) { const e = c.pro
 u.uDirt.value = AY.mercek * (.08 + .28 * film) * tk * (u.uSun.value.z > 0 ? 1 : .35); if (KR.stil) { u.uShaft.value = u.uFlare.value = u.uDirt.value = 0; }
 { const o = V.odak; if (o && KR.blur > .01 && yerle(o.x, o.y, o.z)) { const f = c.projectionMatrix.elements[5] * .5 / PR.d, r = min(.32, o.r * .5 * f); u.uJet.value.set(PR.x, PR.y, max(.03, r * 1.2 / as), max(.03, r)); } else u.uJet.value.set(.5, .5, .02, .02); }
 if (q > 0 && tam) {
-if (AY.pus) { let a = null, b = null, ad = 1100, bd = 1100; const L = W.list; for (let i = 0; i < L.length; i++) { const e = L[i]; if (!e.alive || !(e.k === 'fuze' && e.yanma > .08 || e.J && (e.thrN > .2 || e.ab > 0))) continue; const d = hypot(e.x - V.org.x, e.y - V.org.y, e.z - V.org.z); if (d < ad) { b = a; bd = ad; a = e; ad = d; } else if (d < bd) { b = e; bd = d; } } if (a) pusla(a, u.uH0, u.uHr0, as); if (b) pusla(b, u.uH1, u.uHr1, as); }
+if (AY.pus) { let a = null, b = null, ad = 1100, bd = 1100; const L = W.list; for (let i = 0; i < L.length; i++) { const e = L[i]; if (!e.alive || !(e.k === 'fuze' && e.yanma > .08 || e.J && (e.thrN > .2 || e.ab > 0))) continue; const d = hypot(e.x - V.org.x, e.y - V.org.y, e.z - V.org.z); if (d < ad) { b = a; bd = ad; a = e; ad = d; } else if (d < bd) { b = e; bd = d; } } if (a) pusla(a, u.uH0, u.uHr0, as); if (b) pusla(b, u.uH1, u.uHr1, as); u.uHz.value.set(a && derin ? ad : 0, b && derin ? bd : 0); }
 const e = WORLD.env; if (agl < 160 && e && !(e.rain > .1) && !(e.snow > .1) && !(e.night > .5)) u.uYer.value = .0010 * AY.pus * sstep(160, 20, agl) * sstep(8, 32, e.el);
 const yag = e && V.org.y < (e.base || 1500) + 600 ? e.rain || 0 : 0, ac = film > .3 || v === 'batarya' || v === 'yer' ? 1 : 0; { const hv = typeof WORLD !== 'undefined' && WORLD.env ? WORLD.env.wx : ''; if (S.hv !== hv) { S.hv = hv; S.dam = 0; } /* another day, a dry lens */ }
 S.dam += (ac * (yag * .7 + ic * .25) - S.dam) * (1 - exp(-dt * .8)); u.uDam.value = S.dam > .03 ? min(1, S.dam) * AY.mercek : 0;
 }
 }
+function temas() {
+if (!rtT.length) { const w = max(2, W0 >> 1), h = max(2, H0 >> 1); rtT = [hedef(w, h), hedef(w, h)]; } const u = M.temas.uniforms, c = V.cam, e = c.projectionMatrix.elements, w = rtT[0].width, h = rtT[0].height, f = typeof WORLD !== 'undefined' && WORLD.env && WORLD.env.fog || 0;
+u.uDf.value.set(c.near, c.far); u.uOf.value.set(e[8], e[9]); u.uP.value.set(1 / w, 1 / h); u.uTe.value.z = clamp(.35 / max(f, 1e-6), 60, 1500); pas(M.temas, rtT[0]); M.duz.uniforms.tB.value = rtT[0].texture; M.duz.uniforms.uP.value.set(1 / w, 1 / h); pas(M.duz, rtT[1]); U.tT.value = rtT[1].texture; U.uTem.value = .62 * AY.temas * (1 - .35 * (WORLD.env && WORLD.env.night || 0));
+}
 function render(draw, kip) {
 R.info.autoReset = false; R.info.reset(); if (!api.on) { R.setRenderTarget(null); draw(); return; } if (gl.isContextLost()) return; if (!kur()) { if (gl.isContextLost()) { kirli = true; return; } /* the context went while the targets were made: not the device's fault */ kapat('hedef'); draw(); return; }
-const hangar = kip === 'vitrin' || kip === 'hangar', cok = api.samples > 1; derin = !!rtS.depthTexture && q > 0 && (KR.dof > .02 || KR.stil === 1); if (cok) rtS.depthBuffer = rtS.stencilBuffer = derin; R.setRenderTarget(rtS); draw(); if (cok) rtS.depthBuffer = rtS.stencilBuffer = false; if (api.samples > 1) gl.invalidateFramebuffer(gl.DRAW_FRAMEBUFFER, INV); else if (!derin) { R.setRenderTarget(rtS); gl.invalidateFramebuffer(gl.FRAMEBUFFER, INV1); } // the picture is copied out already: the big buffers need not go back to memory
-const now = performance.now() / 1000, dt = V.sabit || clamp(now - S.son, .001, .1); S.son = now; const dtA = api.dt !== undefined ? api.dt : dt; durum(dtA, hangar);
+const hangar = kip === 'vitrin' || kip === 'hangar', cok = api.samples > 1; tem = !!rtS.depthTexture && q > 1 && !!V.ultra && !V.ulk && !hf && !hangar && !KR.stil && AY.temas > 0; derin = !!rtS.depthTexture && q > 0 && (KR.dof > .02 || KR.stil === 1 || tem); if (cok) rtS.depthBuffer = rtS.stencilBuffer = derin; R.setRenderTarget(rtS); draw(); if (cok) rtS.depthBuffer = rtS.stencilBuffer = false; if (api.samples > 1) gl.invalidateFramebuffer(gl.DRAW_FRAMEBUFFER, INV); else if (!derin) { R.setRenderTarget(rtS); gl.invalidateFramebuffer(gl.FRAMEBUFFER, INV1); } // the picture is copied out already: the big buffers need not go back to memory
+const now = performance.now() / 1000, dt = V.sabit || clamp(now - S.son, .001, .1); S.son = now; const dtA = api.dt !== undefined ? api.dt : dt; durum(dtA, hangar); U.uTem.value = 0; U.uYes.value = V.ultra && q > 1 && !KR.stil && !hangar ? 1 : 0; if (tem) temas();
 if (q > 0) {
 const n = rtB.length, alt = ALT(); pas(M.dar0, rtB[0]); const d = M.dar.uniforms, g = M.gen.uniforms; for (let i = 1; i < n; i++) { const a = rtB[i - 1]; d.tB.value = a.texture; d.uP.value.set(1 / a.width, 1 / a.height); pas(M.dar, rtB[i]); }
 { const m = M.goz.uniforms, h = S.goz ? dtA : 99; m.tP.value = rtG[gi].texture; m.uK.value.set(S.goz ? 1 - exp(-h * 7) : 1, S.goz ? 1 - exp(-h * 1.5) : 1); gi ^= 1; pas(M.goz, rtG[gi]); U.tA.value = rtG[gi].texture; S.goz = 1; }
-if (U.uShaft.value > .001) { const s = M.isin.uniforms; if (q > 1) { s.tB.value = rtB[1].texture; s.uI.value.set(.86 / 8, 1, .90); pas(M.isin, rtR[0]); s.tB.value = rtR[0].texture; s.uI.value.set(.86 / 64, 0, .97); pas(M.isin, rtR[1]); } else { s.tB.value = rtB[min(2, n - 1)].texture; s.uI.value.set(.84 / 16, 2, .945); pas(M.isin, rtR[0]); } }
+if (U.uShaft.value > .001) { const s = M.isin.uniforms; if (q > 1) { s.tB.value = rtB[min(1 + ek, n - 1)].texture; s.uI.value.set(.86 / 8, 1, .90); pas(M.isin, rtR[0]); s.tB.value = rtR[0].texture; s.uI.value.set(.86 / 64, 0, .97); pas(M.isin, rtR[1]); } else { s.tB.value = rtB[min(2, n - 1)].texture; s.uI.value.set(.84 / 16, 2, .945); pas(M.isin, rtR[0]); } }
 let t = 1; for (let i = n - 1; i > alt; i--) { const a = rtB[i], k = q > 1 ? i === 1 ? .8 : .92 : i === 3 ? 1.5 : 1, y = q > 1 ? 1 : i === 3 ? 1.6 : 1.15; g.tB.value = a.texture; g.uP.value.set(y / a.width, y / a.height); g.uK.value = k; pas(M.gen, rtB[i - 1]); t = 1 + t * k; } U.uBn.value = 1 / t * (q > 1 ? 2.1 : 1.9);
 }
 pas(sonPas(hangar ? 1 : 0), null); tri.material = M.dar;
@@ -241,9 +264,9 @@ init(v) {
 V = v; R = V.renderer; gl = R.getContext(); q = V.q; if (!R.capabilities.isWebGL2 || api.yasak) { kapat('webgl'); return false; } gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_color_buffer_half_float'); gl.getExtension('OES_texture_float_linear');
 try { const p = gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES); sm = 0; for (const n of p || []) if (n <= 4) sm = max(sm, n); } catch (e) { sm = 0; }
 if (!scn) { scn = new THREE.Scene(); scn.autoUpdate = false; cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); malzeme(); tri = new THREE.Mesh(g, M.dar); tri.frustumCulled = false; scn.add(tri); dokular(); }
-ac(); if (!kur()) { kapat('hedef'); return false; } isit(); R.domElement.addEventListener('webglcontextrestored', () => { for (const k of ['EXT_color_buffer_float', 'EXT_color_buffer_half_float', 'OES_texture_float_linear']) gl.getExtension(k); rtS = null; rtB = []; rtR = []; rtG = []; /* they died with the old context */ kirli = true; S.has = false; if (!api.on && /hedef|hata|kara|onar/.test(api.neden)) { for (const k in BIC) if (BIC[k] === false) delete BIC[k]; ac(); } /* switched off by the fault itself: a fresh context gets a fresh chance */ }); return true;
+ac(); if (!kur()) { kapat('hedef'); return false; } isit(); R.domElement.addEventListener('webglcontextrestored', () => { for (const k of ['EXT_color_buffer_float', 'EXT_color_buffer_half_float', 'OES_texture_float_linear']) gl.getExtension(k); rtS = null; rtB = []; rtR = []; rtG = []; rtT = []; /* they died with the old context */ kirli = true; S.has = false; if (!api.on && /hedef|hata|kara|onar/.test(api.neden)) { for (const k in BIC) if (BIC[k] === false) delete BIC[k]; ac(); } /* switched off by the fault itself: a fresh context gets a fresh chance */ }); return true;
 },
-/** 0..2 */ quality(n) { n = clamp(n | 0, 0, 2); if (n === q && !kirli) return; q = n; kirli = true; },
+/** 0..2 */ quality(n) { n = clamp(n | 0, 0, 2); if (n === q && !kirli) return; q = n; kirli = true; }, /** Ultra on or off, k = its light form */ ultra(b, k) { kirli = true; },
 /** 1 = the light way: glow, curve and grading stay; blur, haze, drops, shafts and flare are left out. No new shader, no pause */ hafif(n) { hf = n ? 1 : 0; }, /** switches of AY, dt (real seconds of this picture) */ set(o) { for (const k in o) if (k in AY) AY[k] = +o[k]; else if (k in KR) KR[k] = Number.isFinite(+o[k]) ? +o[k] : 0; if (o.dt !== undefined) api.dt = o.dt >= 0 && o.dt < 10 ? o.dt : .016; if (o.yasak !== undefined) api.yasak = !!o.yasak; },
 /** too slow: the plain way from now on. Only on a loading screen, every shader is made again */ yavas() { if (!api.on) return false; kapat('yavas'); return true; }, ac() { if (V && !api.on && R.capabilities.isWebGL2 && api.neden !== 'hedef') ac(); },
 /** runs f with the direct settings: pictures that are read back from their own targets */ ldr(f) { if (!api.on) return f(); const a = R.toneMapping, b = R.outputEncoding, c = R.getRenderTarget(); R.toneMapping = THREE.ACESFilmicToneMapping; R.outputEncoding = THREE.sRGBEncoding; try { return f(); } finally { R.toneMapping = a; R.outputEncoding = b; R.setRenderTarget(c); } },

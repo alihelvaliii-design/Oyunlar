@@ -1,5 +1,5 @@
 'use strict';
-const V = { konu: null, renderer: null, scene: null, inScene: null, cam: null, org: { x: 0, y: 0, z: 0 }, view: 'komuta', dt: 0, t: 0, q: 1, px: 1, w: 1, h: 1, shake: 0, fps: 60, olcek: 1, ust: '', film: false, stil: '', odak: { x: 0, y: 0, z: 0, r: 60 } };
+const V = { konu: null, renderer: null, scene: null, inScene: null, cam: null, org: { x: 0, y: 0, z: 0 }, view: 'komuta', dt: 0, t: 0, q: 1, /* 1 = Ultra, always beside q 2 */ ultra: 0, /* 1 = its light form */ ulk: 0, px: 1, w: 1, h: 1, shake: 0, fps: 60, olcek: 1, ust: '', film: false, stil: '', odak: { x: 0, y: 0, z: 0, r: 60 } };
 const TIME = (() => {
 const T = { sec: 1, k: 1, sk: 1, st: 0, ck: 99, ct: 0, hold: 1, txt: '', sus: 0, ger: 1 }, opt = k => typeof UI !== 'undefined' && UI.opt ? UI.opt[k] : undefined;
 return {
@@ -474,8 +474,35 @@ DIR.girdi = V.t; const B = document.body.classList; if (g.el) { g.el.classList.r
 }
 function girisSil() { if (GIR.on) girisBit(); GIR.bek = false; }
 BUS.on('faz', d => { if (!d || d.k !== 'savunma' || !GIR.bek || off || mode !== 'fly') return; GIR.bek = false; Object.assign(KAM, kadraj(OPS.S.m)); KAM.ilk = true; KAM.U = null; KAM.lift = 0; kes(() => { girisKur(OPS.S.m); girisYazi(); }, true); });
+const TK = { on: false, el: false, dal: 0, sv: null, B: null, t: 0, az: 0 };
+function tehditYonu(m) { let x = 0, z = 0, n = 0; for (const q of RADAR.iz ? RADAR.iz(0) || [] : []) { if (q.tr === 0 || q.sinif === 'dost') continue; const dx = q.x - m.x, dz = q.z - m.z, d = hypot(dx, dz); if (!(d > 800)) continue; const w = (1 + (q.tehdit || 0) / 25) / (1 + d / 60000); x += dx / d * w; z += dz / d * w; n += w; } return n && hypot(x, z) > n * .18 ? atan2(x, -z) : null; }
+function tehditKadraj(m, az) {
+let b = null, bs = -1e9; const dik = flat(), S = dik ? 175 : 135;
+for (const B of SAVUN.bat || []) {
+if (B.tr || B.durum === 'yok' || !(B.birim || []).some(e => e.alive && !e.del)) continue; const r = (B.birim.find(e => e.alive && !e.del && !e.rdr) || B.birim.find(e => e.alive && !e.del)), bx = r.x - m.x, bz = r.z - m.z, bd = hypot(bx, bz), one = bd > 60 ? (bx * sin(az) - bz * cos(az)) / bd : 0; if (bd > 26000) continue;
+for (let i = 0; i < 9; i++) {
+const a = az + ((i & 1 ? 1 : -1) * ((i + 1) >> 1)) * .11, fx = sin(a), fz = -cos(a), g0 = ground(r.x, r.z); let s = -((i + 1) >> 1) * .10 + one * .35 - min(1, bd / 14000) * .7;
+const yan = dik ? 0 : .10, qx = r.x - fx * S + fz * S * yan, qz = r.z - fz * S - fx * S * yan, gq = ground(qx, qz); let Y = max(g0, gq) + S * .30; if (GEO.h(qx, qz) < .5 && GEO.h(r.x, r.z) > 1) s -= .1;
+for (const u of [.25, .5, .75]) { const X = lerp(qx, r.x, u), Z = lerp(qz, r.z, u), g = ground(X, Z); if (g > lerp(Y, g0 + 6, u) - 4) s -= .8; if (GEO.town(X, Z) > .14) s -= .45; } if (GEO.town(qx, qz) > .14) { s -= .3; Y += 14; }
+for (const D of [600, 1200, 2200, 4000, 7000, 12000]) { const g = ground(qx + fx * D, qz + fz * D), e = (g - Y) / D; if (e > .03) s -= min(1, (e - .03) * 6); if (D > 900 && g < 1) s += .03; }
+if (s > bs) { bs = s; b = { B, qx, qz, Y, a }; }
+}
+}
+if (!b) return null; const d = 620, fx = sin(b.a), fz = -cos(b.a), pit = .062, x = b.qx + fx * d * cos(pit), z = b.qz + fz * d * cos(pit), y = ground(x, z) + min(3, d * .04);
+return { B: b.B, x, z, d, yaw: wrapPi(-b.a), pit: clamp(asin(clamp((b.Y - y) / d, -.3, .5)), .05, .24) };
+}
+const tkIzin = () => opt('kamTehdit') !== false && mode === 'fly' && V.view === 'komuta' && !GIR.on && !GIR.bek && !REPLAY.on && !FT.on && !SON.on && !DIR.s;
+/** his hand is on the camera */ const tkBirak = () => { TK.el = true; TK.on = false; TK.sv = null; };
+function tehditeDon() {
+const m = OPS.S && OPS.S.m; if (!m || TK.on || TK.el || !tkIzin()) return false; const az = tehditYonu(m); if (az === null) return false; const K = tehditKadraj(m, az); if (!K) { TK.el = true; return false; }
+TK.sv = { x: KAM.x, z: KAM.z, d: KAM.d, yaw: KAM.yaw, pit: KAM.pit, who: KAM.who }; TK.on = true; TK.B = K.B; TK.az = az; ucur(K.x, K.z, { d: K.d, yaw: K.yaw, pit: K.pit, sn: 3.6 }); return true;
+}
+function tehditBitti() { const s = TK.sv; if (TK.on && s && tkIzin()) ucur(s.x, s.z, { d: s.d, yaw: s.yaw, pit: s.pit, sn: 3.4 }); TK.on = false; TK.sv = null; }
+function tkTik(dt) { if (!TK.dal || TK.on || TK.el || (TK.t -= dt) > 0) return; TK.t = .4; tehditeDon(); }
+BUS.on('dalga', d => { if (!d) return; if (d.k === 'uyari' || d.k === 'bas') { if (!TK.dal) { TK.el = false; TK.t = .8; } TK.dal = 1; } else if (d.k === 'bit') { TK.dal = 0; tehditBitti(); } });
+BUS.on('end', () => { TK.dal = 0; TK.on = false; TK.sv = null; });
 const FOTO = { fov: 45, roll: 0, dof: 0, od: 60, poz: 1, stil: '', gren: 0, bant: 0 }, FT = { on: false, x: 0, y: 0, z: 0, yaw: 0, pit: 0, p0: false, vx: 0, vy: 0, vz: 0, ya: 0, pa: 0 };
-function fotoMod(b) { b = b === undefined ? !FT.on : !!b; if (b === FT.on || mode !== 'fly' && b) return FT.on; FT.on = b; if (b) { if (DIR.s) dirBit(); FT.p0 = TIME.paused; TIME.paused = true; v1.set(0, 0, -1).applyQuaternion(V.cam.quaternion); FT.x = V.org.x; FT.y = V.org.y; FT.z = V.org.z; FT.yaw = atan2(v1.x, -v1.z); FT.pit = asin(clamp(v1.y, -1, 1)); FT.vx = FT.vy = FT.vz = FT.ya = FT.pa = 0; Object.assign(FOTO, { fov: V.cam.fov, roll: 0, dof: 0, od: CM.od || 60, poz: 1, stil: '', gren: 0, bant: 0 }); V.ust = 'foto'; } else { TIME.paused = FT.p0; V.ust = ''; } SND.pause && SND.pause(TIME.paused); BUS.emit('foto', { on: b }); taze = true; last = 0; return b; }
+function fotoMod(b) { b = b === undefined ? !FT.on : !!b; if (b === FT.on || mode !== 'fly' && b) return FT.on; FT.on = b; if (b) { if (DIR.s) dirBit(); if (typeof FILM !== 'undefined' && FILM.on) FILM.gec(); FT.p0 = TIME.paused; TIME.paused = true; v1.set(0, 0, -1).applyQuaternion(V.cam.quaternion); FT.x = V.org.x; FT.y = V.org.y; FT.z = V.org.z; FT.yaw = atan2(v1.x, -v1.z); FT.pit = asin(clamp(v1.y, -1, 1)); FT.vx = FT.vy = FT.vz = FT.ya = FT.pa = 0; Object.assign(FOTO, { fov: V.cam.fov, roll: 0, dof: 0, od: CM.od || 60, poz: 1, stil: '', gren: 0, bant: 0 }); V.ust = 'foto'; } else { TIME.paused = FT.p0; V.ust = ''; } SND.pause && SND.pause(TIME.paused); BUS.emit('foto', { on: b }); taze = true; last = 0; return b; }
 function fotoCam(c, dt) { const a = kay(18, dt); FT.x += FT.vx * a; FT.y += FT.vy * a; FT.z += FT.vz * a; FT.vx -= FT.vx * a; FT.vy -= FT.vy * a; FT.vz -= FT.vz * a; FT.yaw += FT.ya * a; FT.pit = clamp(FT.pit + FT.pa * a, -1.55, 1.55); FT.ya -= FT.ya * a; FT.pa -= FT.pa * a; FT.y = max(FT.y, ground(FT.x, FT.z) + .6); yerlestir(c, FT.x, FT.y, FT.z); const cp = cos(FT.pit); bak(c, c.x + sin(FT.yaw) * cp * 100, c.y + sin(FT.pit) * 100, c.z - cos(FT.yaw) * cp * 100); c.fov = FOTO.fov; c.near = clamp((c.y - ground(c.x, c.z)) * .06, .25, 40); c.od = FOTO.od; c.dof = FOTO.dof; c.rol = FOTO.roll * D2R; c.stil = FOTO.stil; c.or = clamp(FOTO.od * .8, 20, 160); }
 const fotoGit = (rx, uy, ff) => { v1.set(rx, uy, -ff).applyQuaternion(V.cam.quaternion); FT.vx += v1.x; FT.vy += v1.y; FT.vz += v1.z; }, fotoHiz = () => clamp((V.org.y - ground(V.org.x, V.org.z)) * .8 + 6, 6, 9000);
 const BL = { t: 0, T: 1, x: 0, y: 0, z: 0, fov: 50, q: new Q4() }, nz = (t, a) => sin(t * 37.7 + a) * .5 + sin(t * 61.3 + a * 2.1) * .33 + sin(t * 97.1 + a * 3.7) * .17;
@@ -490,7 +517,7 @@ const c = V.cam; if (OFS.x || OFS.y) { c.setViewOffset(V.w, V.h, -OFS.x, -OFS.y,
 function camera(dt) {
 const c = CM, K = V.cam; c.ux = 0; c.uy = 1; c.uz = 0; c.fov = 50; c.near = 1; c.h = 1.4; c.od = c.dof = c.el = c.blur = 0; c.rol = 0; c.or = 60; c.stil = ''; c.film = 0; gizliE = null; let sab = false;
 if (V.kam) { const o = V.kam(dt); if (o) { Object.assign(c, o); sab = !o.el; } }
-else if (REPLAY.on) { REPLAY.shot(dt, c); c.film = 1; }
+else if (REPLAY.on) { REPLAY.shot(dt, c); c.film = c.stil ? 0 : 1; }
 else if (FT.on) { fotoCam(c, dt); sab = true; }
 else if (mode === 'menu') menuCam(c, dt);
 else if (GIR.on) girisCam(c, dt);
@@ -526,22 +553,28 @@ BUS.on('firlat', d => { const e = d && d.e; if (!e || !shot(e) || d.yolda) retur
 BUS.on('spawn', e => { if (!canli() || !e || e.k !== 'fuze' || e.type !== 'itici' && e.type !== 'govde') return; let b = null, bd = 160; for (const m of W.list) if (m !== e && m.alive && shot(m) && m.type === e.of) { const q = dist(m, e); if (q < bd) { bd = q; b = m; } } if (b && b.tr === 0) aday('kademe', 6.5, { e: b }, 'Kademe ayrıldı'); });
 BUS.on('onle', d => {
 if (!d || d.x === undefined || REPLAY.on) return; for (const s of [DIR.s, VW.s]) if (s && s.k === 'onle' && (s.hd === d.e || s.e === d.by)) { s.vur = d; s.son = 0; } if (mode !== 'fly') return;
-const r = hypot(d.x - V.org.x, d.y - V.org.y, d.z - V.org.z); v1.set(d.x - V.org.x, d.y - V.org.y, d.z - V.org.z).divideScalar(r || 1); v2.set(0, 0, -1).applyQuaternion(V.cam.quaternion); const gor = v1.dot(v2) > cos(V.cam.fov * D2R * .75), yk = V.view !== 'komuta' || DIR.s; if (gor && yk && r < 4000 && V.t - SL.son > 5 && typeof d.by === 'object') { SL.son = V.t; TIME.slow(.2, 1.5); } if (oto() && !(DIR.s && DIR.s.k === 'onle')) aday('yerden', 3.5, { e: null, m: { x: d.x, y: d.y, z: d.z } }, '');
+const r = hypot(d.x - V.org.x, d.y - V.org.y, d.z - V.org.z); v1.set(d.x - V.org.x, d.y - V.org.y, d.z - V.org.z).divideScalar(r || 1); v2.set(0, 0, -1).applyQuaternion(V.cam.quaternion); const gor = v1.dot(v2) > cos(V.cam.fov * D2R * .75), yk = V.view !== 'komuta' || DIR.s; if (gor && r < (yk ? 4500 : 1600)) gazeteIste(5 + ({ balistik: 2, hiper: 2, ucak: 1, jet: 1 }[d.e && (TAR[d.e.type] || {}).tur || d.e && d.e.k] || 0) + (r < 1500 ? 2 : 0), .12); if (gor && yk && r < 4000 && V.t - SL.son > 5 && typeof d.by === 'object') { SL.son = V.t; TIME.slow(.2, 1.5); } if (oto() && !(DIR.s && DIR.s.k === 'onle')) aday('yerden', 3.5, { e: null, m: { x: d.x, y: d.y, z: d.z } }, '');
 });
 const SL = { son: -99 };
+const GZT = { t: 0, p: 0, e: null }, gazeteIste = (p, t, e) => { if (GZT.t > 0 && GZT.p > p) return; GZT.p = p; GZT.t = t; GZT.e = e || null; };
+/* a launch seen from near by is the second best picture: the camera is asked when the flame stands. From the command view everything is too small for print */ BUS.on('ates', d => { const e = d && d.e; if (e && !d.top && !e.tr && canli() && typeof e === 'object') gazeteIste(3, 1.1, e); });
+function gazeteFoto(dt) {
+if (!(GZT.t > 0) || (GZT.t -= dt) > 0 || mode !== 'fly' || REPLAY.on || FT.on || V.stil || !(UI.masa && UI.masa.foto)) return; const e = GZT.e; GZT.e = null; if (e) { const r = hypot(e.x - V.org.x, e.y - V.org.y, e.z - V.org.z); v1.set(e.x - V.org.x, e.y - V.org.y, e.z - V.org.z).divideScalar(r || 1); v2.set(0, 0, -1).applyQuaternion(V.cam.quaternion); if (!e.alive || r > 600 || v1.dot(v2) < cos(V.cam.fov * D2R * .55)) return; }
+UI.masa.foto(V.renderer.domElement, GZT.p);
+}
 BUS.on('iz', d => { if (!canli() || !d || d.k === 'kayip') return; const z = (RADAR.iz ? RADAR.iz(0) || [] : []).find(q => q.id === d.id); if (!z) return; const s = z.sinif; if (s === 'balistik' || s === 'hiper') TIME.dur(1, 5, 'Balistik füze', 2); else if (s === 'arh') TIME.dur(1, 4, 'Radar avcısı'); else if (d.k === 'yeni') TIME.dur(2, 2.5, 'Yeni iz'); });
 BUS.on('siren', d => { if (canli() && d && d.on) TIME.dur(1, 5, 'Siren'); }); BUS.on('dalga', d => { if (canli() && d) { if (d.k === 'uyari') TIME.dur(1, 4, 'Dalga geliyor'); else if (d.k === 'bas') { TIME.dur(1, 4, 'Dalga başladı'); if (V.view === 'komuta') aday('ufuk', 8.1, { e: null }, (d.n ? d.n + '. dalga' : 'Dalga') + ' ufukta'); } } });
 BUS.on('vuruldu', d => { if (canli() && d && d.e && d.e.tr === 0) TIME.dur(1, 4, 'Birliğin vuruldu', 2); }); BUS.on('yok', d => { if (canli() && d && d.e && d.e.tr === 0) TIME.dur(1, 5, 'Kayıp var', 2); }); BUS.on('kacti', d => { if (canli() && d && isT(d.e, 'balistik', 'hiper')) TIME.dur(1, 4, 'Füze geçti', 2); });
 BUS.on('carp', d => { if (canli() && d && d.tr === 0) TIME.dur(1, 3, 'İsabet'); });
 const KR = new Set(); let krT = 0; function kararYavas(dt) { if ((krT -= dt) > 0 || mode !== 'fly') return; krT = .3; if ((opt('zorluk') || 'kolay') !== 'kolay' || V.view === 'elle') return; for (const z of RADAR.iz ? RADAR.iz(0) || [] : []) if (z.atis && z.tehdit > 68 && !KR.has(z.id) && !(z.hedefB && z.hedefB.length)) { KR.add(z.id); if (TIME._.ct <= 0) TIME.dur(.5, 4.5, 'Karar zamanı', 2); } if (KR.size > 300) KR.clear(); }
 BUS.on('end', r => { if (mode !== 'fly') return; girisSil(); mode = 'end'; endR = r || {}; endT = r && r.birak ? .01 : 5; if (!(r && r.birak)) { TIME.slow(.45, 2.6); try { sonKur(!!(r && r.kazandi)); } catch (x) { hata('son', x); SON.on = false; } } });
-const BT = { n: 0, lv: 0, iyi: 0 }; function butce() { if (++BT.n < 10) return; BT.n = 0; const i = V.renderer.info.render, k = max(i.triangles / (V.q > 1 ? 900000 : 350000), i.calls / 220); if (k > 1) { BT.iyi = 0; if (BT.lv < V.q) { BT.lv++; ARAC.quality(V.q - BT.lv); } } else if (BT.lv && k < .55 && ++BT.iyi > 12) { BT.iyi = 0; BT.lv--; ARAC.quality(V.q - BT.lv); } }
+const BT = { n: 0, lv: 0, iyi: 0 }; function butce() { if (++BT.n < 10) return; BT.n = 0; const i = V.renderer.info.render, k = max(i.triangles / (V.ultra ? 4e6 : V.q > 1 ? 900000 : 350000), i.calls / (V.ultra ? 600 : 220)); if (k > 1) { BT.iyi = 0; if (BT.lv < V.q) { BT.lv++; ARAC.quality(V.q - BT.lv); } } else if (BT.lv && k < .55 && ++BT.iyi > 12) { BT.iyi = 0; BT.lv--; ARAC.quality(V.q - BT.lv); } }
 const PS = { dt: .016, stil: 0, dof: 0, od: 50, film: 0, bant: 0, blur: 0, poz: 1 }, STN = { termal: 1, gece: 2, kesif: 3 };
 function ciz() { const r = V.renderer; r.autoClear = true; r.render(V.scene, V.cam); r.autoClear = false; if (V.stil === 'termal' && POST.isiBoya) POST.isiBoya(); }
 let GOZ = 0;
 function postAyar(real) { const c = CM, foto = FT.on; PS.dt = real > 0 ? real : .0001; PS.stil = STN[V.stil] || 0; PS.dof = V.q > 0 || foto ? c.dof : 0; PS.od = c.od || 50; PS.film = foto ? FOTO.gren : c.film; PS.bant = foto ? FOTO.bant : c.film && !flat() ? (REPLAY.on || V.view === 'oto' ? 1 : .8) : 0; PS.blur = c.blur; /* the commander reads the land at night: eyes used to the dark, more from high above */ const ta = !foto && mode === 'fly' && !DIR.s && !REPLAY.on && V.view === 'komuta' ? (WORLD.env && WORLD.env.night || 0) * (.08 + .22 * sstep(100, 1500, KAM.d)) : 0; GOZ += (ta - GOZ) * (real > 0 ? kay(2, real) : 0); if (yeniK > 0) GOZ = ta; PS.poz = foto ? FOTO.poz : 1 + GOZ; POST.set(PS); }
 const ZH = { x: 1e9, y: 0, z: 0, t: -9 }; function zeminHazir() { const y = V.org.y - ground(V.org.x, V.org.z); if (y > 2500 || !WORLD.warm || V.t - ZH.t < 3 && hypot(V.org.x - ZH.x, V.org.z - ZH.z) < 40 && y > ZH.y * .6 && y < ZH.y * 1.6 + 5) return; ZH.x = V.org.x; ZH.z = V.org.z; ZH.y = y; ZH.t = V.t; const p = WORLD.warm(V.org.x, V.org.y, V.org.z); if (KES.ph === 2) { KES.bek = p; const f = () => { if (KES.bek === p) KES.bek = null; }; p.then(f, f); } else if (p && p.catch) p.catch(nop); }
-const koru = (n, f, a, b) => { try { return f(a, b); } catch (x) { hata(n, x); return undefined; } }, filmKare = d => REPLAY.frame(d), sesTik = d => SND.update(d), ekTik = d => UI.tick(d);
+const koru = (n, f, a, b) => { try { return f(a, b); } catch (x) { hata(n, x); return undefined; } }, filmKare = d => REPLAY.frame(d), sesTik = d => SND.update(d), ekTik = d => UI.tick(d), cekTik = d => FILM.tick(d);
 let kamHata = 0, cizHata = 0;
 function kamera(real) {
 try { camera(real); kamHata = 0; return; } catch (x) { hata('kamera ' + V.view + (DIR.s ? ' ' + DIR.s.k : ''), x); }
@@ -557,7 +590,7 @@ V.dt = dt; V.t += real; if (!TIME.paused || REPLAY.on) V.gt += dt; if (REPLAY.on
 try { WORLD.update(dt); } catch (x) { hata('WORLD', x); } let u = now(); TM.world += (u - t - TM.world) * .08; t = u; try { FX.update(dt); HEDEF.update(dt); } catch (x) { hata('FX', x); } u = now(); TM.fx += (u - t - TM.fx) * .08; t = u;
 if (typeof MEVZI !== 'undefined') try { MEVZI.update(dt); } catch (x) { hata('MEVZI', x); }
 koru('pics', pics, dt); u = now(); TM.pics += (u - t - TM.pics) * .08; t = u;
-koru('postAyar', postAyar, real); bas(); u = now(); TM.draw += (u - t - TM.draw) * .08; if (bos) return; butce(); koru('goz', gozle, real); t = u; try { if ((mode === 'fly' || mode === 'end' && !SON.on) && !REPLAY.on && !FT.on && !GIR.on) { EKRAN.draw(V.g, V.w, V.h, real); V.gDolu = true; } else if (V.gDolu !== false) { V.g.clearRect(0, 0, V.w, V.h); V.gDolu = false; } } catch (x) { hata('EKRAN', x); } TM.hud += (now() - t - TM.hud) * .08;
+koru('postAyar', postAyar, real); bas(); u = now(); TM.draw += (u - t - TM.draw) * .08; if (bos) return; koru('gazete', gazeteFoto, real); butce(); koru('goz', gozle, real); t = u; try { if ((mode === 'fly' || mode === 'end' && !SON.on) && !REPLAY.on && !FT.on && !GIR.on) { EKRAN.draw(V.g, V.w, V.h, real); V.gDolu = true; } else if (V.gDolu !== false) { V.g.clearRect(0, 0, V.w, V.h); V.gDolu = false; } } catch (x) { hata('EKRAN', x); } TM.hud += (now() - t - TM.hud) * .08;
 }
 function frame(dt) {
 if (noGL || lost) return; dt = dt || 0; kareN++; if (mode === 'load' || ortulu) { UI.tick && UI.tick(dt); return; } TIME.tik(dt);
@@ -566,7 +599,7 @@ koru('fon', fonBak);
 if (mode === 'mekan' || mode === 'menu' && MK.ac && MK.kara) { V.t += dt; if (MEKAN.on) { mekanCiz(dt); koru('goz', gozle, dt); } koru('ses', sesTik, dt); koru('ekran', ekTik, dt); if (MK.fon) isTik(dt); return; }
 const bekle = kesTik(dt), oyna = !TIME.paused && !REPLAY.on && !bekle && !GEZ.on; if (mode === 'menu') koru('menu', menuTik, dt); else if (oyna && (mode === 'fly' || mode === 'end')) { koru('simulate', simulate, dt); koru('karar', kararYavas, dt); }
 if (mode === 'fly' && OPS.end && endT < 0 && OPS.end !== endR) BUS.emit('end', OPS.end); if (mode === 'end' && endT > 0 && !REPLAY.on && (endT -= dt) <= 0) koru('rapor', () => { if (SON.on) V.ust = ''; if (UI.report) UI.report(endR); else UI.show('rapor', endR); });
-koru('yonetmen', dirTik, TIME.paused ? 0 : dt); const k = REPLAY.on ? REPLAY.dt(dt) : TIME.paused || bekle ? 0 : dt * TIME.k; if (!REPLAY.on && mode !== 'menu') soften(acc / H); if (GEZ.on) { harden(); } else koru('render', render, k, dt); if (KES.ph === 1 && !KES.var && !GEZ.on) koru('kesFoto', kesFoto); koru('ses', sesTik, dt); koru('ekran', ekTik, dt); harden(); if (!GEZ.on && GEZ.L.length) gezTik(); if (mode === 'menu' && UI.ekran === 'menu') isTik(dt);
+koru('film', cekTik, dt); if (TK.dal && !TIME.paused) koru('tehdit', tkTik, dt); koru('yonetmen', dirTik, TIME.paused ? 0 : dt); const k = REPLAY.on ? REPLAY.dt(dt) : TIME.paused || bekle ? 0 : dt * TIME.k; if (!REPLAY.on && mode !== 'menu') soften(acc / H); if (GEZ.on) { harden(); } else koru('render', render, k, dt); if (KES.ph === 1 && !KES.var && !GEZ.on) koru('kesFoto', kesFoto); koru('ses', sesTik, dt); koru('ekran', ekTik, dt); harden(); if (!GEZ.on && GEZ.L.length) gezTik(); if (mode === 'menu' && UI.ekran === 'menu') isTik(dt);
 }
 const MEN = { L: [], f: null, t: 5, x: 0, z: 0, y: 0, az: 0, bk: 0, der: null, dt: 1.5, n: 0, rE: null, H: 9 };
 function menuYeri(az) { const C = Object.values(YER).filter(q => q.u === 'vatan' && (q.k === 'sehir' || q.k === 'us' || q.k === 'liman')), sx = sin(az), sz = -cos(az); let b = null, bs = -1e9; const R = rng(11); for (const y of C.length ? C.slice(0, 6) : [{ x: 0, z: 0, r: 0 }]) for (let i = 0; i < 70; i++) { const a = R() * 6.283, r = (y.r || 1500) + 900 + R() * 7000, x = y.x + sin(a) * r, z = y.z + cos(a) * r, h = GEO.h(x, z); if (h < 12) continue; let e = 0; for (let j = 0; j < 8; j++) { const q = j * .785; e = max(e, abs(GEO.h(x + sin(q) * 45, z + cos(q) * 45) - h)); } let s = -e * .16 + min(h, 420) * .004; for (const D of [250, 700, 1600, 3200, 7000]) { const g = GEO.h(x + sx * D, z + sz * D); s -= clamp((g - h) / D * 14, -.5, 3); if (g < 1 && D > 600) s += .5; } if (GEO.town && GEO.town(x, z) > .05) s -= 4; const m = GEO.biome(x, z); if (m === 'orman') s -= 3; else if (m === 'us' || m === 'kaya') s -= 1.5; if (s > bs) { bs = s; b = { x, z }; } } return b || { x: C[0] ? C[0].x + 3000 : 0, z: C[0] ? C[0].z : 0 }; }
@@ -612,7 +645,7 @@ const sky = cv(1024, 512, (g, w, h) => { const q = g.createLinearGradient(0, 0, 
 const sm = new THREE.MeshBasicMaterial({ map: sky, fog: false, side: THREE.BackSide, toneMapped: !!POST.on }); sm.color.multiplyScalar(POST.on ? .42 : 1); const sp = new THREE.Mesh(new THREE.CylinderGeometry(380, 380, 300, 48, 1, true), sm); sp.position.y = 104; s.add(sp);
 const kr = new THREE.MeshStandardMaterial({ color: 0x39423f, roughness: .7 }), lm = new THREE.MeshBasicMaterial({ color: 0xfff1d6, fog: false }); lm.color.multiplyScalar(POST.on ? 7 : 1); const kn = cv(64, 256, (g, w, h) => { const q = g.createLinearGradient(0, 0, 0, h); q.addColorStop(0, 'rgba(255,244,220,.75)'); q.addColorStop(.3, 'rgba(255,240,214,.22)'); q.addColorStop(1, 'rgba(255,240,214,0)'); g.fillStyle = q; g.fillRect(0, 0, w, h); }); const km = new THREE.MeshBasicMaterial({ map: kn, transparent: true, opacity: .05, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide, fog: false }); this.kon = [];
 for (const [a, r] of [[.6, 30], [2.3, 33], [3.9, 31], [5.4, 34]]) { const x = sin(a) * r, z = cos(a) * r, m = new THREE.Mesh(new THREE.CylinderGeometry(.12, .2, 13, 8), kr); m.position.set(x, 6.5, z); s.add(m); for (let i = 0; i < 4; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(.8, .45, .2), lm); l.position.set(x + cos(a) * (i - 1.5) * .95, 13, z - sin(a) * (i - 1.5) * .95); l.lookAt(0, 1, 0); s.add(l); } const kg = new THREE.ConeGeometry(7.5, 27, 24, 1, true); kg.translate(0, -13.5, 0); const k = new THREE.Mesh(kg, km); k.position.set(x, 13, z); v1.set(-x, -11.5, -z).normalize(); k.quaternion.setFromUnitVectors(new V3(0, -1, 0), v1); k.renderOrder = 5; s.add(k); this.kon.push(k); }
-const k = this.key1 = new THREE.DirectionalLight(0xffe2b8, 1.55); k.position.set(16, 22, 12); k.castShadow = true; k.shadow.mapSize.set(1024, 1024); const c = k.shadow.camera; c.left = c.bottom = -15; c.right = c.top = 15; c.near = 4; c.far = 70; k.shadow.bias = -.0007; k.shadow.normalBias = .04; s.add(k, k.target, this.hem = new THREE.HemisphereLight(0x7f9cab, 0x24241e, .34)); for (let i = 0; i < 2; i++) { const p = new THREE.PointLight(i ? 0x8fd8ff : 0xffb45a, i ? 1.5 : 1.1, 70, 1.6); p.position.set(i ? -17 : 13, i ? 9 : 4, i ? -14 : -17); s.add(p); }
+const k = this.key1 = new THREE.DirectionalLight(0xffe2b8, 1.55); k.position.set(16, 22, 12); k.castShadow = true; k.shadow.mapSize.setScalar(V.ultra ? 4096 : 1024); const c = k.shadow.camera; c.left = c.bottom = -15; c.right = c.top = 15; c.near = 4; c.far = 70; k.shadow.bias = -.0007; k.shadow.normalBias = .04; s.add(k, k.target, this.hem = new THREE.HemisphereLight(0x7f9cab, 0x24241e, .34)); for (let i = 0; i < 2; i++) { const p = new THREE.PointLight(i ? 0x8fd8ff : 0xffb45a, i ? 1.5 : 1.1, 70, 1.6); p.position.set(i ? -17 : 13, i ? 9 : 4, i ? -14 : -17); s.add(p); }
 },
 ac(type, o = {}) {
 if (!this.s) this.init(); const F = ONL[type] || TAR[type], fz = !!F && !(ARAC.TIP && ARAC.TIP[type]), key = type + '|' + (o.tr || 0); if (o.kur !== undefined) this.kurH = o.kur; if (o.kapak !== undefined) this.kapH = o.kapak; if (key === this.key) return;
@@ -692,7 +725,7 @@ const MALAN = ['scene', 'yer', 'L', 'ad', 'o', 'kim'];
 function mekSakla() {
 const d = {};
 for (const k of MALAN) d[k] = MEKAN[k];
-MK.sk = { d, gun: KOMUT.gun, q: V.q, ad: MK.ad, tod: (MK.o || {}).tod };
+MK.sk = { d, gun: KOMUT.gun, q: qKat(), ad: MK.ad, tod: (MK.o || {}).tod };
 MEKAN.scene = MEKAN.yer = MEKAN.kim = null; MEKAN.L = []; MEKAN.on = false;
 }
 function mekSakAt() {
@@ -702,7 +735,8 @@ Object.assign(MEKAN, s.d);
 try { MEKAN.kapat(); } catch (x) { hata('mekan at', x); }
 Object.assign(MEKAN, c);
 }
-const mekSakVar = (ad, o) => { const s = MK.sk; return !!s && s.ad === ad && s.gun === KOMUT.gun && s.q === V.q && s.tod === o.tod; };
+const qKat = () => V.q + (V.ultra ? .5 : 0);
+const mekSakVar = (ad, o) => { const s = MK.sk; return !!s && s.ad === ad && s.gun === KOMUT.gun && s.q === qKat() && s.tod === o.tod; };
 function mekSakAl(ad, o) {
 const s = MK.sk; if (!s) return false;
 if (!mekSakVar(ad, o)) { mekSakAt(); return false; }
@@ -730,7 +764,7 @@ setTimeout(f, 4);
 }
 const IS = { on: false, L: [], bit: new Set(), a: null, t: 0, el: 0, say: 0, sus: 0, zor: false };
 MEKAN.parcali = 14; // the places cut their work into pieces of so many milliseconds: MEKAN.yer.isler
-const isAd = (ad, o) => ad + '|' + V.q + '|' + (o.tod || '') + '|' + (/yagmur|firtina|kar/.test(o.wx || '') ? o.wx : '');
+const isAd = (ad, o) => ad + '|' + qKat() + '|' + (o.tod || '') + '|' + (/yagmur|firtina|kar/.test(o.wx || '') ? o.wx : '');
 const fonO = () => ({ tod: KOMUT.gun % 3 === 0 ? 'aksam' : 'gunduz', wx: 'acik' }), kapak = () => mode === 'menu' && UI.ekran === 'menu' && !busy && !(navigator.deviceMemory < 3);
 function isListe() {
 const L = [], wx = (KOMUT.durum() || {}).wx, tod = KOMUT.gun % 3 === 0 ? 'aksam' : 'gunduz';
@@ -751,7 +785,7 @@ finally { if (IS.a) { a.d = {}; for (const k of MALAN) a.d[k] = MEKAN[k]; } Obje
 function isDevral(ad, o) {
 const a = IS.a; if (!a || !a.tut || a.ad !== ad || a.o.tod !== o.tod || !a.d || !a.d.scene || o.kisiler && o.kisiler.length || kayipta()) return;
 if (a.f) try { V.renderer.getContext().deleteSync(a.f); } catch (x) { }
-mekSakAt(); a.d.o = a.o; MK.sk = { d: a.d, gun: KOMUT.gun, q: V.q, ad, tod: o.tod, P: a.P }; IS.a = null; IS.t = .3;
+mekSakAt(); a.d.o = a.o; MK.sk = { d: a.d, gun: KOMUT.gun, q: qKat(), ad, tod: o.tod, P: a.P }; IS.a = null; IS.t = .3;
 }
 function isAt() {
 if (!IS.a) return;
@@ -772,7 +806,7 @@ try { isIcin(() => { a.P = mekSira('karargah', Object.assign({ kisiler: [], fon:
 if (!a.P) isAt(); return;
 }
 if (!IS.a) {
-if (IS.gun !== KOMUT.gun + '|' + V.q + '|' + KOMUT.hak) { IS.gun = KOMUT.gun + '|' + V.q + '|' + KOMUT.hak; IS.L = isListe(); }
+if (IS.gun !== KOMUT.gun + '|' + qKat() + '|' + KOMUT.hak) { IS.gun = KOMUT.gun + '|' + qKat() + '|' + KOMUT.hak; IS.L = isListe(); }
 const q = IS.L.shift();
 if (!q) { if (UCAK.length) { ucakHazir(1); IS.t = .7; } else IS.t = 1.5; return; }
 if (IS.bit.has(isAd(q.ad, q.o))) return;
@@ -808,7 +842,7 @@ return;
 }
 const g = r.getContext();
 if (a.f && now() - a.t < 9000 && g.getSyncParameter(a.f, g.SYNC_STATUS) !== g.SIGNALED) return;
-mekProg(); IS.bit.add(a.k); IS.say++; if (a.tut) { if (a.f) try { g.deleteSync(a.f); } catch (x) { } a.d.o = a.o; MK.sk = { d: a.d, gun: KOMUT.gun, q: V.q, ad: a.ad, tod: a.o.tod }; IS.a = null; IS.t = .5; return; } isAt();
+mekProg(); IS.bit.add(a.k); IS.say++; if (a.tut) { if (a.f) try { g.deleteSync(a.f); } catch (x) { } a.d.o = a.o; MK.sk = { d: a.d, gun: KOMUT.gun, q: qKat(), ad: a.ad, tod: a.o.tod }; IS.a = null; IS.t = .5; return; } isAt();
 } catch (x) { hata('isin', x); IS.bit.add(a.k); isAt(); }
 }
 async function mekan(ad, o, yeni) {
@@ -914,7 +948,7 @@ if (MK.kar && now() - MK.kar > 60) { MK.kar = 0; perde(true, false, .5); perde(f
 }
 const acikMi = d => !!d && !d.hidden && d.isConnected && d.style.display !== 'none' && d.style.opacity !== '0', kimlik = i => document.getElementById(i), govde = k => !!document.body && document.body.classList.contains(k);
 const kayipta = () => { if (lost) return true; try { return !!V.renderer && V.renderer.getContext().isContextLost(); } catch (x) { return false; } };
-const NB = { t: 0, son: 0, say: 0, L: {}, log: [] }, SAVAS_ALTI = { karargah: 1, atolye: 1, gazete: 1, gorusme: 1, menu: 1, kur: 1, sefer: 1, final: 1 };
+const NB = { t: 0, son: 0, say: 0, L: {}, log: [] }, SAVAS_ALTI = { karargah: 1, atolye: 1, gazete: 1, gorusme: 1, aday: 1, havamasa: 1, menu: 1, kur: 1, sefer: 1, final: 1 };
 const ORTU = [
 { ad: 'isim perdesi', var: () => acikMi(MK.ust), izin: () => mode !== 'fly' && mode !== 'end' && (MK.ac || !!MK.kar && now() - MK.kar < 900), kaldir() { if (!MK.ac) MK.kar = 0; perde(true, false, .25); } },
 { ad: 'masa perdesi', var: () => acikMi(MK.alt), izin: () => mode !== 'fly' && mode !== 'end' && (MK.ac || !!MK.kar && now() - MK.kar < 900), kaldir() { if (!MK.ac) MK.kar = 0; perde(false, false, .25); } },
@@ -1004,7 +1038,7 @@ for (let i = 0; i < 220; i++) { p = t; t += max(1.5, h * .5, t * .004); if (t > 
 const EK = { x: 0, y: 0, d: 0, on: false }, vk = new V3(), qk = new Q4();
 function ekran(x, y, z, o = EK) { const c = V.cam, e = c.projectionMatrix.elements; vk.set(x - V.org.x, y - V.org.y, z - V.org.z).applyQuaternion(qk.copy(c.quaternion).conjugate()); const d = -vk.z; o.d = d; if (d < .05) { o.on = false; return o; } const X = (e[0] * vk.x + e[8] * vk.z) / d, Y = (e[5] * vk.y + e[9] * vk.z) / d; o.x = (X + 1) / 2 * V.w; o.y = (1 - Y) / 2 * V.h; o.on = X > -1 && X < 1 && Y > -1 && Y < 1; return o; }
 const PR = { on: true, m: new Map(), ic: false, sure: 0, tx: 0, ty: 0, git: 0, vx: 0, vy: 0, vt: 0, cx: 0, cy: 0, cd: 0, ca: 0, sonT: 0, sx: 0, sy: 0, iki: false, sag: false };
-const elle_ = () => { DIR.girdi = V.t; if (!PR.ic && PR.m.size) { PR.on = false; PR.m.clear(); } }, kam_ = () => V.view === 'batarya' ? BKAM : KAM, serbest = () => V.view === 'komuta' || V.view === 'batarya';
+const elle_ = () => { DIR.girdi = V.t; if (!VT.on && !FT.on && !REPLAY.on) tkBirak(); if (!PR.ic && PR.m.size) { PR.on = false; PR.m.clear(); } }, kam_ = () => V.view === 'batarya' ? BKAM : KAM, serbest = () => V.view === 'komuta' || V.view === 'batarya';
 const yanda = () => V.view === 'batarya' && BKAM.d < 90;
 function pan(dx, dy) { elle_(); if (VT.on) return look(dx, dy); if (FT.on) { const s = fotoHiz() / V.h; fotoGit(-dx * s, dy * s, 0); return; } if (DIR.ins) return dirBit(true); if (serbest() && !yanda()) kamPan(kam_(), dx, dy); else look(dx, dy); }
 function look(dx, dy) { elle_(); if (VT.on) { const k = 5 / max(480, V.w); VT.ya -= dx * k; VT.pa += dy * k * .7; VT.bos = 0; return; } if (FT.on) { const k = FOTO.fov * D2R / V.h; FT.ya -= dx * k; FT.pa += dy * k; return; } if (REPLAY.on) { if (REPLAY.look) REPLAY.look(dx, dy); return; } if (serbest()) return kamLook(kam_(), dx, dy); LK.tut = true; LK.hold = 2.5; if (V.view === 'yer') { const k = V.cam.fov * D2R / V.h; VW.az = wrapPi(VW.az - dx * k); VW.el = clamp(VW.el + dy * k, -.6, 1.5); LK.hold = 6; return; } const k = 3.6 / max(420, V.w); LK.yaw = wrapPi(LK.yaw - dx * k); LK.pit = clamp(LK.pit + dy * k * .7, -1.1, 1.2); }
@@ -1022,7 +1056,42 @@ c.addEventListener('pointerup', son); c.addEventListener('pointercancel', son); 
 }
 const KY = { x: 0 };
 const PF = { n: 0, t: 0, bad: 0, orta: 0, good: 0, cool: 3, low: 0, ms: 0, up: 0, iyi: 0, tav: 2, cap: 0, eq: 0, f0: 0, q0: 0, son: 0, sans: 0, duz: 0, cok: 0, hn: 0, a: new Float32Array(240), k: 0 }, telefon = () => matchMedia('(pointer:coarse)').matches;
-function perfUp() { if (PF.duz === 1) { PF.duz = 2; POST.yavas(); return; } if (!PF.up || V.q >= PF.tav || (opt('kalite') || 'oto') !== 'oto') return; PF.up = PF.iyi = PF.low = 0; quality(V.q + 1); POST.hafif(0); V.olcek = 1; resize(); }
+const UL = { ss: 1, bad: 0, dus: 0, den: 0, soy: 0, ist: 0 }, UBUT = 16.6e6;
+const ssTam = () => clamp(sqrt(UBUT / max(1, V.w * V.h * min(devicePixelRatio || 1, 2) ** 2)), 1, 1.5);
+const KART = { ad: null, ham: '', soz: '' };
+function kart() {
+if (KART.ad !== null) return KART; try { const g = V.renderer && V.renderer.getContext(); if (!g) return KART; const x = g.getExtension('WEBGL_debug_renderer_info'), n = KART.ham = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) || ''); let a = (/^ANGLE \((.*)\)$/.exec(n) || [0, n])[1]; const p = a.split(', '); if (p.length > 1) a = p[1]; KART.ad = a.replace(/\(R\)|\(TM\)|\(tm\)/g, '').replace(/ (Direct3D|OpenGL|Vulkan|Metal|vs_|\(0x|\/|or similar|D3D|Series Graphics).*$/i, '').replace(/^ANGLE Metal Renderer: |^(NVIDIA|AMD) (?=GeForce|Radeon)/i, '').replace(/^GeForce /, '').replace(/\/PCIe.*$/i, '').replace(/\s+/g, ' ').trim().slice(0, 32); } catch (e) { KART.ad = ''; } return KART;
+}
+function guclu() {
+if (telefon() || !V.renderer || !V.renderer.capabilities.isWebGL2 || POST.yasak || ready && !POST.on) return 'hayir'; const n = kart().ham;
+if (/swiftshader|llvmpipe|software|basic render/i.test(n) || /laptop|mobile|max-q/i.test(n) || /or similar/i.test(n)) return 'belki';
+return /rtx [345]0[789]0|rtx 2080 ti|rtx a?[456]000|radeon rx (6[89]|7[89]|90)\d0|apple m\d (max|ultra)/i.test(n) ? 'evet' : 'belki';
+}
+function ultraSoz() {
+const k = guclu(), n = kart(); if (k === 'hayir') return ''; if (/swiftshader|llvmpipe|software|basic render/i.test(n.ham)) return 'Tarayıcı güçlü ekran kartını kullanmıyor. Tarayıcı ayarlarından donanım hızlandırmayı aç.';
+if (k === 'evet') return 'Ekran kartın Ultra için uygun: ' + n.ad + '.'; if (/intel.*(hd|uhd|iris)|radeon graphics|vega \d+ graphics/i.test(n.ham)) return 'Tarayıcı ' + n.ad + ' kullanıyor. Bilgisayarında güçlü bir ekran kartı varsa tarayıcı için onu seç.';
+return 'Güçlü masaüstü ekran kartı ister.' + (n.ad && !/or similar/i.test(n.ham) /* this browser does not tell the real one */ ? ' Seninki: ' + n.ad + '.' : '');
+}
+const ultraSes = () => { for (const m of [WORLD, FX, HEDEF, JETS, ARAC, POST, typeof MEVZI !== 'undefined' ? MEVZI : null]) if (m && typeof m.ultra === 'function') try { m.ultra(V.ultra, V.ulk); } catch (x) { hata('ultra', x); } };
+const ultraYaz = v => { try { localStorage.setItem('kh-ultra', v); } catch (e) { } };
+function ultraKur(b) { b = b && V.q > 1 && guclu() !== 'hayir' ? 1 : 0; UL.ss = b ? ssTam() : 1; UL.bad = UL.dus = 0; const d = b !== V.ultra || V.ulk; V.ultra = b; V.ulk = 0; BT.lv = 0; if (d) ultraSes(); }
+function ultraIn(f, T, a) {
+if (f >= T * .833) { UL.bad = 0; return false; } if (V.ulk && !a) return false; if (++UL.bad < 3) return true; UL.bad = 0; PF.cool = 2; UL.dus = 1; PF.bad = PF.orta = 0;
+if (!a && !UL.soy) { UL.soy = 1; if (UI.note) UI.note('Ultra bu sahnede ağır geldi, çözünürlük biraz düşürüldü'); }
+if (UL.ss > 1.01) { UL.ss = f < T * .55 ? 1 : max(1, UL.ss - .1); resize(); return true; }
+if (!V.ulk) { V.ulk = 1; ultraSes(); return true; }
+if (++UL.den > 1) ultraYaz(0); PF.cool = 4; const g = () => { ultraKur(0); resize(); if (WORLD.warm && KES.ph) { const p = KES.bek = WORLD.warm(V.org.x, V.org.y, V.org.z), e = () => { if (KES.bek === p) KES.bek = null; }; p.then(e, e); } }; if (mode === 'fly' || mode === 'menu') kes(g, true); else g(); return true;
+}
+function ultraYine() { const a = (opt('kalite') || 'oto') === 'oto'; UL.bad = 0; if (V.ultra) { if (UL.dus && (!a || UL.den < 2)) { UL.dus = 0; UL.ss = ssTam(); V.ulk = 0; ultraSes(); resize(); } } else if (a && V.q > 1 && UL.den === 1 && guclu() === 'evet') { ultraKur(1); resize(); } }
+const KAD = ['Düşük', 'Orta', 'Yüksek'];
+function kareYazi(f) { const c = V.renderer && V.renderer.domElement; return (V.ultra ? 'Ultra' : KAD[V.q]) + ', ' + (c ? c.width + 'x' + c.height : '') + ', ' + Math.round(f === undefined ? V.fps : f) + ' kare/sn'; }
+const tamE = () => document.fullscreenElement || document.webkitFullscreenElement || null, tamVar = () => { const e = document.documentElement; return !!(e.requestFullscreen || e.webkitRequestFullscreen) && (document.fullscreenEnabled !== false || document.webkitFullscreenEnabled === true); };
+function tamEkran(b) {
+if (!tamVar()) return null; const v = !!tamE(); b = b === undefined ? !v : !!b; if (b === v) return b; const e = document.documentElement; let p = null;
+try { p = b ? e.requestFullscreen ? e.requestFullscreen({ navigationUI: 'hide' }) : e.webkitRequestFullscreen() : (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (x) { return v; } if (p && p.catch) p.catch(nop); return b;
+}
+function tamDin() { const d = document, f = () => { const v = !!tamE(), k = navigator.keyboard; try { if (k && k.lock) { if (v) k.lock(['Escape']).catch(nop); else k.unlock(); } } catch (x) { } taze = true; BUS.emit('tamekran', { on: v }); }; d.addEventListener('fullscreenchange', f); d.addEventListener('webkitfullscreenchange', f); addEventListener('keydown', e => { if (e.code !== 'KeyF' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || UI.ekran === 'elle' && mode === 'fly' /* there F holds the target */) return; if (tamEkran() !== null) e.preventDefault(); }); }
+function perfUp() { ultraYine(); if (PF.duz === 1) { PF.duz = 2; POST.yavas(); return; } if (!PF.up || V.q >= PF.tav || (opt('kalite') || 'oto') !== 'oto') return; PF.up = PF.iyi = PF.low = 0; quality(V.q + 1); POST.hafif(0); V.olcek = 1; resize(); }
 function kareHizi() {
 const a = PF.a.subarray(0, PF.k).sort(), n = max(1, PF.k - Math.ceil(PF.k * .08)); let t = 0; for (let i = 0; i < n; i++) t += a[i]; PF.k = 0; return n / max(1e-4, t);
 }
@@ -1031,11 +1100,11 @@ try {
 const g = V.renderer && V.renderer.getContext(), x = g && g.getExtension('WEBGL_debug_renderer_info'), n = String(g ? g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) : '');
 if (/swiftshader|llvmpipe|software|basic render/i.test(n)) return navigator.webdriver ? 1 : 0;
 if (/adreno \(tm\) [2-5]\d\d|mali-(4|t[6-8]|g31|g5[12])|powervr|videocore/i.test(n)) return 0;
-if (!telefon() && /nvidia|geforce|quadro|rtx|radeon (rx|pro)|apple m\d|intel.*arc/i.test(n)) return 2; if (/adreno|mali|apple|xclipse|immortalis/i.test(n)) return 1;
+if (!telefon() && /nvidia|geforce|quadro|rtx|radeon (rx|pro|r9)|apple m\d|intel.*arc/i.test(n)) return 2; if (/adreno|mali|apple|xclipse|immortalis/i.test(n)) return 1;
 } catch (e) { } return -1;
 }
 function perf(dt) {
-if (dt > 1.2 || document.hidden) return; if (TIME.paused || mode === 'load' || VT.on || KES.ph || GEZ.on || busy) { PF.t = PF.n = PF.k = 0; return; } PF.t += dt; PF.n++; if (PF.k < 240) PF.a[PF.k++] = dt; if (PF.t < 1) return; const f = kareHizi(); V.fps = f; PF.t = PF.n = 0; if (PF.cool > 0) { PF.cool--; return; } const a = opt('kalite') === undefined || opt('kalite') === 'oto', floor_ = V.q === 0 ? .6 : .72, lim = opt('fps') | 0; if (PF.cap && f > 34) PF.cap = 0; const T = min(60, lim || 60, PF.cap || 60), g = f / T, kotu = f < min(26, T * .8), orta = f < min(41, T * .8);
+if (dt > 1.2 || document.hidden) return; if (TIME.paused || mode === 'load' || VT.on || KES.ph || GEZ.on || busy) { PF.t = PF.n = PF.k = 0; return; } PF.t += dt; PF.n++; if (PF.k < 240) PF.a[PF.k++] = dt; if (PF.t < 1) return; const f = kareHizi(); V.fps = f; PF.t = PF.n = 0; if (PF.cool > 0) { PF.cool--; return; } const a = opt('kalite') === undefined || opt('kalite') === 'oto', floor_ = V.q === 0 ? .6 : .72, lim = opt('fps') | 0; if (PF.cap && f > 34) PF.cap = 0; const T = min(60, lim || 60, PF.cap || 60), g = f / T, kotu = f < min(26, T * .8), orta = f < min(41, T * .8); if (V.ultra && ultraIn(f, T, a)) return;
 if (orta) {
 PF.good = PF.iyi = 0; PF.orta++; PF.bad = kotu ? PF.bad + 1 : 0; const az = V.olcek > floor_ + .02; if (PF.bad >= (f < 13 ? 2 : 4) || PF.orta >= 8 && az) {
 if (!PF.cap && f > 28.5 && f < 31.5 && PF.f0 && abs(f - PF.f0) < 1.2) { if (++PF.eq >= 2) { /* smaller pictures brought nothing: the device itself holds 30 */ PF.cap = 30; PF.eq = PF.bad = PF.orta = PF.low = PF.f0 = 0; if (a && V.q < PF.q0) quality(PF.q0); V.olcek = 1; resize(); PF.cool = 3; return; } } else PF.eq = 0;
@@ -1044,8 +1113,8 @@ if (!PF.f0) PF.q0 = V.q; PF.f0 = f; const kt = PF.bad >= 2; PF.bad = PF.orta = 0
 }
 else { PF.bad = PF.orta = 0; if (g > .915) { PF.f0 = 0; if (V.olcek < 1) { if (++PF.good >= 9 + PF.low * 8 && PF.low < 5) { PF.good = 0; PF.son = 1; V.olcek = min(1, V.olcek + .07); PF.cool = 2; resize(); } } else if (POST.hf) { if (PF.hn < 3 && ++PF.iyi >= 20 * PF.hn) { PF.iyi = 0; PF.son = 1; POST.hafif(0); PF.cool = 2; } } else if (a && V.q < 2 && mode !== 'mekan' && (mode === 'fly' || !telefon()) && PF.ms < 8 && ++PF.iyi >= (telefon() ? 40 : 7)) { if (V.q < PF.tav) PF.up = 1; else if (PF.iyi > 150 && !PF.sans) { PF.sans = 1; PF.tav++; } } } else PF.iyi = 0; }
 }
-function quality(q) { V.q = q = clamp(q | 0, 0, 2); BT.lv = 0; for (const m of [WORLD, FX, HEDEF, JETS, ARAC, POST]) if (m && m.quality) try { m.quality(q); } catch (x) { hata('quality', x); } try { localStorage.setItem('kh-kalite2', q); } catch (e) { } }
-function guess(yeni) { const n = navigator, c = n.hardwareConcurrency || 6, mem = n.deviceMemory || 4; let s = null; try { s = localStorage.getItem('kh-kalite2'); } catch (e) { } const k = { dusuk: 0, orta: 1, yuksek: 2, 0: 0, 1: 1, 2: 2 }[opt('kalite')]; if (k !== undefined) return k; if (!yeni && s !== null && s >= 0 && s <= 2) return +s; const g = cip(); if (g === 0 || telefon() && (mem <= 2 || c <= 3)) return 0; return g === 2 && c > 3 ? 2 : 1; }
+function quality(q, u) { V.q = q = clamp(q | 0, 0, 2); const u0 = V.ultra + V.ulk; V.ultra = u && q > 1 && guclu() !== 'hayir' ? 1 : 0; V.ulk = UL.bad = UL.dus = 0; UL.ss = V.ultra ? ssTam() : 1; if (u0 !== V.ultra) ultraSes(); BT.lv = 0; for (const m of [WORLD, FX, HEDEF, JETS, ARAC, POST]) if (m && m.quality) try { m.quality(q); } catch (x) { hata('quality', x); } try { localStorage.setItem('kh-kalite2', q); } catch (e) { } }
+function guess(yeni) { const o = opt('kalite'); let u = null; try { u = localStorage.getItem('kh-ultra'); } catch (e) { } const gc = guclu(); UL.ist = 0; if (gc !== 'hayir' && (o === 'ultra' || (o || 'oto') === 'oto' && u !== '0' && gc === 'evet')) { UL.ist = 1; return 2; } if (o === 'ultra') yeni = true; const n = navigator, c = n.hardwareConcurrency || 6, mem = n.deviceMemory || 4; let s = null; try { s = localStorage.getItem('kh-kalite2'); } catch (e) { } const k = { dusuk: 0, orta: 1, yuksek: 2, 0: 0, 1: 1, 2: 2 }[opt('kalite')]; if (k !== undefined) return k; if (!yeni && s !== null && s >= 0 && s <= 2) return +s; const g = cip(); if (g === 0 || telefon() && (mem <= 2 || c <= 3)) return 0; return g === 2 && c > 3 ? 2 : 1; }
 function eksik() {
 const G = globalThis, her = () => new Proxy({}, { get: (o, k) => k in o ? o[k] : typeof k === 'string' ? nop : undefined }), yok = n => console.error('missing part: ' + n); if (typeof RADAR === 'undefined') { yok('RADAR'); G.RADAR = { tick: nop, iz: () => [], kapsama: () => null, kar: [], gor: () => 0, clear: nop }; } if (typeof SAVUN === 'undefined') { yok('SAVUN'); G.SAVUN = { bat: [], elle: null, tick: nop, clear: nop, kur: () => null, ates: () => 'Şu an olmuyor', oner: () => [] }; }
 if (typeof TAARRUZ === 'undefined') { yok('TAARRUZ'); G.TAARRUZ = { rampa: [], tick: nop, clear: nop, plan: () => ({ ok: false, neden: 'Şu an olmuyor' }), ates: () => 'Şu an olmuyor' }; } if (typeof DUSMAN === 'undefined') { yok('DUSMAN'); G.DUSMAN = { tick: nop, clear: nop, dalga: nop }; }
@@ -1057,7 +1126,7 @@ eksik(); mekKulak();
 const c = document.getElementById('c'); try { V.renderer = new THREE.WebGLRenderer({ canvas: c, antialias: !POST.mumkun(), powerPreference: 'high-performance' }); if (!V.renderer.getContext()) throw 0; } catch (e) { noGL = true; UI.fatal('Bu cihazda üç boyutlu görüntü açılamadı', 'Tarayıcını güncelle ya da başka bir tarayıcıyla dene. Donanım hızlandırma kapalıysa ayarlardan açabilirsin.'); return; }
 try {
 const r = V.renderer; r.debug.checkShaderErrors = /[?&]hata=1/.test(location.search); r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.autoClear = false; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; /* before the first shader, or it is made twice */ V.scene = new THREE.Scene(); V.inScene = new THREE.Scene(); V.cam = new THREE.PerspectiveCamera(50, 1, .5, 200000);
-try { if (OPS.load) OPS.load(JSON.parse(localStorage.getItem('kh-kariyer') || '{}')); } catch (e) { hata('load', e); try { localStorage.setItem('kh-kariyer-bozuk', localStorage.getItem('kh-kariyer')); } catch (x) { } } UI.init(); V.q = guess(); for (const m of [JETS, HEDEF, FX, ARAC]) if (m && m.quality) try { m.quality(V.q); } catch (e) { hata('quality', e); } POST.init(V); if (JETS.thumb) { const f = JETS.thumb; JETS.thumb = (...a) => POST.ldr(() => f(...a)); } if (ARAC.thumb) { const f = ARAC.thumb; ARAC.thumb = (...a) => POST.ldr(() => f.apply(ARAC, a)); }
+try { if (OPS.load) OPS.load(JSON.parse(localStorage.getItem('kh-kariyer') || '{}')); if (localStorage.getItem('kh-kariyer')) save(); /* from here on only what is new gets written */ } catch (e) { hata('load', e); try { localStorage.setItem('kh-kariyer-bozuk', localStorage.getItem('kh-kariyer')); } catch (x) { } } UI.init(); try { KAYIT.basla(); } catch (e) { hata('kayit', e); } V.q = guess(); V.ultra = UL.ist; UL.ss = V.ultra ? ssTam() : 1; tamDin(); for (const m of [JETS, HEDEF, FX, ARAC]) if (m && m.quality) try { m.quality(V.q); } catch (e) { hata('quality', e); } POST.init(V); if (V.ultra && !POST.on) { V.ultra = 0; UL.ss = 1; } if (JETS.thumb) { const f = JETS.thumb; JETS.thumb = (...a) => POST.ldr(() => f(...a)); } if (ARAC.thumb) { const f = ARAC.thumb; ARAC.thumb = (...a) => POST.ldr(() => f.apply(ARAC, a)); }
 resize(); addEventListener('resize', resize); addEventListener('orientationchange', () => setTimeout(resize, 250)); for (const e of ['pointerdown', 'keydown', 'touchend']) addEventListener(e, () => { DIR.girdi = V.t; if (SND.init) SND.init(); }, { passive: true });
 for (const e of ['wheel', 'touchmove', 'pointermove']) addEventListener(e, () => { IS.el = V.t; }, { passive: true, capture: true });
 parmaklar(c); setInterval(nobet, 400);
@@ -1088,10 +1157,10 @@ const r = V.renderer, c = V.cam, K = 9, G = max(2, Math.ceil(L.length / 8)), sm 
 for (let i = 0; i < L.length; i += G) { try { c.layers.set(K); for (const o of li) o.layers.enable(K); for (let k = i; k < i + G && k < L.length; k++) L[k].layers.enable(K); POST.kose(() => { r.autoClear = true; r.render(V.scene, c); r.autoClear = false; }); bitsin(); sm.autoUpdate = sm.needsUpdate = false; } catch (e) { hata('ilkCizim', e); i = 1e9; } finally { c.layers.mask = m0; for (const o of li) o.layers.disable(K); for (const o of L) o.layers.disable(K); r.autoClear = false; } if (now() - t > 30) { UI.loading(a + (b - a) * min(1, (i + G) / L.length), txt); await tick0(); t = now(); } } sm.autoUpdate = au; sm.needsUpdate = nu;
 }
 function sur(a, b, txt) { let p = a; UI.loading(p, txt); const t = setInterval(() => { p += (b - p) * .1; UI.loading(p, txt); }, 70); return () => clearInterval(t); }
-function save() { try { if (OPS.save) localStorage.setItem('kh-kariyer', JSON.stringify(OPS.save())); } catch (e) { } }
+function save() { try { if (!OPS.save) return; const s = JSON.stringify(OPS.save()); /* nothing new here: another tab may have played on meanwhile */ if (s === save.s && localStorage.getItem('kh-kariyer')) return; localStorage.setItem('kh-kariyer', s); save.s = s; } catch (e) { } }
 const sil = (m, ...a) => { if (m && m.clear) try { m.clear(...a); } catch (x) { hata('clear', x); } };
 function hafifle() { if (V.q > 1 && !(navigator.deviceMemory < 6)) return; flush(true); }
-function wipe() { girisSil(); if (REPLAY.on && REPLAY.stop) REPLAY.stop(); if (FT.on) { FT.on = false; V.ust = ''; } if (VT.on) vitrin(false); isAt(); if (MEKAN.scene || MK.ac) mekanKapa(true); mekSakAt(); MK.kar = 0; perde(true, false); perde(false, false); /* the hub may have drawn its curtain a moment before: nobody else lifts it in a battle */ if (SAVUN.elle && SAVUN.elle.on && SAVUN.elle.kapat) try { SAVUN.elle.kapat(); } catch (e) { } SOFT.length = 0; flush(); W.clear(); sil(REPLAY); sil(RADAR); sil(SAVUN); sil(TAARRUZ); sil(DUSMAN); sil(FX); if (typeof MEVZI !== 'undefined') sil(MEVZI); if (WORLD.clearMarks) WORLD.clearMarks(); document.body.classList.remove('kirmizi'); /* no red line of the last battle over the title */ SON.on = false; SON.bek = 0; sonSn = -99; MEN.L = []; MEN.f = null; DIR.s = null; DIR.ins = false; DIR.L.length = 0; DIR.son = -99; V.ust = ''; VW.e = VW.B = VW.s = null; KAM.who = KAM.U = null; BL.t = 0; VR.L.length = 0; VR.v = VR.rum = VR.px = VR.pz = VR.vx = VR.vz = VR.kx = VR.ky = VR.vkx = VR.vky = 0; KR.clear(); kesSil(); GEZ.L.length = 0; TIME.sifir(); kesme(); acc = 0; endT = -1; endR = null; V.shake = 0; V.stilEl = null; SL.son = -99; atisSon = -99; LK.yaw = LK.pit = 0; LK.z = 1; }
+function wipe() { girisSil(); TK.on = TK.el = false; TK.dal = 0; TK.sv = TK.B = null; if (REPLAY.on && REPLAY.stop) REPLAY.stop(); if (FT.on) { FT.on = false; V.ust = ''; } if (VT.on) vitrin(false); isAt(); if (MEKAN.scene || MK.ac) mekanKapa(true); mekSakAt(); MK.kar = 0; perde(true, false); perde(false, false); /* the hub may have drawn its curtain a moment before: nobody else lifts it in a battle */ if (SAVUN.elle && SAVUN.elle.on && SAVUN.elle.kapat) try { SAVUN.elle.kapat(); } catch (e) { } SOFT.length = 0; flush(); W.clear(); sil(REPLAY); sil(RADAR); sil(SAVUN); sil(TAARRUZ); sil(DUSMAN); sil(FX); if (typeof MEVZI !== 'undefined') sil(MEVZI); if (WORLD.clearMarks) WORLD.clearMarks(); document.body.classList.remove('kirmizi'); /* no red line of the last battle over the title */ SON.on = false; SON.bek = 0; sonSn = -99; MEN.L = []; MEN.f = null; DIR.s = null; DIR.ins = false; DIR.L.length = 0; DIR.son = -99; V.ust = ''; VW.e = VW.B = VW.s = null; KAM.who = KAM.U = null; BL.t = 0; VR.L.length = 0; VR.v = VR.rum = VR.px = VR.pz = VR.vx = VR.vz = VR.kx = VR.ky = VR.vkx = VR.vky = 0; KR.clear(); kesSil(); GEZ.L.length = 0; TIME.sifir(); kesme(); acc = 0; endT = -1; endR = null; V.shake = 0; V.stilEl = null; SL.son = -99; atisSon = -99; LK.yaw = LK.pit = 0; LK.z = 1; }
 async function ara() { await tick0(); const t = now(); while (kayipta() && now() - t < 30000) await sure(80); }
 const sinir = (p, ms, ad) => { let z; return Promise.race([Promise.resolve(p).catch(x => hata(ad, x)), new Promise(q => { z = setTimeout(() => { console.warn('nöbet: ' + ad + ' uzun sürdü'); q(); }, ms); })]).finally(() => clearTimeout(z)); };
 let isler = null, donus = null;
@@ -1122,14 +1191,19 @@ requestAnimationFrame(loop); if (off || lost || document.hidden) { last = 0; ret
 }
 const ES = { w: 0, h: 0, px: 0, gp: 0 };
 function resize() {
-V.w = max(1, innerWidth); V.h = max(1, innerHeight); V.px = min(devicePixelRatio || 1, [1.35, 1.7, 2][V.q]) * V.olcek; if (ES.w !== V.w || ES.h !== V.h || ES.px !== V.px) { V.renderer.setDrawingBufferSize(V.w, V.h, V.px); taze = true; } const gp = min(devicePixelRatio || 1, V.q ? 2 : 1.6), g = document.getElementById('g'); if (g && (ES.w !== V.w || ES.h !== V.h || ES.gp !== gp || !V.g)) { g.width = Math.round(V.w * gp); g.height = Math.round(V.h * gp); V.g = g.getContext('2d'); V.g.setTransform(gp, 0, 0, gp, 0, 0); } ES.w = V.w; ES.h = V.h; ES.px = V.px; ES.gp = gp; V.cam.aspect = V.w / V.h; V.cam.updateProjectionMatrix(); if (UI.resize) UI.resize(V.w, V.h, gp); if (off && ready && !lost) frame(0);
+V.w = max(1, innerWidth); V.h = max(1, innerHeight); V.px = min(devicePixelRatio || 1, [1.35, 1.7, 2][V.q]) * V.olcek; if (V.ultra) { UL.ss = min(UL.ss, ssTam()); if (!UL.dus) UL.ss = ssTam(); V.px *= UL.ss; V.px = min(V.px, V.renderer.capabilities.maxTextureSize / max(V.w, V.h)); } if (ES.w !== V.w || ES.h !== V.h || ES.px !== V.px) { V.renderer.setDrawingBufferSize(V.w, V.h, V.px); taze = true; } const gp = min(devicePixelRatio || 1, V.q ? 2 : 1.6), g = document.getElementById('g'); if (g && (ES.w !== V.w || ES.h !== V.h || ES.gp !== gp || !V.g)) { g.width = Math.round(V.w * gp); g.height = Math.round(V.h * gp); V.g = g.getContext('2d'); V.g.setTransform(gp, 0, 0, gp, 0, 0); } ES.w = V.w; ES.h = V.h; ES.px = V.px; ES.gp = gp; V.cam.aspect = V.w / V.h; V.cam.updateProjectionMatrix(); if (UI.resize) UI.resize(V.w, V.h, gp); if (off && ready && !lost) frame(0);
 }
 const dirt = { get on() { return !!DIR.s; }, get s() { return DIR.s; }, get L() { return DIR.L; }, get ad() { return DIR.s ? DIR.s.k : ''; }, gec() { if (DIR.s && DIR.s.ilk && DIR.s.k === 'atis' && DIR.s.t < .8) return; /* the second half of a double tap on the fire button */ if (DIR.ins) dirBit(true); else if (DIR.s) DIR.s.bit = true; }, get aday() { return DIR.L; } };
 return {
 boot, menu, start, view, save, step: frame, /** headless: s seconds of war without a picture. f() is called every step, true stops */ sim(s, f) { for (let t = 0; t < s; t += H) { step(H); if (f && f()) return t; } return s; }, auto(b) { off = !b; last = 0; }, resize, pause,
-quality(q) { if (q === 'oto') { if (!ready) return; q = guess(true); PF.tav = 2; } const q0 = V.q; quality(q); POST.hafif(0); V.olcek = 1; PF.low = PF.hn = 0; resize(); if (q0 !== V.q) mekYenile(); }, slow: (k, s) => TIME.slow(k, s), hold(k) { TIME._.hold = k; }, pic: e => PIC.get(e),
-KAM, BKAM, GIR, MEN, kadraj, /** the first flight over the defended place; tests call it themselves */ giris() { const m = OPS.S.m; Object.assign(KAM, kadraj(m)); girisKur(m); girisYazi(); }, girisBit, FRAME, FOTO, LK, /** the guard: covers, log, picture check (tests) */ NB, GZ, ORTU, nobet, gozOnar, pan, look, lookEnd, zoom, ucur, zemin: isin, isin, ekran, parmak(b) { PR.on = !!b; PR.m.clear(); }, resim, vitrin, VT, mekan, MK, IS, /** the quiet war room behind the hub: it comes by itself with the screens in HUB; false = not now */ karargahArka(b) { MK.ist = b === false ? false : null; if (b === false && MK.fon) mekanKapa(); return true; }, fotoMod, get fotoda() { return FT.on; }, /** warm-up of the places, tests */ IS, isTik, /** present picture as a PNG blob; foto(true|false) = photo mode */ foto(f) { if (typeof f !== 'function') return fotoMod(f); render(0, 0); V.renderer.domElement.toBlob(f, 'image/png'); },
+quality(q) {
+let u = 0; if (typeof q === 'string') q = { dusuk: 0, orta: 1, yuksek: 2, ultra: 3, 0: 0, 1: 1, 2: 2 }[q]; if (q === 3) { if (!ready) return; u = guclu() !== 'hayir'; q = u ? 2 : undefined; } if (typeof q !== 'number' || !(q >= 0 && q <= 2)) { if (!ready) return; q = guess(true); u = UL.ist; PF.tav = 2; }
+const q0 = qKat(); UL.soy = UL.den = 0; if (u) ultraYaz(1); quality(q, u); POST.hafif(0); V.olcek = 1; PF.low = PF.hn = 0; PF.cool = 3; resize(); if (q0 !== qKat()) mekYenile();
+},
+/** 'evet' | 'belki' | 'hayir' (then the settings do not show Ultra), a sentence about the chip, its short name */ guclu, ultraSoz, get kart() { return kart().ad; }, UL, /** 'Ultra, 3840x2160, 118 kare/sn' */ kareYazi, /** the automatic quality, one picture of dt seconds (tests) */ perf, PF,
+/** the whole screen: tamEkran() changes over, tamEkran(true|false); null and tamVar() false where the browser has none. BUS 'tamekran' {on} */ tamEkran, tamVar, get tamda() { return !!tamE(); }, slow: (k, s) => TIME.slow(k, s), hold(k) { TIME._.hold = k; }, pic: e => PIC.get(e),
+KAM, BKAM, GIR, MEN, kadraj, /** the first flight over the defended place; tests call it themselves */ giris() { const m = OPS.S.m; Object.assign(KAM, kadraj(m)); girisKur(m); girisYazi(); }, girisBit, FRAME, FOTO, LK, /** the guard: covers, log, picture check (tests) */ NB, GZ, ORTU, nobet, gozOnar, pan, look, lookEnd, zoom, /** a flight somebody asks for: the camera is his from then on */ ucur(x, z, o, k) { if (!k || k === KAM) tkBirak(); return ucur(x, z, o, k); }, /** the camera of the command view turns to the threat with the first contact of a wave (UI.opt.kamTehdit !== false) */ TK, tehditKadraj, zemin: isin, isin, ekran, parmak(b) { PR.on = !!b; PR.m.clear(); }, resim, vitrin, VT, mekan, MK, IS, /** the quiet war room behind the hub: it comes by itself with the screens in HUB; false = not now */ karargahArka(b) { MK.ist = b === false ? false : null; if (b === false && MK.fon) mekanKapa(); return true; }, fotoMod, get fotoda() { return FT.on; }, /** warm-up of the places, tests */ IS, isTik, /** present picture as a PNG blob; foto(true|false) = photo mode */ foto(f) { if (typeof f !== 'function') return fotoMod(f); render(0, 0); V.renderer.domElement.toBlob(f, 'image/png'); },
 goruntu(s) { V.stilEl = s === undefined ? null : s; }, dirt, /** puts one shot on the screen (tests, films) */ sahne(k, o) { const n = sahneKur(k, o); if (n) { DIR.s = n; DIR.ins = true; V.ust = 'film'; kesme(); } return n; }, karar: kararVar, dalga, titret, BT, SAHNE, sahneKur, sahneCiz, dalgaSil() { VR.L.length = 0; }, kes, flush, boyOf,
-get mode() { return mode; }, get busy() { return busy; }, get bekliyor() { return GEZ.L.length + (GEZ.on ? 1 : 0); }, stats: () => ({ pics: PIC.size, gor: nGor, pool: nPool, calls: V.renderer.info.render.calls, tris: V.renderer.info.render.triangles, fps: V.fps, q: V.q, px: V.px, olcek: V.olcek, ms: PF.ms, sure: Object.assign({}, TM), hafif: !!POST.hf, sars: VR.v, rum: VR.rum, k: TIME.k, ger: TIME.ger })
+get mode() { return mode; }, get busy() { return busy; }, get bekliyor() { return GEZ.L.length + (GEZ.on ? 1 : 0); }, stats: () => ({ pics: PIC.size, gor: nGor, pool: nPool, calls: V.renderer.info.render.calls, tris: V.renderer.info.render.triangles, fps: V.fps, q: V.q, ultra: V.ultra, ulk: V.ulk, ss: UL.ss, px: V.px, olcek: V.olcek, ms: PF.ms, sure: Object.assign({}, TM), hafif: !!POST.hf, sars: VR.v, rum: VR.rum, k: TIME.k, ger: TIME.ger })
 };
 })();
