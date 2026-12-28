@@ -27,14 +27,14 @@ fs('isin', ORTAK + `uniform sampler2D tB; uniform vec4 uSun; uniform vec3 uI;
 void main(){ vec2 d = (uSun.xy - vUv) * uI.x; vec2 p = vUv; vec3 c = vec3(0.); float w = 1., t = 0.; if (uI.y > 1.5) p += d * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); for (int i = 0; i < 16; i++) { if (uI.y < 1.5 && i > 7) break; vec3 s = min(texture2D(tB, clamp(p, .002, .998)).rgb, vec3(2.6)); if (uI.y > .5) { vec2 r = (p - uSun.xy) * vec2(uSun.w, 1.); float k = max(0., 1. - length(r) * 1.25); s *= k * k; } c += s * w; t += w; w *= uI.z; p += d; } gl_FragColor = vec4(c / t, 1.); }`, { tB: { value: null }, uSun: U.uSun, uI: { value: new V3() } });
 fs('dene', 'precision highp float;\nvoid main(){ gl_FragColor = vec4(.5, .25, 2., 1.); }', {});
 fs('goz', ORTAK + `uniform sampler2D tM, tP; uniform vec2 uK;
-void main(){ vec4 m = vec4(0.); float w = 0.; for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) { vec2 p = (vec2(float(i), float(j)) + .5) / 4.; float k = (i == 1 || i == 2 ? 1.5 : 1.) * (j == 3 ? .7 : 1.2); m += texture2D(tM, p) * k; w += k; } m /= w; vec2 n = vec2(dot(m.rgb, vec3(.3, .5, .2)), m.a), o = texture2D(tP, vec2(.5)).xy; if (!(abs(o.x) + abs(o.y) < 1e4)) o = n; gl_FragColor = vec4(mix(o.x, n.x, n.x > o.x ? uK.x * .6 : uK.y), mix(o.y, n.y, n.y > o.y ? uK.x : uK.y * .55), 0., 1.); }`, { tM: U.tM, tP: { value: null }, uK: { value: new THREE.Vector2(1, 1) } });
+void main(){ vec4 m = vec4(0.); float w = 0.; for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) { vec2 p = (vec2(float(i), float(j)) + .5) / 4.; float k = (i == 1 || i == 2 ? 1.5 : 1.) * (j == 3 ? .7 : 1.2); m += texture2D(tM, p) * k; w += k; } m /= w; vec2 n = vec2(dot(m.rgb, vec3(.3, .5, .2)), m.a), o = texture2D(tP, vec2(.5)).xy; if (!(abs(o.x) + abs(o.y) < 1e4)) o = n; vec2 e = vec2(mix(o.x, n.x, n.x > o.x ? uK.x * .6 : uK.y), mix(o.y, n.y, n.y > o.y ? uK.x : uK.y * .55)); if (!(abs(e.x) + abs(e.y) < 1e4)) e = abs(n.x) + abs(n.y) < 1e4 ? n : vec2(0., -2.5); /* never remembers a broken number */ gl_FragColor = vec4(e, 0., 1.); }`, { tM: U.tM, tP: { value: null }, uK: { value: new THREE.Vector2(1, 1) } });
 M.isi = []; for (let i = 1; i < 4; i++) M.isi.push(new THREE.ShaderMaterial({ name: 'post-isi', uniforms: { uI: { value: new THREE.Vector2(i, 1) } }, vertexShader: TRI, fragmentShader: 'precision highp float;\nuniform vec2 uI;\nvoid main(){ gl_FragColor = vec4(vec3(uI.x), uI.y); }', depthTest: false, depthWrite: false, toneMapped: false, fog: false, transparent: true, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.SrcAlphaFactor, stencilWrite: true, stencilFunc: THREE.EqualStencilFunc, stencilRef: i, stencilZPass: THREE.KeepStencilOp, stencilWriteMask: 0 }));
 M.son = {}; // the last pass, one for each quality step and kind of picture, made when needed
 }
 const SV = `uniform sampler2D tS, tA; uniform mat4 uIP; uniform vec4 uSun; varying vec2 vUv; varying vec3 vR; varying float vS, vA, vO; uniform float uExp; uniform vec3 uEye;
 void main(){ vUv = position.xy * .5 + .5; vec4 p = uIP * vec4(position.xy, 1., 1.); vR = p.xyz / p.w; vS = 0.; vA = 1.; vO = .2;
 #if QL > 0
-{ vec2 m = texture2D(tA, vec2(.5)).xy; float l = exp2(m.y) * uExp; vO = max(exp2(m.y), .0005); vA = max(.42, 1. / (1. + .24 * m.x)) * clamp(pow(uEye.x / max(l, .002), l > uEye.x ? uEye.y : uEye.z), .55, 1.6); }
+{ vec2 m = texture2D(tA, vec2(.5)).xy; if (!(abs(m.x) + abs(m.y) < 1e4)) m = vec2(0., -2.5); float l = exp2(m.y) * uExp; vO = max(exp2(m.y), .0005); vA = max(.42, 1. / (1. + .24 * m.x)) * clamp(pow(uEye.x / max(l, .002), l > uEye.x ? uEye.y : uEye.z), .55, 1.6); }
 if (uSun.z > .001) { float s = 0.; for (int i = 0; i < 5; i++) { vec2 o = i == 0 ? vec2(0.) : i == 1 ? vec2(1., 0.) : i == 2 ? vec2(-1., 0.) : i == 3 ? vec2(0., 1.) : vec2(0., -1.); vec3 c = texture2D(tS, clamp(uSun.xy + o * vec2(.0045 / uSun.w, .0045), .004, .996)).rgb; s += clamp((max(c.r, c.g) - 3.) / 6., 0., 1.); } vS = s / 5. * uSun.z; }
 #endif
 gl_Position = vec4(position.xy, 0., 1.); }`;
@@ -42,7 +42,11 @@ const SF = `precision highp float;
 uniform sampler2D tS, tB, tR, tN, tK, tD, tL, tM; uniform vec4 uYt; uniform float uGec, uKa; uniform vec2 uPx, uPj, uRn; uniform vec3 uUp, uVel, uOm, uLo, uHi, uSunC; uniform vec4 uJet, uSun, uGr, uDof, uH0, uH1, uHr0, uHr1; uniform float uAgl, uBl, uBloom, uBn, uShaft, uFlare, uDirt, uExp, uYer, uDam, uT, uKes, uStil, uBant, uPoz;
 varying vec2 vUv; varying vec3 vR; varying float vS, vA, vO;
 float lum(vec3 c){ return dot(c, vec3(.2126, .7152, .0722)); }
-vec3 al(vec2 p){ vec3 c = texture2D(tS, p).rgb; return c.r + c.g + c.b >= 0. ? min(c, vec3(200.)) : vec3(0.); }
+vec3 al(vec2 p){ vec3 c = texture2D(tS, p).rgb; if (c.r + c.g + c.b >= 0.) return min(c, vec3(200.));
+#if QL > 0
+c = texture2D(tB, p).rgb * uBn; if (c.r + c.g + c.b >= 0.) return min(c, vec3(8.));
+#endif
+return vec3(0.); }
 vec3 egri(vec3 c){
 c = mat3(.842479, .0423283, .0423757, .0784336, .878469, .0784336, .0792237, .0791661, .879143) * (c * uExp * 1.34);
 c = clamp((log2(max(c, vec3(1e-6))) + 12.47393) / 16.5, 0., 1.);
@@ -153,14 +157,25 @@ pas(M.dene, t); const f = R.properties.get(t).__webglFramebuffer, px = new Float
 function kur() {
 R.getDrawingBufferSize(tmp2); const w = max(2, tmp2.x | 0), h = max(2, tmp2.y | 0); if (!kirli && rtS && w === W0 && h === H0) return true; birak(); W0 = w; H0 = h; kirli = false; gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 const az = q < 2 && !!gl.getExtension('EXT_color_buffer_float'), n = q < 2 ? min(2, sm) : sm; rtS = az && sahne(w, h, n, true) || sahne(w, h, n, false) || sm > n && sahne(w, h, sm, false) || sahne(w, h, 0, false); if (!rtS) return false;
-U.tS.value = rtS.texture; U.tD.value = rtS.depthTexture; if (!rtG.length) { const n = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }; rtG = [hedef(1, 1, n), hedef(1, 1, n)]; } S.goz = 0; U.uPx.value.set(1 / w, 1 / h); let a = (w + 3) >> 2, b = (h + 3) >> 2; if (q > 0) { for (let i = 0; i < (q > 1 ? 6 : 4) && min(a, b) >= 3; i++) { rtB.push(hedef(a, b)); a = (a + 1) >> 1; b = (b + 1) >> 1; } const e = rtB[1]; rtR.push(hedef(e.width, e.height)); if (q > 1) rtR.push(hedef(e.width, e.height)); U.tB.value = rtB[ALT()].texture; U.tR.value = rtR[rtR.length - 1].texture; U.tM.value = rtB[rtB.length - 1].texture; U.tL.value = rtB[min(3, rtB.length - 1)].texture; } return true;
+U.tS.value = rtS.texture; U.tD.value = rtS.depthTexture; if (!sina(w, h)) { const kk = api.bicim === 'r11'; birak(); if (!kk) return false; for (const s of [0, 1, 2, 3, 4]) BIC['r11|' + s] = false; kirli = true; return kur(); } if (!rtG.length) { const n = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }; rtG = [hedef(1, 1, n), hedef(1, 1, n)]; } S.goz = 0; U.uPx.value.set(1 / w, 1 / h); let a = (w + 3) >> 2, b = (h + 3) >> 2; if (q > 0) { for (let i = 0; i < (q > 1 ? 6 : 4) && min(a, b) >= 3; i++) { rtB.push(hedef(a, b)); a = (a + 1) >> 1; b = (b + 1) >> 1; } const e = rtB[1]; rtR.push(hedef(e.width, e.height)); if (q > 1) rtR.push(hedef(e.width, e.height)); U.tB.value = rtB[ALT()].texture; U.tR.value = rtR[rtR.length - 1].texture; U.tM.value = rtB[rtB.length - 1].texture; U.tL.value = rtB[min(3, rtB.length - 1)].texture; } return true;
+}
+function sina(w, h) {
+const ad = 'yol|' + api.bicim; if (BIC[ad] !== undefined) return BIC[ad]; let ok = true;
+try {
+const n = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }, a = hedef(8, 8), b = hedef(4, 4, Object.assign({ type: THREE.UnsignedByteType }, n)), px = new Uint8Array(4);
+while (gl.getError() && !gl.isContextLost());
+pas(M.dene, rtS); M.dar.uniforms.tB.value = rtS.texture; M.dar.uniforms.uP.value.set(1 / w, 1 / h); pas(M.dar, a); M.dar.uniforms.tB.value = a.texture; M.dar.uniforms.uP.value.set(1 / 8, 1 / 8); pas(M.dar, b);
+R.setRenderTarget(b); gl.readPixels(1, 1, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const er = gl.getError(); if (!er && !gl.isContextLost()) ok = px[0] > 90 && px[0] < 170 && px[2] > 200;
+a.dispose(); b.dispose();
+} catch (e) { /* no answer is no proof */ }
+R.setRenderTarget(null); if (gl.isContextLost()) return true; if (!ok) console.warn('POST: ' + ad + ' gives a wrong picture'); return BIC[ad] = ok;
 }
 /** the finest step of the glow that is put together again */ const ALT = () => q > 1 ? 0 : 1;
 function isit() { for (const m of q > 0 ? [M.dar0, M.dar, M.gen, M.isin, M.goz, sonPas(0)] : [sonPas(0)]) { tri.material = m; R.compile(scn, cam); } tri.material = M.dar; }
 function pas(m, rt) { tri.material = m; R.setRenderTarget(rt); R.render(scn, cam); }
 const S = { t: 0, ox: 0, oy: 0, oz: 0, q: new Q4(), has: false, v: new V3(), w: new V3(), dam: 0, goz: 0, film: 0, bant: 0, dof: 0, od: 50, h: 0, sh: 0, gz: 0, cins: '', nT: 0, son: 0 }, qa = new Q4(), va = new V3(), vb = new V3(), GR = { con: .3, sat: 1.06, exp: 1, lo: [1, 1, 1], hi: [1, 1, 1], gr: 0, vig: .16 };
 const mixA = (o, a, b, k) => { for (let i = 0; i < 3; i++) o[i] = a[i] + (b[i] - a[i]) * k; };
-const GRD = { gun: [.50, 1.04, 1.03, [.95, 1.01, 1.03], [1.02, 1.005, .97]], altin: [.42, 1.0, .98, [.88, 1.0, 1.10], [1.045, 1.0, .93]], gece: [.62, .96, 1.04, [.88, 1.0, 1.07], [1.04, 1.0, .95]], kapali: [.62, 1.0, 1.04, [.88, .99, 1.08], [.985, 1.005, 1.01]], kum: [.50, .92, .97, [1.0, .985, .955], [1.025, 1.0, .935]], sis: [.62, 1.0, 1.42, [.95, 1.0, 1.04], [1.0, 1.0, 1.0]], kar: [.80, 1.04, 1.30, [.91, 1.0, 1.10], [1.01, 1.0, 1.0]], hangar: [.34, 1.06, 1.0, [.92, 1.02, 1.04], [1.05, 1.0, .92]] };
+const GRD = { gun: [.60, 1.06, 1.02, [.95, 1.01, 1.03], [1.02, 1.005, .97]], altin: [.58, 1.06, .97, [.88, 1.0, 1.10], [1.045, 1.0, .93]], gece: [.62, .96, 1.04, [.88, 1.0, 1.07], [1.04, 1.0, .95]], kapali: [.78, 1.06, 1.05, [.86, .98, 1.09], [.985, 1.005, 1.01]], kum: [.50, .92, .97, [1.0, .985, .955], [1.025, 1.0, .935]], sis: [.62, 1.0, 1.42, [.95, 1.0, 1.04], [1.0, 1.0, 1.0]], kar: [.80, 1.04, 1.30, [.91, 1.0, 1.10], [1.01, 1.0, 1.0]], hangar: [.34, 1.06, 1.0, [.92, 1.02, 1.04], [1.05, 1.0, .92]] };
 const LO = [1, 1, 1], HI = [1, 1, 1], GK = [0, 0, 0]; function kat(a, k) { if (k <= 0) return; for (let i = 0; i < 3; i++) GK[i] += (a[i] - GK[i]) * k; mixA(LO, LO, a[3], k); mixA(HI, HI, a[4], k); }
 function derece(hangar, dt) {
 let vig = .17, sis = 0, blm = 1; const a = GRD.gun; GK[0] = a[0]; GK[1] = a[1]; GK[2] = a[2]; mixA(LO, a[3], a[3], 0); mixA(HI, a[4], a[4], 0); let gren = 0, kn = 1.25, kn2 = .7; const e = typeof WORLD !== 'undefined' && WORLD.env;
@@ -170,7 +185,7 @@ u.uExp.value = ex; u.uLo.value.set(1 + (LO[0] - 1) * k, 1 + (LO[1] - 1) * k, 1 +
 }
 function yerelAyar(hangar) {
 const e = !hangar && WORLD.env, el = e ? e.el === undefined ? 40 : e.el : 40, n = e && e.night || 0, al = sstep(24, 5, el), t = U.uYt.value;
-t.set(hangar ? .12 : lerp(lerp(.15, .36, al), .24, n), lerp(lerp(.20, .17, al), .070, n), lerp(lerp(.35, .8, al), 1.2, n), lerp(lerp(1., 1.4, al), .75, n));
+t.set(hangar ? .12 : lerp(lerp(.13, .25, al), .24, n), lerp(lerp(.20, .17, al), .070, n), lerp(lerp(.35, .8, al), 1.2, n), lerp(lerp(1., 1.4, al), .75, n));
 U.uGec.value = n;
 U.uKa.value = hangar ? 0 : lerp(lerp(.030, .042, al), .052, n);
 }
@@ -184,12 +199,15 @@ H.value.z = PR.x * as; H.value.w = PR.y; const f = V.cam.projectionMatrix.elemen
 function durum(dt, hangar) {
 const c = V.cam, u = U, as = W0 / H0, tam = hf ? 0 : 1; S.t = (S.t + dt) % 600; u.uT.value = S.t; u.uRn.value.set((S.nT = (S.nT + .61803) % 1), (S.nT * 7.37) % 1); u.uSun.value.w = as; u.uSun.value.z = 0; u.uBl.value = 0; u.uHr0.value.w = u.uHr1.value.w = 0; u.uYer.value = 0; u.uDam.value = 0; u.uShaft.value = u.uFlare.value = 0; u.uKes.value = AY.keskin * (V.olcek < .97 ? .5 : .32);
 const yv = 1 - exp(-dt * 5); S.film += (KR.film - S.film) * yv; S.bant += (KR.bant - S.bant) * (S.has ? 1 - exp(-dt * 4) : 1); if (S.bant < .003) S.bant = 0; u.uBant.value = S.bant; u.uStil.value = q > 0 ? KR.stil : KR.stil === 3 ? 3 : 0; u.uPoz.value = KR.poz || 1; derece(hangar, dt); yerelAyar(hangar);
-{ const od = max(.5, KR.od || 50); S.od = S.has ? S.od * Math.pow(od / S.od, 1 - exp(-dt * 6)) : od; S.dof += (KR.dof * tam - S.dof) * (S.has ? yv : 1); if (!derin) S.dof = 0; const ne = c.near, fa = c.far; u.uDof.value.set(S.dof > .02 ? S.dof * .0115 : 0, S.od, ne, fa); }
+{ const od = clamp(KR.od || 50, .5, 60000); S.od = S.has ? S.od * Math.pow(od / S.od, 1 - exp(-dt * 6)) : od; S.dof += (KR.dof * tam - S.dof) * (S.has ? yv : 1); if (!derin) S.dof = 0; const ne = c.near, fa = c.far; /* a lens that looks hundreds of metres far has no depth of field: with it a town would look like a toy */ const uz = 1 - sstep(140, 520, S.od); u.uDof.value.set(S.dof * uz > .02 ? S.dof * uz * .0115 : 0, S.od, ne, fa); }
 u.uIP.value.copy(c.projectionMatrixInverse); u.uPj.value.set(c.projectionMatrix.elements[0], c.projectionMatrix.elements[5]); qa.copy(c.quaternion).conjugate(); u.uUp.value.set(0, 1, 0).applyQuaternion(qa); if (hangar) { u.uDirt.value = 0; S.has = true; S.cins = 'vitrin'; return; }
 const v = V.ust || V.view, film = S.film;
 const rx = V.org.x - S.ox, ry = V.org.y - S.oy, rz = V.org.z - S.oz; S.ox = V.org.x; S.oy = V.org.y; S.oz = V.org.z; let ok = S.has && dt > .002 && S.cins === v; S.cins = v; S.has = true; if (ok) { vb.set(rx, ry, rz).multiplyScalar(1 / dt); const s = vb.length(); if (s > 4200) ok = false; else vb.applyQuaternion(qa); const Z = S.q, a = c.quaternion, w = Z.x * a.x + Z.y * a.y + Z.z * a.z + Z.w * a.w, sg = w < 0 ? -2 : 2; /* conj(old) * new */ va.set(-Z.x * a.w + Z.w * a.x - Z.y * a.z + Z.z * a.y, -Z.y * a.w + Z.w * a.y - Z.z * a.x + Z.x * a.z, -Z.z * a.w + Z.w * a.z - Z.x * a.y + Z.y * a.x).multiplyScalar(sg / dt); if (va.length() > 7) ok = false; }
 S.q.copy(c.quaternion); if (ok) { S.v.lerp(vb, .5); S.w.lerp(va, .55); } else if (dt > .002) { S.v.set(0, 0, 0); S.w.set(0, 0, 0); } u.uVel.value.copy(S.v); u.uOm.value.copy(S.w);
 const agl = max(4, V.org.y - max(0, GEO.h(V.org.x, V.org.z))); u.uAgl.value = agl; if (ok && q > 0 && tam && KR.blur > .01) u.uBl.value = AY.bulan * .015 * KR.blur;
+for (const k of ['film', 'bant', 'dof', 'od', 'dam', 'gz']) if (!Number.isFinite(S[k])) S[k] = k === 'od' ? 50 : 0;
+for (const o of [S.v, S.w]) if (!Number.isFinite(o.x + o.y + o.z)) o.set(0, 0, 0);
+if (!(u.uExp.value > .02 && u.uExp.value < 50)) u.uExp.value = clamp(u.uExp.value || 1, .02, 50);
 const st = WORLD.U && WORLD.U.uSunT, sd = st ? st.value : WORLD.sun, G = WORLD.glare, ic = WORLD.inCloud || 0, tk = v === 'komuta' ? .55 : v === 'elle' ? .3 : 1; va.copy(sd).applyQuaternion(qa); const kap = G ? 1 - G.on : WORLD.U && WORLD.U.uOvc ? WORLD.U.uOvc.value : 0;
 if (va.z < -.08 && sd.y > -.03 && kap < .95 && !(G && G.moon)) { const e = c.projectionMatrix.elements, x = .5 + .5 * (e[0] * va.x + e[8] * va.z) / -va.z, y = .5 + .5 * (e[5] * va.y + e[9] * va.z) / -va.z, o = max(0, abs(x - .5) - .5, abs(y - .5) - .5), k = sstep(.35, 0, o) * (1 - kap); u.uSun.value.set(x, y, k * sstep(.10, .0, o) * AY.mercek, as); u.uShaft.value = tam * AY.huzme * k * lerp(.42, .30, S.gz) * (1 - ic * .7) * tk; u.uFlare.value = tam * AY.mercek * (.10 + .24 * film) * tk; if (V.sunCol) u.uSunC.value.copy(V.sunCol); else if (G) u.uSunC.value.setRGB(G.r, G.g, G.b); }
 u.uDirt.value = AY.mercek * (.08 + .28 * film) * tk * (u.uSun.value.z > 0 ? 1 : .35); if (KR.stil) { u.uShaft.value = u.uFlare.value = u.uDirt.value = 0; }
@@ -202,7 +220,7 @@ S.dam += (ac * (yag * .7 + ic * .25) - S.dam) * (1 - exp(-dt * .8)); u.uDam.valu
 }
 }
 function render(draw, kip) {
-R.info.autoReset = false; R.info.reset(); if (!api.on) { R.setRenderTarget(null); draw(); return; } if (gl.isContextLost()) return; if (!kur()) { kapat('hedef'); draw(); return; }
+R.info.autoReset = false; R.info.reset(); if (!api.on) { R.setRenderTarget(null); draw(); return; } if (gl.isContextLost()) return; if (!kur()) { if (gl.isContextLost()) { kirli = true; return; } /* the context went while the targets were made: not the device's fault */ kapat('hedef'); draw(); return; }
 const hangar = kip === 'vitrin' || kip === 'hangar', cok = api.samples > 1; derin = !!rtS.depthTexture && q > 0 && (KR.dof > .02 || KR.stil === 1); if (cok) rtS.depthBuffer = rtS.stencilBuffer = derin; R.setRenderTarget(rtS); draw(); if (cok) rtS.depthBuffer = rtS.stencilBuffer = false; if (api.samples > 1) gl.invalidateFramebuffer(gl.DRAW_FRAMEBUFFER, INV); else if (!derin) { R.setRenderTarget(rtS); gl.invalidateFramebuffer(gl.FRAMEBUFFER, INV1); } // the picture is copied out already: the big buffers need not go back to memory
 const now = performance.now() / 1000, dt = V.sabit || clamp(now - S.son, .001, .1); S.son = now; const dtA = api.dt !== undefined ? api.dt : dt; durum(dtA, hangar);
 if (q > 0) {
@@ -223,10 +241,10 @@ init(v) {
 V = v; R = V.renderer; gl = R.getContext(); q = V.q; if (!R.capabilities.isWebGL2 || api.yasak) { kapat('webgl'); return false; } gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_color_buffer_half_float'); gl.getExtension('OES_texture_float_linear');
 try { const p = gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES); sm = 0; for (const n of p || []) if (n <= 4) sm = max(sm, n); } catch (e) { sm = 0; }
 if (!scn) { scn = new THREE.Scene(); scn.autoUpdate = false; cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); malzeme(); tri = new THREE.Mesh(g, M.dar); tri.frustumCulled = false; scn.add(tri); dokular(); }
-ac(); if (!kur()) { kapat('hedef'); return false; } isit(); R.domElement.addEventListener('webglcontextrestored', () => { for (const k of ['EXT_color_buffer_float', 'EXT_color_buffer_half_float', 'OES_texture_float_linear']) gl.getExtension(k); rtS = null; rtB = []; rtR = []; rtG = []; /* they died with the old context */ kirli = true; S.has = false; }); return true;
+ac(); if (!kur()) { kapat('hedef'); return false; } isit(); R.domElement.addEventListener('webglcontextrestored', () => { for (const k of ['EXT_color_buffer_float', 'EXT_color_buffer_half_float', 'OES_texture_float_linear']) gl.getExtension(k); rtS = null; rtB = []; rtR = []; rtG = []; /* they died with the old context */ kirli = true; S.has = false; if (!api.on && /hedef|hata|kara|onar/.test(api.neden)) { for (const k in BIC) if (BIC[k] === false) delete BIC[k]; ac(); } /* switched off by the fault itself: a fresh context gets a fresh chance */ }); return true;
 },
 /** 0..2 */ quality(n) { n = clamp(n | 0, 0, 2); if (n === q && !kirli) return; q = n; kirli = true; },
-/** 1 = the light way: glow, curve and grading stay; blur, haze, drops, shafts and flare are left out. No new shader, no pause */ hafif(n) { hf = n ? 1 : 0; }, /** switches of AY, dt (real seconds of this picture) */ set(o) { for (const k in o) if (k in AY) AY[k] = +o[k]; else if (k in KR) KR[k] = +o[k] || 0; if (o.dt !== undefined) api.dt = o.dt; if (o.yasak !== undefined) api.yasak = !!o.yasak; },
+/** 1 = the light way: glow, curve and grading stay; blur, haze, drops, shafts and flare are left out. No new shader, no pause */ hafif(n) { hf = n ? 1 : 0; }, /** switches of AY, dt (real seconds of this picture) */ set(o) { for (const k in o) if (k in AY) AY[k] = +o[k]; else if (k in KR) KR[k] = Number.isFinite(+o[k]) ? +o[k] : 0; if (o.dt !== undefined) api.dt = o.dt >= 0 && o.dt < 10 ? o.dt : .016; if (o.yasak !== undefined) api.yasak = !!o.yasak; },
 /** too slow: the plain way from now on. Only on a loading screen, every shader is made again */ yavas() { if (!api.on) return false; kapat('yavas'); return true; }, ac() { if (V && !api.on && R.capabilities.isWebGL2 && api.neden !== 'hedef') ac(); },
 /** runs f with the direct settings: pictures that are read back from their own targets */ ldr(f) { if (!api.on) return f(); const a = R.toneMapping, b = R.outputEncoding, c = R.getRenderTarget(); R.toneMapping = THREE.ACESFilmicToneMapping; R.outputEncoding = THREE.sRGBEncoding; try { return f(); } finally { R.toneMapping = a; R.outputEncoding = b; R.setRenderTarget(c); } },
 /** in linear light: noise against bands is added at the end, not by the materials (dark ground would crawl); screens that skipped the curve get back what it takes */ yama(sc) {

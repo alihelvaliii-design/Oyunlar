@@ -20,6 +20,7 @@ mufettis: { ad: 'Cevat Onar', unvan: 'Müfettiş', tip: 'sivil', cins: 'e', yas:
 abla: { ad: 'Gülten', unvan: 'Ablan', tip: 'anne', cins: 'k', yas: 57, ton: 1, sac: 'topuz', tohum: 131 },
 vold: { ad: 'Albay Marten Vold', unvan: 'Talmark irtibat subayı', tip: 'subay', cins: 'e', yas: 52, ton: 0, sac: 'kir', tohum: 137 },
 corvan: { ad: 'General Ines Corvan', unvan: 'Selvanya hava komutanı', tip: 'subay', cins: 'k', yas: 59, ton: 1, sac: 'kisa', tohum: 139 },
+renn: { ad: 'Doktor Ilse Renn', unvan: 'Talmark, yanık merkezi', tip: 'doktor', cins: 'k', yas: 49, ton: 0, sac: 'kisa', tohum: 353 },
 marsen: { ad: 'Lea Marsen', unvan: 'Yardım konvoyu sorumlusu', tip: 'sivil', cins: 'k', yas: 41, ton: 2, sac: 'at', tohum: 149 },
 relin: { ad: 'Albay Toma Relin', unvan: 'Demir Pakt, açık hat', tip: 'subay', cins: 'e', yas: 50, ton: 0, sac: 'kir', tohum: 151 },
 saniye: { ad: 'Saniye Hanım', unvan: 'Conta ustası', tip: 'esnaf', cins: 'k', yas: 62, ton: 1, sac: 'yemeni', tohum: 163 },
@@ -27,6 +28,10 @@ hacer: { ad: 'Hacer Nine', unvan: 'Derekent', tip: 'yasli', cins: 'k', yas: 78, 
 nurten: { ad: 'Nurten Usta', unvan: 'Makinist', tip: 'sofor', cins: 'k', yas: 44, ton: 1, sac: 'at', tohum: 173 },
 ada: { ad: 'Ada', unvan: 'Çatı gözcüsü', tip: 'cocuk', cins: 'k', yas: 11, ton: 0, sac: 'orgu', tohum: 179 },
 eski: { ad: 'Necdet Alkan', unvan: 'Emekli general', tip: 'yasli', cins: 'e', yas: 74, ton: 0, sac: 'kir', tohum: 181 },
+katip: { ad: 'Behice Tunç', kisa: 'Behice Hanım', unvan: 'Bakanlık, istek kalemi', tip: 'sivil', cins: 'k', yas: 53, ton: 1, sac: 'topuz', tohum: 191 },
+varen: { ad: 'Yüzbaşı Kest Varen', unvan: 'Demir Pakt, açık hat', tip: 'subay', cins: 'e', yas: 30, ton: 0, sac: 'kisa', tohum: 193 },
+kusluca: { ad: 'Fadime Muhtar', unvan: 'Kuşluca muhtarı', tip: 'muhtar', cins: 'k', yas: 52, ton: 2, sac: 'yemeni', tohum: 197 },
+rahmi: { ad: 'Rahmi Çavuş', unvan: 'Takviye batarya', tip: 'cavus', cins: 'e', yas: 38, ton: 1, sac: 'kisa', tohum: 199 },
 elci: { ad: 'Mirel Sand', unvan: 'Tarafsız arabulucu', tip: 'sivil', cins: 'k', yas: 66, ton: 0, sac: 'kir', tohum: 157 }
 });
 (() => {
@@ -61,7 +66,7 @@ c('Hata bende. Planı ben yaptım, bugün baştan yaparız.', 'Bir saat sonra: S
 c('Eve gidip uyusunlar. Akşama taze kafa istiyorum.', 'Kimse uyumaz ama gözlerini kapatırlar. O da bir şey.', 'm3 i-3', 'sicak'),
 c('Kayıtları açın. Herkes kendi dakikasını izlesin.', 'Zor bir öğleden sonra olacak. Faydalı da olacak.', 'm-4 i3', 'sert', { kart: 'tatbikat' })
 ], { konu: 'gun', agir: 40, duygu: 'yorgun', kos: kotu });
-TO('to_yenilgi2', 'istihbarat', 'Raporu ben yazdım, altında benim imzam var. Geliş saatini yirmi dakika yanlış verdim. Başkente giden kâğıtta "beklenmedik hava şartları" diyor. Hava gayet açıktı, komutanım.', [
+TO('to_yenilgi2', 'istihbarat', 'Raporu ben yazdım, altında benim imzam var. Geliş saatini yirmi dakika yanlış verdim. Başkente giden kâğıtta "beklenmedik hava şartları" diyor. Havanın hiç suçu yoktu, komutanım.', [
 c('Kâğıdı düzelt. Hatamız neyse o yazsın.', 'On dakika sonra: Düzelttim. Başkent kızacak ama ben nihayet uyurum.', 'd-4 m4 i3', 'durust'),
 c('Kâğıt kalsın. Sen bana doğru saati ver yeter.', 'Bu akşam üç ayrı kaynaktan bakacağım. Söz değil, hesap.', 'd2 i3 m-3'),
 c('İmzanı sil, benimkini koy.', 'Komutanım... Sağ olun. Bunu unutmam, siz de unutturmayın.', 'd-5 m6', 'sicak')
@@ -109,7 +114,7 @@ c('Köprüyü saate böl. Tek saatler onların, çiftler bizim.', 'Nevin Albay�
 TO('to_corap', 'lojistik', 'Başkent bize dört bin çift çorap yollamış. Hepsi otuz dokuz numara. Bölükte otuz dokuz giyen on bir kişi var. Geri mi yollayayım, ne yapayım?', [
 c('Sığınaklara dağıtın. Orada her ayaktan var.', 'Akşam: Metroda çocuklar kukla yapmış bile. Birine benim adımı vermişler.', 'h5 m-2', 'sicak'),
 c('Geri yolla, yanına da ayak listesi koy.', 'Listeyi yazdım, dört bin satır. Okuyana kadar savaş biter.', 'd-3 m4', 'sert'),
-c('Sakla. Bir gün lazım olur.', 'Benim dilimden konuştunuz, komutanım. Depoda yerini açtım bile. Yalnız bölük duyunca biraz söylendi, onların çorabı delik.', 'd3 m-2')
+c('Sakla. Bir gün lazım olur.', 'Benim dilimden konuştunuz, komutanım. Depoda yerini açtım bile. Yalnız bölük duyunca biraz söylendi, onların çorabı delik.', 'd3 m-2', '', { bayrak: 'corap39' })
 ], { konu: 'depo', tek: 1 });
 TO('to_lastik', 'lojistik', 'Ağır çekicilerin lastiği ince ince eriyor. Bu yolda bir ay daha gider, belki. Tuzburnu’nda bir kaplamacı var, "getirin yaparım" diyor. Ama her gün iki araç eksik kalırız.', [
 c('Gönder. Yolda kalan araç zaten eksiktir.', 'Akşam: Adam para almak istemedi. Zorla verdim, zorla da tatlı yedirdi.', 'm3 p-1800 h1'),
@@ -183,7 +188,7 @@ c('Üçü oraya gitsin, bir gün kazsın. Kim iyi yerleşirse onun.', 'Akşam: �
 ], { konu: 'hazirlik', tek: 1 });
 TO('to_kitap', 'tabip', 'Bir ricam var. Bataryalardan gelen çocuklar yara için değil, konuşmak için geliyor. Başım ağrıyor diyorlar, sonra bir saat anlatıyorlar. Bir psikolog istiyorum. Mümkünse iki.', [
 c('İki tane bul. Çadırı hastaneden uzak olsun, rahat gitsinler.', 'Bir hafta sonra: Çadıra "Harita Dairesi" yazdık. Şimdi ülkenin en kalabalık harita dairesi.', 'm7 p-3500 d-1', 'sicak'),
-c('Para yok. Baş ağrısına sen bak.', 'Bakıyorum zaten. İki sandalyem var, biri hep dolu.', 'm2 d1 i-1', 'sakin'),
+c('Şimdilik sen dinle. Baş ağrısına da bakarsın.', 'Dinliyorum zaten. İki sandalyem var, biri hep dolu.', 'm2 d1 i-1', 'sakin'),
 c('Onların derdini çavuşları dinlesin, işi budur.', 'İdris Başçavuş dinliyor. Tek kelime etmiyor, çay koyuyor. Bazen benden iyi.', 'm1 d2 h-1', 'sert')
 ], { konu: 'saglik' });
 TO('to_kar', 'lojistik', 'Rüzgâr Geçidi’ne geç kar düştü, yukarıdaki gözcü postası iki gündür erzak bekliyor. Kamyon çıkamaz. Köyden iki katır teklif ettiler, sahibi yanında gelmek şartıyla.', [
@@ -209,23 +214,23 @@ c('Dükkânlar perde taksın, istediği kadar otursun.', 'Ertesi sabah: Kumaşç
 TO('to_kum', 'lojistik', D => `${B(bu(D, 2))} kum torbası lazım, sekiz bin tane. Ordunun kumu var, torbası yok. Çuval fabrikası var, kumu yok. Ben arada kaldım. Bir de gönüllüler var, kürekle kapıda bekliyorlar.`, [
 c('Gönüllüleri al. Çorbayı biz verelim.', 'Akşam: Emekli bir öğretmen saymaya başladı, bizim memurlar ona yetişemedi. Duvar bitti.', 'h2 p-1500 i-2', 'sicak', { kart: 'kum' }),
 c('Askerler doldursun, sivil karışmasın.', 'Akşam: Doldurdular. Elleri su topladı ama duvar düzgün, cetvelle ölçmüşler.', 'm-4 d1', 'sert', { kart: 'kum' }),
-c('Kum torbasıyla uğraşma, parayı füzeye ayır.', 'Siz bilirsiniz. Gönüllülere söyledim, kürekleri omuzlayıp gittiler. Ustam derdi ki kum ucuzdur, kumsuzluk pahalı.', 'd2 h-3 p1800')
+c('Torbayla uğraşma. Herkes rampanın başına.', 'Siz bilirsiniz. Gönüllülere söyledim, kürekleri omuzlayıp gittiler. Ustam derdi ki kum ucuzdur, kumsuzluk pahalı.', 'm1 i2 h-3')
 ], { konu: 'hazirlik', agir: 2 });
 TO('to_cadir', 'kurmay', 'Bataryalarda çadırlar su alıyor. Bir manga geceyi mühimmat sandıklarının üstünde geçirmiş. Şikâyet etmediler. Ben çoraplarından anladım.', [
 c('Yeni çadır al, bugün.', 'Hakkı üç telefon açtı, birini bağırarak. Akşama kurulur.', 'm5 p-2800'),
 c('Yakındaki okul boş. Gündüz orada uyusunlar.', 'Akşam: Sınıfa yerleştiler. Tahtaya "yoklama tamam" yazmışlar, müdür silmemiş.', 'm4 h-1 i-2', 'sicak'),
 c('Çadırın altına hendek kazsınlar. Bir gece dayanır.', 'Akşam: Kazdılar. Çamur diz boyu, moral daha aşağıda. Ama kuru.', 'm-2 d1', 'sert', { kart: 'siper' })
 ], { konu: 'ekip', kos: D => ['yagmur', 'firtina', 'kapali', 'sis'].includes(D.wx) });
-TO('to_parasiz', 'lojistik', 'Kasa boş, komutanım. Boş derken, dibine vurunca ses geliyor. Yakıt parası var, füze parası yok. Başkente yazabiliriz, bir de depoda duran eski çekicileri satabiliriz. Üç alıcı çıktı.', [
-c('Çekicileri sat. Hatıra ile savaş olmaz.', 'Akşam: Sattım. İkisi sebze taşıyacakmış. Biri çok eski dosttu, iyi biri aldı.', 'p6000 m-4'),
-c('Başkente yaz. Rakam ver, süs yapma.', 'Öğlene doğru: Yazdık. "İnceleniyor" dediler, sonra gerçekten bir miktar geldi. Şaşırdım.', 'p4500 d-5', 'durust'),
-c('Bu halimizle idare edelim, kimseye el açmam.', 'Ederiz. Annem de ay sonunu böyle getirirdi. Sofrada kimse anlamazdı sanırdı, hepimiz anlardık.', 'm-2 d4 h1', 'sert')
-], { konu: 'para', agir: 5, kos: D => D.para < 9000 });
-TO('to_paracok', 'kurmay', 'Bütçemizde harcanmamış {para} kredi var. Başkent fark etmiş. "Fazlaysa geri alalım" diyorlar. Bu parayı ya bugün anlatırız ya yarın veririz.', [
-c('Bir kısmını ver. Yarın istediğimizde yüzümüz olsun.', 'Bir saat sonra: Gönderdim. Teşekkür yazısı geldi, çerçeveletecek kadar nadir bir şey.', 'd9 p-7000', 'sakin'),
-c('Anlat onlara: uzun geceler için saklıyorum.', 'Az sonra: Anlattım. "Uzun gece ne kadar" diye sordular. "Sabaha kadar" dedim.', 'd-2 m2', 'durust'),
-c('Mürettebata ikramiye olarak dağıt.', 'Üç gün sonra: Bir er annesine buzdolabı almış. Fişini bana gösterdi, niye bilmiyorum, gurur duydum.', 'm9 p-6000 d-3', 'sicak')
-], { konu: 'para', agir: 2, kos: D => D.para > 70000 });
+TO('to_parasiz', 'lojistik', D => (D.para < 4000 ? 'Kasada {para} kredi kalmış, komutanım. Bununla kum torbası bile zor alınır.' : 'Kasada {para} kredi var, komutanım. KORKUT’a yeter, SİPER’e yetmez.') + ' Korkulacak bir şey yok: yarın sabah ödenek yine yatar, füzeyi zaten ikmal kolu getirir. Bir de depoda üç eski çekici yatıyor, alıcıları kapıda.', [
+c('Çekicileri sat. Yer açılır, kasa da rahatlar.', 'Akşam: Sattım. İkisi sebze taşıyacakmış. Biri çok eski dosttu, iyi biri aldı.', 'p6000 m-4'),
+c('Behice Hanım’a yaz, ek ödenek bugün gelsin.', 'Öğlene doğru: Yazdım. Saat onda kâğıt gitti, on ikide para geldi. İki saatte ben depoda kürek bulamam.', 'p4500 d-5', 'durust'),
+c('Elimizdekiyle tutarız. Çekiciler de kalsın.', 'Kalsın. Annem de ay sonunu böyle getirirdi. Sofrada kimse anlamazdı sanırdı, hepimiz anlardık.', 'm-2 d4 h1', 'sert')
+], { konu: 'para', agir: 5, kos: D => D.para < 42000 });
+TO('to_paracok', 'kurmay', 'Kasada {para} kredi duruyor. Bakanlıktan Behice Hanım sordu: "Harcanmayan ödenek kimi koruyor?" Kötü niyetle sormuyor. Yan bölgede iki karargâh da bizim harcamadığımızı bekliyor.', [
+c('Bir kısmını yan bölgeye verelim. Onlar da aynı göğü tutuyor.', 'Bir saat sonra: Gönderdim. Teşekkür yazısı geldi, altında yirmi dokuz imza var. Aşçı da imzalamış.', 'd9 p-9000', 'sakin'),
+c('Uzun geceler için saklıyorum, aynen böyle yaz.', 'Az sonra: Yazdım. "Uzun gece ne kadar" diye sormuş. "Sabaha kadar" dedim, onayladı.', 'd-2 m2', 'durust'),
+c('Bu ay mürettebata çift ikramiye.', 'Üç gün sonra: Bir er annesine buzdolabı almış. Fişini bana gösterdi, niye bilmiyorum, gurur duydum.', 'm9 p-9000 d-3', 'sicak')
+], { konu: 'para', agir: 2, kos: D => D.para > 220000 });
 TO('to_moraldusuk', 'kurmay', 'Bataryalar sessiz, komutanım. Telsizde kimse şaka yapmıyor. Dün "yemek nasıl" dedim, "sıcak" dediler. Yalnız "sıcak". Baskınlar başladığından beri eve gitmeyen var.', [
 c('Üçte biri iki gün eve gitsin. Gerisini biz tutarız.', 'Az sonra: Listeyi yazdım, otobüs kapıda. Gidenler kalanlara bakamadı. Sonra kalanlar el salladı.', 'm10 i-3 d-2', 'sicak'),
 c('Bu akşam ben mevzideyim. Telsizde ben olacağım.', 'Ertesi sabah: Sesinizi duyunca doğruldular. Biri fıkra anlattı. Kötüydü, çok güldük.', 'm7 i-4 d1', 'sicak'),
@@ -260,7 +265,7 @@ TO('to_desteksiz', 'halkla', 'Başkentte bir gazete ilanı gibi konuşuyorlar: "
 c('Bakanı arayacağım. Yüzüme söylesin.', 'Az sonra: Aradınız, dört dakika sürdü. Koridorda sizden sonra kapı çarptı, bizimki değil, onlarınki.', 'd6 m1 i-3', 'durust'),
 c('Kim gelirse gelsin, {bugece} görev bende.', 'Çeyrek saat sonra: Salon bunu duydu. Kimse bir şey demedi ama hepsi sandalyesini masaya çekti.', 'm5 d-1', 'sert'),
 c('Rakamlarımızı güzel bir dosyada yolla.', 'Bir saat sonra: Dosya çok güzel. Kapağında sizin yüzünüz yok, düşen hedeflerin sayısı var. Akıllıca.', 'd5 p-600 h-1')
-], { konu: 'baskent', agir: 5, kos: D => D.destek < 47 });
+], { konu: 'baskent', agir: 5, kos: D => D.destek < 36 });
 TO('to_kor', 'istihbarat', 'Dürüst olayım: kör uçuyoruz. İki kaynağım sustu, bir anten kırık, uydu saatimi başkası kullanıyor. Size bu gece söyleyebileceğim tek kesin şey havanın kararacağı.', [
 c('Anteni bugün onar, parası neyse.', 'Çok geçmeden: Seher Astsubay direğe tırmandı, rüzgârda. Aşağıdan bakamadım. Çalışıyor.', 'i9 p-3000'),
 c('Uydu saatini geri iste. Ben imzalarım.', 'On dakika sonra: İmzanız işe yaradı. Bir general bana küstü, listem kabarık zaten.', 'i7 d-4', 'sert'),
@@ -309,7 +314,7 @@ c('Bakım aracı yakında dursun. Vurulursa hemen onarırız.', 'Az sonra: Seher
 TO('to_g_kuzey', 'lojistik', 'Kuzeyden alınan S-400’lerin vinci bizim çekiciye uymuyor. İki parmak fark var. Kaynakçı "iki parmak ne ki" diyor, mühendis "iki parmak çok şey" diyor. Yağmur da yağıyor.', [
 c('Kaynakçıya bırak. Mühendis başında dursun.', 'Akşam: İkisi üç saat kavga etti, sonunda oturdu. Üstüne tarih attılar, ortak imza.', 'm4 p-900 i-1', 'sicak'),
 c('Yeni parça söyle, bugün vinçsiz idare edelim.', 'Vinçsiz demek yirmi asker demek. Yirmi asker hazır, bellerini Yusuf Hoca düşünsün.', 'm-3 d3 p-600', 'sert'),
-c('Müttefikten bir vinç ödünç alın.', 'Bir saat sonra: Corvan General "hangi renk olsun" diye sormuş. Yanında füze de yollamış, bu kadını seviyorum.', 'd-5 i-1 g1', '', { kart: 'yedek' })
+c('Müttefikten bir vinç ödünç alın.', 'Bir saat sonra: General Corvan "hangi renk olsun" diye sormuş. Yanında füze de yollamış, bu kadını seviyorum.', 'd-5 i-1 g1', '', { kart: 'yedek' })
 ], { konu: 'gorev', agir: 60, kos: G('kuzey') });
 TO('to_g_dogu', 'istihbarat', 'Bu akşam uçakla gelecekler. Pilotlarının çoğunu tanıyorum, seslerinden. Biri kalkmadan önce hep aynı ıslığı çalar. Gölova’daki ve Morkaya’daki pistler vurulursa kaçı kalkar, onu size söyleyebilirim.', [
 c('Söyle. Hangi pist, hangi saatte dolu?', 'Dosya önünüzde. Islık çalanın adını yazmadım, gerek görmedim.', 'i5 g3 d1 h-1', 'sert'),
@@ -321,7 +326,7 @@ c('Emre bu gece sağımda otursun.', 'On dakika sonra: Kulaklarına kadar kızar
 c('Bütün operatörler o on örneği çalışsın.', 'Akşam: Çalıştılar. Az önce biri çay lekesine bakıp "seyir füzesi" dedi. Hazırlar.', 'm-3 p-300', 'sert', { kart: 'tatbikat' }),
 c('Ekran beyazsa gözle bakarız. Gözcüleri tepelere çıkar.', 'Akşam: Teoride en eski yöntem. Pratikte de fena değil. Termosları da çıkarttım.', 'm-2 i1', 'sakin', { kart: 'erken' })
 ], { konu: 'gorev', agir: 60, kos: G('karistir') });
-TO('to_g_suru', 'lojistik', 'Bu gece ucuz ucuz gelecekler, yüzlercesi. Bir füzemiz onların otuz tanesi ediyor. Bakkal hesabı, komutanım: pahalısını sakla, topla vur. Top mermisi ne kadar var derseniz, saydım, az.', [
+TO('to_g_suru', 'lojistik', '{Bugece} ucuz ucuz gelecekler, sürüyle. Bir füzemiz onların otuz tanesi ediyor. Bakkal hesabı, komutanım: pahalısını sakla, topla vur. Top mermisi ne kadar var derseniz, saydım, az.', [
 c('Fabrikadan bugün getir. Gece boyunca kamyon işlesin.', 'Akşam: Yolda sekiz kamyon var. Birini ben sürdüm, belim ağrıyor, pişman değilim.', 'p-2600 m1', '', { kart: 'yedek' }),
 c('Bir KORKUT daha bul. Kimin olduğu umurumda değil.', 'Akşam: Harmanlı garnizonundan söktüm. Komutanları arkasından baktı, düğünde kız verir gibi.', 'd-5 p-1200 i-1', 'sert', { kart: 'top' }),
 c('Az atacağız, iyi atacağız. İdris’e söyle.', 'Az sonra: İdris "ben zaten öyle atarım" dedi, çayına döndü.', 'm3 d2 h-1', 'sakin')
@@ -366,7 +371,7 @@ c('Sarp haklı. Vurmazsak her gece aynısı olacak.', 'Anlaşıldı. Ben de list
 c('Nevin haklı. Yorgun el yanlış düğmeye basar.', 'Sarp dosyasını kapattı. Sert kapatmadı, bu daha kötü.', 'm5 i-4 g-2', 'sakin', { sonra: 'to_kav2', gun: 2, bayrak: 'nevinden' }),
 c('Bu odadan ortak bir kâğıtla çıkacaksınız. Ben dışarıdayım.', 'Bir saat sonra: Konuştuk. İki kere bağırdık, bir kere güldük. Kâğıt burada, ikimiz de beğenmiyoruz.', 'm2 i1 d-2', 'sicak', { sonra: 'to_kav2', gun: 3, bayrak: 'ortak' })
 ], { konu: 'masa', tek: 1, agir: 2.5, kos: D => D.bitti >= 3 && D.bitti <= 9, danis: [['istihbarat', 'Uyuyan mürettebat güzel şey. Uyuyan düşman daha güzel.'], ['lojistik', 'Ben arada kalan tarafım. Çay söyleyeyim mi?']] });
-TO('to_kav2', 'istihbarat', D => var_(D, 'sarptan') ? 'Nevin Albay iki gündür benimle yalnız kâğıtla konuşuyor. Bu sabahki kâğıtta "günaydın" yazıyordu, altında imza ve saat. Haklı çıkmak bu kadar yalnız bir şey miydi?' : var_(D, 'nevinden') ? 'Bir şey söyleyeyim, kayda geçsin. Bu hafta kimse uyuyakalmadı, yanlış atış da olmadı. Nevin Albay haklıydı. Bunu ona nasıl söyleyeceğimi bilmiyorum, denedim, ağzımdan "hava güzel" çıktı.' : 'Nevin Albay’la yaptığımız o kâğıt var ya, kimsenin beğenmediği. Dün gece ona göre çalıştık. İşe yaradı. İkimiz de sinirliyiz.', [
+TO('to_kav2', 'istihbarat', D => var_(D, 'sarptan') ? 'Nevin Albay iki gündür benimle yalnız kâğıtla konuşuyor. Bu sabahki kâğıtta "günaydın" yazıyordu, altında imza ve saat. Haklı çıkmak bu kadar yalnız bir şey miydi?' : var_(D, 'nevinden') ? 'Bir şey söyleyeyim, kayda geçsin. Bu hafta kimse uyuyakalmadı, yanlış atış da olmadı. Nevin Albay haklıydı. Bunu ona nasıl söyleyeceğimi bilmiyorum, denedim, ağzımdan "hava güzel" çıktı.' : 'Nevin Albay’la yaptığımız o kâğıt var ya, kimsenin beğenmediği. {Dun} ona göre çalıştık. İşe yaradı. İkimiz de sinirliyiz.', [
 c('Kapısını çal, içeri gir, söyle. Emirdir.', 'Az sonra: Çaldım. "Saat kaç" dedi. "Senin saatinle mi" dedim. Güldü, galiba. Hızlı oldu.', 'm5 i-2', 'sicak', { sonra: 'to_kav3', gun: 2 }),
 c('Ona bir işi sor. İnsan sorulunca yumuşar.', 'Bir saat sonra: Nöbet planını sordum. Hâlâ anlatıyordu, kahve bahanesiyle çıktım. Not aldım, bir kısmı gerçekten iyi.', 'm3 i1 d-2', 'sakin', { sonra: 'to_kav3', gun: 2 }),
 c('Bunlar sizin meseleniz. Ben sonuca bakarım.', 'Doğru. Sonuç iyi. Koridor soğuk.', 'd3 i2 m-3', 'sert')
@@ -426,14 +431,14 @@ c('Kabul. Ama kapının anahtarı bizde duracak.', 'Biraz sonra: Vold yutkundu, 
 c('Hayır. Tepe bizim, isterlerse misafir gelirler.', 'Beş dakika sonra: Vold kahvesini içmeden kalktı. Bardağı kendi yıkadı, ilginç adam.', 'd-4 m5 i1', 'sert', { sonra: 'mu_vol3', gun: 2, bayrak: 'tepe_hayir' }),
 c('Ortak olsun. İki bayrak, tek ekran, iki imza.', 'Üç gün sonra: On dokuz yazı gitti geldi, sonunda oldu. Tepede şimdi iki çeşit çay içiliyor.', 'd1 i3 p-2000', 'sicak', { sonra: 'mu_vol3', gun: 3, bayrak: 'kiralik' })
 ], { zincir: 1, konuAd: 'Kartaltepe', danis: [['istihbarat', 'Bize yardım ediyorlar, bize de bakıyorlar. İkisi aynı anda doğru.'], ['lojistik', 'Füze füzedir. Ama ben hiçbir şeyi bedava almadım, onlar da vermedi.']] });
-TO('to_muf2', 'lojistik', 'Müfettiş Cevat Bey üç gündür depoda. Kaşık sayıyor. İki kaşık eksik çıkmış, bana açıklama yazdırdı. Otuz altı yıllık askerim, kaşık için ifade verdim. Ya o gitsin ya ben.', [
-c('Cevat Bey’i bu gece mevziye götür. Orada saysın.', 'Götürüyorum. Yağmurluk verdim, bedeni büyük geldi. Bilerek.', 'm3 d-3 i1 h1', 'sicak', { sonra: 'ce_muf3', gun: 1 }),
-c('Kaşıkları ver, sayımı bitir, gitsin.', 'Az sonra: Buldum kaşıkları. İkisi de benim cebimdeymiş. Ne gülüyorsunuz?', 'd4 m-1', 'sakin'),
-c('Say diyorsa vardır bir bildiği. Yanında dur.', 'Bir saat sonra: Durdum. Adam bir kamyon mazotun yanlış yazıldığını buldu. Kötü bir gün geçiriyorum.', 'd3 p1500 m-3', 'durust', { sonra: 'ce_muf3', gun: 2 })
+TO('to_muf2', 'lojistik', 'Müfettiş Cevat Bey iki gündür depoda. Kaşık sayıyor. İki kaşık eksik çıkmış, bana açıklama yazdırdı. Otuz altı yıllık askerim, kaşık için ifade verdim. Ya o gitsin ya ben.', [
+c('Cevat Bey’i bu gece mevziye götür. Orada saysın.', 'Götürüyorum. Yağmurluk verdim, bedeni büyük geldi. Bilerek.', 'm3 d-3 i1 h1', 'sicak', { sonra: 'ce_muf3', gun: 1, bayrak: 'kasik' }),
+c('Kaşıkları ver, sayımı bitir, gitsin.', 'Az sonra: Buldum kaşıkları. İkisi de benim cebimdeymiş. Ne gülüyorsunuz?', 'd4 m-1', 'sakin', { bayrak: 'kasik' }),
+c('Say diyorsa vardır bir bildiği. Yanında dur.', 'Bir saat sonra: Durdum. Adam bir kamyon mazotun yanlış yazıldığını buldu. Kötü bir gün geçiriyorum.', 'd3 p1500 m-3', 'durust', { sonra: 'ce_muf3', gun: 2, bayrak: 'kasik' })
 ], { zincir: 1, konuAd: 'Müfettiş' });
 TO('to_eme1', 'kurmay', 'Bunu Hakkı odada yokken söylüyorum. Emeklilik kâğıdı geçen ay gelmiş. Çekmecesine koymuş, kimseye dememiş. Karısı beni aradı. Bahçeye domates dikmiş, "gelsin de bağlasın" diyor.', [
 c('Kâğıdı imzalayın, evine gitsin. Hakkı bu.', 'Çeyrek saat sonra: Duyunca uzun uzun anahtarlarına baktı. Yirmi üç anahtar, komutanım.', 'h1 m-4 d2 p500', 'sakin', { sonra: 'to_eme2', gun: 2, bayrak: 'emekli' }),
-c('Konuyu ona ben açacağım.', 'Çok geçmeden: Odanıza girdi, yarım saat sonra çıktı. Burnunu siliyordu. "Nezle" dedi. Hakkı on yıldır nezle olmaz.', 'm4 d-2', 'sicak', { sonra: 'to_eme2', gun: 2, bayrak: 'kaldi' }),
+c('Konuyu ona ben açacağım.', 'Çok geçmeden: Odanıza girdi, yarım saat sonra çıktı. Burnunu siliyordu. "Nezle" dedi. Hakkı on yıldır nezle olmadı.', 'm4 d-2', 'sicak', { sonra: 'to_eme2', gun: 2, bayrak: 'kaldi' }),
 c('Çekmecedeki çekmecede kalsın. Ona ihtiyacımız var.', 'Var. Ama o kadının sesi kulağımda. "Domates beklemez" dedi.', 'm2 p-300 h-2', 'durust', { sonra: 'to_eme2', gun: 3, bayrak: 'kaldi' })
 ], { konu: 'masa', tek: 1, agir: 1.8, kos: D => D.bitti >= 5 && D.bitti <= 11 });
 TO('to_eme2', 'lojistik', D => var_(D, 'emekli') ? 'Komutanım, ben eve gittim. Domatesleri bağladım, bir gün oturdum. Akşam siren çaldı, elim anahtara gitti, anahtar yok. Hanım baktı, "kalk git" dedi. Kâğıtta emekliyim, ama depoda oturabilir miyim?' : 'Bu hafta sonu eve gidip geldim. Domatesler bağlandı. Hanım bavulumu kapıya koymuş, içinde temiz gömlek ve iki kavanoz turşu. "Bitince gel" dedi. Turşunun biri sizin.', [
@@ -460,7 +465,7 @@ TO('to_eli1', 'muhendis', 'Radar için yeni bir program yazdım. Teoride kuşla 
 c('{Bugece} bir ekranda dene, öbürleri eskisiyle çalışsın.', 'Harika! Yani, emredersiniz. Martılar için ayrı bir klasör açtım.', 'i4 p-1200 m-1', 'sakin', { sonra: 'to_eli2', gun: 1, bayrak: 'program' }),
 c('Bütün ekranlara kur. Karşı taraf beklemiyor.', 'Bütün mü? Tamam. Tamam. Ben bir su içeyim.', 'i7 m-4 d1', 'sert', { sonra: 'to_eli2', gun: 1, bayrak: 'program_hep' }),
 c('Önce tatbikatta görelim. Martı martı kalsın.', 'Haklısınız. Üzüldüm ama haklısınız. İkisi birden olabiliyor.', 'm2 i1 d-1', 'sakin', { sonra: 'ta_elif', gun: 1 })
-], { konu: 'istih', tek: 1, agir: 2, kos: D => D.bitti >= 3 && D.bitti <= 10, danis: [['kurmay', 'Gece vakti deneme yapılmaz. Ama gündüz de gelen yok ki deneyelim.']] });
+], { konu: 'istih', tek: 1, agir: 2, kos: D => D.bitti >= 3 && D.bitti <= 10, danis: [['kurmay', 'Baskının ortasında deneme yapılmaz. Baskın bitince de deneyecek bir şey kalmaz.']] });
 TO('to_eli2', 'muhendis', D => var_(D, 'program_hep') ? 'Sonuç geldi. Bir saat boyunca Tuzburnu’nun üstünde yirmi bombardıman uçağı gösterdi. Leylekmiş. Göç zamanı. Ondan sonrası kusursuzdu ama o bir saatte iki operatör yaşlandı. Kapatayım mı?' : 'Yeni ekran {dun} eskisinden dokuz saniye önce gördü. Dokuz! Yalnız bir de leylek sürüsüne filo dedi. Leyleklere göre filo da sayılabilir aslında.', [
 c('Leylekleri öğret, sonra her ekrana kur.', 'Dört gün sonra: Üç bin leylek resmine baktım. Artık rüyamda kanat sayıyorum. Kuruldu.', 'i5 p-1500 m-1', 'sicak', { kart: 'erken' }),
 c('Yan ekranda kalsın. Son sözü insan söylesin.', 'Emre Onbaşı programla yarışıyor. Şimdilik Emre önde, program bozuldu, yani alındı.', 'i4 m2 d-1', 'sakin'),
@@ -481,25 +486,25 @@ c('Metroda yapın. Raylar çiçek olsun.', 'Pazar günü: Yaptık. Tren gelinler
 c('Meydanda, yirmi dakika. Tepenizde Doğan olacak.', 'Pazar günü: Uçaklar geçerken yüz elli kişi "evet" dedi, hiçbirini duymadık. Defterde imza var, yeter.', 'h7 g2 m-2 p-800'),
 c('Erteleyin. Kalabalık istemiyorum.', 'Bir buçuk saat sonra: Haberi ben verdim. Bir gelin bana buketini fırlattı. Yakaladım, efendim.', 'h-4 m2 d2', 'sert')
 ], { tek: 1 });
-TE('te_vali3', 'vali', 'Aramızda kalsın, efendim. On gündür metroda yatıyorum, battaniyeyle, kimseye söylemedim. Dün bir çocuk beni tanıdı, "amca sen de mi korkuyorsun" dedi. "Evet" dedim. Hata mı ettim?', [
+TE('te_vali3', 'vali', 'Aramızda kalsın, efendim. Günlerdir metroda yatıyorum, battaniyeyle, kimseye söylemedim. Dün bir çocuk beni tanıdı, "amca sen de mi korkuyorsun" dedi. "Evet" dedim. Hata mı ettim?', [
 c('Hata değil. Şehrin duyması gereken söz buymuş.', 'Akşam: Bunu Defne Hanım’a da söyledim, yazdı. Bu gece metroda bana yer ayırmışlar, minder de koymuşlar.', 'h6 d-3', 'durust'),
 c('Aramızda kalsın Sayın Valim. Yastığınız var mı?', 'Bir saat sonra: Yok. Paltomu katlıyorum... Yastık mı yolladınız? Üç tane mi? Efendim, ben ne diyeceğimi bilemedim.', 'h2 d3 p-100 i-1', 'sicak'),
 c('Vali korkmaz. Korktuğunu da söylemez.', 'Babam da böyle derdi. O da korkardı, sonradan öğrendik.', 'd2 h-2 m1', 'sert')
 ], { tek: 1, kos: D => D.gun >= 4 });
-TE('te_vali4', 'vali', D => `Efendim, ${dun(D, 1)} haber geldi, camlar gitmiş. Camcılar odası "biz takarız" diyor ama cam yok. Ben de kendi konağın camlarını söktürdüm. İçeride kuşlar var şu an. Daha cam lazım.`, [
+TE('te_vali4', 'vali', D => `Efendim, ${dun(D, 1)} haber geldi, camlar gitmiş. Camcılar odası "biz takarız" diyor ama cam yok. Ben de kendi konağımın camlarını söktürdüm. İçeride kuşlar var şu an. Daha cam lazım.`, [
 c('Askerî seralardan alın. Domates bekler.', 'Öğleden sonra: Aldık. Seradaki er bize domates de verdi. Kuşlara da ekmek koydum, alıştılar.', 'h4 p-1200 m-1', 'sicak'),
 c('Şimdilik naylon gerin, cam yarın yola çıkar.', 'Akşam: Gerildi. Rüzgârda bütün şehir yelken gibi. Bir yere gitmiyoruz ama, merak etmeyin.', 'h2 p-500 d1', 'sakin'),
 c('Konağınıza camı geri takın. Halk sizi düzgün görsün.', 'Görüyorlar efendim. Dün bir amca pencereden girip bana çay getirdi.', 'd3 h-1')
 ], { kos: D => oynandi(D) && D.gecen > 3, agir: 2 });
 TE('te_bakan1', 'bakan', 'Selma Tunalı. İki dakikam var, sizden iki cümle istiyorum. {Dun} ne oldu ve {bugece} ne lazım?', [
-c('Dün iyi çalıştık. {Bugece} füze lazım.', 'Yedi kelime. Teşekkür ederim. Füzeniz yolda, faturası da yolda.', 'p5000 d-3 m-2', 'sakin'),
+c('Dün iyi çalıştık. {Bugece} füze lazım.', 'Tam iki cümle. Teşekkür ederim. Füze zaten yolda, ödeneğinize de bir satır ekledim.', 'p5000 d-3 m-2', 'sakin'),
 c(D => D.gecen > 0 ? 'Dün eksiğimiz vardı, düzeltiyoruz. Bize biraz zaman lazım.' : 'Dün hiçbir şey geçmedi. Yine de zaman lazım, ekip yorgun.', 'Zaman bende de yok. Ama dürüst cevap az buluyorum, onu saklarım.', 'd5 m1 i-3', 'durust'),
 c('Efendim, iki cümleye sığmaz.', 'Üçüncüyü kullandınız bile. Yarın tekrar deneriz.', 'd-3 m3 h1', 'sert')
 ], { kos: iyi });
-TE('te_bakan2', 'bakan', 'Önümde iki dosya var. Biri sizin batarya talebiniz, biri köy okullarının çatısı. İkisine birden param yetmiyor. Ben eski hâkimim, iki tarafı da dinlerim. Siz konuşun.', [
-c('Okulların çatısını yapın. Biz idare ederiz.', 'Kayda geçti. Bugün bana bunu söyleyen tek asker sizsiniz. Bunu unutmam.', 'h5 d4 m-4 p-1500', 'sicak'),
-c('Çatı düşen füzeyi tutmaz. Önce batarya.', 'Mantıklı. Sevmedim ama mantıklı. Çatılar yaza kaldı.', 'h-4 d1 g1', 'sert', { kart: 'batarya' }),
-c('Yarı yarıya. Eski batarya da olur, tamir ederiz.', 'Bir hurda getiriyorlar size, uyarayım. Seher diye biri varmış, o halleder dediler.', 'h2 p3500 m-2 i-1')
+TE('te_bakan2', 'bakan', 'Önümde iki dosya var. Biri size yeni bir batarya, biri köy okullarının çatısı. İkisi de yapılacak, ama istihkâm taburum bir tane, bu hafta yalnız birine gider. Ben eski hâkimim, iki tarafı da dinlerim. Siz konuşun.', [
+c('Önce okulların çatısı. Biz yerimizi kendimiz kazarız.', 'Kayda geçti. Bugün bana bunu söyleyen tek asker sizsiniz. Bunu unutmam.', 'h5 d4 m-4 p-1500', 'sicak', { bayrak: 'cati' }),
+c('Çatı düşen füzeyi tutmaz. Önce batarya.', 'Mantıklı. Sevmedim ama mantıklı. Çatılar bir hafta branda altında kalır.', 'h-4 d1 g1', 'sert', { kart: 'batarya' }),
+c('Taburu ikiye bölün. Eski batarya da olur, tamir ederiz.', 'Bir hurda getiriyorlar size, uyarayım. Seher diye biri varmış, o halleder dediler.', 'h2 p3500 m-2 i-1')
 ], { tek: 1, kos: D => D.gun >= 3 });
 TE('te_bakan3', 'bakan', D => `{Dun} ${dun(D, 1)} gelen fotoğraflara baktım. Bağırmak için aramadım. Kaybettiniz, sebebini de siz bilirsiniz. Ben yalnız şunu soracağım: devam edecek misiniz?`, [
 c('Ederim. Bu akşam yine buradayım.', 'İyi. O zaman ben de gazeteleri tutarım. Bir gün tutarım, iki gün tutamam.', 'd6 m3 i-3', 'sakin'),
@@ -517,7 +522,7 @@ c('Yemedim. Sen nasılsın, oralar nasıl?', 'Ben iyiyim, düğme satıyorum. Sa
 c('Abla, bu hat askerî. Buradan arama.', 'Askerî mi? İyi, sağlam hattır o zaman. Çorba içmeden kapatmıyorum.', 'd2 m-1 i1', 'sert', { sonra: 'te_abl2', gun: 3 })
 ], { tek: 1, agir: 2.5 });
 TE('te_abl2', 'abla', 'Tarhana geldi mi? Hakkı diye biri imzalamış, "nefisti" yazmış, geçmiş zaman, dikkatimi çekti. Bir de bizim dükkânın camı çatladı {dun}. Bir şey olmadı. Yalnız sesin bir tuhaftı televizyonda, ona bakmak için aradım.', [
-c('Cevizli’ye bir batarya kaydırayım, için rahat etsin.', 'Etmem. Benim için oynatma oyuncaklarını. Yan komşunun da ablası var. Camı bantladım, güzel oldu.', 'h-2 d-2 m1', 'sicak', { sonra: 'te_abl3', gun: 3 }),
+c('Cevizli’ye bir batarya kaydırayım, için rahat etsin.', 'Etmez. Benim için oynatma oyuncaklarını. Yan komşunun da ablası var. Camı bantladım, güzel oldu.', 'h-2 d-2 m1', 'sicak', { sonra: 'te_abl3', gun: 3 }),
 c('Yoruldum abla. Kimseye söyleme.', 'Söylemem. Küçükken de söylemezdin, kapının arkasında ağlardın. Ben hep oradaydım, haberin olsun.', 'm4 i-2 d-1', 'durust', { sonra: 'te_abl3', gun: 3 }),
 c('Sığınağa in, yanına da komşuları al.', 'Akşam: İndik. Metroda dikiş kursu açtım. On iki kadın, bir emekli albay. Albay en iyisi.', 'h4 d1 i-2', 'sakin', { sonra: 'te_abl3', gun: 3 })
 ], { zincir: 1 });
@@ -552,9 +557,9 @@ c('Kendinizi tehlikeye atmayın.', 'Coğrafya öğretmeniyim ben, komutan. Sın�
 c('Söylediğinizi not alıyorum. Karar benim değil.', 'Bizde de herkes böyle diyor. Kimsenin kararı değilmiş, o yüzden bu kadar sürüyor.', 'g1 d3 i1', 'sakin', { sonra: 'mu_san1', gun: 1 })
 ], { zincir: 1 });
 TE('te_rel4', 'relin', 'Son arayışım bu. Beni başka yere veriyorlar, bir köy okuluna. Ceza sanıyorlar. Yerime gelecek olan genç ve kızgın, ona biraz sabredin. Size bir harita yolladım, askerî değil. Kirazın olduğu göl işaretli.', [
-c('Bir gün gelirim. Ağacı görmeye.', 'Bekleriz. Çocuklara sizi anlatacağım, adınızı vermeden. "Hattın öbür ucundaki" derim.', 'g-5 m3 d-2', 'sicak'),
-c('Yerinize gelenin adı ne? Onunla da konuşurum.', 'Adı... hayır, söylemeyeyim, kendisi söylesin. Sesini alçaltarak konuşun, o bağırır.', 'g-3 i1 m-1', 'sakin'),
-c('Kendinize iyi bakın, öğretmenim.', 'Bunu bana uzun zamandır kimse demedi. Kapatmam gerekiyor. Kapatıyorum.', 'g-4 h1 m1 i-1', 'sicak')
+c('Bir gün gelirim. Ağacı görmeye.', 'Bekleriz. Çocuklara sizi anlatacağım, adınızı vermeden. "Hattın öbür ucundaki" derim.', 'g-5 m3 d-2', 'sicak', { bayrak: 'relinGitti' }),
+c('Yerinize gelenin adı ne? Onunla da konuşurum.', 'Adı... hayır, söylemeyeyim, kendisi söylesin. Sesini alçaltarak konuşun, o bağırır.', 'g-3 i1 m-1', 'sakin', { bayrak: 'relinGitti' }),
+c('Kendinize iyi bakın, öğretmenim.', 'Bunu bana uzun zamandır kimse demedi. Kapatmam gerekiyor. Kapatıyorum.', 'g-4 h1 m1 i-1', 'sicak', { bayrak: 'relinGitti' })
 ], { zincir: 1 });
 TE('te_muf1', 'mufettis', 'İyi günler. Müfettiş Cevat Onar. Yarın sabah yedide deponuzdayım. Bir masa, bir sandalye, bir ampul yeter. Çay istemem, çay ikramı usulsüzdür. İtirazınız var mı?', [
 c('Yok. Kapılar açık, ampulü de değiştiririz.', 'İlk defa itiraz etmeyen bir komutan. Şüphelendim. Yarın görüşürüz.', 'd4 i-1 m-1', 'sakin', { sonra: 'to_muf2', gun: 2 }),
@@ -602,7 +607,7 @@ c('Yanlış numara. Yurtta kalma, sığınağa in.', 'Tost ararken komutan çık
 c('Tostlar yola çıkar. Yanına bir de asker.', 'Bir buçuk saat sonra: Ciddi misiniz... Kapıda bir çavuş var, elinde tost! Bütün kat ayağa kalktı!', 'h6 m-1 p-200 i-2', 'sicak')
 ], { tek: 1 });
 TE('te_ciftci', 'ciftci e 60', 'Kolay gelsin komutan bey. Sizin tekerlekliler tarlamdan geçmiş, mercimek dümdüz. Para istemem. Yalnız geçecekseniz hep aynı yerden geçin, kalanı ekeyim. Düzgün bir yol yapın şuraya.', [
-c('Haklısın. Tek yol, tek iz, bir de zarar parası.', 'Eh, para istemem demiştim ama madem ısrar ettin. Kızın okul taksiti var.', 'h4 p-1300', 'durust'),
+c('Haklısın. Tek yol, tek iz, bir de zarar parası.', 'Eh, para istemem demiştim ama madem ısrar ettiniz. Kızın okul taksiti var.', 'h4 p-1300', 'durust'),
 c('Yolu yaparız. Bir daha başka yere basmazlar.', 'Birkaç gün sonra: Yaptılar. Güzel yol. Şimdi komşu da geçiyor, onunla da kavga ettim, o bizim eski mesele.', 'h3 p-500 m-1', 'sicak'),
 c('Söz veremem. Gece yer değiştirirken yola bakılmıyor.', 'Değiştirin, ona lafım yok. Yalnız sağdan geçin. Sol taraf nohut.', 'm2 h-1 i1', 'durust')
 ], {});
@@ -614,9 +619,9 @@ c('Radarı yarım kilometre kaydırın.', 'Ertesi sabah: Kaydırdınız mı? Ben
 TE('te_ogretmen', 'ogretmen k 38', 'İyi günler, ben sığınaktaki sınıfın öğretmeniyim. Tebeşirimiz bitti, tünel duvarına yazıyorduk. Bir de şunu soracaktım: çocuklar "bu gece de iner miyiz" diyor. Yarınki dersi nerede yapacağımı bilmem lazım.', [
 c('Bilmiyorum hocam. İki yere de hazırlanın.', 'Teşekkür ederim. "Bilmiyorum" diyen ilk yetkilisiniz. Çocuklara da böyle söyleyeceğim.', 'h4 d-2 m1', 'durust'),
 c('Tebeşir yola çıktı. Yarın için de umutluyum.', 'Ertesi sabah: Bir sandık geldi, renkli! Tünelin elli metresi deniz oldu bile. Balinanın adı sizin adınız.', 'h4 p-300 i-1', 'sicak'),
-c('Hep sığınakta ders yapın. En güvenlisi o.', 'Olur. Güneşi tahtaya çizeriz. Yalnız çocuklar soruyor hocam, dışarıda bahar oldu mu diye.', 'd3 m1 h-2', 'sakin')
+c('Hep sığınakta ders yapın. En güvenlisi o.', 'Olur. Güneşi tahtaya çizeriz. Yalnız çocuklar soruyor, "hocam, dışarıda bahar oldu mu" diye.', 'd3 m1 h-2', 'sakin')
 ], {});
-TE('te_anne', 'anne k 50', 'Komutanım, ben Onur’un annesiyim, Harmanlı’dan. Dört gündür yazmadı. Şımarık çocuk değildir, ama yazar o. Birliğini söyleyemem dedi, yasakmış. Ben de size söyleyemem o zaman, değil mi?', [
+TE('te_anne', 'anne k 50', 'Komutanım, ben Tolga’nın annesiyim, Harmanlı’dan. Dört gündür yazmadı. Şımarık çocuk değildir, ama yazar o. Birliğini söyleyemem dedi, yasakmış. Ben de size söyleyemem o zaman, değil mi?', [
 c('Bana söyleyebilirsiniz. Beş dakika hatta kalın.', 'Bir saat sonra: Buldunuz! Telefonu denize mi düşmüş? Yazık. Yazık değil, aman, yaşıyor ya. Ohh... Kulağını çekin biraz benim yerime.', 'h4 m2 i-1', 'sicak'),
 c('Bu gece bütün bataryalara söyleyeceğim: herkes evini arasın.', 'Akşam: Aradı! Hemen aradı. "Komutan emretti" diyor. Demek emretmeniz gerekiyormuş, hayırsız.', 'm4 h2 i-4', 'sicak'),
 c('Kötü haber olsaydı duyardınız. Haber yoksa iyidir.', 'Bunu babası da diyor. İkiniz de haklısınız. Ben yine de telefonun başındayım.', 'i2 d1 h-2', 'sakin')
@@ -646,20 +651,20 @@ c('Kısabildiğin kadar kıs, sönmesin.', 'Biraz sonra: Mum kadar kaldı. Ben d
 c('Söndür. Mazotu depodan yeriz.', 'Bir saat sonra: Söndü. Ben buraya geldim geleli o ışık yanardı. Kendi elimi göremedim. Garip oldum, komutanım.', 'p-2200 h1 i2 m1', 'sert'),
 c('Yansın. Çevresine ne lazımsa koyarım.', 'Yanıyor. Siz yanımızda olun, biz ocağın başındayız.', 'm3 d3 h-2', 'sicak')
 ], {});
-TE('te_santral', 'isci k 35', 'Ilıca Santrali’nden arıyorum. Bu gece elektrik ikiye bölünecek, kabloda yer yok. Ya hastanenin arkasındaki mahalle karanlıkta kalır ya sizin yedek radar. Şalter elimin altında, komutanım.', [
-c('Radar jeneratörle çalışsın, mahalle yansın.', 'Az sonra: Mahalle yandı. Jeneratörünüz çok öksürüyor, telefondan duyuyorum. Mazotu var mı?', 'h4 p-1200 i-1', 'sicak'),
+TE('te_santral', 'isci k 35', 'Ilıca Santrali’nden arıyorum. {Bugece} elektrik ikiye bölünecek, kabloda yer yok. Ya hastanenin arkasındaki mahalle karanlıkta kalır ya sizin yedek radar. Şalter elimin altında, komutanım.', [
+c('Radar jeneratörle çalışsın, mahalle ışıksız kalmasın.', 'Az sonra: Mahallenin ışıkları geldi. Jeneratörünüz çok öksürüyor, telefondan duyuyorum. Mazotu var mı?', 'h4 p-1200 i-1', 'sicak'),
 c('Radar. Mahalleye ben anlatırım.', 'Çok geçmeden: Anlattınız. Mum yakmışlar, pencerelere koymuşlar. Buradan görünüyor, karartma var desem kızar mısınız?', 'i4 h-3 d1', 'durust'),
 c('Saatle bölüşsünler. Bir saat o, bir saat bu.', 'Olur. Bir saat bulaşık, bir saat düşman. Çizelgeyi kapıya astım.', 'h1 i1 m-1', 'sakin')
 ], { });
 TE('te_tren', 'nurten', 'Ben makinist Nurten. Aydınkale Harmanlı treni. Bu akşam altı yüz yolcum var, yarısı çocuk. Hat köprüden geçiyor, köprü de belli. Kalkayım mı, bekleyeyim mi? Söz verin demiyorum, fikriniz ne?', [
-c('Kalk. Lambaları söndür, köprüde hızlan.', 'Akşam: Geçtik. Köprüde bütün vagon sustu, sonra bir bebek ağladı, herkes güldü. Harmanlı’dayız.', 'h4 m1 i-3', 'sakin'),
-c('Bu gece bekle. İstasyonun altı sığınak.', 'Ertesi sabah: Bekledik. Vagondan battaniye indirdik, biri saz çıkardı. Şimdi kalkıyoruz, herkes uykusuz, herkes neşeli.', 'h3 d-1 m1', 'sicak'),
-c('Sen ne dersin? Rayı sen biliyorsun.', 'Ben mi? Ben beklerim. Makiniste soran pek olmaz. Sağ olun.', 'h2 m2 d-2 i1', 'durust')
+c('Kalkın. Lambaları söndürün, köprüde hızlanın.', 'Akşam: Geçtik. Köprüde bütün vagon sustu, sonra bir bebek ağladı, herkes güldü. Harmanlı’dayız.', 'h4 m1 i-3', 'sakin'),
+c('Bu gece bekleyin. İstasyonun altı sığınak.', 'Ertesi sabah: Bekledik. Vagondan battaniye indirdik, biri saz çıkardı. Şimdi kalkıyoruz, herkes uykusuz, herkes neşeli.', 'h3 d-1 m1', 'sicak'),
+c('Siz ne dersiniz? Rayı siz biliyorsunuz.', 'Ben mi? Ben beklerim. Makiniste soran pek olmaz. Sağ olun.', 'h2 m2 d-2 i1', 'durust')
 ], { });
 TE('te_heykel', 'h_yakup', 'Komutanım, ben Yakup, Çamlıbel muhtarı. Köyün ortasına bir füze parçası düştü, sizinkilerden. Kimseye bir şey olmadı. Çocuklar üstüne oturuyor, bir de kedi. Alacak mısınız, kalsın mı? Kalırsa boyatacağım.', [
-c('Önce uzman baksın. Sonra boya senin.', 'Ertesi sabah: Baktılar, "zararsız" dediler. Maviye boyadım. Kedi aynı kedi, o da biraz mavi.', 'h4 p-300 m-1', 'sakin'),
+c('Önce uzman baksın. Sonra boya sizin.', 'Ertesi sabah: Baktılar, "zararsız" dediler. Maviye boyadım. Kedi aynı kedi, o da biraz mavi.', 'h4 p-300 m-1', 'sakin'),
 c('Hemen alıyoruz. Kimse yaklaşmasın.', 'Bir buçuk saat sonra: Aldınız. Çocuklar arkasından el salladı. Yerine bir bank koyuyorum. Kedi beğenmedi.', 'i3 d1 h-2', 'sert'),
-c('Kalsın. Yanına da tarihini yaz.', 'Ertesi sabah: Yazdım: "Bu bize düştü, gerisi düşmedi." Köylü beğendi, ben de beğendim.', 'h5 i-2 d-1', 'sicak')
+c('Kalsın. Yanına da tarihini yazın.', 'Ertesi sabah: Yazdım: "Bu bize düştü, gerisi düşmedi." Köylü beğendi, ben de beğendim.', 'h5 i-2 d-1', 'sicak')
 ], { tek: 1 });
 TE('te_kasif', 'ada', 'Alo, komutan mı? Ben Ada. Hava ihbar hattını aradım, beni size bağladılar, çünkü ağlamadım. Bizim çatının üstünden üç tane pır pır geçti. Kuzeye değil, dereye doğru. Kuş değildi, kuşu bilirim.', [
 c('Aferin Ada. Saat kaçtı, hatırlıyor musun?', 'Dört buçuk. Çizgi film yeni başlamıştı. Babam şimdi uyandı, telefonu elimden alıyor, hoşça kal!', 'i5 h2 m-1', 'sicak'),
@@ -672,9 +677,9 @@ c('Devletle yarı yarıya ödeyelim.', 'Yarı yarıya... Olur. Hem de nasıl olu
 c('Yazıyı veriyorum. Doğru neyse o.', 'Teşekkür ederim. Kapıdakilere göstereceğim. Yani arka kapıdan çıktıktan sonra.', 'h-3 d3 i1', 'sert')
 ], { tek: 1, kos: D => D.gecen > 1 });
 CE('ce_idris1', 'idris', 'Hoş geldiniz komutanım. Şu sandığa oturun, öbürü boyalı. Çay demli. Sol kulağım duymaz, oradan söylenen iltifatlar boşa gider.', [
-c('Sağdan söylüyorum o zaman: ellerinize sağlık.', 'Duydum. Kaydettim. Çayı bir daha koyayım ben size.', 'm5 d-1 i-1', 'sicak'),
-c('İltifata gelmedim başçavuş. Bir derdiniz var mı?', 'Var ama söylemeye değmez. Yani var. Namlu fırçası. Yarına kadar bir fırça.', 'm4 p-400', 'sakin'),
-c('Soldan söyleyeyim: iki atışınız geçti.', 'Onu iki kulağım da duydu, komutanım. Rüzgârı yanlış okudum. {Bugece} okumam.', 'm-2 i2 d2', 'sert')
+c('Sağdan söylüyorum o zaman: ellerine sağlık.', 'Duydum. Kaydettim. Çayı bir daha koyayım ben size.', 'm5 d-1 i-1', 'sicak'),
+c('İltifata gelmedim başçavuş. Bir derdin var mı?', 'Var ama söylemeye değmez. Yani var. Namlu fırçası. Yarına kadar bir fırça.', 'm4 p-400', 'sakin'),
+c('Soldan söyleyeyim: iki atışın geçti.', 'Onu iki kulağım da duydu, komutanım. Rüzgârı yanlış okudum. {Bugece} okumam.', 'm-2 i2 d2', 'sert')
 ], { konu: 'idris' });
 CE('ce_idris2', 'idris', 'Bizim çırağa top öğretiyorum. İyi çocuk, hızlı. Fazla hızlı. Ben ona "bekle" diyorum, o "neyi" diyor. Kırk yaşına gelince anlar, ama bize {bugece} lazım. Siz bir şey söyleseniz.', [
 c('Oğlum, İdris Başçavuş ne diyorsa o. Bekle.', 'Çeyrek saat sonra: Bekledi, komutanım. Şimdi de çayı içmek için bekliyor, emir verin de içsin.', 'm3 d1 h-1', 'sakin'),
@@ -683,7 +688,7 @@ c('{Bugece} o atsın. Sen yanında dur.', 'Atsın bakalım. Ben de elimi cebime 
 ], { konu: 'idris' });
 CE('ce_idris3', 'idris', D => D.gecen > 2 ? '{Dun} {gecen} tanesi geçti. Çocuklar sabahtan beri siper temizliyor. Temiz olan siperi bir daha temizliyorlar. Ben bir şey demedim. Siz deyin.' : '{Dun} iyiydik. Çocuklar sabaha kadar anlattı, her anlatışta hedef biraz daha büyüdü. En son uçak gemisi olmuştu. Ben ses etmedim, siz deyin isterseniz.', [
 c(D => D.gecen > 2 ? 'Süpürgeyi bırakın, gelin. Çay içeceğiz, konuşmayacağız.' : 'Uçak gemisi beklesin. Gelin, çay içeceğiz, konuşmayacağız.', 'Yarım saat sonra: On kişi, on bardak, tek kelime yok. En iyi toplantı buydu.', 'm5 i-2', 'sicak'),
-c('Dün bitti. {Bugece} neye bakacağız, onu anlatın.', 'Az sonra: Anlattılar. Biri sizi düzeltti, siz de kabul ettiniz. Yalnız çay içmeye vakit kalmadı, onu da ben söyleyeyim.', 'i4 d1 m-1', 'sakin'),
+c('Dün bitti. {Bugece} neye bakacağız, onu anlatsınlar.', 'Az sonra: Anlattılar. Biri sizi düzeltti, siz de kabul ettiniz. Yalnız çay içmeye vakit kalmadı, onu da ben söyleyeyim.', 'i4 d1 m-1', 'sakin'),
 c('Yarım saat atış talimi. İş insanı toplar.', 'Bir buçuk saat sonra: Topladı. Kollarımız ağrıyor ama kafamız ağrımıyor.', 'm-2', 'sert', { kart: 'tatbikat' })
 ], { konu: 'idris', agir: 1.5, kos: oynandi });
 CE('ce_idris4', 'idris', 'Bir şey göstereyim. Bu kovan otuz yıl önceden, ilk atışımdan. İçinde kalem tutuyorum. Bizimki asker olmadı, piyano çalıyor. Bana "baba, televizyonu bütün mahalle dinliyor" dedi geçen. Sağ kulak da mı gidiyor? Doktora gitsem, beni toptan alırlar mı?', [
@@ -731,7 +736,7 @@ c('Bir araç verin, akşama kadar arayın.', 'Akşam: Bulduk! Dört kilometre ö
 c('Kızmam. Ama şimdi herkes işinin başına.', 'Ertesi sabah: Gece kendi geldi, topallayarak. Çocuklar sabaha kadar kulak kabartmış, kimse uyumamış.', 'd2 i2 m-2', 'sakin', { sonra: 'ce_kop3', gun: 2 }),
 c('Akşam yemeğini kapıya koyun. O bilir yolu.', 'Akşam: Bildi. Yanında bir köpek daha getirdi. Yeni personel için kayıt açalım mı?', 'm5 p-200 d-2', 'sicak', { sonra: 'ce_kop3', gun: 2 })
 ], { zincir: 1, konuAd: 'Parazit', duygu: 'uzgun' });
-CE('ce_kop3', 'er e 20', 'Komutanım, dün gece Parazit yatağından kalktı, siperin öbür ucuna gitti, havladı durdu. Hepimiz peşinden gittik. İki dakika sonra bizim yattığımız çadırın yerinde çukur vardı. Sekiz kişiydik.', [
+CE('ce_kop3', 'er e 20', 'Komutanım, {dun} Parazit yatağından kalktı, siperin öbür ucuna gitti, havladı durdu. Hepimiz peşinden gittik. İki dakika sonra bizim yattığımız çadırın yerinde çukur vardı. Sekiz kişiydik.', [
 c('Madalya kutusunu getirin. Boynuna ben takacağım.', 'Az sonra: Durdu, taktırdı. Bütün batarya selama durdu. Sonra madalyayı yaladı. Biz de ağladık, yazmayın bunu.', 'm6 h1 d-3', 'sicak'),
 c('Bu akşam o ne yerse siz de ondan yiyin.', 'Akşam: Pirzola yedi komutanım. Biz de yedik. Hakkı Yarbay iki kere faturaya baktı.', 'm5 p-600', 'sicak'),
 c('Sekiziniz bugün evi arayın. Hemen, şimdi.', 'Akşam: Sıraya girdik. Kimse çukuru anlatmadı. Hepimiz "yemek iyi" dedik.', 'm4 h2 i-2', 'durust')
@@ -762,9 +767,9 @@ c('Yusuf Hoca’ya söyleyeyim, bu akşam uğrasın.', 'Akşam: Doktor geldi, ta
 c('Herkesin başına gelir. Birkaç güne geçer.', 'Geçer. Geçene kadar ben yanındayım. Sana da bir tabak ayırdım, seninki de yarım kalıyor.', 'm1 i2 h-1', 'durust')
 ], { konu: 'asci', kos: D => D.gun >= 4 });
 CE('ce_sah2', 'seher', 'Dekorcuların sahte bataryası bitti. Komutanım, ben yirmi yıldır bu araçları söküyorum, dün geldim, kapısını açmaya kalktım. Kapı boyaymış. Tırnağım kırıldı. Bravo diyorum, ama uzaktan.', [
-c('En görünür tepeye koyun. Yanında gece lambası da yansın.', 'Ertesi sabah: Gece vurdular onu. Dekorcu "en iyi eserimdi, ilk gecede kaldırıldı" dedi. Hemen ikincisine başladı.', 'm3 d-2 g1', 'sakin', { kart: 'siper' }),
+c('En görünür tepeye koy. Yanında gece lambası da yansın.', 'Ertesi sabah: Gece vurdular onu. Dekorcu "en iyi eserimdi, ilk gecede kaldırıldı" dedi. Hemen ikincisine başladı.', 'm3 d-2 g1', 'sakin', { kart: 'siper' }),
 c('Başına iki er koy, bacası tütsün. İnansınlar.', 'Ertesi sabah: Erler sıkıldı, tahta füzeye isim taktılar. Gerçeğini kıskandırıyor. Kimse vurmadı, çok inandırıcı bulmuşlar demek ki.', 'm2 i2 p-400', 'sicak'),
-c('Dekorcuları tanıştır. Bizimkilerle çay içsinler.', 'Ertesi sabah: Dün gece siperde küçük bir oyun oynadılar. Sizi oynayan adam bıyıklıydı. Kimse itiraz etmedi.', 'm5 h1 i-3', 'sicak')
+c('Dekorcuları tanıştır. Bizimkilerle çay içsinler.', 'Ertesi sabah: Dün gece siperde küçük bir oyun oynadılar. Sizi oynayan adam bıyıklıydı. En çok alkışı o aldı.', 'm5 h1 i-3', 'sicak')
 ], { zincir: 1, konuAd: 'Tiyatro' });
 CE('ce_muf3', 'mufettis', 'Komutanım. {Dun} bu bataryadaydım. Tutanağı yazacaktım: "Personel, usulsüz biçimde müfettişin üstüne kapanarak..." Devamını getiremedim. On dokuz yaşında bir çocuktu. Kaşık meselesini kapatıyorum.', [
 c('Tutanağa çayı da yazın. İki bardak içtiniz.', 'Üç. Yazdım. Başkente de yazdım: "Burada eksik olan kaşık değil, montmuş." Yarın mont geliyor.', 'd4 m3 i-1 h-1', 'sicak'),
@@ -773,7 +778,7 @@ c('O çocuğun adını yazın. Madalya için.', 'On dakika sonra: Adını sordum
 ], { zincir: 1, konuAd: 'Müfettiş' });
 CE('ce_corba', 'cavus e 33', 'Komutanım, çayımız var, ekmek dünden. Bir de şu var: yan bataryada sıcak su var, bizde yok. Onlar tıraşlı, biz ağaç kabuğu. Kıskançlık değil de, tespit diyelim.', [
 c('Yarın sıcak su da gelir, ekmek de.', 'Ertesi sabah: Geldi! Bütün takım tıraş oldu, birbirimizi tanıyamadık. Yanlış çadıra giren oldu.', 'm5 p-1100 d-1', 'sicak'),
-c('Yan bataryayla bir gün siz, bir gün onlar.', 'Olur. Karşılığında bizim voleybol topunu istediler. Ağır şartlar ama kabul ettik.', 'm3 i-1', 'sakin'),
+c('Yan bataryayla bölüşün. Bir gün siz, bir gün onlar.', 'Olur. Karşılığında bizim voleybol topunu istediler. Ağır şartlar ama kabul ettik.', 'm3 i-1', 'sakin'),
 c('Ben de iki gündür tıraş olmadım. Bakın.', 'Komutanım, fark etmiştik, söyleyemedik. Tamam, o zaman biz de ağaç kalırız.', 'm3 d-2 h1', 'durust')
 ], { konu: 'ekip' });
 CE('ce_kiz', 'er k 21', 'Komutanım, ben nişancı yardımcısıyım. Annem beni hâlâ büroda sanıyor. Telefonda klavye sesi çıkarıyorum. Dün konuşurken siren çaldı, "fotokopi makinesi" dedim. Ne yapayım?', [
@@ -827,7 +832,7 @@ c('Çekin ama batarya görünmesin.', 'Az sonra: Arkaya battaniye gerdik. Düğ�
 c('Bitince çektiririz. Hep beraber, eksiksiz.', 'Eksiksiz. Tamam komutanım. O zaman hepimiz geliriz, mecburuz.', 'm3 i1 d1 h-1', 'durust')
 ], { konu: 'ekip', tek: 1 });
 CE('ce_yagmur', 'cavus k 34', 'Botların içi göl komutanım. Er Yunus’un botunda dün akşam gerçekten kurbağa vardı. Kurutma makinesi olur mu diye soracaktım, ama buranın elektriği radara ancak yetiyor.', [
-c('Kuru çorap gönderiyorum. Her nöbete bir çift.', 'Dört bin çift otuz dokuz numara mı? Olsun, üst üste iki tane giyen var, eldiven yapan var.', 'm4 p-500 h-1', 'sicak'),
+c('Kuru çorap gönderiyorum. Her nöbete bir çift.', D => var_(D, 'corap39') ? 'Hepsi otuz dokuz numara çıktı. Olsun, üst üste iki tane giyen var, eldiven yapan var.' : 'Geldi komutanım. Giymeye kıyamadılar, önce bir süre ellerinde tuttular. Kuru şey unutulmuş.', 'm4 p-500 h-1', 'sicak'),
 c('Sahra mutfağının ocağı gece kurutsun.', 'Ertesi sabah: Kuruttu. Çorbada hafif bir bot tadı var ama Pakize Hanım duymasın.', 'm4 d-1 i-1', 'sicak'),
 c('{Bugece} de böyle. Yarın yer değiştiririz.', 'Anlaşıldı. Kurbağa da kalmaya karar verdi, adını Komando koyduk.', 'm-1 i2 d1', 'sert')
 ], { konu: 'ekip', agir: 2, kos: D => ['yagmur', 'firtina', 'sis', 'kapali'].includes(D.wx) });
@@ -838,7 +843,7 @@ c('{Bugece} aynı yerdesin. Cevabı orada verirsin.', 'Emredersiniz. Tam bunu is
 ], { konu: 'deniz', agir: 6, duygu: 'uzgun', kos: kotu });
 CE('ce_son', 'idris', 'Yarın bitecek diyorlar komutanım. Ben üç kere "yarın bitecek" duydum hayatta. Bu sefer inanasım var. Bitince ne yapacaksınız? Ben denize gireceğim, sağ kulağımla.', [
 c('Uyuyacağım. Siren çalarsa kalkmayacağım.', 'Kalkarsınız. Ben de kalkarım. Ama kapıya kadar gidip geri döneriz, o güzel olur.', 'm5 i-2', 'sicak'),
-c('Bu çayı bir de sizin evde içmek isterim.', 'Adres kolay, Tuzburnu, son ev, piyano sesi gelen. Oğlan çalar, ben dinliyormuş gibi yaparım.', 'm5 h1 d-1', 'sicak'),
+c('Bu çayı bir de senin evde içmek isterim.', 'Adres kolay, Tuzburnu, son ev, piyano sesi gelen. Oğlan çalar, ben dinliyormuş gibi yaparım.', 'm5 h1 d-1', 'sicak'),
 c('Önce bu geceyi bitirelim, başçavuş.', 'Bitiririz. Çaydanlık dolu, namlu temiz. Daha ne lazım?', 'm3 d1 h-1', 'sakin')
 ], { konu: 'idris', tek: 1, agir: 6, kos: D => D.gorev === 'son' });
 CE('ce_yildiz', 'er k 22', 'Komutanım, gece gözcüsüyüm. Karartma başlayınca yıldızlar çıkıyor, şehirde hiç görmemiştik. Yan mevziyle yarışıyoruz, en çok takımyıldızı kim bilecek diye. Yanlış bir şey yapmıyoruz, değil mi?', [
@@ -855,7 +860,7 @@ MU('mu_vol1', 'vold', 'İyi günler komutan. Talmark size on iki füze ayırdı.
 c('Ekleri severim. Yazılı yollayın, masada okuruz.', 'Bir saat sonra: Yolladım. Yetmiş sayfa. Kurmay başkanınız benden önce son sayfayı açtı, saygı duydum.', 'd3 i1 m-1', 'sakin', { sonra: 'to_vol2', gun: 1 }),
 c('Bahçe duvarının içinde ne var, Albay?', 'Çiçek, sayın komutan. Bir de anten. Güzel soru. Raporuma "zor muhatap" yazdım, iltifattır.', 'i4 d-1 m1', 'sert', { sonra: 'to_vol2', gun: 1 }),
 c('Önce füzeler gelsin. Tepeyi sonra konuşuruz.', 'Dördü yola çıktı. Sekizi "sonra" ile birlikte gelecek. Benim ülkemde de böyle derler.', 'd-2 g1', 'sakin', { kart: 'yedek', sonra: 'to_vol2', gun: 2 })
-], { konu: 'vold', tek: 1, agir: 5, kos: D => D.bitti >= 2 && D.bitti <= 10 });
+], { konu: 'vold', tek: 1, agir: 5, kos: D => D.bitti >= 2 && D.bitti <= 9 });
 MU('mu_vol3', 'vold', D => var_(D, 'vold_acik') ? 'Komutan, bugün dosyam yok. O kâğıt meselesi... Benim gönderdiğim liste, benim ülkemde satılmış. Üç kişi tutuklandı. Birini ben işe almıştım. Tepeyi konuşmaya geldim ama yüzüm yok.' : var_(D, 'tepe_hayir') ? 'Komutan, başkentim "hayır" cevabınıza kızdı. Beni geri çağırıyorlar. Dürüst olayım: ben olsam ben de hayır derdim. Kimsenin gözü başkasının evinden bakmamalı.' : 'Komutan, tepedeki radar çalışıyor. Size söylemem gereken bir şey var, dosyada yok: ekranı bizim başkent de görüyor. Yalnız karşı tarafı değil, sizi de. Bunu söylediğimi bilmesinler.', [
 c(D => var_(D, 'vold_acik') ? 'Gelip yüzüme söylediniz, Albay. Bu bana yeter.' : var_(D, 'tepe_hayir') ? 'Kalmanızı isterim, Albay. Bunu yazıyla da bildiririm.' : 'Söylediğiniz için teşekkür ederim. Bunu unutmam.', D => var_(D, 'tepe_hayir') ? 'O zaman kalırım. Dönüş biletimi bir dosyanın arasına koydum, hangisi olduğunu unuttum. Kahveniz çok kötü, onu da söyleyeyim.' : 'Bir kere de doğru tarafta kalayım, komutan. Kahveniz çok kötü, onu da söyleyeyim.', 'm3 i2 d-3', 'sicak', { bayrak: 'vold_dost', sonra: 'mu_vol4', gun: 2 }),
 c(D => var_(D, 'vold_acik') ? 'O listenin aslını istiyorum, bütün adlarla.' : var_(D, 'tepe_hayir') ? 'Gitmeden radar raporlarınızı masama bırakın.' : 'O zaman tepedeki ekranın aynısı buraya da kurulacak.', 'Olur. Bana kızacaklar. Alıştım. Elli iki yaşındayım, bir kere de haklı kızsınlar.', 'i5 d-1 g1', 'sert', { bayrak: 'vold_dost', sonra: 'mu_vol4', gun: 3 }),
@@ -910,31 +915,31 @@ MU('mu_vol5', 'vold', 'Komutan, tercüman hastalandı, dilinizi ben konuşuyorum
 c('Kayıtlar bizde kalır. Gelin burada izleyin.', 'Ertesi sabah: Geldim, izledim. Saat dörtte bir çavuş omzuma battaniye koydu. Bunu hangi kelimeyle yazayım, bilmiyorum.', 'i-1 d2 m2', 'sicak'),
 c('Bir kopya alın. Dostuz.', 'Bu kelimeyi biliyorum. Teşekkür ederim. Kopyayı kimlerin okuyacağını size yazılı veriyorum.', 'd5 i-4 p1200', 'sakin'),
 c('Hayır. Bu kelimeyi öğrendiniz mi?', 'Bunu ilk hafta öğrendim, komutan. En çok onu duyuyorum. Vurgunuz çok iyi.', 'i2 m2 d-2', 'sert')
-], { konu: 'vold', tek: 1 });
+], { konu: 'vold', tek: 1, kos: D => !var_(D, 'voltGit') });
 MU('mu_ortak', 'vold', D => `Talmark {bugece} ${bu(D, 2)} bir KORKUT ekibi yollayabilir, sizden aldığı topla. Bu sefer şart yok. Yani küçük bir şart var: ekibin komutanı erken yatar, onu uyandırmayın.`, [
 c('Gelsin. Uyandıran siren olur, ben karışmam.', 'Ertesi sabah: Uyandı. Pijamayla ateş etti. Çok isabetliydi. Fotoğraf yok, var ama yok.', 'd-3 m1 p-1200 g1', 'sicak', { kart: 'top' }),
 c('Teşekkürler. Siz kendi yaranızı sarın önce.', 'Nereden bildiniz? Evet, bizim limanı da vurdular dün gece. Kimseye söylemedik. Sağ olun, bunu unutmam.', 'd5 g-1 m-2', 'durust'),
 c('Top değil, topçularınızla bizimkiler konuşsun.', 'Akşam: Konuştular. İki dilde aynı küfür çıktı ortaya. Ortak tatbikat dediğin bu galiba.', 'm3 i1 d-1', 'sakin', { kart: 'tatbikat' })
-], { konu: 'vold', kos: D => D.bitti >= 4 && !var_(D, 'vold_kandir') });
+], { konu: 'vold', kos: D => D.bitti >= 4 && !var_(D, 'vold_kandir') && !var_(D, 'voltGit') });
 MU('mu_kandir', 'vold', 'Komutan. Üç kere yanlış yer verdiniz bana. Üçüncüde anladım. Ben de olsam yapardım. Yalnız şunu bilin: o üç listeyi ben kimseye göndermedim. Birincisinden sonra durmuştum.', [
 c('Özür dilerim, Albay. Bunu hak etmediniz.', 'Etmiş olabilirim. İlkini gönderdim çünkü. Şimdi sıfırdan başlayalım mı? Adım Marten.', 'd4 m2 i-3', 'durust', { bayrak: 'vold_dost' }),
 c('O zaman dördüncüsü doğru olacak.', 'Doğru çıktı. Gözlerimle gördüm. Bunu da kimseye yazmadım.', 'd3 i-1 m1', 'sakin', { bayrak: 'vold_dost' }),
 c('Savaşta herkes herkesi dener.', 'Evet. Yazık olan da o zaten. İyi günler komutan.', 'i3 d-2 m1', 'sert')
-], { konu: 'vold', tek: 1, agir: 6, kos: D => var_(D, 'vold_kandir') && D.gun - D.bayrak.vold_kandir >= 2 });
+], { konu: 'vold', tek: 1, agir: 6, kos: D => var_(D, 'vold_kandir') && !var_(D, 'voltGit') && D.gun - D.bayrak.vold_kandir >= 2 });
 MU('mu_gerilim', 'corvan', 'Komutan, açık söyleyeyim: göğünüz barut fıçısı. Benim başkentim "bir kıvılcım daha olursa çekiliriz" diyor. Ben çekilmek istemiyorum. Bana gösterecek bir şey verin. Küçük bir sakinlik.', [
 c('Bir gece biz atmayacağız. Bunu söyleyin.', 'Bir buçuk saat sonra: Başkente ilettim. Bir gece sessizlik, on bin kelimeden iyi. Uçaklarım kalıyor.', 'g-6 d3 m-3 i-1', 'sakin'),
 c('Kıvılcımı biz çıkarmadık General.', 'Biliyorum. Yangında kimse kimin kibriti olduğunu sormaz ama. Bir hafta daha idare ederim.', 'm3 d-3 h1', 'sert'),
 c('Uçaklarınız sivil yolları korusun, cepheden uzak.', 'Güzel. Koruma güzel kelime, kürsüde de iyi durur. {Bugece} otobüslerin üstündeyiz.', 'h4 g-2 d-1 p-600', 'sicak')
 ], { konu: 'corvan', agir: 5, kos: D => D.gerilim > 57 });
-MU('mu_veda', 'corvan', 'Bu son görüşme olabilir, yarın büyük gece. Ben vedalaşmayı beceremem, o yüzden bağırıyorum: bütün uçaklarım yakıt aldı! Emir bekliyorlar! Benden değil! Sizden!', [
+MU('mu_veda', 'corvan', 'Bu son görüşme olabilir, büyük gece geldi. Ben vedalaşmayı beceremem, o yüzden bağırıyorum: bütün uçaklarım yakıt aldı! Emir bekliyorlar! Benden değil! Sizden!', [
 c('Kalksınlar General. Sabah peynir var.', 'Duydunuz mu çocuklar? Peynir var! Komutan... sabah o ekranda sizi göreceğim. Bu bir emirdir.', 'g3 m2 d-2 p-900', 'sicak', { kart: 'devriye' }),
 c('Yakıtları dursun. Yaralı gelirse taşırsınız.', 'Taşırız. Hiç kimseyi taşımamayı umarak, bütün gece motor sıcak bekleriz.', 'h4 m2 d-1', 'sakin'),
 c('Teşekkür ederim, Ines.', 'Bana General demediniz. İyi. Şimdi ekranı kapatın, ağladığımı askerlerim görmesin.', 'm4 d2 i-2', 'durust')
 ], { konu: 'corvan', tek: 1, agir: 9, kos: D => D.gorev === 'son' });
-MU('mu_doktor', 'tabip', 'Bu sefer ben istedim görüşmeyi. Talmark’ta bir yanık merkezi var, altı yatak ayırdılar. Sekiz hastam var. Listeyi yapamıyorum komutanım. Yani yaptım, dört kere. Her seferinde başka altı çıkıyor.', [
-c('Sekizini de yolla. İki yatağı ben istetirim.', 'Akşam: İstediniz, buldular. Birini kendi depo odasına yatırmışlar, penceresi varmış. Sekizi de uçakta.', 'h5 d-3 p-700', 'sicak'),
-c('En ağır altısı. Kalan ikisi için oradan doktor gelsin.', 'Akşam: İki doktor geldi, biri hiç oturmadı. Doğru karar. Listeyi kendim imzaladım.', 'h3 d1 p-600 m-1', 'sakin'),
-c('Bu listeyi benimle birlikte yap. Tek başına taşıma.', 'Bir saat sonra: Bitti. Kahve soğudu, ikimiz de içtik. Sağ olun komutanım, imza ikimizin.', 'm4 h2 i-2', 'durust')
+MU('mu_doktor', 'renn', 'Ilse Renn, Talmark yanık merkezi. Doktorunuz Yusuf Bey bizden yer istedi. Altı yatağım var, listesinde sekiz ad. Listeyi dört kere yapmış, her seferinde başka altı kişi çıkmış. Beşinciyi ona yaptırmayın, komutan.', [
+c('Sekizi de gelsin. İki yatağı ne yapın edin, bulun.', 'Akşam: Bulduk. Biri depo odamızda, ama penceresi var. Sekizi de uçakta, çorbaları hazır.', 'h5 d-3 p-700', 'sicak'),
+c('En ağır altısı gelsin. Kalan ikisi için bize doktor yollayın.', 'Akşam: İki doktorum yola çıktı. Biri hiç oturmaz, sandalye vermeyin, alınır. Doğru karar.', 'h3 d1 p-600 m-1', 'sakin'),
+c('Beşinci listeyi Yusuf Hoca’yla birlikte ben yaparım.', 'Bir saat sonra: Liste geldi, altında iki imza var. Böyle kâğıt az görürüm. Altı yatağı hazırlıyorum.', 'm4 h2 i-2', 'durust')
 ], { konu: 'doktor', tek: 1, kos: D => D.yarali > 3 });
 TA('ta_gece', 'kurmay', 'Tatbikat saatini seçin, komutanım. Gündüz yaparsak herkes görür, kendine güvenir. Gece yaparsak kimse görmez, herkes birbirine çarpar. Asıl iş gece ama.', [
 c('Gece. Çarpışsınlar, burada çarpsınlar.', 'Gece yarısı: İki burun, bir termos. Sonunda karanlıkta kimin nefes aldığını tanıyorlardı.', 'm-4 i1', 'sert', { kart: 'tatbikat' }),
@@ -958,7 +963,7 @@ c('Önce asansörleri tamir edin. Tatbikat sonra.', 'Akşam: Çalışıyor ikisi
 ], { konu: 'sehir' });
 TA('ta_elif', 'muhendis', 'Programı tatbikatta denedik. Yirmi hedef verdim, on dokuzunu bildi. Yirminci bir uçurtmaydı, ona da "bilmiyorum" dedi. Bilmiyorum demeyi öğrendi! Ağlayacaktım. Kuralım mı artık?', [
 c('Kur. Bilmediğini söyleyen makineye güvenirim.', 'Bunu programın ilk satırına yazdım. Bilgisayar okumuyor ama ben okuyorum.', 'i6 p-1500 m-1 d-1', 'sicak'),
-c('İnsanlarla yarıştır. Kim nerede yanılıyor, görelim.', 'Bir buçuk saat sonra: Emre Onbaşı yirmide yirmi. Uçurtmaya "uçurtma" dedi. Program sonucu üç kere yeniden hesapladı.', 'm3 i1 p-500 d-1', 'sakin', { kart: 'tatbikat' }),
+c('İnsanlarla yarıştır. Kim nerede yanılıyor, görelim.', 'Bir buçuk saat sonra: Emre Onbaşı yirmide yirmi. Uçurtmaya "uçurtma" dedi. Program inanmadı, baştan hesapladı.', 'm3 i1 p-500 d-1', 'sakin', { kart: 'tatbikat' }),
 c('Bir ay daha dene. Acele etmeyelim.', 'Bir ay. Peki. Teoride sabırlı biriyim.', 'm1 d2 i-1', 'sert')
 ], { zincir: 1, konuAd: 'Yeni program' });
 TA('ta_pil2', 'dogan', 'Bugün ben uçuyorum, sizinkiler bana kilitlenmeden tanımaya çalışıyor. Yirmi geçiş yapacağım. Üsteğmen Karaca "siz rahat uçun" dedi. Rahat uçamam ben, komutanım, işim o değil.', [
@@ -983,7 +988,7 @@ c('Kâğıtta herkes kazanır. Ekipleri çalıştır.', 'Akşam: Çalıştırdı
 ], { konu: 'kagit' });
 TA('ta_radarsiz', 'emre', 'Komutanım, ben bir şey düşündüm. Ekranlar kapanırsa diye. Sesle bulalım. Bu tarlaya oturup gözümüzü kapatalım, motorun sesinden yönünü söyleyelim. Babamın minibüsünü bir kilometreden bilirdim ben.', [
 c('Gözler kapansın. Minibüsü kim sürüyor?', 'Bir saat sonra: Sekiz kişiden altısı bildi. İdris Başçavuş yarım kulakla birinci oldu, kimse inanamadı.', 'm2 i-1 d-1', 'sicak', { kart: 'erken' }),
-c('Gece yapın, rüzgârlı havada. Zoru o.', 'Gece yarısı: Bir tek ben bildim. Bir de Parazit, komutanım. O ikimizden önce havladı.', 'm-2 i2', 'sert', { kart: 'erken', kos: D => var_(D, 'parazit'), kilit: 'Gece kulağı en iyi kişi henüz bataryada değil' }),
+c('Gece yapın, rüzgârlı havada. Zoru o.', 'Gece yarısı: Bir tek ben bildim. Bir de Parazit, komutanım. O benden önce havladı.', 'm-2 i2', 'sert', { kart: 'erken', kos: D => var_(D, 'parazit'), kilit: 'Gece kulağı en iyi kişi henüz bataryada değil' }),
 c('Kulağa güvenmem. Yedek ekran kurun.', 'Akşam: Kurduk. Fişi, kablosu, hepsi tamam. Ben yine akşamları dinliyorum, izinsiz.', 'i3 p-1300 m1', 'sakin')
 ], { konu: 'tat', tek: 1 });
 TA('ta_ortak', 'corvan', 'Komutan! Ortak tatbikat! Benim pilotlar, sizin bataryalar! Kimse kimseye ateş etmeyecek, yalnız sayacağız. Kaybeden taraf akşam yemek pişirir. Benimkiler berbat pişirir, uyarayım.', [
@@ -1056,14 +1061,14 @@ c('Sarp’la birlikte dinle. O sayar, sen anlarsın.', 'Bir saat sonra: Kapalı 
 c('Düğün ertelenen köyü not et. Orada asker var.', 'Bir saat sonra: Vardı. İçim bir tuhaf oldu, o gelini düşünüyorum. Yer haritada.', 'i7 m-2 g1', 'sert'),
 c('Onlar da bizim radyoyu dinliyordur, dikkat et.', 'Haklısınız! Bizim yol durumunu yarından itibaren biraz... şiirsel okuyacağım.', 'i4 h-1 d1', 'sakin')
 ], { konu: 'kayit', tek: 1 });
-const S = () => OPS.S, gece = () => !!(S().cfg && ['gece', 'safak', 'aksam'].includes(S().cfg.tod)), yer = k => !!(S().m && [].concat(k).includes(S().m.k)), sivilYer = () => yer(['sehir', 'liman']), ariza = () => typeof SAVUN !== 'undefined' && SAVUN.bat.some(b => b.tr === 0 && b.ariza), inik = v => (S().siginak || 0) < v;
+const S = () => OPS.S, gece = () => !!(S().cfg && ['gece', 'safak', 'aksam'].includes(S().cfg.tod)), yer = k => !!(S().m && [].concat(k).includes(S().m.k)), sivilYer = () => yer(['sehir', 'liman']), ariza = () => typeof SAVUN !== 'undefined' && SAVUN.bat.some(b => b.tr === 0 && b.ariza), inik = v => (S().siginak || 0) < v, dustu = () => (S().gecen || 0) > 0 || (S().can || 1) < .97; /* nobody speaks of rubble in a clean raid */
 CA('ca_yolcu', 'kurmay', 'Rotasını şaşırmış bir yolcu uçağı hattın içinde. Yüz altmış kişi. Ateşi biraz keselim mi?', [
 c('Kesin, geçsin.', 'Kestik... Geçti. Kule teşekkür ediyor, yolcular bulut sandı.', 'h3 m-1', '', { is: 'ateskes:12' }),
 c('Rotasını hemen çevirsinler.', 'Kule çevirdi. İçeridekiler çaylarını döktü, o kadar.', 'd-2 i1')
 ], { faz: ['bekle', 'baskin'], sure: 20, sus: 0 });
 CA('ca_stat', 'vali', 'Komutanım, stadın projektörleri yanıyor! Bekçi anahtarı evde unutmuş. Sigortayı mı attırayım?', [
-c('Attır. Bütün şehir sönsün.', 'Attı. Artık mum bile yok efendim. Çok güzel yıldız varmış.', 'h-1', '', { is: 'karart' }),
-c('Bekçiyi bekle, mahalle karanlıkta kalmasın.', 'Bekçi pijamayla koşuyor. Alkışlıyorlar.', 'h2 i-1')
+c('Attırın. Bütün şehir sönsün.', 'Attı. Artık mum bile yok efendim. Çok güzel yıldız varmış.', 'h-1', '', { is: 'karart' }),
+c('Bekçiyi bekleyin, mahalle karanlık kalmasın.', 'Bekçi pijamayla koşuyor. Alkışlıyorlar.', 'h2 i-1')
 ], { faz: 'bekle', kos: () => gece() && yer('sehir') && !S().karart });
 CA('ca_uyku', 'ustegmen', 'Komutanım, ekip ayakta uyuyor. Beş dakika gözlerini kapatsınlar mı? Ben ekrana bakarım.', [
 c('Kapatsınlar. Sen de sonra.', 'Uyudular bile. Biri botuna sarıldı.', 'm3 i-2', '', { is: 'dinlen:.4' }),
@@ -1138,14 +1143,14 @@ CA('ca_pist', 'dogan', 'Doğan 1. Pistteki uçakları kaldıralım mı? Yerde du
 c('Kalksınlar, uzakta dönsünler.', 'Kalktık. Aşağısı oyuncak gibi görünüyor. İyi şanslar.', 'p-1500 m2'),
 c('Kalsınlar, üstlerini kapatın.', 'Kapattık. Ben de içindeyim, kemeri bağladım.', 'm-1', '', { is: 'guc:.03' })
 ], { faz: 'bekle', kos: () => yer('us') });
-CA('ca_yakit', 'isci e 52', 'Rafineriden Usta. Tankların birini boşaltıp öbürüne alabilirim. Pompa çok ses yapar ama yangın küçük kalır.', [
+CA('ca_yakit', 'isci e 52', 'Rafineri, vardiya ustası. Tankların birini boşaltıp öbürüne alabilirim. Pompa çok ses yapar ama yangın küçük kalır.', [
 c('Al. Ses olsun, yangın olmasın.', 'Pompa çalışıyor. Mahallenin bütün kedileri uyandı.', 'p-800 h-1', '', { is: 'guc:.05' }),
 c('Dokunma, ekibin insin aşağı.', 'İndik. Aşağıda satranç var. Kimse taş oynatmıyor.', 'm2 h1 i-1', '', { is: 'siginak:.1' })
 ], { faz: ['bekle', 'ara'], kos: () => yer('rafineri') });
-CA('ca_yangin', 'itfaiye', 'Depoda yangın. İçeri girersem söner. Girebilmem için tepemde bir dakika kimse ateş etmesin.', [
+CA('ca_yangin', 'itfaiye', 'Düşen bir parça depoyu tutuşturdu. İçeri girersem söner. Girebilmem için tepemde bir dakika kimse ateş etmesin.', [
 c('Gir. Üstünde kimse ateş etmeyecek.', 'Girdik. Sıcak burası. Tamam, tamam, söndü.', 'h2 m-1', '', { is: ['ateskes:8', 'guc:.07'] }),
 c('Olmaz. Dışarıdan söndür.', 'Dışarıdan da söner. Biraz daha uzun yanar.', 'm1 h-1', '', { is: 'guc:.02' })
-], { faz: 'baskin', sure: 16 });
+], { faz: 'baskin', sure: 16, kos: () => dustu() || (S().vur || 0) > 0 });
 CA('ca_dost', 'dogan', 'Doğan 1, yakıtım bitiyor, eve sizin üstünüzden dönmem lazım. On saniye!', [
 c('Geç. Kimse ateş etmesin.', 'Geçtim! Teşekkürler Kalkan. Alnım ıslak.', 'm3 h-1', '', { is: 'ateskes:10' }),
 c('Dolaş, burası dolu.', 'Dolaşıyorum... İğne kırmızıda. İndim. Motor pistte sustu.', 'm-3 i1 d1')
@@ -1157,7 +1162,7 @@ c('Yap. Paradan kısma.', 'Yaptım. Yeni parça, eski kadın. Çalışıyor.', '
 CA('ca_mermi', 'lojistik', 'Bir batarya bağırıyor, füze bitiyor! Kamyonum hazır, yol açık değil. Yine de çıksın mı?', [
 c('Çıksın, farlar kapalı.', 'Çıktı. Şoför türkü söylüyor, telsizi kapatmayı unutmuş.', 'm-2 p-900', '', { is: 'yedek:2' }),
 c('Beklesin. Kamyonu harcamam.', 'Bekliyor. Şoför bana kötü bakıyor, olsun, bakabiliyor.', 'm2')
-], { faz: 'baskin', sure: 16 });
+], { faz: 'baskin', sure: 16, kos: () => typeof SAVUN !== 'undefined' && SAVUN.bat.some(b => b.tr === 0 && b.durum === 'hazir' && b.S.fuze.length && b.rampa.reduce((n, r) => n + r.dolu, 0) < b.S.rampa * b.S.hucre * .5) });
 CA('ca_balkon', 'halkla', 'İnsanlar balkona çıkmış, telefonla gökyüzünü çekiyorlar! Hoparlörden ne diyeyim?', [
 c('"İçeri girin, videoyu ben yollarım."', 'Güldüler, girdiler. Şimdi video istiyorlar, söz verdiniz.', 'h2 i-1', '', { is: 'siginak:.15' }),
 c('Bağır, sert olsun.', 'Bağırdım. Ben bile korktum. Balkonlar boş.', 'h-1', '', { is: 'siginak:.25' })
@@ -1170,14 +1175,14 @@ CA('ca_leke', 'emre', 'Komutanım, sesim geliyor mu? Şu küçük leke... Atış
 c('Geliyor. İşaretle hepsini.', 'İşaretledim! Haritada. Sesim titredi, kusura bakmayın.', 'i-1 m2', '', { is: 'bul' }),
 c('Emin olana kadar bak.', 'Bakıyorum. Emin gibiyim. Tam emin değilim. Bakıyorum.', 'i2')
 ], { faz: 'baskin', sus: 0 });
-CA('ca_yarali', 'cavus k 32', 'Sürücümüz kolundan yaralı. "Kalırım" diyor. Yarası küçük, inadı büyük. Geri yollayayım mı?', [
+CA('ca_yarali', 'cavus k 32', 'Sürücümüz kolunu kapağa sıkıştırdı. "Kalırım" diyor. Yarası küçük, inadı büyük. Geri yollayayım mı?', [
 c('Yolla. İnat geri gelir.', 'Yolladım. Ambulansın arkasından bana dilini çıkardı. İyi yani.', 'h1 m2 i-1'),
 c('Sarın, kalsın. Kararı onun.', 'Kaldı. Tek elle sürüyor. Öbürüyle bana işaret yapıyor.', 'm1 h-1', '', { is: 'dinlen:.1' })
 ], { faz: 'baskin', sus: 0 });
 CA('ca_mahalle', 'muhtar e 60', 'Mahalleli enkaza koşuyor, elleriyle kaldıracaklar. Durdurayım mı? Beni dinlemezler ama seni dinlerler.', [
 c('Dursunlar. Ekip iki dakikada orada.', 'Durdular, dişlerini sıkarak. Ekip geldi, çıkardılar. Bir köpekmiş, sapasağlam.', 'h-1', '', { is: 'siginak:.15' }),
 c('Bırak yardım etsinler, başlarında dur.', 'El ele verdiler, iki dakikada kalktı. Toz içindeyiz ama iyiyiz.', 'h3 i-2', '', { is: 'guc:.03' })
-], { faz: 'baskin', kos: sivilYer });
+], { faz: 'baskin', kos: () => sivilYer() && dustu() });
 CA('ca_telsiz', 'istihbarat', 'Karşı telsizde biri bizim dilimizde konuşuyor: "Ateşi kesin, komuta değişti." Güzel aksan. Yalan.', [
 c('Kimse inanmasın. Parola sor.', 'Sordum. Durdu, sonra "kolay gelsin" dedi ve kapattı. Nazik adam.', 'i2 m-1'),
 c('Cevap ver, oyala biraz.', 'Üç dakika menemen tartıştık. Soğanlı diyor. Yerini de buldum.', 'g1', '', { is: 'bul' })
@@ -1189,7 +1194,7 @@ c('Geç. Onunla sonra ilgileniriz.', 'Geçtim komutanım. Elimi omzuna koydum ge
 CA('ca_su', 'itfaiye', 'Ana boru patladı, sokak dere oldu. Suyu kesersem hortumlar susar, kesmezsem sığınağa akar.', [
 c('Kes. Deniz suyu kullan.', 'Kestim. Tuzlu su geliyor. Kaşlarımız beyazladı.', 'h1 p-700'),
 c('Kesme, sığınağa pompa koy.', 'Pompa çalışıyor. Herkes ayaklarını sandalyeye çekti.', 'h-1', '', { is: 'guc:.04' })
-], { faz: 'baskin', kos: () => yer('sehir') });
+], { faz: 'baskin', kos: () => yer('sehir') && dustu() });
 CA('ca_parazit', 'er e 20', 'Parazit havlıyor komutanım! Ekranda bir şey yok ama o havlıyor. Kuzeye bakıyor.', [
 c('Köpeğe güven. Sireni çalın.', 'Çaldı. Parazit yerine yattı. Görevini yaptı, sıra bizde.', 'm2 h-1', '', { is: 'siren' }),
 c('Ekrana güven.', 'Ekran temiz. Parazit bana kırıldı, sırtını döndü.', 'i1 m-1')
@@ -1247,11 +1252,11 @@ c('Bu hat iş için, Albay.', 'Haklısınız. Kapatıyorum. Sağ salim çıkın 
 CA('ca_vold', 'vold', 'Vold burada, uyuyamadım. Kendi deponuzda sayılan ama benim olan sekiz füze var. Sayıyı karıştırayım mı?', [
 c('Karıştırın. Yarın çözeriz.', 'Karıştı. Matematikte hiç iyi değildim zaten.', 'd-2', '', { is: 'yedek:2' }),
 c('Doğru sayı kalsın, Albay.', 'Kaldı. Rahatladım da, üzüldüm de.', 'd2 m-1')
-], { faz: 'ara', sefer: 1, sus: 1, kos: D => var_(D, 'vold_dost') });
+], { faz: 'ara', sefer: 1, sus: 1, kos: D => var_(D, 'vold_dost') && !var_(D, 'voltGit') });
 CA('ca_abla', 'abla', 'Kuzum, santraldeki kız yine bağladı. Bir şey demeyeceğim. Ses duydum, senin yanında mı düştü o?', [
 c('Uzağa düştü abla. İyiyim.', 'İyi. Kapat o zaman, işin var. Kapat dedim. Önce sen kapat.', 'm2 i-1'),
 c('Yakına düştü. Ama iyiyim.', 'Doğruyu söyledin, aferin. Şimdi derin bir nefes al. Aldın mı? Hadi.', 'm3 d-1')
-], { faz: 'ara', sefer: 1, tek: 1, kos: D => D.gun >= 4 });
+], { faz: 'ara', sefer: 1, tek: 1, kos: D => D.gun >= 4 && dustu() });
 CA('ca_teknik', 'ustegmen', 'Vinç yavaş, elle yüklersek daha çok füze hazır olur. Ama kollar bitti komutanım, gözler de.', [
 c('Elle. Ben de sesli sayıyorum.', 'Saydınız, taşıdık. Otuz ikide sesiniz kısıldı, bizim kollar gibi.', 'm-2', '', { is: 'yedek:2' }),
 c('Vinç çalışsın, siz oturun.', 'Oturduk. Vinç tıkır tıkır, ninni gibi.', 'd-1', '', { is: 'dinlen:.35' })
@@ -1272,9 +1277,293 @@ CA('ca_kule', 'cavus k 37', 'Gözcü kulesindeyim, rüzgâr çok sert, kule sall
 c('İn. Seni kuleden çok severim.', 'İndim. Bacaklarım hâlâ sallanıyor. Sağ olun komutanım.', 'm3 i-2'),
 c('Kal, kendini bağla.', 'Bağlandım. Gemici düğümü. Batı temiz, midem değil.', 'm-2 i3')
 ], { faz: 'bekle', kos: () => !!(S().cfg && ['firtina', 'yagmur', 'kapali'].includes(S().cfg.wx)), sus: 0 });
-CA('ca_sessiz', 'istihbarat', 'Karşı taraf yirmi dakikadır sustu. Telsiz, radar, hiçbir şey. Bu sessizliği hiç sevmedim.', [
+CA('ca_sessiz', 'istihbarat', 'Karşı taraf bir süredir susuyor. Telsiz, radar, hiçbir şey. Bu sessizliği hiç sevmedim.', [
 c('Siren çalsın, herkes insin.', 'Çaldı. Yanılırsam özür dilerim. Umarım özür dilerim.', 'h-1', '', { is: 'siren' }),
 c('Uçakla bak, nereden gelecekler.', 'Baktım. Yerleri haritada. Haklıymışım, sevinmedim.', 'p-1200', '', { is: 'bul' }),
 c('Bekle. Belki onlar da uyuyor.', 'Belki. Ben beklerim. En iyi yaptığım şey bu.', 'm2 i-1')
 ], { faz: 'bekle', sus: 2 });
+BUS.on('komut', d => { if (!d || d.k !== 'iste' || !d.r || (W.on && !(OPS.S.cfg && OPS.S.cfg.sefer))) return; const F = KOMUT.K.bayrak; F.isteN = (+F.isteN || 0) + 1; F['ist_' + d.r.id] = KOMUT.K.gun; if (d.r.derece === 0) F.istAz = KOMUT.K.gun; });
+const ist = (k, n = 1) => D => !!D.bayrak['ist_' + k] && D.gun - D.bayrak['ist_' + k] <= n, isteN = D => +D.bayrak.isteN || 0, sonra_ = (k, n) => D => var_(D, k) && D.gun - D.bayrak[k] >= n;
+TE('te_beh1', 'katip', 'Behice Tunç, Bakanlık, istek kalemi, oda yüz on dört. Cepheden gelen her kâğıt benim masamdan geçer. Usulü söyleyeyim: siz istersiniz, ben gönderirim. Az da gönderirim, çok da, ama boş göndermem. Sorusu olan?', [
+c('Yok. Yalnız sizi neden kimse tanımıyor?', 'Tanıyan arar, arayan uzatır, uzatınca kamyon bekler. Yirmi altı yıldır böyle iyi.', 'd5 m-1', 'sakin', { bayrak: 'behice' }),
+c('Var. Gece üçte istersem ne olur?', 'Gece üçte istersiniz, üç buçukta mühürlerim. Odam soğuk zaten, paltoyla oturuyorum.', 'm4 d-1', 'sicak', { bayrak: 'behice' }),
+c('Ben ricacı olmaya alışık değilim.', 'Rica eden yok ki. Asker yazar, bakanlık yollar. Utanacak bir şey olsaydı formda kutusu olurdu.', 'm2 h1 d-1', 'durust', { bayrak: 'behice' })
+], { tek: 1, agir: 14, kos: D => D.gun >= 2 });
+TE('te_beh0', 'katip', 'Behice Tunç. Masamda her karargâhın bir gözü var. Sizinki boş, içine kalemlerimi koydum. Şunu öğrenmek istiyorum: ihtiyacınız mı yok, yoksa istemeyi ayıp mı sayıyorsunuz?', [
+c('İhtiyacımız olursa yazarım. Göz sizde kalsın.', 'Kalemleri çıkarmıyorum o zaman. Ama göz sizin, kapısı açık.', 'd5 m-2', 'sakin'),
+c('İkincisi galiba. Aileden kalma huy.', 'Bende de var o huy. Üç yıl pencere istemedim, sonra duvar olduğunu fark ettim. İsteyin komutanım.', 'm3 h1 i-1', 'durust'),
+c('Elimizdeki yetiyor. Boş göze başkasını yazın.', 'Yazdım: Yayla ileri üssü, altı soba. Sizin adınıza teşekkür edecekler, haberiniz olsun.', 'h3 d3 m-3', 'sicak')
+], { tek: 1, agir: 4, kos: D => isteN(D) === 0 && D.gun >= 5 && var_(D, 'behice') });
+TE('te_beh2', 'katip', 'Oda yüz on dört. Kâğıtlarınızın hepsi onaylandı, şimdi de ben bir şey isteyeceğim. Komisyon karşılık soruyor. Para değil. Üç şey yazmışlar, birini siz seçin, gerisini ben sustururum.', [
+c('Komisyon gelsin, bir gece bataryada kalsın.', 'Üç kişi gelecek. Birinin tansiyonu var, birinin fikri. Yeşil deftere yazdım: verilen söz bir.', 'd7 m-3', 'sakin', { bayrak: 'soz1', sonra: 'to_heyet', gun: 2 }),
+c('İdris Başçavuş bir hafta sizin okulda ders versin.', 'Kırk acemi var orada, topu resimden biliyorlar. Yeşil deftere yazdım. Onu geri de isteyeceksiniz, biliyorum.', 'd6 m-2 i-1', 'sicak', { bayrak: 'soz1', sonra: 'ce_ders', gun: 3 }),
+c('Her sabah yediden önce bir sayfa rapor. Söz.', 'Yediden önce kimse söz vermez bana. Yazdım. Saatim doğrudur, bilginiz olsun.', 'd6 i-2 p-300', 'durust', { bayrak: 'soz1', sonra: 'te_rapor', gun: 3 })
+], { tek: 1, agir: 16, kos: D => isteN(D) >= 2 && sonra_('behice', 1)(D) });
+TO('to_heyet', 'kurmay', 'Komisyon {dun} buradaydı, komutanım. Üç kişi. Birincisi kaskı ters taktı, ikincisi sabaha kadar sandık taşıdı, üçüncüsü ilk sirende sizin sandalyenize oturdu, sabaha kadar kalkmadı. Rapor yazacaklar. Neyi öne koyalım?', [
+c('Sandık taşıyanı. Ellerinin fotoğrafını koy.', 'Akşam: Koydum. Avuçları su toplamış. Komisyonda on dakika elden ele dolaşmış o resim.', 'd6 m2 i-3', 'sicak', { bayrak: 'soz_tut' }),
+c('Ne gördülerse yazsınlar. Karışma.', 'Ertesi sabah: Yazmışlar. "Burada eksik olan şey uykudur" diye bitiyor. Bir sandık da kahve gelmiş.', 'd3 m3 h-1', 'durust', { bayrak: 'soz_tut' }),
+c('Sandalyeme oturanı. O bile kalkmak istemediyse...', 'Çok geçmeden: Okuyunca kızmış, sonra gülmüş. Size bir sandalye yollamış, tekerlekli. Kapıdan geçmiyor.', 'm5 d-2 h1', 'sert', { bayrak: 'soz_tut' })
+], { zincir: 1, konuAd: 'Verilen söz' });
+CE('ce_ders', 'idris', 'Döndüm komutanım. Kırk çocuk vardı. Üç gün topa dokundurmadım, dinlettim. Dördüncü gün müdür geldi, "ne zaman başlayacaksınız" dedi. "Bitti" dedim. Kırkı da artık gözü kapalı duyuyor. Bir kusurum oldu yalnız.', [
+c('Neymiş kusurun?', 'Dördü peşime takıldı. Trende fark ettim. Kâğıtları tamam, yalnız kimse bana sormamış. Kapıda duruyorlar.', 'm5 d-2 p-600', 'sicak', { kart: 'top', bayrak: 'soz_tut' }),
+c('Bir hafta bensiz iyi dayandın.', 'Dayandım. Orada çay poşetten içiliyor komutanım. Bir daha söz verirken beni düşünün.', 'm3 d1 i-1', 'sakin', { bayrak: 'soz_tut' }),
+c('Kulağının birini de orada bırakmışsın.', 'Zaten sağlamı bıraktım. Kalan bana yeter. Müdür de imzaladı, kırkı da geçmiş.', 'd4 m1 h-1', 'durust', { bayrak: 'soz_tut' })
+], { zincir: 1, konuAd: 'Verilen söz' });
+TE('te_rapor', 'katip', 'Behice Tunç. Üç sabahtır raporunuz yediden önce masamda. İlkinde baskın vardı, ikincisinde toplantı, üçüncüsünde yalnız "Herkes sağ" yazıyordu. Bakan üçüncüsünü çerçeveletti. Yarın ne göndereceksiniz?', [
+c('Yine aynısını göndermek isterim.', 'Ben de almak isterim. Bakan "uzun rapor yazanlara örnek olsun" diye koridora astırdı.', 'd5 m2 i-2', 'sicak', { bayrak: 'soz_tut' }),
+c('Yarın yazamayabilirim. Uyumam lazım.', 'Uyuyun. Yarınkini ben yazarım: "Komutan uyuyor, herkes sağ." İkisi de resmî bilgidir.', 'm5 d-2', 'durust', { bayrak: 'soz_tut' }),
+c('Uzun yazacağım. Eksikler bir sayfaya sığmadı.', 'Uzununu ben okurum, kısasını yukarı yollarım. Yirmi altı yıldır devlet böyle dönüyor.', 'i3 d2 m-2', 'sakin', { bayrak: 'soz_tut' })
+], { zincir: 1 });
+TE('te_beh3', 'katip', 'Yeşil defterin ikinci sayfası. Bu defa istek benden değil, yan bölgeden: {bugece} onların göğü boş kalacak. Sizde bir ekip fazla görünüyor. Fazla olmadığını biliyorum. Kâğıtta öyle görünüyor.', [
+c('Gitsin. Sabah kahvaltısına geri isterim.', 'Ertesi sabah: Döndüler, saat altı elli. Yan bölge bir tepsi baklava yollamış. Kaydını tuttum, kırk iki dilim.', 'd9 m-4 i-2', 'sicak', { bayrak: 'soz2' }),
+c('Ekip veremem. Mühimmatımdan bir kamyon alsınlar.', 'Bir kamyon. Yazdım: "istemeden verdi". Yarın sizin kâğıdınız gelince bu satır en üstte duracak.', 'd5 p-2500 m-1', 'sakin', { bayrak: 'soz2' }),
+c('Benim göğüm de boş kalır o zaman. Hayır.', 'Hayır da bir cevaptır. Bir "hayır" bir kere mühür ister, bir "olur" üç kere. Kolayını seçtiniz.', 'm4 i1 d-4', 'sert')
+], { tek: 1, agir: 12, kos: D => isteN(D) >= 4 && sonra_('soz1', 3)(D) });
+TE('te_beh4', 'katip', D => `Oda yüz on dört. ${var_(D, 'soz2') ? 'Yan bölgeyi örttüğünüz geceyi unutmadım. ' : ''}Yirmi altı yılda iki söz tutan komutan gördüm, üçüncüsü sizsiniz. Şimdi usulsüz bir şey söyleyeceğim. Annem Karasu’da oturur. Barajın hemen altında. O gece telefonu ben açamadım, kapıcıya açtırdım.`, [
+c('Neden söylemediniz? O gece bir batarya daha isterdik.', 'Söyleseydim kayırma olurdu. Söylemedim, iki tane yolladım. Kayıtlara bakın, birinin gerekçesi boş.', 'd5 h2 i-3', 'sicak', { bayrak: 'behiceAnne' }),
+c('Anneniz iyi mi?', 'İyi. "O gece çok gürültü vardı, çay taştı" dedi. Çaydan başka bir şey anlatmadı. Bana çekmiş.', 'h4 m2 i-2', 'sicak', { bayrak: 'behiceAnne' }),
+c('O gece herkesin annesi barajın altındaydı.', 'Bunu yazabilir miyim? Komisyonda okumak istiyorum. Adınızı koymadan, usulüne uygun.', 'd6 m1 h-1', 'durust', { bayrak: 'behiceAnne' })
+], { tek: 1, agir: 14, kos: D => D.bitti >= 7 && sonra_('soz_tut', 1)(D) });
+TE('te_cev4', 'mufettis', 'Cevat Onar. Bu defa kaşık için değil. Bakanlıkta bir hanım var, oda yüz on dört. Yirmi iki yıldır birbirimize eksik evrak yollarız. Hiç görmedim. Dün cevabının altına "üşütmeyin" yazmış. Bu usule uygun mu?', [
+c('Uygun. Siz de cevap yazın.', 'Taslak yaptım, on bir sayfa oldu. Kısaltınca "siz de" kaldı. Onu yolluyorum.', 'm4 h1 d-1', 'sicak', { bayrak: 'cevatYaz', sonra: 'to_cev5', gun: 3 }),
+c('Cevat Bey, o odaya bir gidin.', 'Gidemem. Yüz on dördüncü oda eksi üçte, kapısında randevu defteri var. Defteri de o tutuyor.', 'm3 i-1', 'durust', { bayrak: 'cevatYaz', sonra: 'to_cev5', gun: 3 }),
+c('Benim hattımı bunun için mi meşgul ettiniz?', 'Haklısınız. Kapatmadan şunu bildireyim: istekleriniz ile gelen malzeme kuruşuna kadar tutuyor. Huzursuz oldum.', 'd5 m-2', 'sert', { sonra: 'to_cev5', gun: 4 })
+], { tek: 1, agir: 12, kos: D => isteN(D) >= 3 && D.bitti >= 6 && var_(D, 'kasik') && var_(D, 'behice') });
+TO('to_cev5', 'kurmay', 'Kantinde bir durum var. Müfettiş Cevat Bey denetime geldi. Yarım saat sonra bakanlıktan bir hanım geldi, paltolu, elinde yeşil defter. Karşı karşıya oturdular. Kırk dakikadır birbirlerine evrak uzatıyorlar. İkisi de çok mutlu.', [
+c('Kimse o masaya yaklaşmasın. Çayı sen götür.', 'Az sonra: Götürdüm. Behice Hanım bardakları saydı, "iki" dedi. Cevat Bey "iki" diye onayladı. Nikâhta da böyle yapılmıyor mu?', 'm6 i-2', 'sicak', { bayrak: 'cevatBehice' }),
+c('Gelmişken depoyu da saysınlar.', 'Akşam: Saydılar. Birlikte. İki kaşık fazla çıktı. Cevat Bey güldü. Sesli.', 'd5 m2 i-1', 'sakin', { bayrak: 'cevatBehice' }),
+c('Hakkı bunu duymasın, düğün yemeği planlar.', 'Duydu. Pilavı hesaplıyor. Ben de iki dakikamı ayırdım, pencereden baktım. İyi geldi.', 'm5 h1 p-700', 'sicak', { bayrak: 'cevatBehice' })
+], { zincir: 1, konuAd: 'Oda 114' });
+TO('to_denet', 'lojistik', D => `Maliyeden bir denetçi geldi, gencecik, adı Cansel. Bugüne kadar başkentten istediklerimizin listesi elinde, ${isteN(D)} kalem. Hepsini tek tek görmek istiyor. Birini gösteremiyorum: siperler için gelen kumun yarısını çocuk parkına dökmüşler.`, [
+c('Parkı da göster. Kum kumdur.', 'Akşam: Götürdüm. Kaydıraktan iki kere kaydı, bir kere de tutanak için kaydı. "Amacına uygun" yazdı.', 'h4 m1 d-3', 'sicak', { bayrak: 'cansel' }),
+c('Kumu geri toplayın, liste tam çıksın.', 'Öğlene doğru: Topladık. Çocuklar kovayla yardım etti. Biri bir kovayı sakladı, görmedim dedim.', 'd5 h-3', 'sert'),
+c('Yarısını yanlış yere harcadık. Aynen yaz.', 'Çeyrek saat sonra: Okudu, imzaladı. "Bunu ilk günden söyleyen olmadı" dedi. Kalan evrakı okumadan kapattı.', 'd3 m2 p-1500', 'durust', { bayrak: 'cansel' })
+], { konu: 'para', tek: 1, agir: 4, kos: D => isteN(D) >= 5 });
+TO('to_kol', 'lojistik', 'Yeni gelenler bilmiyor, bir kere anlatayım. Füzenin parasını siz düşünmeyin, ordunun ikmal kolu her arada gelir, herkesin rafını doldurur. Kasadaki para yeni batarya ve atölye içindir. Ustam "ekmeği devlet verir, tuzu sen koy" derdi.', [
+c('Kolun şoförlerine sıcak yemek çıksın.', 'Çıkar. İlk gelen iki tabak yer, sonra "ben yemedim" der. Onu tanıyorum, kaşığından.', 'm4 p-600', 'sicak'),
+c('Kol her gece ayrı yoldan gelsin.', 'Gelir. Bir yol uzun, bir yol bozuk, biri de kayınvalidemin önünden geçiyor. Onu en sona koydum.', 'i3 d1 m-2', 'sakin'),
+c('Rafları say. Kim fazla atıyor, bilelim.', 'Saydım. Bir batarya sinek geçse atıyor. Üsteğmenine söyledim, sinekleri de saymaya başladı.', 'd4 m-2', 'sert')
+], { konu: 'depo', tek: 1, agir: 9, kos: D => D.bitti <= 3 });
+TO('to_ist1', 'kurmay', 'Bir şeyi masaya koyayım. Başkentten istemek ayıp değil, komutanım, hizmet sırası. Ama her kâğıt biraz sabır harcar. Aynı gün üst üste istersek sabır daha çabuk biter. Ben listeyi önem sırasına koydum. İlk satırı siz yazın.', [
+c('Önce mühimmat. Boş rampa kimseyi korumaz.', 'Hakkı gülümsedi. Yılda iki kere olur, saatini not ettim.', 'm3 i-1', 'sakin'),
+c('Önce göz. Nereye bakacağımızı bilelim.', 'Sarp kalemi elimden aldı, altını iki kere çizdi. Geri vermedi kalemi.', 'i4 m-2'),
+c('İhtiyacımız yoksa hiç yazmayalım.', 'O zaman boş kâğıt gönderirim. Behice Hanım boş kâğıdı da dosyalar, eminim.', 'd4 m-1', 'sert')
+], { konu: 'gun', tek: 1, agir: 5, kos: D => D.gun >= 3 && D.gun <= 9 });
+CE('ce_odunc', 'rahmi', 'Rahmi Çavuş, takviye bataryadan. Başkent bizi {dunden} beri emrinize verdi. Kâğıtta dönüş tarihi boş bırakılmış, komutanım. Bizim ekip bunu çok konuşuyor. Kimi "unuttular" diyor, kimi "güvendiler".', [
+c('Güvendiler. Tarihi savaş bitince sen yazarsın.', 'O zaman dolmakalem bulayım. Kurşun kalemle yazılmaz o.', 'm6 d-1', 'sicak', { bayrak: 'rahmi', sonra: 'to_odunc', gun: 3 }),
+c('Yarın soracağım. Belirsizlik iyi gelmez.', 'Sormasanız da olurdu komutanım. Burada çorba iyi. Ama sorun, sormadı demesinler.', 'm3 d1 h-1', 'durust', { bayrak: 'rahmi', sonra: 'to_odunc', gun: 3 }),
+c('Kâğıdı bırak, batarya hazır mı?', 'Hazır komutanım. Dün gece de hazırdık. Yalnız kimse "sizin yer şurası" demedi, park yerinde bekledik.', 'i2 d2 m-2', 'sert', { sonra: 'to_odunc', gun: 3 })
+], { konu: 'odunc', tek: 1, agir: 9, kos: ist('batarya', 1) });
+TO('to_odunc', 'kurmay', 'Rahmi Çavuş’un bataryası geri isteniyor. Asıl yerleri Yayla, orada da gök var. Ekip gitmek istemiyor, üstelik Hakkı onlara raf yapmış. Kâğıtta "derhâl" yazıyor. Benim saatime göre derhâl, yarın sabahtır.', [
+c('Bugün gitsinler. Yayla da beklemesin.', 'Bir saat sonra: Gittiler. Rafı söküp yanlarında götürdüler. Hakkı gördü, sesini çıkarmadı.', 'd6 m-3', 'sakin'),
+c('Bu gece kalsınlar, yarın erkenden yola çıksınlar.', 'Ertesi sabah: Beşte çıktılar. Kapıda bir kâğıt bırakmışlar: "Çorba için teşekkürler, dönüş tarihi yazılmadı."', 'm2 d-3', 'sicak', { kart: 'batarya' }),
+c('Behice Hanım’a sor, "derhâl" kaç gün sürer?', 'Yarım saat sonra: Sordum. "Usulde iki güne kadar derhâldir" dedi. Bir gününü aldım, sesi gülüyordu.', 'd-2 i1 m1 p-600', 'durust', { kart: 'batarya', kos: D => var_(D, 'behice'), kilit: 'Bakanlıkta tanıdığın yok' })
+], { zincir: 1, konuAd: 'Ödünç batarya' });
+CE('ce_sofor', 'sofor k 41', 'İstediğiniz fazla mühimmatı ben getirdim. Dört yüz kilometre, farsız. Önümdeki kamyonun arkasına beyaz mendil bağladık, bütün gece mendile baktım. Yalnız bir merakım var: bunlar nereye gidiyor, ben hiç görmedim.', [
+c('Bu gece kal. Bataryanın yanında dur, gör.', 'Kaldım. Gördüm. Kırk saniyede dört yüz kilometrem göğe çıktı. Dönüşte mendile daha dikkatli bakacağım.', 'm5 i-2', 'sicak', { bayrak: 'mendil' }),
+c('Bir şehrin üstüne gidiyor. Kimse görmesin diye.', 'Anladım. Demek görmediğim zaman iş iyi. O zaman hiç merak etmeyeyim ben.', 'h2 m2 d-1', 'durust', { bayrak: 'mendil' }),
+c('Önce uyu. Dönüş yolu da uzun.', 'Uyuyamam şimdi, elim hâlâ direksiyonda. Bir çay verin, park yerinde sayarım kamyonları.', 'm2 h1 p-200', 'sakin')
+], { konu: 'kol', tek: 1, agir: 9, kos: ist('muhimmat', 1) });
+KE('ke_uydu2', 'istihbarat', 'İstediğimiz uydu görüntüsü masada. Rampalar burada, burada, bir de burada. Yalnız dördüncü bir şey var. Bir köy meydanı, ortasında taşlarla koca harflerle yazılmış bir kelime. Yukarıdan bakana yazmışlar: "Buradayız."', [
+c('Haritaya "köy" yaz, kırmızıyla. Kimse yanlış basmasın.', 'Üç haritaya birden işledim. O taşları gece dizmişler, komutanım. Karartmada, elleriyle.', 'g-4 h2 i1 m-1', 'sicak', { bayrak: 'buradayiz' }),
+c('Taşların arkasına rampa saklanmış olabilir.', 'Olabilir diye baktım. Bir saat baktım. Yalnız taş var, bir de taşların kenarında top oynayanlar.', 'i5 m-2 g1', 'sert'),
+c('Arabulucuya söyle, köye haber gitsin: gördük.', 'Akşam: Gitti. Bu sabah ikinci bir geçiş oldu. Kelimenin yanına bir taş daha eklemişler, nokta gibi.', 'g-5 d-2 m1', 'sakin', { bayrak: 'buradayiz' })
+], { konu: 'uydu', tek: 1, agir: 9, kos: ist('kesif', 1) });
+TO('to_yarim', 'lojistik', 'İstediğimizin yarısı geldi. Kötü niyetten değil, komutanım, yarısını Yayla’ya vermişler. Kamyonun üstünde bir de kâğıt: "Kalanı yolda, yol uzun. B.T." Ben kırk kişilik sofraya yirmi tabak koymuş gibi hissediyorum.', [
+c('Yirmi tabak kırk kişiye yeter. Paylaştır.', 'Az sonra: Paylaştırdım. İlk yarısını kendi bataryasına isteyen olmadı. Yazın bunu bir yere.', 'm3 d2 i-2', 'sicak'),
+c('Aramızı düzeltelim. Bakana kısa bir mektup.', 'Akşam: Yolladık. Üç satır, bir teşekkür, sıfır şikâyet. Defne "bu bir silah" dedi, haklı.', 'd8 m-2 i-1', 'sakin'),
+c('Kalanını yan bölgeden ödünç al.', 'İki saat sonra: Aldım. Karşılığında turşu istediler. Üç kavanoz gitti, içim gitti.', 'm2 p-1800 d1', 'durust', { kart: 'yedek' })
+], { konu: 'depo', agir: 5, kos: D => !!D.bayrak.istAz && D.gun - D.bayrak.istAz <= 1 });
+TE('te_kus1', 'kusluca', 'Komutanım, ben Fadime, Kuşluca muhtarı. Dağın dibi, haritada yazmaz. Sizin kamyonlar geçerken köprümüz çöktü, istihkâm taburu da bir gecede yenisini kurdu. Yirmi yıldır dilekçe yazardık. Köy toplandı, size bir şey verecek. Ne istersiniz?', [
+c('Köprüyü kullanın, o yeter.', 'Yetmez. İki koç, bir de Halime Teyze’nin mantısı yola çıktı. Koçlar geri gelir belki, mantı gelmez.', 'h4 m3 i-2', 'sicak', { bayrak: 'kusluca', sonra: 'ce_kus2', gun: 2 }),
+c('Ceviz ağaçlarınızın altında bir gece bataryam dursun.', 'Durur. Ağaçlar dedemden, yaprağı sıktır. Çocuklara tembihledim: orada kimse yok, kimseyi görmediler.', 'i2 h1 m-1', 'sakin', { kart: 'siper', bayrak: 'kusluca', sonra: 'ce_kus2', gun: 2 }),
+c('Göğe bakan iki göz. Ses duyan beni arasın.', 'İki değil, yetmiş üç göz. Birinin gözü takma ama en iyi o görüyor, sormayın.', 'i5 h1 m-1', 'durust', { bayrak: 'kusluca', sonra: 'ce_kus2', gun: 2 })
+], { tek: 1, agir: 8, kos: D => ist('onarim', 2)(D) || ist('batarya', 1)(D) && D.bitti >= 4 });
+CE('ce_kus2', 'ustegmen', 'Komutanım, Kuşluca’daki mevziyi teftiş ettim. Batarya yok. Yani var, ama ben bulamadım. Köylüler rampanın üstüne ceviz çuvalları, çamaşır ve bir adet uyuyan amca koymuş. Yönetmelikte "amca" yok.', [
+c('Amca kalsın. Yönetmeliği ben düzeltirim.', 'Adı Satılmış Amca. "Ben ateş edince kalkarım" diyor. İki gecedir tam vaktinde kalkıyor.', 'm5 d-2 h1', 'sicak', { kart: 'siper' }),
+c('Amcayı eve götürün. Gerisi çok iyi.', 'Götürdük. Sandalyesini bıraktı. Karşı uçaklar dört kere üstünden geçti, dördünde de çamaşır gördüler.', 'h2 i2 m-2', 'sakin', { kart: 'siper' }),
+c('Köylü rampanın yanından çekilsin. Bugün.', 'Çekildiler, küstüler, sonra cevizi yine de gönderdiler. Emri siz verdiniz, kahvede benim adım geçiyor.', 'h-3 d3 m1', 'sert')
+], { zincir: 1, konuAd: 'Kuşluca' });
+TE('te_kus3', 'kusluca', 'Kuşluca’dan arıyorum. Bir şey isteyecek değilim. {Dun} sesleri duyduk, bütün köy ayaktaydı. Köprüden ambulanslar geçti, tek tek saydık, hepsi geçti. Eski köprü olsa ilkinde giderdi. Bunu size birinin söylemesi lazımdı.', [
+c('Sağ olun. Bunu istihkâma aynen okuyacağım.', 'Okuyun. Köprünün taşına adlarını kazıdık, yalnız birinin soyadı uzundu, sığmadı. Özür dilediğimizi söyleyin.', 'm6 d-1', 'sicak', { bayrak: 'kopruAd' }),
+c('Hepsi geçti. Bugün duyduğum en iyi haber.', 'Ben de onun için aradım. Biz burada güneş sayarız, koyun sayarız. Ambulans saymayı bu yıl öğrendik.', 'h4 m1 i-1', 'durust', { bayrak: 'kopruAd' }),
+c('{Bugece} de geçebilirler. Yolu açık tutun.', 'Açık. İki yanına kireç döktük, karartmada görünsün. Halime Teyze de termosla bekliyor.', 'h2 i3 m-2', 'sakin', { bayrak: 'kopruAd' })
+], { tek: 1, agir: 7, kos: D => oynandi(D) && D.yarali > 0 && sonra_('kusluca', 3)(D) });
+const gec = (a, b = 13) => D => D.bitti >= a && D.bitti <= b, kayipGece = D => Math.max(0, D.gun - 1 - D.bitti);
+TO('to_kilavuz', 'halkla', 'Uzak doğudan gelen bataryaların kılavuzunu çevirttim. Tek bulduğum çevirmen bir edebiyat öğrencisi. Şöyle yazmış: "Füze, sazlıktan kalkan turna gibi yuvasını terk eder. Bu sırada arkasında durmayınız." Düzelttireyim mi?', [
+c('Dursun. Bizimkiler ilk defa bir kılavuz okuyor.', 'Akşam: Okuyorlar, sesli. Bir nöbetçi "sazlık boş, turna hazır" diye tekmil verdi. Nevin Albay kabul etti.', 'm5 i-2', 'sicak', { bayrak: 'turna' }),
+c('Elif’le otursun, rakamları iki kere baksınlar.', 'İki saat sonra: Baktılar. Üç rakam yanlıştı, benzetmelerin hepsi doğru çıktı. Elif şiir okumaya başladı.', 'i4 p-500', 'sakin', { bayrak: 'turna' }),
+c('Turnayı çıkar. Gece üçte kimse şiir çözemez.', 'Çıkardı. Yerine "füze gider, sen git" yazdı. Kısa, ama onda da bir şey var.', 'd3 i1 m-2', 'sert')
+], { konu: 'kagit', tek: 1, agir: 8, kos: G('dogu', 'karistir') });
+TO('to_onbir', 'istihbarat', D => `Sayım bitti. Karşı taraf bu ay ${D.karsilik ? 'vurduklarımızın yerine' : 'eksilenlerin yerine'} yeni rampa koyamadı. Depoları boşalıyor. Bunu duyunca sevinmeyin: boşalan depo son kalanı saklamaz, hepsini birden atar. Önümüzdeki geceler bu yüzden kalabalık.`, [
+c('Ekiplere aynen söyle. Neye baktıklarını bilsinler.', 'Akşam: Söyledim. Biri "yani az kaldı" dedi. "Az değil, son" dedim. Farkı anladılar.', 'm4 d1 i-2', 'durust'),
+c('Bu bilgi bu odada kalsın.', 'Kalır. Beş kişiyiz, beşimizin de yüzü artık fazla konuşuyor ama.', 'i4 m-2', 'sakin'),
+c('Boşalan deponun adresini ver.', 'İki saat sonra: Üç adres. Biri okulun yanında, onu ben sildim. İkisi masada.', 'i5 g3 m1', 'sert')
+], { konu: 'istih', tek: 1, agir: 5, kos: gec(9, 12) });
+TO('to_alisti', 'tabip', 'Beni korkutan bir şey var. Kimse titremiyor artık. Dün bir çocuk sireni duydu, satrancını bozmadı, tahtayı alıp indi. Koridorda herkes işini bilerek yürüyor. İyi görünüyor. Ben hekimim, alışmak da bir belirtidir.', [
+c('Bir gün bu bitecek. O günü şimdiden konuşalım.', 'Akşam: Konuştuk. Biri "bitince önce ne yapacağız" dedi. On dakika kimse cevap bulamadı. Sonra herkes aynı anda konuştu.', 'm5 h2 i-3', 'sicak'),
+c('Alışsınlar. Titreyen el düğmeyi şaşırır.', 'Doğru. Ben de o eli savaştan sonra göreceğim. Randevu defterini şimdiden büyük aldım.', 'd3 i1 h-2', 'sert'),
+c('Sen alıştın mı, hocam?', 'Ben mi? Dün akşam bardağı elimden düşürdüm, bakıp gülümsedim. Demek ki alışmamışım. Sevindim.', 'm4 h1 d-2', 'durust')
+], { konu: 'saglik', tek: 1, agir: 4, kos: gec(9) });
+TO('to_ustra', 'lojistik', 'Fırtına öncesi son sayım, komutanım. Füze tam, mazot tam, battaniye tam. Eksik olan tek şey yağmurluk düğmesi. Sekiz yüz tane kopmuş. Kimse rapor etmemiş, iple bağlamışlar. Dört dalga ip dayanmaz.', [
+c('Ablama söyle. Cevizli’de düğme biter mi?', 'Akşam: Bitmedi. Bin tane geldi, hepsi beyaz. Şimdi bütün batarya düğün alayı gibi yağmurda duruyor.', 'm5 i-1 p-400', 'sicak', { bayrak: 'dugme' }),
+c('Yağmurluğu boş ver, sundurma kurun.', 'Kurduk. İlk rüzgârda uçtu. İkincisini kamyona bağladık, kamyon uçmadı.', 'p-1500 m2', 'sakin', { kart: 'siper' }),
+c('Bunu bana neden erler değil sen söylüyorsun?', 'Çünkü ben sayarım, onlar üşür. Yarın sabah bir çavuşu buraya getireyim, o anlatsın. Güzel anlatır, küfürlü.', 'm2 d2 i-1', 'durust')
+], { konu: 'depo', tek: 1, agir: 7, kos: G('uzun') });
+TO('to_saat2', 'kurmay', 'Komutanım, bir usulsüzlüğü bildireyim. Saatimi düzelttim. Babamdan beri dört dakika ileriydi. {Bugece} o dört dakikaya kimse sığınmasın istedim. Herkes ne kadar vaktimiz kaldığını bilsin.', [
+c('Geri al dört dakikayı. Biz onunla kazandık.', 'Beş dakika sonra: Aldım. Garip, elim hiç titremedi. Babam olsa "geç kalma" derdi, gülerek.', 'm6 i-1', 'sicak', { bayrak: 'saat4' }),
+c('Doğru saat iyidir. Sen de doğru zamanda yanımızdaydın.', 'Teşekkür ederim. Şimdi izninizle haritaya bakacağım. Gözüme bir şey kaçtı, harita tozlu.', 'm4 h1 d-1', 'durust', { bayrak: 'saat0' }),
+c('Bitince babanın istasyonuna gidelim. Trenle.', 'Harmanlı’ya bir tren var, sabah altı on iki. Daha hiç vaktinde gelmedi. O gün gelir belki.', 'h3 m3 d-2', 'sicak', { bayrak: 'saat0' })
+], { konu: 'gun', tek: 1, agir: 9, kos: G('son') });
+TE('te_var1', 'varen', 'Ben Yüzbaşı Kest Varen, Demir Pakt, açık hat. Sizinle öğretmen gibi konuşan albay artık yok. Ben sizinle çay içmem, ağaç konuşmam. Bir tek şey söyleyeceğim: bu hattı da kapatırım!', [
+c('Kapatın. Ben burada otururum, siz ararsınız.', 'Ne kadar oturursunuz? ... Peki. Kapatıyorum. Yani birazdan kapatıyorum.', 'g-3 i-2 h1', 'sakin', { sonra: 'te_var2', gun: 2 }),
+c('Yüzbaşı, kaç saat uyudunuz?', 'Bu sizi ilgilendirmez! Üç. ... Bunu neden söyledim? Siz bunu yazmayın.', 'g-4 d-1 m1', 'sicak', { sonra: 'te_var2', gun: 2 }),
+c('Bağıran çok gördüm. Sıraya geçin.', 'Ben sıraya geçmem! Sıra bana gelir! Bu konuşma bitmiştir!', 'm4 g3 d1', 'sert', { sonra: 'te_var2', gun: 3 })
+], { tek: 1, agir: 8, kos: D => D.bitti >= 8 && sonra_('relinGitti', 1)(D) || D.bitti >= 9 && (sonra_('relin_dost', 3)(D) || sonra_('hat', 5)(D)) && !KOMUT.K.kuyruk.some(a => /_(rel|ate|san)/.test(a.id)) });
+TE('te_var2', 'varen', 'Varen. Bağırmayacağım. Bu masanın çekmecesinde bir defter buldum, Albay Relin’den kalmış. Her görüşmeden sonra bir satır yazmış. Son satırda "karşıdaki de yorgun" diyor. Sizden mi söz ediyor?', [
+c('Evet. Ondan da ben aynı satırı yazdım.', '... O zaman ben de bir satır yazacağım bugün. Ne yazacağımı söylemem. Kısa olacak.', 'g-6 m1 d-2', 'durust', { bayrak: 'varen' }),
+c('Defteri ona gönderin. Köy okulunda okur.', 'Göndermem yasak. Yolda düşürebilirim ama. Bir okulun önünde. İnsan her şeyi düşürür.', 'g-5 h2 i-2', 'sicak', { bayrak: 'varen' }),
+c('O defterde yer adı varsa bana da okuyun.', 'Ha! Demek siz de işinizi yapıyorsunuz. Yalnız bir göl var. Oraya da asker koymuyoruz.', 'i4 m1 g1', 'sakin')
+], { zincir: 1 });
+TE('te_son_abla', 'abla', 'Kuzum, bu gece büyükmüş, kasaptan duydum. Seni oyalamayacağım. Yalnız şunu bil: buzdolabında dolma var, üç günlük yaptım. Üç gün dayanır. Hesabını ona göre yap.', [
+c('Üç güne varmaz abla. Tabağı çıkar.', 'Çıkardım. Çatlak olanı sana koydum, sağlamı misafire. Sen misafir değilsin.', 'm5 h1 i-2', 'sicak', { bayrak: 'dolma' }),
+c('Bu gece erken in sığınağa. Lütfen.', '"Lütfen" dedin. Çocukken bir kere demiştin, o zaman da ateşin vardı. İniyorum, hemen iniyorum.', 'h4 i-1 m1', 'durust', { bayrak: 'dolma' }),
+c('Kapatmam lazım. Hatlar dolu.', 'Kapat kuzum. Ben biraz daha tutarım ahizeyi, sen karışma.', 'd2 i1 h-1', 'sakin', { bayrak: 'dolma' })
+], { tek: 1, agir: 9, kos: G('son') });
+TE('te_nurten2', 'nurten', 'Nurten Usta, 47 numaralı tren. Doğuya gittim, boş vagonla döndüm. Boş, komutanım! Kimse binmedi. "Taşınmıyoruz artık, burada kalacağız" dediler. Bir istasyon dolusu insan bana el salladı.', [
+c('El sallayana düdük çalınır, biliyorsunuz.', 'Çaldım, üç kere. Bir çocuk da kendi düdüğüyle cevap verdi. Rayda böyle şey görülmemiştir.', 'h5 m1 i-2', 'sicak', { bayrak: 'bosTren' }),
+c('Vagonlar boş kalmasın, dönüşte okul sırası götürün.', 'Yükledim bile, iki yüz sıra. Altlarında sakız var, onu da indirmiyorum, gerçek okul olsun.', 'h4 p-1200', 'sakin', { bayrak: 'bosTren' }),
+c('Yarın yine bekleyin. Bu gece belli olmaz.', 'Beklerim. Makineyi söndürmedim. Boş dönmek için dua eden makinist de gördünüz işte.', 'h1 i2 d1 m-1', 'durust', { bayrak: 'bosTren' })
+], { tek: 1, agir: 5, kos: gec(9) });
+TE('te_ada2', 'ada', 'Komutan amca, ben Ada, çatıdan. Bugün on iki yaşıma bastım. Defterimde iki yüz on üç uçak var. Annem "artık çiçek say" diyor. Ben ikisini de sayıyorum. Bu gece son sayfaya geldim. Yeni defter alayım mı?', [
+c('Al. Ama kapağına "kuşlar" yaz.', 'Kuşlar... Olur! Leylekleri uçak sayfasına yazmıştım zaten, onları taşırım. İyi ki doğdum de.', 'h5 m1 i-2', 'sicak', { bayrak: 'ada12' }),
+c('Bu gece çatıya çıkma. Doğum günü hediyen bu olsun.', 'Hediyeyi ben mi veriyorum? Tersine oldu bu. Tamam, bir gece. Yarın çıkarım, komutan amca.', 'h4 i-2 m1', 'durust', { bayrak: 'ada12' }),
+c('Son sayfayı bana yolla. Haritaya işleyelim.', 'Yolladım, saatleri de var. Köşesine pasta çizdim, onu haritaya koymayın.', 'i5 h1 m-2', 'sakin', { bayrak: 'ada12' })
+], { tek: 1, agir: 5, kos: gec(8) });
+TE('te_bakan5', 'bakan', 'Tunalı. Bu sefer iki cümle değil, bir soru. Karşı taraf masaya yaklaşıyor. Masaya oturunca sizi de yanımda istiyorum. Asker olarak değil. Gecesini bilen biri olarak. Gelir misiniz?', [
+c('Gelirim. Yanımda bir onbaşı da getiririm.', 'Hangi onbaşı? ... Anladım, ekrana bakan. Onun için de sandalye ayırıyorum.', 'd4 m3 i-2', 'sicak', { bayrak: 'masaya' }),
+c('Önce bu geceler bitsin. Sonra konuşuruz.', 'Eski hâkimim, ertelemeyi bilirim. Dosyayı açık bırakıyorum, adınız kapağında.', 'm3 i1 d-2', 'sakin'),
+c('Gelirim, ama susarım. Susmam da bir şey anlatır.', 'Anlatır. Salonda en çok susan adamı dinlerdim ben. Mübaşire söylerim, suyunuz hazır olsun.', 'd3 g-3 h-1', 'durust', { bayrak: 'masaya' })
+], { tek: 1, agir: 6, kos: D => gec(10)(D) && D.gerilim < 66 });
+CE('ce_deniz5', 'ustegmen', 'Komutanım, tekmil vermeyeceğim. Bugün yirmi sekiz oldum. Kimse bilmiyor. Yani bilmiyordu. Dosyama bakan biri bütün bataryaya söylemiş. Rampada "28" yazıyor, tebeşirle, kocaman. Silinsin mi?', [
+c('Kalsın. Yarın yağmur siler, o zamana kadar senin.', 'Yağmur yağmadı komutanım. İki gündür yağmıyor. Bence biri üstünden geçiyor.', 'm6 i-1', 'sicak'),
+c('Dosyana bakan benim. İyi ki doğdun üsteğmen.', 'Siz mi? ... Ben de İdris Başçavuş’a ceza yazmıştım. Yırtıyorum. Özür de dilerim, sağ kulağına.', 'm5 d-1 i-1', 'durust'),
+c('Bu gece rampada yalnız numara yazar.', 'Silinsin o zaman. ... Komutanım, sildiler, yerine "27+1" yazdılar. Bu bataryayla ne yapacağım ben?', 'd2 m2 h-1', 'sert')
+], { konu: 'deniz', tek: 1, agir: 6, kos: gec(8) });
+CE('ce_yeni', 'er k 19', 'Yeni geldim komutanım, üç gün oldu. Herkes burada bir şey anlatıyor: baraj gecesi, gemi gecesi, beyaz ekran. Ben hiçbirini görmedim. Yemekte susuyorum. Sanki bir filmin sonunda salona girmişim.', [
+c('Son gece gelenler sonu anlatır. Sana iş düştü.', 'Sonu anlatmak... O zaman iyi bakayım. Bir defter alayım mı? Alayım.', 'm5 i-1 d-1', 'sicak', { bayrak: 'yeniDefter' }),
+c('Git, İdris Başçavuş’a sor. Bir cümleyle anlatır.', 'Bitince: Sordum. "Çok gürültü oldu, sonra çay içtik" dedi. Sonra bana çay koydu. Anladım galiba.', 'm4 h1 i-1', 'sakin', { bayrak: 'yeniDefter' }),
+c('Kaçırdığına üzülme. Şanslısın.', 'Annem de öyle dedi. Yine de yemekte sizin adınız geçince ben de gülüyorum, neye güldüğümü bilmeden.', 'h2 m2 d-1', 'durust')
+], { konu: 'yeni', tek: 1, agir: 5, kos: gec(8) });
+CE('ce_beyaz', 'emre', 'Komutanım, beyaz ekranı rüyamda gördüm. Kar yağıyordu, içinde fırın vardı, babam kürek uzatıyordu. Uyanınca baktım, ekran gerçekten beyaz. Şimdi karın içinde neyin gerçek olduğunu elimle göstereceğim. Elim yetmezse?', [
+c('Yetmezse söylersin. "Bilmiyorum" da bir bilgidir.', 'Elif Hanım da öyle diyor, "bilmiyorum diyen operatör az yanılır". O zaman utanmadan söylerim komutanım.', 'i3 m2 d-1', 'durust'),
+c('Yanına iki kişi daha oturtuyorum.', 'Az sonra: Oturduk. Üçümüz aynı lekeyi gösterince leke oluyor, ikimiz gösterince martı.', 'i4 m-1 p-300', 'sakin', { kart: 'erken' }),
+c('Rüyandaki fırın kaç dereceydi?', 'İki yüz yirmi. Ekmek için. ... Hiç düşünmeden söyledim. Tamam, demek kafam yerinde.', 'm5 i-1', 'sicak')
+], { konu: 'emre', tek: 1, agir: 8, kos: G('karistir') });
+CE('ce_ari', 'er e 24', 'Komutanım, ben arıcıyım, sivilde kırk kovanım var. "Bin arı geliyor" dediler, herkes bana bakıyor. Arı gelince kaçılmaz, durulur, ilk gelene bakılır. Gerisi onun peşindedir. Bunun faydası olur mu, bilmem.', [
+c('Olur. Bunu herkese anlat, telsizden.', 'Anlattım komutanım. Sonunda "sallanmayın" dedim. Bir tanesi "sokarsa?" diye sordu. "Sokarsa iğneyi yandan çek" dedim, alışkanlık.', 'm4 i1 d-1', 'sicak', { bayrak: 'arici' }),
+c('İlk geleni topla mı karşılayalım, füzeyle mi?', 'Ucuzuyla komutanım. İlk arıya kimse körük harcamaz. Körük oğula lazım.', 'i3 m1 p-300', 'sakin', { bayrak: 'arici' }),
+c('Arıyla uçak bir değil asker.', 'Değil komutanım. Arı bal yapar. Yerime geçiyorum.', 'd2 i1 m-1', 'sert')
+], { konu: 'suru', tek: 1, agir: 8, kos: G('suru') });
+CE('ce_namlu', 'idris', D => `Namlunun içine bakın komutanım, ucundan, soğukken. Çizgi çizgi. Her gece bir çizgi bırakır. ${D.gun - 1} gecedir atıyoruz, ben hangisi hangi gece biliyorum. Bunu değiştireceklermiş, yenisi gelecekmiş. Eskisini ne yapacaklar?`, [
+c('Senin bahçene. Çardak direği olur.', 'Asma sarar üstüne. Üzüm yerken namluya yaslanırım. Hanıma söylemeyeyim, kendisi görsün.', 'm6 d-2', 'sicak', { bayrak: 'namlu' }),
+c('Müzeye. Yanına adını yazarız.', 'Benim adımı yazmayın. Çırağınkini yazın. Ben zaten çizgilerin arasındayım.', 'm4 h1 i-1', 'durust', { bayrak: 'namlu' }),
+c('Yenisi daha isabetli atar. Değiştirin.', 'Atar, doğru. Yarın sabah alıştırırım onu. Yeni namlu yeni gelin gibidir, ilk gün bağırtılmaz.', 'i2 d2 p-600 m-1', 'sert')
+], { konu: 'idris', tek: 1, agir: 5, kos: gec(9) });
+MU('mu_vol6', 'vold', 'Komutan, beni geri çağırıyorlar. Raporlarım çok uzunmuş. Son raporumda "burada insanlar birbirine çorba veriyor" yazdım, altı sayfa sürdü. Yarın uçağım var. {Bugece} kalmak istiyorum. İzin sizde.', [
+c('Kalın, Albay. Sandalyenizi Hakkı ayırdı.', 'Üzerinde adım yazıyormuş. Yanlış yazmışlar, "Volt". Düzelttirmedim. İlk defa bir yerde adım var.', 'm4 d1 i-2', 'sicak', { bayrak: 'volt' }),
+c('Uçağa binin. Oradan bizi anlatmanız daha çok işe yarar.', 'Haklısınız, bu daha zor bir görev. Çorba tarifini de istiyorum. Resmî ek olarak.', 'd6 m-2', 'durust', { bayrak: 'voltGit' }),
+c('Emir emirdir. İyi yolculuklar.', 'Emir emirdir. Bunu ben söylerdim eskiden, şimdi kulağıma garip geliyor. Hoşça kalın.', 'd3 i2 m-1', 'sert', { bayrak: 'voltGit' })
+], { konu: 'vold', tek: 1, agir: 6, kos: D => gec(10)(D) && !KOMUT.K.kuyruk.some(a => /^\w+_vol/.test(a.id)) });
+MU('mu_mar4', 'marsen', 'Lea Marsen. Son konvoy yolda, otuz kamyon. Bu defa un yok, süt tozu yok. Pencere camı istediler, bir de kapı kolu. İnsanlar kapı kolu istiyorsa savaşın bittiğine karar vermişler demektir. Ben o kararı bekliyordum.', [
+c('Kapı kolları benden. Hakkı saysın, siz taşıyın.', 'Akşam: Bin iki yüz kol! Hakkı Yarbay hepsini çift çift bağlamış. "Kapının iki yüzü var" dedi. Bir saat güldüm.', 'h5 p-2200', 'sicak', { bayrak: 'kapiKolu' }),
+c('Konvoy bu gece beklesin. Camlar kırılmasın.', 'Bekletirim. Camı battaniyeye sardık, şoförler battaniyesiz. "Cam daha çok üşür" dediler, tartışmadım.', 'h2 i2 m-1', 'sakin', { bayrak: 'kapiKolu' }),
+c('Daha bitmedi, Lea.', 'Biliyorum. Bitmeden istemek lazım ama, kapı kolu dört haftada geliyor.', 'm2 h1 d-1', 'durust', { bayrak: 'kapiKolu' })
+], { konu: 'marsen', tek: 1, agir: 5, kos: gec(9) });
+TA('ta_balon', 'kurmay', 'Sürüye karşı çalışacağız. Üç yüz hedef lazım, elimizde on iki tane var. Defne bir çözüm bulmuş: doğum günü balonu. Kırmızısı düşman, sarısı dost. Rüzgâr da kendi emrini verecek. Ben de saatimi cebime koydum, bu tatbikat ölçülmez.', [
+c('Bırakın balonları. Topçular gözünü ısıtsın.', 'Bitince: İki yüz seksen kırmızı. Sarılardan on biri kayıp, faili belli değil. İdris "rüzgâr" diyor.', 'm2 i-1 p-900', 'sicak', { kart: 'tatbikat' }),
+c('Yarısı kırmızı, yarısı sarı. Karışık gelsin.', 'Bitince: Kötü başladılar. Onuncu dakikada kimse sarıya dokunmuyordu. Bir er sarıya selam verdi.', 'm-3 i2 p-900', 'sert', { kart: 'tatbikat' }),
+c('Balonlar çocuklara gitsin. Biz ekranda çalışırız.', 'Akşam: Gitti. Emre ekranda üç yüz leke çizdi, gözleri şaştı. Okulun bahçesi de kıpkırmızı oldu.', 'h4 i1 m-2', 'sakin')
+], { konu: 'tat', tek: 1, agir: 9, kos: D => D.gorev === 'suru' || D.gorev === 'uzun' });
+TA('ta_sessiz', 'ustegmen', 'Son tatbikat komutanım. Kâğıda bir şey yazmadım. Herkes yerini biliyor. Bir tek şey istedim: herkes görevini bir kere de yanındakine anlatsın. Biri kalkarsa öbürü oturabilsin. Kimse niye diye sormadı.', [
+c('Ben de anlatayım. Benim yanımda kim var?', 'Bitince: Nevin Albay geçti yanınıza. Siz anlattınız, o dinledi. "Hepsini biliyorum" dedi, yine de not aldı.', 'm3 i1 d-2', 'sicak', { kart: 'tatbikat' }),
+c('İyi düşünmüşsün üsteğmen. Devam et.', 'Bitince: Kırk dakika sürdü, en sessiz tatbikatımız. Sonunda biri "ben kalkmam ki" dedi. Herkes başını salladı.', 'm2 d-2', 'durust', { kart: 'tatbikat' }),
+c('Kimse kalkmayacak. Bunu böyle bilsinler.', 'Bildirdim komutanım. Yine de öğrendiler ama. Gizlice, çay sırasında.', 'm5 i-2', 'sert')
+], { konu: 'tat', tek: 1, agir: 8, kos: G('son') });
+KE('ke_tren', 'istihbarat', 'Karşı taraftaki tren hattını üç gündür izliyorum. Gelen vagonlar dolu, dönenler boştu. Dün bir tren dolu geri gitti. İçinde yatak, soba, bir de piyano vardı. Birileri evine dönüyor, komutanım. Rapora ne yazayım?', [
+c('"Çekiliyor olabilirler" yaz. Yüzdesini de ver.', 'Yüzde altmış yazdım. Piyano için ayrı satır açtım, yüzde yüz: piyano.', 'i6 d1 m-2', 'sakin'),
+c('O hatta dokunmayın. Dönen dönsün.', 'Hattı haritadan maviyle çizdim. Mavi, "buraya yok" demek. Kalemi Defne’den aldım, bende mavi yokmuş.', 'g-6 h1 i-1 d-2', 'sicak', { bayrak: 'maviHat' }),
+c('Boş kalan yere kim geçiyor, ona bak.', 'İki saat sonra: Rampalar. Aynı ranzaların arasına koymuşlar. İyi ki sordunuz.', 'i7 g2 p-900', 'sert')
+], { konu: 'kayit', tek: 1, agir: 6, kos: gec(9) });
+KE('ke_isik', 'emre', 'Bu gecenin görüntüsünü ben taradım, Sarp Binbaşı izin verdi. Karşı kıyıda bütün fabrikaların ışığı yanıyor, hiç söndürmemişler. Acele ediyorlar. Yalnız bir tanesi kapalı. Kapısında da insanlar oturuyor, çalışmıyorlar.', [
+c('Oturanların olduğu yeri işaretle. Oraya atılmayacak.', D => 'İşaretledim. Kapının önünde soba yakmışlar. ' + (var_(D, 'kanat') || var_(D, 'kanat_acik') ? 'Kanada yazı yazan da orada mıdır, komutanım? Ben öyle düşündüm.' : 'Biri ateşi bırakmış, göğe bakıyor, tam bize doğru. El sallasam görmez.'), 'g-5 h2 d-2 i1', 'sicak', { bayrak: 'kapaliFabrika' }),
+c('Yanan fabrikaları say. Bu gece kaç tane gelir?', 'İki saat sonra: Hesapladım, Binbaşı da hesapladı. İkimizin sayısı aynı çıktı. İkimiz de sevinmedik.', 'i7 m-2', 'sakin', { kart: 'bilgi' }),
+c('İyi göz, onbaşı. Bunu raporda kendi adınla yaz.', 'Kendi adımla mı? ... Yazdım. Elim titredi biraz, soyadım aşağı kaydı.', 'm4 i2 d-1', 'durust')
+], { konu: 'emre', tek: 1, agir: 7, kos: gec(10) });
+TO('to_donus', 'kurmay', D => `${kayipGece(D) > 1 ? kayipGece(D) + ' kere düştük' : 'Bir kere düştük'}, ${kayipGece(D) > 1 ? kayipGece(D) + ' kere' : '{dun}'} kalktık. ${B(dun(D, 3))} tuttuk. Salonda kimse alkışlamadı, biri "oh" dedi, uzun bir "oh". Tutanağa nasıl yazayım bilemedim. Eski kötü geceyi dosyada bırakayım mı, kaldırayım mı?`, [
+c('Kalsın. İkisi yan yana dursun.', 'Yan yana koydum. İkinci sayfa birinciyi okununca anlaşılıyor. İyi bir dosya oldu.', 'm3 i2 h-1', 'durust'),
+c('O "oh"u yaz. Harfi harfine.', '"Saat 05.48, salon: oh." Mühürledim bile. Yirmi yıldır tutanak tutarım, en doğrusu bu.', 'm5 d-2', 'sicak'),
+c('Kaldır. Önümüze bakalım.', 'Kaldırdım, alt çekmeceye. Alt çekmece dolmadan bitse iyi olur bu iş.', 'd3 i1 m-1', 'sert')
+], { konu: 'gun', agir: 7, kos: D => iyi(D) && D.bayrak.kotuGun === D.gun - 1 });
+TO('to_ikinci', 'halkla', 'Üst üste ikinci kötü sabah. Size güzel bir cümle aradım, bulamadım. Bulsam inanmazdınız zaten. Şunu biliyorum: aşağıda yetmiş kişi bu kapının açılmasını bekliyor. Kapıyı nasıl açacağınıza bakacaklar.', [
+c('Kravatsız, elimde çayla. Konuşa konuşa.', 'Az sonra: Çıktınız. İlk sorduğunuz şey "kim uyumadı" oldu. Yetmiş el kalktı, yetmişi de güldü.', 'm6 d-2 i-1', 'sicak'),
+c('Planla. Tahtaya üç madde, hepsi bu geceye.', 'Az sonra: Üç maddeyi yazdınız, biri dördüncüyü söyledi. Dördüncü en iyisiydi, onu en üste aldınız.', 'i4 m2 d-1', 'sakin'),
+c('Önce sizinkini söyle: sen ne gördün?', 'Ben mi? İki gecedir aynı yerden geçiyorlar. Asker değilim, yalnız pencereden bakıyorum. ... Neden hepiniz haritaya eğildiniz?', 'i5 m-1 h1', 'durust')
+], { konu: 'gun', agir: 30, duygu: 'yorgun', kos: D => kotu(D) && (KOMUT.K.ust || 0) > 1 });
+TO('to_hepsi', 'istihbarat', D => `${D.bitti} gece, ${D.bitti} kere tuttuk. Hiç kaçırmadık. Bunu yüksek sesle söylemek uğursuzlukmuş, Hakkı tahtaya vurdu, masanın tahtası çatladı. Ben olasılıktan anlarım: böyle giden her şeyin bir ilk gecesi olur.`, [
+c('O gece gelirse ne yapacağız, onu yaz.', 'Akşam: Üç sayfa yazdım. Başlığı "Kötü Gece". Kasaya koydum. Hiç açılmasın diye en alta.', 'i4 d1 m-2', 'sakin'),
+c('Masayı tamir ettirin. Gerisi de öyle gider.', 'Seher Astsubay iki vida attı. "Bu masa artık tanktan sağlam" dedi. Kendimi iyi hissettim, bilimsel değil.', 'm4 i-2 p-200', 'sicak'),
+c('Uğursuzluğa inanmam. Sayıya inanırım.', 'Ben de. Ama tahtaya ben de vurdum. Sessizce. Sayılmaz.', 'm2 d2 i-1', 'sert')
+], { konu: 'gun', tek: 1, agir: 6, kos: D => iyi(D) && kayipGece(D) === 0 && D.bitti >= 5 });
+TE('te_kotu', 'eski', '{Dunku} haberi radyodan duydum. Seni avutmak için aramadım. Benim en kötü sabahımda beni kimse aramamıştı, ondan arıyorum. Bir şey sorma, bir şey anlatma. İstersen iki dakika birlikte susarız, ben alışığım.', [
+c('Susalım.', '... Tamam. İki dakika oldu. Şimdi kalk, yüzünü yıka. Suyun soğuk olanıyla.', 'm5 i-2', 'sicak'),
+c('Siz o sabah ne yaptınız?', 'Ayakkabılarımı boyadım. Sonra herkesinkini. Akşama kadar kırk çift. Akşam baskın geldi, tuttuk. Boyadan değildi herhâlde.', 'm4 d-1 h1', 'durust'),
+c('Vaktim yok General. Plan yapıyorum.', 'İyi. Demek beni dinlemene gerek yok. O koltuğun sol koluna yine de abanma.', 'i3 d1 m-1', 'sert')
+], { agir: 7, kos: kotu });
+TE('te_iyi2', 'vali', D => `Efendim, sabahın köründe arıyorum, kusura bakmayın. ${B(dun(D))} hiçbir şey düşmemiş! Belediye başkanı ağladı, ben de ona mendil verdim, mendil benimkiydi, geri istemedim. Bu mendili müzeye mi koysak?`, [
+c('Yıkayın, geri verin. Yarın yine lazım olur.', 'Yıkarım. Umarım yine aynı sebepten lazım olur. İlk defa bir mendile dua ediyorum.', 'h3 m1 d-1', 'sicak'),
+c('Bataryalara söyleyin bunu, bana değil.', 'Bir saat sonra: Hepsini tek tek aradım! Birinde yanlış numara düştü, bir manav. Ona da teşekkür ettim.', 'm5 i-1 d-1', 'durust'),
+c('Vali Bey, ben de yeni oturdum. Beş dakika.', 'Tabii, tabii. Beş dakika. Ben de hattın ucunda beş dakika sessizce sevineyim.', 'm2 d1 i-1', 'sakin')
+], { agir: 6, kos: D => iyi(D) && D.gecen === 0 });
+CE('ce_kotu2', 'cavus k 33', 'Komutanım, {dun} geçen füzenin sesini duydum. Herkes duydu. Şimdi kimse o tarafa bakmıyor, ben bakıyorum. Orada bir direk vardı, yok. Bize kızgın mısınız? Kızgınsanız söyleyin, beklemesi daha kötü.', [
+c('Kızgın değilim. Aynı direğe ben de bakıyorum.', 'O zaman... birlikte bakmış olduk. Akşama yeni direk dikilecekmiş. Biz dikelim mi? İzin verin, biz dikelim.', 'm6 h1 i-2', 'sicak', { bayrak: 'direk' }),
+c('Kızgınım, ama size değil. Ne eksikti, onu söyle.', 'Çeyrek saat sonra: Üç şey yazdık. Üçü de küçük. Küçük olması daha kötü, komutanım. Ama düzelir.', 'i3 m2 d-1', 'durust', { bayrak: 'direk' }),
+c('{Bugece} o yön senin.', 'Benim. Oradan kuş geçse adını soracağım.', 'm1 i3 h-1', 'sert')
+], { konu: 'kotu', agir: 6, kos: D => kotu(D) || oynandi(D) && D.gecen > 4 });
+CE('ce_iyi2', 'er e 20', D => `Komutanım, ${dun(D)} son hedef düşünce hepimiz aynı anda sustuk. Sonra bir kurbağa başladı. O kadar gürültüden sonra bir kurbağa. Bütün manga onu dinledi. Çavuş "ateş kes" dedi, kurbağa kesmedi.`, [
+c('O kurbağayı nöbet listesine yazın.', 'Yazdık. Adı "Son". Her baskından sonra başlıyor. Başlamazsa çavuş bizi yatırmıyor.', 'm5 i-1', 'sicak'),
+c('Güzel geceydi. Hepinizin eline sağlık.', 'Sağ olun. Biz de kurbağaya söyledik. Yani sizden önce söyledik, kusura bakmayın.', 'm4 h1 d-1', 'durust'),
+c('Susunca dinleyin. Gelen de öyle duyulur.', 'Çavuş da öyle dedi. Meğer kurbağa susunca bir şey geliyormuş. İki kere denedik, tuttu.', 'i4 m-1', 'sakin')
+], { konu: 'iyi', agir: 4, kos: D => iyi(D) && D.gecen < 3 });
+const sefer_ = () => !!(S().cfg && S().cfg.sefer), gorevde = (...L) => sefer_() && L.includes(S().cfg.sefer);
+CA('ca_behice', 'katip', 'Oda yüz on dört, hâlâ buradayım. Bir kamyon boş kaldı elimde. Çelik mi yükleyeyim, füze mi? Mühür bekliyor.', [
+c('Füze. Rampalar acıktı.', 'Yüklendi. Gerekçe kısmına "acıktı" yazdım. Geçer.', 'd-2 p-600', '', { is: 'yedek:2' }),
+c('Çelik. Siperler dökülüyor.', 'Yola çıktı. Şoförü tanırım, yavaş gider ama hiç durmaz.', 'd-1 p-900', '', { is: 'guc:.06' }),
+c('Siz artık evinize gidin.', 'Siz gidince ben de giderim. Paltom üstümde zaten.', 'm3 i-1')
+], { faz: 'ara', tek: 1, sefer: 1, kos: D => sefer_() && var_(D, 'behice') });
+CA('ca_kusluca', 'kusluca', 'Fadime ben, Kuşluca. Bizim takma gözlü Rıfat batıdan ses duymuş. Radarda yok diyorsunuz ama o hiç yanılmaz.', [
+c('Batıya bakan ekip uyansın.', 'Rıfat’a söyledim, gururlandı. Takma gözünü sildi.', 'm-1 i1', '', { is: 'sure:12' }),
+c('Bir uçak baksın Rıfat’ın hatırına.', 'Baktı mı? Vallahi varmış! Rıfat şimdi de doğuyu dinliyor.', 'p-900 h1', '', { is: 'bul' }),
+c('Sağ olsun. Şimdi sığınağa inin.', 'İndik. O kapıda kaldı. Kulağı içeride işe yaramıyormuş.', 'h2 i-1')
+], { faz: 'bekle', tek: 1, sefer: 1, sus: 1, kos: D => sefer_() && var_(D, 'kusluca') });
+CA('ca_beyaz', 'muhendis', 'Ekran beyaz! Teoride gücü artırırsam karın içini görürüm. Pratikte dolap ısınır, belki de susar.', [
+c('Artır. Görmeden vuramayız.', 'Görüyorum! Lekeler... çok leke. Dolap da ütü gibi oldu.', 'i4 m-1', '', { is: 'bul' }),
+c('Artırma. Emre’nin gözü yeter.', 'Emre "yeter" dedi. Elleri dizinde, bakışı ekranda.', 'm3 i-1'),
+c('Bir dakika kapat, soğusun.', 'Kapattım. En uzun dakikam. Açtım, dolap teşekkür eder gibi.', 'm-1 d1', '', { is: 'onar' })
+], { faz: 'baskin', sus: 1, sefer: 1, tek: 1, kos: () => gorevde('karistir') });
+CA('ca_ari', 'idris', 'Çok geldiler komutanım, saymayı bıraktım. Namlu kızardı. Su mu dökeyim, atmaya devam mı edeyim?', [
+c('On saniye dinlendir, sonra devam.', 'On saniye. Ömrümün en uzun çayı. Tamam, atıyoruz.', 'm2 i-1'),
+c('Atmaya devam. Namluyu yenileriz.', 'Attık. Eğrildi biraz, ama doğru eğrildi.', 'p-1500 m2', '', { is: 'yedek:2' }),
+c('Yandaki topla sırayla atın.', 'Bir o, bir ben. Düğünde davul zurna gibi olduk.', 'm3 i-1')
+], { faz: 'baskin', sus: 0, sefer: 1, tek: 1, kos: () => gorevde('suru', 'uzun') });
+CA('ca_dort', 'kurmay', 'Üç dalga geçti, biri kaldı. Fırtınadan ekrana su damlıyor. Beş dakika var. Kime vereyim o beş dakikayı?', [
+c('Vinçlere. Rampa dolsun.', 'Verdim. Üç yüz saniye, iki yüz sekseninde bitirdiler.', 'm-2', '', { is: 'yedek:2' }),
+c('Siperlere. Duvar ayakta kalsın.', 'Verdim. Çamurla sıvadılar, elleri görünmüyor.', 'm-2', '', { is: 'guc:.05' }),
+c('Kimseye. Islak çoraplarını sıksınlar.', 'Sıktılar. Bir ses çıktı, bütün mevziden aynı anda. Güldüler.', 'm5 i-1')
+], { faz: 'ara', sefer: 1, tek: 1, kos: () => gorevde('uzun') && S().n >= S().N - 1 });
+CA('ca_volt', 'vold', 'Vold. Havaalanındayım, pistte. Uçağım kalkmıyor, göğünüz dolu. Burada boş oturan bir ekibim var, bir işe yarasın.', [
+c('Füze taşısınlar, Albay.', 'Taşıyoruz. Ben de. Takım elbisem mahvoldu, çok mutluyum.', 'm2 d-1', '', { is: 'yedek:2' }),
+c('Yolcuları içeri alsınlar.', 'Aldık. Bir çocuk bana "sen hangi taraftansın" dedi. "Bu taraftan" dedim.', 'h3 i-1'),
+c('Siz sığınağa inin. Bu emirdir.', 'Emriniz mi? Benim komutanım değilsiniz. ... İniyorum.', 'd2 m-1')
+], { faz: ['bekle', 'ara'], sefer: 1, tek: 1, kos: D => sefer_() && var_(D, 'voltGit') });
 })();

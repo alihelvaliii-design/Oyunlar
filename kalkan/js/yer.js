@@ -7,11 +7,11 @@ ustrak:  { ad: 'Ustrak', tr: 1, renk: '#dd9a45', jet: ['j10', 'j35', 'j20'], txt
 };
 const YER = {
 sahinkaya: { ad: 'Şahinkaya Ana Üssü', kisa: 'Şahinkaya', k: 'us', u: 'vatan', x: 113000, z: 97000, hdg: 62, len: 3200, w: 50, r: 2500, onem: 3, txt: 'Hava kuvvetlerinin kalbi.' },
-aydinkale: { ad: 'Aydınkale', k: 'sehir', u: 'vatan', baskent: 1, buyuk: 1, x: 97000, z: 68000, r: 4600, onem: 3, txt: 'Başkent. İki yakası Karasu Köprüsü ile bağlanır.' },
+aydinkale: { ad: 'Aydınkale', k: 'sehir', u: 'vatan', baskent: 1, buyuk: 1, x: 97000, z: 68000, r: 4600, onem: 3, txt: 'Ülkenin en kalabalık şehri. İki yakası Karasu Köprüsü ile bağlanır.' },
 korfez:    { ad: 'Körfezkent Limanı', kisa: 'Liman', k: 'liman', u: 'vatan', x: 59000, z: 81600, r: 1300, yon: 190, off: 520, onem: 2, txt: 'Yakıtın ve tahılın girdiği kapı.' },
 korfezkent:{ ad: 'Körfezkent', k: 'sehir', u: 'vatan', x: 61500, z: 76200, r: 2900, kot: 32, onem: 2 },
 rafineri:  { ad: 'Körfez Rafinerisi', k: 'rafineri', u: 'vatan', x: 42000, z: 78200, r: 1100, kot: 18, onem: 3, txt: 'Ülkenin yakıtının yarısı burada damıtılır.' },
-santral:   { ad: 'Ilıca Santrali', k: 'santral', u: 'vatan', x: 80500, z: 88500, r: 800, kot: 16, onem: 2, txt: 'Başkentin ışığı.' },
+santral:   { ad: 'Ilıca Santrali', k: 'santral', u: 'vatan', x: 80500, z: 88500, r: 800, kot: 16, onem: 2, txt: 'Aydınkale’nin ışığı.' },
 karasu:    { ad: 'Karasu Barajı', k: 'baraj', u: 'vatan', x: 125000, z: 41000, r: 900, onem: 3, txt: 'Gövdesi yıkılırsa ova su altında kalır.' },
 karasuk:   { ad: 'Karasu Köprüsü', k: 'kopru', u: 'vatan', x: 95200, z: 72000, r: 450, hdg: 0, len: 330, onem: 2 },
 yayla:     { ad: 'Yayla İleri Üssü', kisa: 'Yayla', k: 'us', u: 'vatan', ileri: 1, x: 88000, z: 5000, hdg: 96, len: 2400, w: 42, r: 1800, onem: 2, txt: 'Bulutların üstündeki ileri üs.' },
