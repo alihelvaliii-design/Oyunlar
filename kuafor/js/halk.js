@@ -18,7 +18,7 @@ let n = 0; while (Q.length && n++ < 90000) { const [f, q] = al(); if (q === E) b
 if (pr[E] < 0) return [b.clone()]; let L = []; for (let q = E; q >= 0; q = pr[q]) { const i = q % nx; L.push(v3(H.x0 + (i + .5) * h, H.z0 + ((q - i) / nx + .5) * h)); } L.reverse(); L[0] = a.clone(); L.push(b.clone());
 const mal = (p, q) => { const d = uz2(p, q), m = max(1, Math.ceil(d / (h * .5))); let t = 0; for (let i = 0; i <= m; i++) { const w = H.i(lerp(p.x, q.x, i / m)) + nx * H.k(lerp(p.z, q.z, i / m)); t = max(t, c[w] + ek_[w]); } return t; }; const O = []; let i = 0; while (i < L.length - 1) { let j = L.length - 1; for (; j > i + 1; j--) { let en = 1; for (let m = i; m <= j; m++) { const w = H.i(L[m].x) + nx * H.k(L[m].z); en = max(en, c[w] + ek_[w]); } const y = mal(L[i], L[j]); if (y <= en && (y < 90 || y < 255 && j - i < 7)) break; } O.push(L[j]); i = j; } return O;
 }
-const ISP = { fon: 'fon', boya: 'boya', makyaj: 'boya', cilt: 'boya', yikama: 'tara', topuz: 'tara', kas: 'tara' };
+const ISP = { fon: 'fon', boya: 'boya', makyaj: 'boya', cilt: 'boya', tuy: 'boya', yikama: 'tara', topuz: 'tara', kas: 'tara' };
 function istenen() {
 const M = new Map(), I = ISLETME, D = I.D; if (!D) return M; const ek = new Map(); if (D.acik) for (const k of I.koltuklar) { if (k.personel) ek.set(k.personel, k); if (k.no !== null && k.i > 0) M.set('m' + k.no, { no: k.no, kimlik: k.kim, tur: 'koltuk', i: k.i, is: k.isId }); }
 D.personel.forEach((p, n) => { const k = ek.get(p.id); M.set(p.id, { kimlik: p.kimlik, tur: k ? 'calis' : 'bos', i: k ? k.i : n, is: k && k.isId, m: k && 'm' + k.no, calisan: true }); }); if (D.acik) I.sira.forEach(q => M.set('m' + q.no, { no: q.no, kimlik: q.kimlik, tur: 'bekle', cay: q.cay, sabir: q.sabir, geldi: q.geldi })); return M;
