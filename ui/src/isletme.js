@@ -59,7 +59,7 @@ const ISLETME = (() => {
     fatma: ['Tarif isteyenlere “göz kararı” diyorum, bozuluyorlar.', 'Göz kararını ölçtüm: iki kaşık, bir tutam, biraz da sabır.', 'Tarif defteri yazıyorum. Tuz sayfasında “anlarsın” yazıyor.', 'Defter bitti, bir nüshası senin. Mercimeği yakma yeter.', 'El yazması tarif defteri']
   };
   function hikaye(k) { const H = HIKAYE[k.id], g = D.gecmis[k.id], n = g && g.hk || 0; return H && n < 4 ? { n, soz: H[n], son: n === 3, hediye: H[4] } : null; }
-  const TAVSIYE = ['anlata anlata bitiremedi, merak ettim.', 'adresini verdi, “selamımı söyle” dedi.', 'söyledi, o derse doğrudur.', 'elini çok övdü, bakalım.'];
+  const TAVSIYE = ['seni anlata anlata bitiremedi, merak ettim.', 'adresini verdi, “selamımı söyle” dedi.', '“ona git” dedi, o derse doğrudur.', 'elini çok övdü, bakalım.'];
   const UNVAN = [[1, 'Çırak'], [2, 'Kalfa'], [4, 'Usta kalfa'], [6, 'Usta'], [9, 'Başusta'], [12, 'Mahallenin ustası'], [15, 'Şehrin ustası'], [18, 'Efsane']], unvan = (n = D.sev) => UNVAN.filter(q => q[0] <= n).pop()[1];
   const HEDEF = { musteri: g => g.musteri, iyi: g => g.iyi, tur: g => Object.keys(g.tur).length, bahsis: g => g.bahsis, cay: g => g.cay, ekip: g => g.ekip, gelir: g => g.gelir, temiz: g => g.kizan ? -1 : D.dk >= KAPA ? 1 : 0 };
   function hedefKur() {

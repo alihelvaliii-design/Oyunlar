@@ -134,7 +134,7 @@ gol_=1.;}
 vec2 hh=harita(vP0);vec2 gx_=dFdx(hh),gy_=dFdy(hh);if(abs(gx_.x)>.4)gx_.x=0.;if(abs(gy_.x)>.4)gy_.x=0.;
 vec4 tx_=mapTexelToLinear(texture2D(map,vUv));vec4 by_=texture2DGradEXT(uBoya,hh,gx_,gy_);oz_=texture2DGradEXT(uOzel,hh,gx_,gy_);vec4 ih_=texture2D(uIsikH,vUv);
 ao_=mix(ih_.r,1.,.16);del_=smoothstep(.17,.5,ao_);dud_=clamp(ih_.a*2.-1.,0.,1.);ince_=clamp(1.-ih_.a*2.,0.,1.);
-float fu_=abs(hh.x-.5);vec2 gp=vUv*vec2(16.98,21.4);g1_=texture2D(uGoz,mix(gp,gp*vec2(.55,2.1),dud_));vec4 g2=texture2D(uGoz,gp*.137+.31);
+float fu_=abs(hh.x-.5);vec2 gp=vUv*vec2(16.98,21.4);g1_=texture2D(uGoz,mix(gp,gp*vec2(1.7,.5),dud_));vec4 g2=texture2D(uGoz,gp*.137+.31);
 pore_=.5+.75*exp(-pow(length((vec2(fu_,hh.y)-vec2(.035,.44))/vec2(.055,.09)),2.))+.35*smoothstep(.62,.7,hh.y)*(1.-smoothstep(.12,.2,fu_));pore_*=1.-.55*smoothstep(-1.,-4.,vP0.y);
 vec3 c_=tx_.rgb*uTon;c_*=mix(vec3(1.),uDudak,dud_*.8);c_*=mix(1.,.8+.3*g1_.b,.6*pore_*(1.-dud_*.5))*mix(vec3(.95,.9,.9),vec3(1.04,1.05,1.05),g2.a);
 float yn=exp(-pow(length((vec2(fu_,hh.y)-vec2(.105,.41))/vec2(.05,.075)),2.)),bu_=exp(-pow(length((vec2(fu_,hh.y)-vec2(0.,.425))/vec2(.022,.03)),2.));c_*=mix(vec3(1.),vec3(1.06,.74,.72),clamp(yn*(.3+uUtan)+bu_*(.22+.3*uUtan)+oz_.g*.85,0.,1.));
