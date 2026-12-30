@@ -1,0 +1,5 @@
+// last look: whole brow with wax at phone quality, pencil after, undo; loading an old save with the tool 'bant'
+await al('Ağda');await cek([await yer(1.2,1.5),await yer(2.8,2),await yer(4.8,1.55),await yer(2.8,2.25),await yer(1.2,1.8)],6);await ad(4);const m=await yer(2.8,1.95);await dok(m);for(let k=0;k<5;k++)await dok(m);yaz(await ev('SAHNE.T.mesaj'));await resim('0');
+await tp('touchStart',...m);await ad(3,.016);for(const d of [10,16])await tp('touchMove',m[0]-d,m[1]),await ad(2,.016);await resim('1');for(const d of [40,60,80])await tp('touchMove',m[0]-d,m[1]),await ad(1,.016);await resim('2');await tp('touchEnd');await ad(3);await resim('3');await ad(12);await resim('4');await ad(70);await resim('5');yaz(await kil());
+await al('Kaş kalemi');for(let g=0;g<2;g++)for(let i=0;i<14;i++){const x=1.25+i*.27,y=await yer(x,1.5+g*.12+.25*Math.sin(i/13*3)),z=await yer(x+.32,1.9+g*.15+.25*Math.sin(i/13*3));await cek([y,z],3)}await resim('6');await dur('kalem');
+const d=await ev(`(()=>{const d=JSON.parse(JSON.stringify(SAHNE.T.durum()));SAHNE.T.alet='bant';return SAHNE.T.alet+' '+SAHNE.T.mesaj+' '+JSON.stringify(d).length})()`);yaz(d);

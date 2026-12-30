@@ -1,0 +1,5 @@
+// cost of a picture, old and new page in turns in one browser: ESKI=<url of the old page>
+module.exports=async({pg,ev,yaz,w,h})=>{const B=await pg.context().newPage();await B.goto(process.env.ESKI,{waitUntil:'commit'});await B.waitForFunction('typeof SAHNE!=="undefined"&&SAHNE.hazir',null,{timeout:240000});await B.evaluate('SAHNE.auto(false)');
+const P=[pg,B];for(const p of P)await p.evaluate(`(async()=>{while(!KAFA.hazirMi())await new Promise(f=>setTimeout(f,50));for(let i=0;i<10;i++)SAHNE.adim(.03);for(let i=0;i<6;i++)SAHNE.ciz(.01)})()`);
+const T=[[],[]];for(let r=0;r<14;r++)for(const i of r&1?[1,0]:[0,1])T[i].push(await P[i].evaluate(`(()=>{const g=SAHNE.R.getContext(),x=new Uint8Array(4),b=()=>{g.bindFramebuffer(g.FRAMEBUFFER,null);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,x)};b();const t=performance.now();for(let i=0;i<4;i++)SAHNE.ciz(.01);b();return(performance.now()-t)/4})()`));
+const o=a=>a.slice().sort((x,y)=>x-y);yaz('new median/min',o(T[0])[7].toFixed(1),o(T[0])[0].toFixed(1),'old',o(T[1])[7].toFixed(1),o(T[1])[0].toFixed(1))};

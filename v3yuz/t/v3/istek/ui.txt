@@ -1,0 +1,15 @@
+<<<<
+    const a = -B.simdi; if (abs(a - yayA) < .004) return;
+====
+    const cl = SAHNE.is_() && !B.tut; if (cl !== e.classList.contains('ca')) e.classList.toggle('ca', cl); /* while a tool works the aid steps back */ const a = -B.simdi; if (abs(a - yayA) < .004) return;
+>>>>
+<<<<
+if (q.tik !== null) B.koy(y(-clamp((q.tik - q.q.clientWidth / 2) / q.w, -1, 1) * yayN), true); } else
+====
+if (q.tik !== null) B.koy(y(-clamp((q.tik - q.q.clientWidth / 2) / q.w, -1, 1) * yayN), true); else if (SAHNE.K.G[0]) { SAHNE.gorus(SAHNE.K.G[0].id, false, 1); titre(8); } /* a tap on the little head: straight to the front */ } else
+>>>>
+<<<<
+aria-label="Yüzü döndür" aria-valuemin
+====
+aria-label="Yüzü döndür, küçük kafaya dokun: öne döner" aria-valuemin
+>>>>
