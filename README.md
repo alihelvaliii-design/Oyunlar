@@ -4,6 +4,7 @@ Tarayıcıda çalışan, telefona ana ekrandan uygulama gibi kurulabilen oyunlar
 
 **Oyna:** https://alihelvaliii-design.github.io/Oyunlar/
 
+- [İlay Kuaför](https://alihelvaliii-design.github.io/Oyunlar/kuafor/) — `kuafor/`
 - [Kalkan Hattı](https://alihelvaliii-design.github.io/Oyunlar/kalkan/) — `kalkan/`
 - [Çelik Kanatlar](https://alihelvaliii-design.github.io/Oyunlar/jet/) — `jet/`
 - [İlay Airlines](https://alihelvaliii-design.github.io/Oyunlar/ucak/) — `ucak/`
