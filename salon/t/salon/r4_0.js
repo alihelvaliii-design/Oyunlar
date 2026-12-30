@@ -1,0 +1,2 @@
+module.exports = async o => { const { ev, yaz } = o; process.env.LST = '[0,1,2,3,4]'; await require('./izgara.js')(o);
+  yaz(await ev(`(()=>{const L=KISILER.liste.concat(Array.from({length:60},(_,i)=>KISILER.uret(i+5))),R={};for(const id in ISLETME.IS){const b=ISLETME.IS[id];let m=9;L.forEach((k,i)=>{const w=ISLER.get(id);if(!w||w.uygun&&!w.uygun(k))return;for(let j=0;j<3;j++){const q=w.istek(rasgele(i*7+j),k,j*.3);if(q.ucret)m=Math.min(m,Math.max(.7,Math.min(1.8,q.ucret/b.ort)))}});R[id]=[m.toFixed(2),ISLETME.fiyat(id)]}return JSON.stringify(R)})()`)); };
