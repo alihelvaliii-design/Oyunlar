@@ -9,12 +9,17 @@ vec3 film_(vec3 x){x=max(x,0.);float L=dot(x,vec3(.2126,.7152,.0722));vec3 a=egr
 `;
   // ---------------------------------------------------------------- shadows: the wider the further away the thing that throws it (blocker search, then a disc of samples). light.shadow.radius = texels of blur per unit of depth difference; small values = plain soft edge
   function golgeKur() {
-    const C = THREE.ShaderChunk, n = [5, 9, 14][V.q] || 9, b = [3, 5, 7][V.q] || 5, a = C.shadowmap_pars_fragment, i = a.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'), j = a.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', i); if (i < 0 || C.golge_) return; C.golge_ = a;
-    C.shadowmap_pars_fragment = a.slice(0, i) + `#elif defined( SHADOWMAP_TYPE_PCF_SOFT )
+    const C = THREE.ShaderChunk, n = [5, 9, 18][V.q] || 9, b = [3, 5, 8][V.q] || 5, a = C.shadowmap_pars_fragment, i = a.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'), j = a.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', i); if (i < 0 || C.golge_) return; C.golge_ = a;
+    C.shadowmap_pars_fragment = `
+#ifndef GOLGE_N
+#define GOLGE_N ${n}
+#define GOLGE_B ${b}
+#endif
+` + a.slice(0, i) + `#elif defined( SHADOWMAP_TYPE_PCF_SOFT )
 {vec2 te_=1./shadowMapSize;vec3 sx_=dFdx(shadowCoord.xyz),sy_=dFdy(shadowCoord.xyz);float de_=sx_.x*sy_.y-sx_.y*sy_.x;vec2 eg_=abs(de_)>1e-14?vec2(sy_.y*sx_.z-sx_.y*sy_.z,sx_.x*sy_.z-sy_.x*sx_.z)/de_:vec2(0.);float em_=length(eg_*te_);eg_*=min(1.,.0016/max(em_,1e-7));
 float ac_=6.2831853*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),ar_=clamp(shadowRadius*.012,1.4,42.),bl_=0.,nb_=0.;
-for(int i=0;i<${b};i++){float k=sqrt((float(i)+.5)/${b}.),t=float(i)*2.3999632+ac_;vec2 o=vec2(cos(t),sin(t))*k*ar_*te_;float d=unpackRGBAToDepth(texture2D(shadowMap,shadowCoord.xy+o));if(d<shadowCoord.z+clamp(dot(o,eg_),-.02,.02)-.0006){bl_+=d;nb_++;}}
-if(nb_>0.){bl_/=nb_;float pw_=clamp((shadowCoord.z-bl_)*shadowRadius,1.4,ar_);shadow=0.;for(int i=0;i<${n};i++){float k=sqrt((float(i)+.5)/${n}.),t=float(i)*2.3999632+ac_+1.7;vec2 o=vec2(cos(t),sin(t))*k*pw_*te_;shadow+=step(shadowCoord.z+clamp(dot(o,eg_),-.02,.02),unpackRGBAToDepth(texture2D(shadowMap,shadowCoord.xy+o)));}shadow/=${n}.;}}
+for(int i=0;i<GOLGE_B;i++){float k=sqrt((float(i)+.5)/float(GOLGE_B)),t=float(i)*2.3999632+ac_;vec2 o=vec2(cos(t),sin(t))*k*ar_*te_;float d=unpackRGBAToDepth(texture2D(shadowMap,shadowCoord.xy+o));if(d<shadowCoord.z+clamp(dot(o,eg_),-.02,.02)-.0006){bl_+=d;nb_++;}}
+if(nb_>0.){bl_/=nb_;float pw_=clamp((shadowCoord.z-bl_)*shadowRadius,1.4,ar_);shadow=0.;for(int i=0;i<GOLGE_N;i++){float k=sqrt((float(i)+.5)/float(GOLGE_N)),t=float(i)*2.3999632+ac_+1.7;vec2 o=vec2(cos(t),sin(t))*k*pw_*te_;shadow+=clamp((unpackRGBAToDepth(texture2D(shadowMap,shadowCoord.xy+o))-shadowCoord.z-clamp(dot(o,eg_),-.02,.02))*2600.+.8,0.,1.);}shadow/=float(GOLGE_N);}}
 ` + a.slice(j);
     // float targets do not clamp: hairs whose coverage runs a little out of 0..1 would leave black or white dots
     C.tonemapping_fragment += '\n{vec4 k_=gl_FragColor;gl_FragColor=k_.r>=0.&&k_.g>=0.&&k_.b>=0.&&k_.a>=0.?min(k_,vec4(40.,40.,40.,1.)):vec4(0.);}';
