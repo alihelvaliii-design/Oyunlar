@@ -1,0 +1,5 @@
+// tools at work on the face with a real pointer: ID="id:tur:u,v:d;…" SUT columns → o/yuz.jpg
+module.exports=async({pg,ev,fr,yaz,shot,w,h})=>{await pg.addScriptTag({path:__dirname+'/tez.js'});await ev(`SAHNE.isAc(SAHNE.ORNEK[${process.env.KIM||0}],'alettez')`);await fr(5);
+await ev(`SAHNE.M.kafa.canli=false`);const L=(process.env.ID||'cimbiz:dik:.42,.6:{}').split(';'),P=[];for(const s of L){const [id,tur,uv,d]=s.split(':',3).concat(s.split(':').slice(3).join(':'));const D=JSON.parse(d||'{}');
+await pg.mouse.up();await ev(`(()=>{const T=SAHNE.T;T.alet='${id}';T.tur='${tur}';T.d=${JSON.stringify(D)};T.uzak=${D.uzak||0}})()`);const [x,y]=uv.split(',').map(Number);await pg.mouse.move(x*w-20,y*h+15);await pg.mouse.move(x*w,y*h,{steps:3});if(D.bas!==0){await pg.mouse.down();await pg.mouse.move(x*w+1,y*h)}await fr(24,.04);await shot('y_'+id);P.push(__dirname+'/../../o/a_y_'+id+'.png')}
+yaz(await ev('[SAHNE.R.info.render.triangles,SAHNE.R.info.render.calls,ALET.eksik]'));require('child_process').execSync(`python3 -I ${__dirname}/../grid.py ${__dirname}/../../o/yuz.jpg ${process.env.SUT||4} ${process.env.OL||.7} ${P.join(' ')}`)};

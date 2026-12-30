@@ -1,0 +1,5 @@
+[{"sc":"tasar","p":"f1_","wh":"1280x720","env":{}},
+{"sc":"portre","p":"f2_","wh":"640x640","env":{"KIM":"5,20,24,17","G":"ense","SUT":"4","WH":"480x480","JS":"M.beden.onluk(false);SAHNE.gorus('ense',true);console.log(SAHNE.K.a,SAHNE.K.g.id)"}},
+{"sc":"portre","p":"f3_","wh":"640x640","env":{"KIM":"0,24,u12","G":"boyun","SUT":"3","WH":"480x480","JS":"M.beden.onluk(false)"}},
+{"sc":"portre","p":"f4_","wh":"640x640","env":{"KIM":"24,20","G":"burun","SUT":"2","WH":"480x480"}},
+{"sc":"tarayici","p":"f5_","wh":"1000x700","url":"dev.html?is=makyaj&kim=11&tohum=3","env":{}}]

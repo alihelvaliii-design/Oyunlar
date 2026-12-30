@@ -1,0 +1,7 @@
+[{"sc":"sayfa","p":"son1_","wh":"500x600","env":{"KIM":"0-33","SUT":"9","WH":"250x300","BAK":"[0,6.2,3]"}},
+{"sc":"sayfa","p":"son2_","wh":"500x600","env":{"KIM":"u1-24","SUT":"8","WH":"250x300","BAK":"[0,6.2,3]"}},
+{"sc":"tarayici","p":"e1_","wh":"1280x720","url":"dev.html?is=fon&kim=2&tohum=1","env":{"JS":"SAHNE.M.kafa.duygu('mutlu')"}},
+{"sc":"tarayici","p":"e2_","wh":"390x844","url":"dev.html?is=kas&kim=12&tohum=2&q=0","env":{}},
+{"sc":"portre","p":"e3_","wh":"640x640","env":{"KIM":"0,5,24,17","G":"on,agiz","SUT":"4","WH":"480x480"}},
+{"sc":"sizinti","p":"e4_","wh":"300x300","env":{}},
+{"sc":"uzak","p":"e5_","wh":"900x600","env":{}}]

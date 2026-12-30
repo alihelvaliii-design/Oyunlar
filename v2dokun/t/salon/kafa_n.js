@@ -1,0 +1,3 @@
+// far heads with fewer triangles, without a browser: Q=0|2
+const N = require('./n.js'); N(); const { execSync } = require('child_process'), o = __dirname + '/../../o/', L = []; V.q = +(process.env.Q || 0); let i = 0;
+for (const n of [3, 12, 7]) { const b = BEDEN.kisi(KISILER.liste[n], { lod: 0 }); const m = b.kafa.mesh, T = [{ P: m.geometry.attributes.position.array, I: m.geometry.index.array, renk: [225, 170, 140] }]; console.log(m.geometry.index.count / 3); for (const p of [[20, 8, 55], [-45, 10, -35]]) { const f = o + `n_${i++}.ppm`; N.ciz(T, { p, bak: [0, 2, 0], fov: 28 }, 330, 380, f); L.push(f); } } execSync(`cd ${o}.. && python3 -I t/grid.py o/n.jpg 6 1 ${L.join(' ')}`);

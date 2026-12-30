@@ -1,0 +1,10 @@
+9||H.duygu('normal')|agiz
+9||H.duygu('mutlu')|agiz
+9||H.duygu('memnun')|agiz
+9||H.duygu('mutlu')|on
+5||H.duygu('mutlu')|on
+0||H.duygu('mutlu')|agiz
+0||H.duygu('mutlu')|on
+14||H.duygu('mutlu')|on
+20||H.duygu('mutlu')|on
+0||H.ifade('ac',.26)|agiz

@@ -1,0 +1,4 @@
+[{"sc":"portre","p":"h1_","wh":"640x640","env":{"KIM":"5,20,0,u12,9,29","G":"ense","SUT":"6","WH":"400x400","JS":"M.beden.onluk(false);SAHNE.gorus('ense',true)"}},
+{"sc":"portre","p":"h2_","wh":"640x640","env":{"KIM":"0,u12,2,7,20,29","G":"boyun","SUT":"6","WH":"400x400","JS":"M.beden.onluk(false)"}},
+{"sc":"portre","p":"h3_","wh":"640x640","env":{"KIM":"24,20,0,17","G":"burun","SUT":"4","WH":"400x400"}},
+{"sc":"portre","p":"h4_","wh":"640x640","env":{"KIM":"5,20","G":"boyun,ense","SUT":"4","WH":"400x400","JS":"M.beden.onluk(true)"}}]

@@ -446,7 +446,7 @@ void main() {`).replace('#include <map_fragment>', 'vec4 hv_=texture2D(map,vUv);
         lambaG.position.set(-1.4, Y.y0 - .4, 14); G.add(lambaG); at.push(() => { tx.dispose(); for (const q of L) { q.geometry.dispose(); q.material.dispose(); } }); } lambaG.visible = true; lamba = { t: 0 }; SES('lamba', .7); DONGU('lamba', true); }
     let lambaG = null;
     // ================================================================ hand of the player
-    const isinO = q => q.dokunma ? SAHNE.isin(q.x, max(14, q.y - 60)).clone() : q.ray, pay = d => { const Q = SAHNE.K, cm = Q && Q.u ? 2 * Q.u * Math.tan(SAHNE.C.fov * PI / 360) / max(1, V.h) : 0; return max((d ? .5 : .32) + (/^(torpu|makas|cubuk|itici|protez)$/.test(alet) ? .28 : 0), min(1.1, cm * (d ? 26 : 14))); };
+    const isinO = q => SAHNE.uc(q).ray, pay = d => { const Q = SAHNE.K, cm = Q && Q.u ? 2 * Q.u * Math.tan(SAHNE.C.fov * PI / 360) / max(1, V.h) : 0; return max((d ? .5 : .32) + (/^(torpu|makas|cubuk|itici|protez)$/.test(alet) ? .28 : 0), min(1.1, cm * (d ? 26 : 14))); };
     const imle = v => { vurY = v; };
     function bas(q) {
       if (!alet || lamba) return !!lamba; const ray = isinO(q), v = vurTirnak(ray, pay(q.dokunma)); const elde_ = () => v || vurEl(ray) || q.dokunma && (vurTirnak(q.ray, .5) || vurEl(q.ray)); /* lamp and helper: a tap on the hand itself, no stand-off */ if (alet === 'tamamla') { if (!elde_()) return false; T.yardim(1600); return true; } if (alet === 'lamba') { if (!elde_()) return false; kayit = { N: N.map(al) }; lambaYak(); tut = { n: null, bos: 1 }; yazKayit(); return true; }

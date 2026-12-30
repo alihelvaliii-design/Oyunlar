@@ -1,0 +1,4 @@
+[{"sc":"portre","p":"b1_","wh":"600x640","env":{"KIM":"0,2,20,u3,u12,u20,u15","G":"boyun,ense","SUT":"7","WH":"300x320","JS":"M.beden.onluk(false)"}},
+{"sc":"sayfa","p":"b2_","wh":"500x600","env":{"KIM":"0-33","SUT":"9","WH":"250x300"}},
+{"sc":"portre","p":"b3_","wh":"640x640","env":{"KIM":"0,17,20","G":"goz,agiz,burun","SUT":"3","WH":"640x640"}},
+{"sc":"portre","p":"b4_","wh":"500x560","env":{"KIM":"2,24,31","G":"ust","SUT":"5","WH":"300x336","JS":"H.duygu('mutlu',1)@@H.duygu('sasir',1)@@H.duygu('kizgin',1)@@H.duygu('normal');H.ifade('kisikL',.7);H.ifade('kisikR',.7);H.ifade('gerik',.25)@@H.ifade('kisikL',0);H.ifade('kisikR',0);H.ifade('gerik',0);H.ifade('ac',.3)"}}]

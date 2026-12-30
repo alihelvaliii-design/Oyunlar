@@ -1,0 +1,4 @@
+// photo taken while the neck view is on; then the foam and the views in one short run
+module.exports=async c=>{const {ev,yaz,shot,fr}=c,Y=await require('./yar.js')(c);await c.pg.waitForFunction('KAFA.hazirMi()');await ev("SAHNE.isAc(KISILER.liste[28],'sakal',{baslik:'',soz:'',hedef:{tur:'tam',boy:1.2,yag:1}},{tohum:1,kolay:.5});SAHNE.M.kafa.canli=false");await Y.ad(30);
+const r=()=>ev("[SAHNE.M.kafa.g.rotation.x,SAHNE.K.bak.y,SAHNE.K.u,SAHNE.K.e].map(v=>v.toFixed(3)).join()");await ev("SAHNE.gorus('boyun')");await Y.ad(120);yaz('boyun',await r());
+await ev("window.K0=[SAHNE.K.a,SAHNE.K.e,SAHNE.K.u];SAHNE.gorus('on',true);SAHNE.adim(.001)");yaz('foto',await r());await ev("SAHNE.gorus('boyun')");await Y.ad(120);yaz('boyun',await r());await ev("SAHNE.gorus('on')");await Y.ad(120);yaz('on',await r())}

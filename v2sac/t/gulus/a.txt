@@ -1,0 +1,10 @@
+0||H.duygu('normal')|agiz
+0||H.ifade('gul',.6)|agiz
+0||H.ifade('gerik',.6)|agiz
+0||H.ifade('gulUst',.6)|agiz
+0||H.ifade('disUst',.6)|agiz
+0||H.ifade('ac',.4)|agiz
+0||H.ifade('arala',.6)|agiz
+0||H.duygu('mutlu')|agiz
+12||H.duygu('normal')|agiz
+20||H.duygu('normal')|agiz

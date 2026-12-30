@@ -1,0 +1,2 @@
+// build time, best and middle of N: KIM=.. N=6
+module.exports=async({pg,ev,yaz})=>{await pg.addScriptTag({path:__dirname+'/../bos_is.js'});for(const k of (process.env.KIM||'burcu,seda,mert').split(',')){const L=[];for(let i=0;i<(+process.env.N||6);i++){L.push(await ev(`(()=>{SAHNE.isAc(KISILER.bul('${k}'),'bos',null,{yer:'koltuk0'});return SAHNE.M.sac.sure})()`))}const s=L.map(q=>q.hep).sort((a,b)=>a-b),m=L.find(q=>q.hep===s[0]);yaz(k,'en iyi',s[0],'orta',s[s.length>>1],JSON.stringify(m))}}

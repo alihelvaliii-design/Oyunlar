@@ -1,7 +1,7 @@
 # İlay Kuaför: contract for all teams
 
 A realistic 3D hairdresser's game in Turkish, for phone and PC, one page, no server. The player asked for: "the logic of the eyebrow game I linked, but nicer and more developed: a complete hairdresser's salon".
-That game: a photo-real face fills the screen; a customer says which brow they want; you take hairs out one by one (skin stretches, hair pops out) with tweezers, thread, wax, razor, scissors, comb, pencil, cotton, bleach, dye, lamination, mascara, gel; white dashed guide; turn the face, open the eyes, tea, cologne + mirror, undo, free mode, brows grow again, share, continue unfinished work, tool stands off from the finger on touch. 13 tools, 17 customers. Ours must do all of that BETTER, with our own art, names, words and code. Nothing may be copied.
+That game: a photo-real face fills the screen; a customer says which brow they want; you take hairs out one by one (skin stretches, hair pops out) with tweezers, thread, wax, razor, scissors, comb, pencil, cotton, bleach, dye, lamination, mascara, gel; white dashed guide; turn the face, open the eyes, tea, cologne + mirror, undo, free mode, brows grow again, share, continue unfinished work, tool stands off from the finger on touch. (CHANGED in round V2: the player hated that. The tip works exactly where the finger touches, a lens shows what the finger hides. SAHNE.uc(o) is the only place for this rule.) 13 tools, 17 customers. Ours must do all of that BETTER, with our own art, names, words and code. Nothing may be copied.
 On top: hair (wash, comb, cut, clippers, colour, highlights, blow-dry, curl, straighten, updo, plait), beard, make-up, skin care, nails, a living 3D salon with day, money, staff, upgrades.
 Style: calm, warm, funny neighbourhood salon in Türkiye. Nobody is hurt, no body shaming, no nudity (people wear clothes or the cape at all times, also in data and test pictures), everybody is 18+.
 (An earlier version of this game was lost with its machine. Commit often: a loop saves all branches every ten minutes.)
@@ -72,3 +72,11 @@ Server http://localhost:8127 runs. In your tree run `python3 -I build.py` (dev.h
 - A customer who sits in the chair stays the same person in the shop, on the card (portrait), in the bench and in the album: same skin tone on face and hands, same hair and clothes.
 - Files belong to the same teams as before; team salon also owns beden.js and beden_veri.js now. Changes wanted elsewhere go to `needs` (file, exact old text, exact new text).
 - Licence: models from the MakeHuman project (assets released as CC0), font Caladea (SIL OFL). No other foreign material.
+
+## Round V2: what the player said after playing (this is the order of work)
+"There is no wax when I do brows. My finger does not match the tool. Faces look very artificial, improve them more. Improve the turning too. Do research. When I go over the whole brow it does not take it, it stays fixed; maybe I want to take ALL of it."
+Measured by the lead at 390x844 with real touches: the whole right brow swept with thread: 598 of 700 hairs left; razor: 423 left (a hidden rule protects hairs inside the wished line). Wax was hidden behind the button "Diğer (11)".
+Principles now: the player is free. Every tool does what it visibly does, everywhere. A wrong result costs points and gets a funny, kind reaction, never a refusal. "Undo" always exists.
+SAHNE.uc(o) → { x, y, ray }: where the tip is for a pointer event. Never add an own offset.
+Speed of tests: one browser test about a minute; split long ones, run at most 2 at the same time per team, always through t/tar.sh (three places for all). Skip many frames with ev('for(let i=0;i<30;i++)SAHNE.adim(.033)') before one fr(1).
+Old saves must still open (fields may be added, never renamed or removed).

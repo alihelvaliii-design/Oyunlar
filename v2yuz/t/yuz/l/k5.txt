@@ -1,0 +1,18 @@
+0 | | | on
+1 | | | on
+5 | | | on
+14 | | | on
+10 | | H.duygu('mutlu') | on
+15 | | H.duygu('mutlu') | on
+3 | | | cap
+5 | | | cap
+11 | | | cap
+14 | | | cap
+17 | | | cap
+u105ky29 | | | on
+5 | | H.kapat(1) | goz
+2 | | | goz
+12 | | | goz
+18 | | | goz
+5 | | | yan
+15 | | | yan

@@ -1,0 +1,2 @@
+// a bench as a player opens it (URL has ?is=…&kim=…): start picture, eyes closed from near, side
+module.exports=async({ev,fr,shot,yaz})=>{for(let i=0;i<4;i++){await fr(6,.05);await new Promise(r=>setTimeout(r,300))}await shot('a');yaz(await ev('SAHNE.M&&SAHNE.M.kafa.kimlik.id'));await ev(`(()=>{for(let i=0;i<20;i++)SAHNE.adim(.05)})();0`);const G=await ev('(SAHNE.K.G||[]).map(g=>g.id||g.ad)');yaz(G)}

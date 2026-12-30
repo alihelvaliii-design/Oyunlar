@@ -1,0 +1,5 @@
+[{"sc":"portre","p":"d1_","wh":"600x640","env":{"KIM":"0,2,20,u12,17","G":"boyun","SUT":"5","WH":"450x480","JS":"M.beden.onluk(false)@@M.beden.onluk(true)"}},
+{"sc":"portre","p":"d2_","wh":"640x640","env":{"KIM":"0,24,17","G":"agiz","SUT":"4","WH":"480x480","JS":"H.duygu('mutlu',1)@@H.duygu('sasir',1)@@H.duygu('normal');H.ifade('ac',.4)@@H.ifade('ac',0);H.ifade('arala',.5)"}},
+{"sc":"portre","p":"d3_","wh":"640x640","env":{"KIM":"20","G":"boyun","SUT":"3","WH":"640x640","ONCE":"","JS":""}},
+{"sc":"portre","p":"d4_","wh":"640x640","env":{"KIM":"20","G":"boyun","SUT":"3","WH":"640x640","ONCE":";k.sekil.olgun=0;k.sekil.yumusak=0"}},
+{"sc":"portre","p":"d5_","wh":"640x640","env":{"KIM":"0,2,9,16,22,29","G":"on","SUT":"3","WH":"640x640"}}]

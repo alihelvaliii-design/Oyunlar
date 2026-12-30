@@ -1,0 +1,68 @@
+<<<
+      const mt = new THREE.MeshStandardMaterial({ color: '#14161a', roughness: .4, side: 2 });
+===
+      const mt = new THREE.MeshStandardMaterial({ color: '#d99f80', roughness: .52, side: 2 });
+>>>
+<<<
+s.fragmentShader = 'uniform sampler2D uGoz;varying vec3 vX;\n' + s.fragmentShader.replace('#include <normal_fragment_maps>', '{vec3 X=dFdx(-vViewPosition),Y=dFdy(-vViewPosition);float an=atan(vX.x,vX.z),k=smoothstep(.9,2.6,vX.y),h=texture2D(uGoz,vec2(an*.22,vX.y*.14)).r*.04+sin(vX.y*9.+sin(an*2.+vX.y*1.7)*1.6)*.5*k*(.4+.6*texture2D(uGoz,vec2(an*.16,vX.y*.05)).g)+sin(vX.y*17.+an*3.)*.16*k;float hx=dFdx(h),hy=dFdy(h);vec3 q=cross(Y,normal),r=cross(normal,X);float dt=dot(X,q);normal=normalize(abs(dt)*normal-sign(dt)*(hx*q+hy*r)*.045);}'); };
+===
+s.fragmentShader = 'uniform sampler2D uGoz;varying vec3 vX;float tr_=0.,kn_=0.;\nfloat fp_(vec3 p){float an=atan(p.x,p.z),k=smoothstep(.2,-.6,cos(an)-.75);float e=0.;for(int i=0;i<4;i++){float y=2.3+float(i)*.17+.05*sin(an*3.+float(i)*2.);e+=exp(-pow((p.y-y)/.03,2.))*(1.-k)*(i==1?1.:.55);}return texture2D(uGoz,vec2(an*.9,p.y*.5)).r*.25-e;}\n' + s.fragmentShader.replace('#include <map_fragment>', `{vec2 q=vec2(vX.x/.5,(vX.y-.9)/.68);float d=pow(abs(q.x),2.6)+pow(abs(q.y),2.8);float on=smoothstep(.12,.3,vX.z);tr_=(1.-smoothstep(.86,1.,d))*on;kn_=smoothstep(.8,1.02,d)*(1.-smoothstep(1.02,1.5,d))*on;
+vec3 ten=diffuseColor.rgb*mix(vec3(1.06,.86,.8),vec3(1.),smoothstep(.3,2.,vX.y))*mix(vec3(1.),vec3(.97,.9,.86),smoothstep(2.1,2.4,vX.y)*(1.-smoothstep(2.8,3.2,vX.y)));vec3 t=mix(vec3(.72,.36,.31),vec3(.8,.52,.47),smoothstep(.55,.95,length(vec2(q.x*.9,q.y-1.05))));t=mix(vec3(.78,.55,.5),t,smoothstep(.5,.62,length(vec2(q.x*.9,q.y-1.02))));t=mix(t,vec3(.86,.78,.71),smoothstep(-.7,-.78,q.y+q.x*q.x*.12));diffuseColor.rgb=mix(ten*(1.-.4*kn_),t,tr_);}`).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roughness,.2,tr_);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance+=diffuseColor.rgb*vec3(.2,.07,.05)*(1.-abs(dot(normalize(vViewPosition),normal)));').replace('#include <normal_fragment_maps>', '{vec3 X=dFdx(-vViewPosition),Y=dFdy(-vViewPosition),dx=dFdx(vX),dy=dFdy(vX);float s=1.-tr_,hx=(fp_(vX+dx*.5)-fp_(vX-dx*.5))*s,hy=(fp_(vX+dy*.5)-fp_(vX-dy*.5))*s;vec3 q=cross(Y,normal),r=cross(normal,X);float dt=dot(X,q);normal=normalize(abs(dt)*normal-sign(dt)*(hx*q+hy*r)*.03);}'); };
+>>>
+<<<
+yn = v3(), p = v3(), U = { uGoz
+===
+yn = v3(), p = v3(), sag = v3(), U = { uGoz
+>>>
+<<<
+al[i * 4 + 3] = max(al[i * 4 + 3], 88); } }
+===
+al[i * 4 + 3] = max(al[i * 4 + 3], kz0[i]); } }
+>>>
+<<<
+const X = y.K.X; for (let i = 0, n = y.W * y.Y; i < n; i++) if (kd[i * 4 + 3]) {
+===
+const X = y.K.X; let kz0 = bantAl.k; if (!kz0 || bantAl.s !== BN) { /* redness: as soft as the wax was at its border, uneven inside */ bantAl.s = BN; kz0 = bantAl.k = new Uint8Array(y.W * y.Y); for (let j = 4; j < y.Y - 4; j++) for (let i = 4; i < y.W - 4; i++) { const o = j * y.W + i; if (!kd[o * 4 + 3]) continue; let m = 0; for (const [a, b] of [[4, 0], [-4, 0], [0, 4], [0, -4], [3, 3], [-3, 3], [3, -3], [-3, -3]]) m += kd[(o + a + b * y.W) * 4 + 3] > 20 ? 1 : 0; kz0[o] = (m / 8) ** 2 * (48 + 34 * dalga(X[o * 3] * 1.3, X[o * 3 + 1] * 1.3)); } } for (let i = 0, n = y.W * y.Y; i < n; i++) if (kd[i * 4 + 3]) {
+>>>
+<<<
+return { id, p, yon, ust, durum: B.d }; },
+===
+return { id, p, yon, ust, durum: B.d, boy: B.boyu && B.boyu[id] || 1 }; },
+>>>
+<<<
+      tikTaban(dt) { B.ucT += dt; if (mt > 0 && (mt -= dt) <= 0) B.mesaj = ''; halka.tik(dt); parmak.tik(dt); ucan.tik(dt, B.uc);
+===
+      tikTaban(dt) { B.ucT += dt; if (mt > 0 && (mt -= dt) <= 0) B.mesaj = ''; halka.tik(dt); parmak.tik(dt); ucan.tik(dt, _w.copy(B.uc).addScaledVector(B.ucN, .16));
+>>>
+<<<
+A.bas(q); return true; },
+      surukle(p) { const q = B.ucu(p), A = AR[B.alet]; if (!A) return; if (q.p && !G) B.koy(q.p, q.n);
+===
+A.bas(q); if (B.alet !== 'cimbiz') halka.op = 0; return true; },
+      surukle(p) { const q = B.ucu(p), A = AR[B.alet]; if (!A) return; if (q.p && !G) { B.koy(q.p, q.n); if (B.bosta && B.alet === 'cimbiz') B.uc.addScaledVector(q.n, .15); }
+>>>
+<<<
+ton: kar(kar(renk, [.4, .28, .19], .55), koyuTen(k) ? [.03, .015, .01] : [.5, .36, .25], .4) }); }
+===
+ton: kar(renk, koyuTen(k) ? [.1, .05, .03] : [.5, .33, .23], .8) }); }
+>>>
+<<<
+- y * lerp(.12, .5, sstep(.12, .5, x)) * (1 - .5 * sstep(.8, 1, x)); };
+===
+- y * lerp(y > 0 ? .5 : .12, .5, sstep(.12, .5, x)) * (1 - .5 * sstep(.8, 1, x)); };
+>>>
+<<<
+(.9 + .2 * ka); return S.ekle(h[0], h[1], yonB(yn, s, a),
+===
+(.9 + .2 * ka) * (1 - .24 * clamp(p.y) * (1 - sstep(.25, .6, x))); return S.ekle(h[0], h[1], yonB(yn, s, a),
+>>>
+<<<
+return [g, g * .98, g * .95]; } const m = r(), f = m < .2 ? r.a(1.5, 2.2)
+===
+return [g, g * .965, g * .91]; } const m = r(), f = m < .2 ? r.a(1.5, 2.2)
+>>>
+<<<
+B.sakinles(); S.M.bit(); return true;
+===
+for (let i = 0; i < S.n; i++) if (S.tur[i] === 2 && dis[i] > .02 && dis[i] < .8) { S.yok[i] = 1; S.bicim(i); } B.sakinles(); S.M.bit(); return true;
+>>>

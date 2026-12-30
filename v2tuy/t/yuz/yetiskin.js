@@ -1,0 +1,6 @@
+// proportions of all fixed people, 3000 from uret, 3000 wild mixes: node t/yuz/yetiskin.js
+const {KAFA,KISILER,rasgele}=require('./dugum')(1);const st=(ad,L)=>{const q=k=>{const a=L.map(o=>o[k]).sort((x,y)=>x-y);return k+' '+[0,.05,.5,.95,1].map(f=>a[Math.min(a.length-1,Math.floor(f*a.length))].toFixed(3)).join(' ')};console.log(ad.padEnd(8),['boy','alt','burun'].map(q).join(' | '))};
+const o=k=>KAFA.oranlar(KAFA.sekillen(k));const X=Object.assign({},{olgun:0,yumusak:0});st('sablon0',[o(X)]);st('sablon',[o({})]);st('erkek',[o({erkek:1})]);
+for(const c of 'ke')st('liste '+c,KISILER.liste.filter(k=>k.cins===c).map(k=>o(k.sekil)));for(const c of 'ke'){const L=[];for(let i=0;i<1500;i++)L.push(KISILER.uret(i,{cins:c}));st('uret '+c,L.map(k=>o(k.sekil)));console.log('yas',Math.min(...L.map(k=>k.yas)))}
+const r=rasgele(5),A=KAFA.anahtarlar.filter(a=>!/^(yasli|kasli|afrika|asya)/.test(a)),W=[];for(let i=0;i<1500;i++){const s={erkek:i&1};for(const a of A)if(a!=='erkek'&&r()<.3)s[a]=(KAFA.cift(a)?r.a(-1,1):r());W.push(o(s))}st('vahsi',W);const t=Date.now();for(let i=0;i<300;i++)KAFA.sekillen(KISILER.liste[i%34].sekil);console.log('ms',(Date.now()-t)/300);
+for(const k of KISILER.liste){const q=o(k.sekil);console.log(k.id,k.yas,Object.values(q).map(x=>x.toFixed(3)).join(' '))}

@@ -502,7 +502,7 @@ void main(){vec3 c=pow(vC,vec3(2.2))*.5;float n=hs(vP*16.)*.5+hs(vP*9.+3.)*.5;fl
       aletler() { const oneri = T.serbest ? null : D.oneri(T); return D.aletler(T).map(a => Object.assign({}, a, { oneri: oneri ? oneri.includes(a.id) : false, secenek: (a.secenek || []).map(s => Object.assign({}, s, { deger: T.secs[s.id] })) })); },
       sec(id, v) { T.secs[id] = v; D.sec && D.sec(T, id, v); T.isaretle(); },
       /** ray in head space; on touch the tool stands above the finger */
-      isin(q) { let r = q.ray; if (q.dokunma && has('SAHNE')) { const k = V.kes ? V.kes.ust : 0; r = SAHNE.isin(q.x, q.y - min(60, max(0, (q.y - k) * .4))); } T.px = q.x; T.py = q.dokunma ? q.y - min(60, max(0, (q.y - (V.kes ? V.kes.ust : 0)) * .4)) : q.y; wr.copy(r.direction); H.g.updateWorldMatrix(true, false); T.dunya = r.clone(); return ry.copy(r).applyMatrix4(im.copy(H.g.matrixWorld).invert()); },
+      isin(q) { let r = q.ray; const u_ = has('SAHNE') ? SAHNE.uc(q) : q; r = u_.ray; T.px = q.x; T.py = u_.y; wr.copy(r.direction); H.g.updateWorldMatrix(true, false); T.dunya = r.clone(); return ry.copy(r).applyMatrix4(im.copy(H.g.matrixWorld).invert()); },
       deri() { return H.isin(T.dunya); },
       /** guides near the ray: { L: [[i, k, d]], p, t } | null. r cm round it, der cm deep */
       bul(q, r, der = 3, yalniz) {

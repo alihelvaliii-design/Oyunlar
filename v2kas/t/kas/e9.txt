@@ -1,0 +1,20 @@
+<<<
+diffuseColor.rgb*kp_*.16;
+===
+diffuseColor.rgb*kp_*.04;
+>>>
+<<<
+d[i] = 250 * w; d[i + 1] = 249 * w; d[i + 2] = 246 * w;
+===
+d[i] = 240 * w; d[i + 1] = 239 * w; d[i + 2] = 236 * w;
+>>>
+<<<
+sstep(.84, 1, e + .05 * sin(i * .37));
+===
+sstep(.84, 1, e);
+>>>
+<<<
+AR.kolonya = { gez: bak1(1.6),
+===
+AR.kolonya = { gez() { halka.op = 0; },
+>>>
