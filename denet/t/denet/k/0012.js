@@ -1,0 +1,1 @@
+yaz(await ev(`(()=>{const o={};for(const s of ['.adk','.dilek','.bitti','.hz [data-b=geri]']){const r=document.querySelector(s).getBoundingClientRect();o[s]=[r.left,r.top,r.width,r.height]}return o})()`));

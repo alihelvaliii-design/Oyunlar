@@ -1,0 +1,4 @@
+// designer by clicks: three surprise people with the open collar
+module.exports=async({pg,ev,fr,shot,yaz})=>{const c=async s=>{await pg.waitForSelector(s,{timeout:60000,state:'attached'});await ev(`document.querySelector('${s}').click();0`);await fr(3,.05);await new Promise(r=>setTimeout(r,700));await fr(3,.05)};
+await ev(`BUS;UI;0`);if(!await ev(`!!document.querySelector('[data-b=serbest]')`)){await ev(`(document.querySelector('[data-b=basla]')||document.querySelector('button')).click();0`);await fr(3,.05)}
+await c('[data-b=serbest]');await c('[data-b=tasarla]');for(let i=0;i<8;i++){await fr(3,.05);await new Promise(r=>setTimeout(r,400))}await shot('a');await c('[data-b=dzZar]');for(let i=0;i<6;i++){await fr(3,.05);await new Promise(r=>setTimeout(r,400))}await shot('b');yaz(await ev('UI.ekran'))}

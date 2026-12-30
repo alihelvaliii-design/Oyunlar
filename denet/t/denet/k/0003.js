@@ -1,0 +1,1 @@
+await dok(107,800); await bekle(1); await fr(1); await shot('b0'); await A.bekle('UI.ekran==="is"',90); await bekle(1);await bek(600);await bekle(.5); await fr(1); await shot('b1'); yaz(await metin());

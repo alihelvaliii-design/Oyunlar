@@ -1,0 +1,2 @@
+await cek([[200,405],[215,395]],{px:4,son:false}); await fr(1); await shot('c1'); await S('touchMove',[[235,375]]); await adim(6); await fr(1); await shot('c2'); await S('touchEnd',[]); await adim(10); await fr(1); await shot('c3');
+yaz(await ev('document.querySelector(".ders")&&document.querySelector(".ders").textContent'),await ev('document.querySelector(".adk")&&document.querySelector(".adk").textContent'));

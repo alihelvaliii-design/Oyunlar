@@ -1,0 +1,27 @@
+<<<
+  /** plants a pair of brows; returns
+===
+  /** wild long hairs: older men, untidy brows. Only these people have them and wish them trimmed */
+  const uzunMu = (k, q) => k.cins === 'e' && (k.yas || 30) > 45 || (q.uzun || 0) > .2 || (q.daginik || 0) > .35;
+  /** plants a pair of brows; returns
+>>>
+<<<
+m = round(2 + 8 * uz + 4 * er * ((k.yas || 30) > 45 ? 2 : .4)); j < m; j++)
+===
+m = uzunMu(k, q) ? round(2 + 8 * uz + 4 * er * ((k.yas || 30) > 45 ? 2 : .4)) : 0; j < m; j++)
+>>>
+<<<
+if ((k.yas || 30) > 50 && e || (q.uzun || 0) > .3 || r() < .25) { h.uzun = 1; if (e) ek.push('uzun telleri de kırp'); }
+===
+if (uzunMu(k, q)) { h.uzun = 1; ek.push('uzun telleri de kırp'); }
+>>>
+<<<
+sur(q, l) { if (!q.X || q.t < .2 || q.t > 4.4) return;
+===
+sur(q, l) { if (!q.X || q.t < .2 || q.t > 4.4) return; B.yon = v3().copy(q.n).negate();
+>>>
+<<<
+AR.bez = { gez: bak1(1.5), bas(q) { tut1(q); ses('bez');
+===
+AR.bez = { gez: bak1(1.5), bas(q) { tut1(q); B.yon = v3().copy(q.n).multiplyScalar(-1).addScaledVector(B.kamYon(0, .4, -.6, v3()), .5).normalize(); ses('bez');
+>>>

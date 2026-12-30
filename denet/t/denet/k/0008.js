@@ -1,0 +1,2 @@
+await dok(295,566); await bekle(.6); await fr(1); await shot('e1'); yaz(await ev('document.querySelector(".ders")&&document.querySelector(".ders").textContent')); yaz(await metin().then(m=>m.split('\n').filter(x=>/ders/.test(x)).join('\n')));
+const m=(await metin()).split('\n').find(x=>/^dersIleri/.test(x)); if(m){const q=m.split('] ')[1].split(',').map(Number);await dok(q[0]+q[2]/2,q[1]+q[3]/2)} await bekle(1); await fr(1); await shot('e2');
