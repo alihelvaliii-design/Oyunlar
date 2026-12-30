@@ -2,7 +2,7 @@
 // sekil holds only what differs from the basic face of a woman or man (temel); everybody is of age, dressed and pleasant to look at
 const KISILER = (() => {
   const KB = { kasAci: 0.21, kasYer: 0.7, alinBoy: -0.14, yanakHac: 0.16, ceneBoy: -0.1, ceneCik: 0.15, gozBoy: 0.46, gozAra: 0.1, gozItic: 0.26, gozItid: 0.3, burunEn1: -0.24, burunEn2: -0.34, burunEn3: -0.36, gozH1: 0.42, gozH2: 0.46, gozDis: 0.15, ceneUcgen: 0.12, ceneEn: -0.25, ceneKem: -0.2, burunH: -0.08, burunUc: 0.02, ustDudak: 0.34, altDudak: 0.26, burunBoy: -0.18, burunDelik: -0.2, askYayi: 0.55, agizKose: 0.42, agizEn: 0.08, ustDudakH: 0.16, yanakKem: 0.1, kasCik: -0.6, boyunEn: -0.45, kulakAcik: -0.5, kulakBoy: -0.25, burunKanat: -0.12 };
-  const EB = { erkek: 1, gozBoy: .16, gozAra: .02, gozItic: .4, gozItid: .6, agizEn: .28, gozH1: .08, gozH2: .16, kasCik: -.2, kulakAcik: -.4, burunUcEn: -.08, burunH: -.08, altDudak: .15, ceneBoy: .02, ceneUcgen: .06, agizKose: .18, yanakKem: .14 };
+  const EB = { erkek: 1, gozBoy: .3, gozAra: .02, gozItic: .4, gozItid: .6, agizEn: .28, gozH1: .08, gozH2: .16, kasCik: -.2, kulakAcik: -.4, burunUcEn: -.08, burunH: -.08, altDudak: .15, ceneBoy: .02, ceneUcgen: .06, agizKose: .18, yanakKem: .14 };
   /** own traits said a little louder, so that people differ at a glance */
   const vurgu = (s, w) => { const o = {}; for (const k in s) { const m = /^(burun|agiz|cene|yanak|gozAra|gozI|gozD|gozK|alin|ust|alt|kas[YA]|filtrum|asim)/.test(k) ? w : /^kafa_/.test(k) ? (w > 1.4 ? 1.35 : 1.1) : 1; o[k] = +clamp(s[k] * m, -.85, .85).toFixed(3); } return o; };
   /** face from the basic one + own traits; age is added from the years */
