@@ -136,7 +136,7 @@ const SAHNE = (() => {
   function havada(i, dt) {
     if (!HAVA.test(i.id) || !i.yon) return null; const on = TUT && TUT.dok && TUT.don === false; if (!on && HV.k < .01) return null; HV.k = lerp(HV.k, on ? 1 : 0, yumus(12, dt || .001));
     if (on) { const u = uc({ x: TUT.x, y: TUT.y, dokunma: true }), r = isin(u.x, u.y); HV.o = HV.o || new THREE.Vector3(); r.closestPointToPoint(i.p, HV.o).sub(i.p); const l = HV.o.length(); if (l > 14) HV.o.multiplyScalar(14 / l); }
-    const h = Object.assign({}, i); h.p = HV.p.copy(i.p).addScaledVector(HV.o, .92 * HV.k); h.yon = HV.yon.copy(i.yon).normalize().multiplyScalar(9).addScaledVector(HV.o, -.55 * HV.k); AL.g.position.copy(h.p); return h;
+    const h = Object.assign({}, i); h.p = HV.p.copy(i.p).addScaledVector(HV.o, (i.id === 'dus' ? .6 : .92) * HV.k); h.yon = HV.yon.copy(i.yon).normalize().multiplyScalar(9).addScaledVector(HV.o, (i.id === 'dus' ? -.35 : -.55) * HV.k); AL.g.position.copy(h.p); return h;
   }
   function aletGoster(dt) {
     if (!has('ALET')) return; let i = T && T.imlec ? T.imlec() : null; if (!i) { if (AL) AL.g.visible = false; if (GL) GL.ms.visible = false; return; } const rk = i.durum && i.durum.renk || '', ki = i.id + rk;

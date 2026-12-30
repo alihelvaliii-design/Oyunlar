@@ -52,6 +52,8 @@ for k,f in S.items():
     if koyu: b_=blur(n,10);n=n+(b_+np.clip(n-b_,-6,6)-n)*np.maximum(sst(-.13,-.05,v-sac),sst(.12,.15,u))[...,None]*deri[...,None]
     # round the eyes: the old picture has shadows and make-up in it; the soft part goes, lines and lids stay
     alc=blur(n,9);n=n+(alc*(h/np.clip(alc,25,255))**.68*[1.,.985,.985]-alc)*(GOZC*(1-.0*SAC))[...,None]
+    # skin under and round the brow: no darker band
+    ka=np.exp(-((v-.583-.012*np.minimum(1,u/.05))/.052)**4)*(1-sst(.12,.15,u))*deri;alc=blur(n,5);n=n+(alc*(h*[.995,.985,.98]/np.clip(alc,25,255))**.9-alc)*ka[...,None]
     # sides of the nose and corners of the mouth: painted shadow goes, that is the work of our light; lips nearly as light as the skin, the colour comes from the shader
     alc=blur(n,11);n=n+(alc*(h*[.985,.95,.945]/np.clip(alc,25,255))**(.45 if koyu else .8)-alc)*BURUNK[...,None]
     if not koyu: dm=np.clip(ykr(DU)*1.05,0,1);alc=blur(n*dm[...,None],7)/np.maximum(blur(dm,7),.05)[...,None];n=n+(alc*(h*[.93,.885,.89]/np.clip(alc,25,255))**.86*1.-alc)*dm[...,None];e_=np.exp(-(X/4.1)**4-((Y-2.7)/1.9)**4)*sst(8,9.5,Z)*deri*(1-dm);alc=blur(n,9);n=n+(alc*(h*[.985,.955,.95]/np.clip(alc,25,255))**.7-alc)*e_[...,None]
