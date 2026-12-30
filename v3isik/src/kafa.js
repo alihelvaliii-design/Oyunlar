@@ -278,7 +278,7 @@ float roughnessFactor=.58-.1*yb_*uPar+.07*(1.-g1_.b);roughnessFactor=mix(roughne
         .replace('#include <aomap_fragment>', `{vec3 a_=clamp(c_,0.,.9);reflectedLight.indirectDiffuse*=pow(vec3(ao_*(1.-.12*cuk_)),1.15-.75*a_)*mix(vec3(1.12,.97,.88),vec3(1.),ao_);/* light from skin to skin */}reflectedLight.indirectSpecular*=oil_*mix(.55,.8,isl_)*ao_*ao_*mix(.35,1.,ao_);
 {float kn=1.-clamp(dot(duz_,normalize(vViewPosition)),0.,1.);kn=pow(kn,3.2);vec3 dd=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse;reflectedLight.indirectDiffuse+=(dd*.55+dot(dd,vec3(.33))*vec3(.4,.34,.3))*kn*TUY_*(1.-dud_)*(1.-uIslak);reflectedLight.directSpecular*=1.-.5*kn;
 #if NUM_DIR_LIGHTS>0
-float yd_=dot(duz_,directionalLights[0].direction);/* away from the window the room is darker; its edge catches the lamps behind */reflectedLight.indirectDiffuse*=mix(vec3(.76,.74,.74),vec3(1.05),smoothstep(-.5,.5,yd_));reflectedLight.indirectDiffuse+=diffuseColor.rgb*kn*smoothstep(.2,-.5,yd_)*ao_*vec3(.4,.33,.29)*(1.-dud_);
+float yd_=dot(duz_,directionalLights[0].direction);/* away from the window the room is darker; its edge catches the lamps behind */reflectedLight.indirectDiffuse*=mix(vec3(.84,.81,.8),vec3(1.05),smoothstep(-.5,.5,yd_));reflectedLight.indirectDiffuse+=diffuseColor.rgb*kn*smoothstep(.2,-.5,yd_)*ao_*vec3(.4,.33,.29)*(1.-dud_);
 #endif
 }`).replace('#include <common>', '#include <common>\n#define GOLGE_B ' + [5, 8, 12][V.q] + '\n#define GOLGE_N ' + [9, 16, 28][V.q] + '\n#define TUY_ ' + (V.q > 1 ? '.24' : '.16'));
     }; m.extensions = { derivatives: true, shaderTextureLOD: true }; m.customProgramCacheKey = () => 'ten6' + V.q; return m;
