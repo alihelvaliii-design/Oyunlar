@@ -1,0 +1,3 @@
+globalThis.F={isaret:[[122,325],[128,338],[150,345],[185,350],[215,345],[230,328]],orta:[[148,318],[155,330],[195,336],[232,330],[242,315]],yuzuk:[[152,318],[160,332],[195,338],[238,330],[250,316]],serce:[[162,325],[172,338],[200,347],[225,340],[238,322]]};
+const r=[];await gorus(Y.isaret);
+for(const k in F){await gorus(Y[k]);const L=F[k].map(([x,y])=>[x,y+60]),R=[...L].reverse(),m=L[Math.floor(L.length/2)];await cek([m,...R.slice(2),...L.slice(1),...R.slice(1),...L.slice(1),...R.slice(1),...L.slice(1)],{px:5});await bekle(.3);r.push(k+' '+await ev('document.querySelector(".adk").textContent'));await fr(1);await shot('L_'+k)}yaz(r);

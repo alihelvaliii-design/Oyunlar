@@ -1,0 +1,18 @@
+KART Zeynep Demir / Kaş / Şu düz ve sakin kaşlardan yapalım. Uzun telleri de kırp. / Üç nöbet üst üste. Beni uyandırma, sadece güzelleştir. / Koltuğa al / 210 ₺
+DILEK Düz kaş / Zeynep Demir, ilk gelişi / Şu düz ve sakin kaşlardan yapalım. Uzun telleri de kırp. / Önce iki kaşın arası, sonra altı, en son üstü. / 1 / İki kaşın arasını temizle / %0 / 2 / Kaşın altını al / %0 / 3 / Kaşın üstünü düzelt / %0 / 4 / Uzun telleri kır
+SONUC 18 Eline sağlık / 80 / Temizlik / 100 / Çevresi tertemiz / Doluluk / 100 / İçi dolu ve doğal / Çizgi / 100 / Kenar düzgün / Eşlik / 100 / İki kaş birbirine eş / Uzun teller / 100 / Boylar eşit / Cilt / 100 / Cilt sakin / Çırak da el attı, o yüzden puan 80’i geçmiyor. / Ücret / 210 ₺ / Bahşiş / 30 ₺ / Deneyim / +46 / Yeni rozet: İlk makas / Albüm / İndir / Paylaş / Devam
+ok 18
+KART Yusuf Kurt / Kaş / Ortasını al, altını biraz temizle, abartma. / Zeynep Demir seni anlata anlata bitiremedi, merak ettim. / Koltuğa al / 210 ₺
+DILEK Erkek doğal kaş / Yusuf Kurt, ilk gelişi / Ortasını al, altını biraz temizle, abartma. / Önce iki kaşın arası, sonra altı, en son üstü. / 1 / İki kaşın arasını temizle / %0 / 2 / Kaşın altını al / %0 / 3 / Kaşın üstünü düzelt / %0 / 4 / Losyonla yatıştır / %0
+SONUC 31 Eline sağlık / 80 / Temizlik / 100 / Çevresi tertemiz / Doluluk / 100 / İçi dolu ve doğal / Çizgi / 100 / Kenar düzgün / Eşlik / 100 / İki kaş birbirine eş / Cilt / 100 / Cilt sakin / Çırak da el attı, o yüzden puan 80’i geçmiyor. / Ücret / 210 ₺ / Bahşiş / 30 ₺ / Deneyim / +46 / 2 iyi iş üst üste, bahşiş +%5 / 2 müşteri ağırla, +450 ₺ / Albüm / İndir / Paylaş / Devam
+TOST 
+KART Melis Kaya / Kaş / Şöyle iddialı, köşeli bir kaş yap. / Yusuf Kurt “ona git” dedi, o derse doğrudur. / Koltuğa al / 210 ₺
+DILEK Köşeli kaş / Melis Kaya, ilk gelişi / Şöyle iddialı, köşeli bir kaş yap. / Önce iki kaşın arası, sonra altı, en son üstü. / 1 / İki kaşın arasını temizle / %0 / 2 / Kaşın altını al / %0 / 3 / Kaşın üstünü düzelt / %0 / 4 / Losyonla yatıştır / %0
+SONUC 45 Eline sağlık / 80 / Temizlik / 100 / Çevresi tertemiz / Doluluk / 100 / İçi dolu ve doğal / Çizgi / 100 / Kenar düzgün / Eşlik / 100 / İki kaş birbirine eş / Cilt / 100 / Cilt sakin / Çırak da el attı, o yüzden puan 80’i geçmiyor. / Ücret / 210 ₺ / Bahşiş / 30 ₺ / Deneyim / +46 / 3 iyi iş üst üste, bahşiş +%10 / Albüm / İndir / Paylaş / Devam
+TOST 
+sev 2 / 2. seviye / Artık mahallede sana Kalfa diyorlar. / Yeni işler: / Saç yıkama / Fön ve şekil / Ödül: 2.000 ₺ / Teşekkürler
+KART Ata Işık / Saç kesimi / Uğraşmayalım usta, yanlara 1, üste 6 numara vur gitsin. / Hep bir yere yetişecektir. / Koltuğa al / 1.410 ₺
+DILEK Makineyle kısa / Ata Işık, ilk gelişi / Uğraşmayalım usta, yanlara 1, üste 6 numara vur gitsin. / Önce yanlar ve arka, sonra tepe. / 1 / Tara / %0 / 2 / Yanlar ve arka: 1 numara / %0 / 3 / Tepe: 2 cm / %0 / 4 / Ense çizgisi / %0 / 5 / Kesikleri temizle / %0
+BEKLENDI UI.ekran==="sonuc"
+SONUC 75 
+DILEK 

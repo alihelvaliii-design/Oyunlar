@@ -1,0 +1,520 @@
+488
+e23 kas | Erkek doğal kaş | Ortasını al, altını biraz temizle, abartma. | Önce iki kaşın arası, sonra altı, en son üstü.
+e23 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 6,5 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e23 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 6 numara, üste 5,5 santim. | Yanlara makine, tepeye parmak arası makas.
+e23 kesim | Klasik kesim | Yanlar 6 numara, üstler 7,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e23 kesim | Klasik kesim | Yanlar 6 numara, üstler 8 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e23 kesim | Makineyle kısa | Uğraşmayalım usta, yanlara 2, üste 6 numara vur gitsin. | Önce yanlar ve arka, sonra tepe.
+e25 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 5 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e25 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 7 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e25 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 4 numara, üste 5,5 santim. | Yanlara makine, tepeye parmak arası makas.
+e25 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 6 numara, üste 6,5 santim. | Yanlara makine, tepeye parmak arası makas.
+e25 makyaj | Damat hazırlığı | Gelin hazır, sıra bende. Makyaj belli olmasın ama. | Bronz allık, mat nude ruj.
+e25 sakal | Kirli sakal | Üç günlük kalsın, kenarlarını düzelt. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e26 kas | Erkek doğal kaş | Doğal dursun usta, belli olmasın. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+e26 kas | Kendi şekli kaş | Kendi kaşım güzel, sadece temizle. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+e26 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 5 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e26 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 6 numara, üste 5 santim. | Yanlara makine, tepeye parmak arası makas.
+e26 makyaj | Damat hazırlığı | Nikâha iki saat var, heyecandan bembeyaz oldum. | Şeftali allık, mat doğal ten ruj.
+e26 makyaj | Sahne ışığı | Tiyatroda padişahı oynuyorum, heybetli olsun. | Kahve ince eyeliner.
+e26 sakal | Keçi sakal | Keçi sakal yapalım, değişiklik olsun. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e26 sakal | Kirli sakal | Kirli sakal istiyorum, çizgisi temiz olsun. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e26 sakal | Top sakal | Ağız çevresi kalsın, gerisini al. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e26 tirnak | Erkek manikürü | Nişan var, yüzük takılacak, herkes elime bakacak. Bir toparla. | İstenen: kısa yuvarlak biçim, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+e26 tirnak | Erkek manikürü | Temiz olsun yeter. Oje falan yok, anlaştık mı? | İstenen: kısa yuvarlak biçim, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+e29 boya | Dip boyası: Çikolata | Dipler uzadı, iki renk geziyorum. Dipleri Çikolata yap. | Boyayı yalnız diplere sür.
+e29 kas | Erkek doğal kaş | Ortasını al, altını biraz temizle, abartma. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+e29 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 6 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e29 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 7 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e29 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 4 numara, üste 4 santim. | Yanlara makine, tepeye parmak arası makas.
+e29 kesim | Klasik kesim | Yanlar 4 numara, üstler 5,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e29 kesim | Klasik kesim | Yanlar 6 numara, üstler 5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e30 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 3,5 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e30 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 4 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e30 kesim | Klasik kesim | Yanlar 6 numara, üstler 4,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e30 sakal | Dolgun sakal | Dolgun kalsın, sadece toparla. Biraz da yağ sürersin. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e31 kas | Düz kaş | Düz kaş istiyorum, kemeri belli olmasın. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+e31 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 4 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e31 kesim | Makineyle kısa | Uğraşmayalım usta, yanlara 3, üste 6 numara vur gitsin. | Önce yanlar ve arka, sonra tepe.
+e31 kesim | Makineyle kısa | Yanlar 1 numara, üstler 6 numara. Yaz geldi, kafam serinlesin. | Önce yanlar ve arka, sonra tepe.
+e31 sakal | Keçi sakal | Çenede keçi sakal, üstte bıyık. Yanaklar temiz. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e31 sakal | Kısa sakal | Kısa ve düzgün olsun, boynu temizle. Biraz da yağ sürersin. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e31 sakal | Sinekkaydı tıraş | Sinekkaydı olsun, yüzüm bebek gibi olsun. | Havlu yumuşatır, köpük korur. Usturayı kılın yattığı yöne çek.
+e34 kas | Erkek doğal kaş | Doğal dursun usta, belli olmasın. | Önce iki kaşın arası, sonra altı, en son üstü.
+e34 kas | Kendi şekli kaş | Kendi kaşım güzel, sadece temizle. Jelle de sabitle, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+e34 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 2,5 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e34 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 4 numara, üste 2,5 santim. | Yanlara makine, tepeye parmak arası makas.
+e34 kesim | Klasik kesim | Yanlar 6 numara, üstler 5,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e34 kesim | Makineyle kısa | Yanlar 3 numara, üstler 6 numara. Yaz geldi, kafam serinlesin. | Önce yanlar ve arka, sonra tepe.
+e34 makyaj | Kamera kapatması | Vesikalık çektireceğim, göz altımı bir toparla. | Ten eşitlensin, göz altı kapansın, parlama dursun.
+e34 sakal | Top sakal | Top sakal istiyorum, yanaklar tertemiz. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e35 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 8,5 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e36 kas | Erkek doğal kaş | Ortasını al, altını biraz temizle, abartma. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+e37 kas | Düz kaş | Şu düz ve sakin kaşlardan yapalım. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+e37 kas | Kendi şekli kaş | Şeklini bozma, fazlalıkları al yeter. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+e37 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 5,5 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e37 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 4 numara, üste 3,5 santim. | Yanlara makine, tepeye parmak arası makas.
+e37 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 4 numara, üste 4,5 santim. | Yanlara makine, tepeye parmak arası makas.
+e37 kesim | Klasik kesim | Yanlar 6 numara, üstler 3 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e37 sakal | Kısa sakal | Kısa ve düzgün olsun, boynu temizle. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e37 sakal | Kısa sakal | Topla şunu, kısa kalsın ama sakal belli olsun. Biraz da yağ sürersin. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e38 kas | Kendi şekli kaş | Şeklini bozma, fazlalıkları al yeter. Jelle de sabitle, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+e38 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 6 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e38 kesim | Klasik kesim | Yanlar 4 numara, üstler 6 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e40 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 5,5 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e40 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 6 numara, üste 4,5 santim. | Yanlara makine, tepeye parmak arası makas.
+e40 kesim | Klasik kesim | Yanlar 4 numara, üstler 4 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e42 kas | Erkek doğal kaş | Ortasını al, altını biraz temizle, abartma. Jelle de sabitle, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+e42 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 9 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e42 kesim | Klasik kesim | Yanlar 6 numara, üstler 7 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e42 kesim | Klasik kesim | Yanlar 6 numara, üstler 9 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e42 makyaj | Kamera kapatması | Televizyona çıkacağım, yüzüm parlamasın yeter. | Ten eşitlensin, göz altı kapansın, parlama dursun.
+e42 sakal | Dolgun sakal | Sakalı bozma, şekil ver, yanakları çiz. Biraz da yağ sürersin. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e45 kesim | Klasik kesim | Yanlar 6 numara, üstler 4 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e46 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 2,5 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e46 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 7,5 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e46 kesim | Klasik kesim | Yanlar 4 numara, üstler 3 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e46 kesim | Klasik kesim | Yanlar 4 numara, üstler 7,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e47 kesim | Klasik kesim | Yanlar 4 numara, üstler 5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e47 kesim | Klasik kesim | Yanlar 4 numara, üstler 6,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e47 kesim | Klasik kesim | Yanlar 6 numara, üstler 6 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e48 kesim | Klasik kesim | Yanlar 6 numara, üstler 2,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e48 kesim | Makineyle kısa | Yanlar 2 numara, üstler 6 numara. Yaz geldi, kafam serinlesin. | Önce yanlar ve arka, sonra tepe.
+e52 kesim | Klasik kesim | Yanlar 4 numara, üstler 2,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e54 kas | Düz kaş | Düz kaş istiyorum, kemeri belli olmasın. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+e54 kas | Düz kaş | Şu düz ve sakin kaşlardan yapalım. Jelle de sabitle, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+e54 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 3 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e54 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 3 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e54 kesim | Klasik kesim | Yanlar 6 numara, üstler 3,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e54 makyaj | Kamera kapatması | Sahneye çıkıyoruz, ışıkta soluk durmayayım. | Ten eşitlensin, göz altı kapansın, parlama dursun.
+e54 makyaj | Sahne ışığı | Akşam sahnem var, arka sıradan bile yüzüm seçilsin. | Kahve ince eyeliner.
+e54 sakal | Sinekkaydı tıraş | Hepsini al usta, tertemiz bir tıraş. | Havlu yumuşatır, köpük korur. Usturayı kılın yattığı yöne çek.
+e54 sakal | Yalnız bıyık | Babam gibi bıyık bırakacağım, sakalı al. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e54 sakal | Yalnız bıyık | Bıyık kalsın, gerisi gitsin. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e54 tirnak | Erkek manikürü | Tamirhaneden geliyorum, elim biraz elim gibi değil. Temizle, kısalt. | İstenen: kısa yuvarlak biçim, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+e56 kesim | Klasik kesim | Yanlar 4 numara, üstler 3,5 santim kalsın. Derli toplu dursun. | Yanlara makine, tepeye parmak arası makas.
+e56 sakal | Dolgun sakal | Dolgun kalsın, sadece toparla. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+e61 kas | Düz kaş | Düz kaş istiyorum, kemeri belli olmasın. Jelle de sabitle, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+e61 kas | Erkek doğal kaş | Doğal dursun usta, belli olmasın. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+e61 kesim | Geçişli kesim | Kulak hizası 1, üstü 2, sonra 3 numara. Tepe 4,5 santim olsun, geçiş belli olmasın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e61 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 6 numara, üste 4 santim. | Yanlara makine, tepeye parmak arası makas.
+e62 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 6,5 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e62 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 7,5 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e62 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 4 numara, üste 5 santim. | Yanlara makine, tepeye parmak arası makas.
+e67 kas | Erkek doğal kaş | Doğal dursun usta, belli olmasın. Jelle de sabitle, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+e67 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 6 numara, üste 2,5 santim. | Yanlara makine, tepeye parmak arası makas.
+e67 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 6 numara, üste 3 santim. | Yanlara makine, tepeye parmak arası makas.
+e72 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 6 numara, üste 7,5 santim. | Yanlara makine, tepeye parmak arası makas.
+e73 kesim | Geçişli kesim | Alttan sıfıra yakın başla, yukarı doğru uzasın. Üstler 4,5 santim kalsın. | Aşağıdan yukarı: 1, 2, 3 numara. Tepeyi makasla al.
+e76 sakal | Dolgun sakal | Sakalı bozma, şekil ver, yanakları çiz. | Önce makineyle boyu eşitle, sonra köpükle ustura, çizgiler en son.
+k23 boya | Dip boyası: Siyah | Dipler uzadı, iki renk geziyorum. Dipleri Siyah yap. | Boyayı yalnız diplere sür.
+k23 boya | Folyolu röfle | Güneş değmiş gibi ince ince röfle olsun. | Önce folyo, sonra açıcı.
+k23 boya | Kestane boya | Aynaya bakınca sıkılıyorum. Kestane yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k23 cilt | Nem bakımı | Kalorifer yüzümü çöle çevirdi. | Tonik, peeling, serum, rulo: cilt suya doysun.
+k23 cilt | Siyah maske bakımı | Burnumdaki siyah noktalar çilek gibi oldu. | Siyah maske iyice kurusun, kenarından tutup tek parça soy.
+k23 fon | Dümdüz fön | Cam gibi dümdüz olsun, yağmur yağmazsa. | Önce kurut, ısı koruyucuyu unutma.
+k23 fon | Hacimli fön | Şöyle dipten kabarsın, uçlar dışa dönsün. Görümcem çatlasın. | Fırçayı dipten uca çalıştır.
+k23 kas | Kalkık kaş | Kaşımın ucu kalkık olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k23 kas | Yuvarlak kaş + laminasyon | Yumuşacık, yuvarlak bir kaş olsun. Laminasyonla yukarı tarayalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k23 kas | Yuvarlak kaş | Sert durmasın, yuvarlak hat istiyorum. | Önce iki kaşın arası, sonra altı, en son üstü.
+k23 kesim | Küt kesim | Çene hizasında küt istiyorum. Hafifleyeyim biraz. Kâkül de kaşlarımın hemen üstünde bitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k23 kesim | Omuz hizası | Omuz hizasında dümdüz bitsin. Yıllardır uzun, artık yeter. Kâkül de kaşlarımın hemen üstünde bitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k23 kesim | Omuz hizası | Omuzlarıma değecek kadar kalsın, gerisi gitsin. Kâkül de kaşlarımın hemen üstünde bitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k23 makyaj | Mezuniyet | Mezun oluyorum! Neşeli bir şey yapalım. | Göz şampanya ışıltı, şeftali, kuyruklu eyeliner, pembe allık, parlak pembe ruj.
+k23 tirnak | French manikür | French istiyorum, uçları kar beyazı, incecik. kare olsun. | İstenen: orta kare biçim, uçlar kar beyazı, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k23 tirnak | Geçişli oje | Dipte bebek pembesi, uçta kar beyazı. Araları yumuşacık geçsin. | İstenen: orta oval biçim, Bebek pembesi ile Kar beyazı geçişi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k23 tirnak | Kedi gözü | Bizim kedi kıskansın: zümrüt kedi gözü istiyorum, badem. | İstenen: orta badem biçim, Zümrüt, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k23 topuz | Gelin başı | Bugün benim günüm! Ensede yumuşak bir topuz ve süsler. | Önce bütün saçı bağlama yerine topla.
+k24 boya | Ombre: Küllü kumral | Dipler kendi rengim kalsın, uçlara doğru Küllü kumral olsun. | Açıcıyı yarıdan aşağı sür.
+k24 kas | Kalkık kaş + boya | Kaşımın ucu kalkık olsun. Rengi koyu kahve olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k24 kas | Kalkık kaş | Kaşımın ucu kalkık olsun. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k24 kas | Kalın doğal kaş | Kalın kalsın, sadece çevresini temizle. Boşlukları kalemle doldur, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k24 kas | Kemerli kaş | Kaşlarım güzel bir kemer yapsın, çok inceltme. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k24 kas | Kendi şekli kaş | Kendi kaşım güzel, sadece temizle. | Önce iki kaşın arası, sonra altı, en son üstü.
+k24 kas | Köşeli kaş + boya | Şöyle iddialı, köşeli bir kaş yap. Rengi kestane olsun, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k24 kesim | Katlı kesim | Boyu çok gitmesin ama üstler 20 santim katlı olsun, hareket gelsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k24 kesim | Uçlardan 3 santim | Sadece uçlardan 3 santim. Geçen seferki gibi yarısını kesme de... Kâkül de kaşlarımın hemen üstünde bitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k24 kesim | Uçlardan 3 santim | Uzatıyorum ama uçları kırılmış. 3 santim al, fazlasına kıyamam. Kâkül de kaşlarımın hemen üstünde bitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k24 makyaj | Gece daveti | Akşama davet var, içeri girince dönüp baksınlar. | Göz zümrüt ışıltı, sütlü kahve, siyah, kuyruklu eyeliner, takma kirpik, gül kurusu allık, parlak nude ruj.
+k24 tirnak | Geçişli oje | Dipte mercan, uçta hardal. Araları yumuşacık geçsin. | İstenen: orta badem biçim, Mercan ile Hardal geçişi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k24 tirnak | Kedi gözü | Bizim kedi kıskansın: zümrüt kedi gözü istiyorum, yuvarlak. | İstenen: kısa yuvarlak biçim, Zümrüt, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k24 tirnak | Klasik oje | Düğün değil dernek değil, canım hardal oje çekti. kare yapar mısın? | İstenen: orta kare biçim, Hardal, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k24 tirnak | Klasik oje | Düğün değil dernek değil, canım mürdüm oje çekti. yuvarlak yapar mısın? | İstenen: orta yuvarlak biçim, Mürdüm, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k24 tirnak | Puantiyeli | Nane üstüne krem puantiye. Anneannemin eteği gibi. | İstenen: kısa badem biçim, Nane, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k24 tirnak | Puantiyeli | Neşem yerine gelsin: şeftali zemin, altın noktalar. | İstenen: kısa oval biçim, Şeftali, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k24 tirnak | Puantiyeli | Neşem yerine gelsin: şeftali zemin, kar beyazı noktalar. | İstenen: orta oval biçim, Şeftali, noktalar, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k25 boya | Açma: Platin | Cesaretimi topladım, bütün saç Platin olacak. Elini korkak alıştırma. | Önce aç, sonra tonla.
+k25 boya | Fındık boya | Aynaya bakınca sıkılıyorum. Fındık yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k25 kas | Kalkık kaş | Kaşımın ucu kalkık olsun. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k25 kas | Kendi şekli kaş + laminasyon | Şeklini bozma, fazlalıkları al yeter. Laminasyonla yukarı tarayalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k25 tirnak | Ayna tırnak | Zemini gece laciverti, üstü ayna. Uzaylı gelin gibi, ama şık. | İstenen: orta yuvarlak biçim, Gece laciverti, ayna tozu, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k25 tirnak | Klasik oje | Düğün değil dernek değil, canım nane oje çekti. badem yapar mısın? | İstenen: orta badem biçim, Nane, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k25 tirnak | Taşlı tırnak | Nar çiçeği sür, yüzük parmağıma da altın boncuk kondur. | İstenen: kısa kare biçim, Nar çiçeği, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k25 tirnak | Taşlı tırnak | Taşsız olmaz. krem zemine altın boncuk, abartmadan. Peki, biraz abart. | İstenen: orta yuvarlak biçim, Krem, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 boya | Açma: Gül kurusu | Cesaretimi topladım, bütün saç Gül kurusu olacak. Elini korkak alıştırma. | Önce aç, sonra tonla.
+k26 boya | Kızıl boya | Aynaya bakınca sıkılıyorum. Kızıl yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k26 boya | Ombre: Platin | Dipler kendi rengim kalsın, uçlara doğru Platin olsun. | Açıcıyı yarıdan aşağı sür.
+k26 kas | Düz kaş + laminasyon | Şu düz ve sakin kaşlardan yapalım. Laminasyonla yukarı tarayalım, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k26 kas | Kalkık kaş | Uçları yukarı kalksın, bakışım canlansın. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k26 kas | Kalkık kaş | Uçları yukarı kalksın, bakışım canlansın. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+k26 kas | Kemerli kaş + laminasyon | Kaşlarım güzel bir kemer yapsın, çok inceltme. Laminasyonla yukarı tarayalım, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k26 kas | Kendi şekli kaş | Şeklini bozma, fazlalıkları al yeter. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k26 kas | Yuvarlak kaş | Sert durmasın, yuvarlak hat istiyorum. Jelle de sabitle, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k26 kas | Yuvarlak kaş | Sert durmasın, yuvarlak hat istiyorum. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+k26 kas | Yuvarlak kaş | Sert durmasın, yuvarlak hat istiyorum. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k26 kesim | Katlı kesim | Boyu çok gitmesin ama üstler 23 santim katlı olsun, hareket gelsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k26 kesim | Uçlardan 4 santim | Uzatıyorum ama uçları kırılmış. 4 santim al, fazlasına kıyamam. Kâkül de kaşlarımın hemen üstünde bitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k26 kesim | Uçlardan 5 santim | Uzatıyorum ama uçları kırılmış. 5 santim al, fazlasına kıyamam. Kâkül de kaşlarımın hemen üstünde bitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k26 makyaj | Gelin makyajı | Bugün düğünüm var! Ağlasam da akmasın, ne olur. | Göz şampanya ışıltı, tarçın, kuyruklu eyeliner, takma kirpik, mercan allık, saten nude ruj.
+k26 makyaj | Kına gecesi | Kına gecesi için ateş gibi bir şey istiyorum! | Göz altın ışıltı, tarçın, bordo, kuyruklu eyeliner, takma kirpik, gül kurusu allık, mat kiraz ruj.
+k26 makyaj | İş görüşmesi | Yarın iş görüşmem var, ciddi ama güler yüzlü olsun. | Göz krem, kahve ince eyeliner, gül kurusu allık, mat nude ruj.
+k26 tirnak | Desenli tırnak | Kızım seçti: gül kurusu oje, papatya. İtiraz hakkım yok. | İstenen: orta oval biçim, Gül kurusu, papatya, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 tirnak | Desenli tırnak | Nane zemine kelebek çizer misin? Küçük, tatlı olsun. | İstenen: orta badem biçim, Nane, kelebek, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 tirnak | Geçişli oje | Dipte lavanta, uçta bulut mavisi. Araları yumuşacık geçsin. | İstenen: kısa yuvarlak biçim, Lavanta ile Bulut mavisi geçişi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 tirnak | Geçişli oje | Gün batımı gibi olsun: lavanta başlasın, bulut mavisi bitsin. badem güzel gider. | İstenen: orta badem biçim, Lavanta ile Bulut mavisi geçişi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 tirnak | Kedi gözü | Bizim kedi kıskansın: siyah kedi gözü istiyorum, yuvarlak. | İstenen: orta yuvarlak biçim, Siyah, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 tirnak | Klasik oje | Düğün değil dernek değil, canım sütlü kahve oje çekti. kare yapar mısın? | İstenen: orta kare biçim, Sütlü kahve, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 tirnak | Klasik oje | Sade olsun, bordo olsun. badem kes, gerisi sende. | İstenen: orta badem biçim, Bordo, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. badem protez tak, kiraz jel sür. | İstenen: protez uç, uzun badem biçim, Kiraz, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. kare protez tak, kiraz jel sür. | İstenen: protez uç, uzun kare biçim, Kiraz, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k26 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. sivri protez tak, gül kurusu jel sür. | İstenen: protez uç, uzun sivri biçim, Gül kurusu, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 boya | Dip boyası: Bordo | Dipler uzadı, iki renk geziyorum. Dipleri Bordo yap. | Boyayı yalnız diplere sür.
+k27 boya | Dip boyası: Kızıl | Dipler uzadı, iki renk geziyorum. Dipleri Kızıl yap. | Boyayı yalnız diplere sür.
+k27 boya | Folyolu röfle | Yaz gelmeden aralara ışık atalım. | Önce folyo, sonra açıcı.
+k27 boya | Ombre: İnci sarısı | Dipler kendi rengim kalsın, uçlara doğru İnci sarısı olsun. | Açıcıyı yarıdan aşağı sür.
+k27 cilt | Canlandırıcı bakım | Üç gecedir uyumadım, yüzüm “günaydın” demiyor. | Kâğıt maske ve salatalıkla göz altı dinlensin, serumla canlansın.
+k27 cilt | Davet öncesi ışıltı | Fotoğrafta filtre istemiyorum, sen halledersin. | Kâğıt maske, serum ve ruloyla yüz ışıldasın.
+k27 cilt | Nem bakımı | Cildim çekiyor, gülünce çatlayacak sanıyorum. | Tonik, peeling, serum, rulo: cilt suya doysun.
+k27 fon | Bukleler | Akşam nişan var, omuzlarımdan bukleler dökülsün. | Önce kurut, ısı koruyucuyu unutma.
+k27 fon | Hacimli fön | Hacim istiyorum hacim! Uçları da içe kıvır. | Fırçayı dipten uca çalıştır.
+k27 fon | Hacimli fön | Şöyle dipten kabarsın, uçlar içe dönsün. Görümcem çatlasın. | Fırçayı dipten uca çalıştır.
+k27 kas | Düz kaş | Düz kaş istiyorum, kemeri belli olmasın. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k27 kas | Kemerli kaş + boya | Kaşlarım güzel bir kemer yapsın, çok inceltme. Rengi kestane olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k27 kas | Kemerli kaş | Kaşlarım güzel bir kemer yapsın, çok inceltme. | Önce iki kaşın arası, sonra altı, en son üstü.
+k27 kas | Kendi şekli kaş + boya | Şeklini bozma, fazlalıkları al yeter. Rengi siyah olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k27 kas | Yuvarlak kaş | Sert durmasın, yuvarlak hat istiyorum. Boşlukları kalemle doldur, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k27 kas | İnce klasik kaş + boya | Eski usul ince kaş severim ben. Rengi kahve olsun. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k27 kesim | Küt kesim | Çene hizasında küt istiyorum. Hafifleyeyim biraz. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k27 kesim | Omuz hizası | Omuzlarıma değecek kadar kalsın, gerisi gitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k27 kesim | Uçlardan 4 santim | Uzatıyorum ama uçları kırılmış. 4 santim al, fazlasına kıyamam. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k27 makyaj | Buğulu göz | Duman gibi bir göz; ama panda olmayayım. | Göz antrasit, sütlü kahve, ince eyeliner, takma kirpik, saten nude ruj.
+k27 makyaj | Mezuniyet | Kep atacağım, fotoğraflar ömür boyu kalacak. | Göz şampanya ışıltı, şeftali, kuyruklu eyeliner, pembe allık, parlak pembe ruj.
+k27 makyaj | Retro kırmızı ruj | Eski filmlerdeki gibi kırmızı ruj, kuyruklu göz. | Göz krem, toprak, kuyruklu eyeliner, pembe allık, mat klasik kırmızı ruj.
+k27 tirnak | El bakımı | Ellerim çamaşır suyundan kupkuru. Bir bakım yap, mürdüm de sürersin. | İstenen: kısa yuvarlak biçim, Mürdüm, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 tirnak | French manikür | French istiyorum, uçları kar beyazı, incecik. badem olsun. | İstenen: orta badem biçim, uçlar kar beyazı, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 tirnak | French manikür | İş görüşmem var, temiz dursun. kare kes, uçlara nane french yap. | İstenen: orta kare biçim, uçlar nane, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 tirnak | French manikür | İş görüşmem var, temiz dursun. oval kes, uçlara altın french yap. | İstenen: orta oval biçim, uçlar altın, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 tirnak | Kedi gözü | Bizim kedi kıskansın: petrol kedi gözü istiyorum, kare. | İstenen: orta kare biçim, Petrol, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 tirnak | Kedi gözü | Elimi çevirdikçe çizgisi oynasın. zümrüt kedi gözü olur mu? | İstenen: orta badem biçim, Zümrüt, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. badem protez tak, kan kırmızı jel sür. | İstenen: protez uç, uzun badem biçim, Kan kırmızı, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 tirnak | Puantiyeli | Bulut mavisi üstüne kar beyazı puantiye. Anneannemin eteği gibi. | İstenen: orta yuvarlak biçim, Bulut mavisi, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 tirnak | Simli oje | Gece laciverti olsun, simi bol olsun. Avizeyle yarışacağım. | İstenen: kısa kare biçim, Gece laciverti, sim, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 tirnak | Taşlı tırnak | Pudra sür, yüzük parmağıma da ametist kondur. | İstenen: orta yuvarlak biçim, Pudra, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k27 topuz | Topuz | Kına gecesi var, akşama kadar dağılmayan bir topuz yap. | Önce bütün saçı bağlama yerine topla.
+k27 topuz | Çift örgü | İki yandan iki örgü! Festivale gidiyoruz. | Önce bütün saçı bağlama yerine topla.
+k27 yikama | Yıkama ve bakım | Bütün gün koşturdum. Şöyle güzel bir baş masajıyla yıka. | Önce suyu ayarla.
+k27 yikama | Yıkama ve bakım | Su ılık olsun, masajı da eksik etme. Uyursam horluyorum, uyandır. | Önce suyu ayarla.
+k28 boya | Dip boyası: Koyu kahve | Dipler uzadı, iki renk geziyorum. Dipleri Koyu kahve yap. | Boyayı yalnız diplere sür.
+k28 boya | Fındık boya | Baştan aşağı Fındık istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k28 boya | Çikolata boya | Aynaya bakınca sıkılıyorum. Çikolata yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k28 kas | Düz kaş | Düz kaş istiyorum, kemeri belli olmasın. Boşlukları kalemle doldur, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k28 kas | Kemerli kaş + boya | Kaşlarım güzel bir kemer yapsın, çok inceltme. Rengi kahve olsun, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k28 kas | Kemerli kaş | Bakışımı açan kemerli bir kaş istiyorum. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k28 kas | Kendi şekli kaş + laminasyon | Kendi kaşım güzel, sadece temizle. Laminasyonla yukarı tarayalım, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k28 kas | Köşeli kaş + laminasyon | Tepesi belirgin, köşeli olsun. Laminasyonla yukarı tarayalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k28 kas | Köşeli kaş | Tepesi belirgin, köşeli olsun. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k28 kas | İnce klasik kaş | İncecik olsun, eski film yıldızları gibi. Jelle de sabitle. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k28 kesim | Katlı kesim | Boyu çok gitmesin ama üstler 17 santim katlı olsun, hareket gelsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k28 kesim | Küt kesim | Küt olsun, önler arkadan bir tık uzun. Cesaretimi topladım, hadi. Kâkül de kaşlarımın hemen üstünde bitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k28 tirnak | Desenli tırnak | Kızım seçti: bulut mavisi oje, pati. İtiraz hakkım yok. | İstenen: orta kare biçim, Bulut mavisi, pati, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | El bakımı | Ellerim çamaşır suyundan kupkuru. Bir bakım yap, kan kırmızı de sürersin. | İstenen: kısa oval biçim, Kan kırmızı, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | El bakımı | Ellerim çamaşır suyundan kupkuru. Bir bakım yap, mercan de sürersin. | İstenen: kısa oval biçim, Mercan, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Klasik oje | Bulaşıktan ojem kalktı. bulut mavisi sür de elim ele benzesin, kare olsun. | İstenen: orta kare biçim, Bulut mavisi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Klasik oje | Bulaşıktan ojem kalktı. fuşya sür de elim ele benzesin, yuvarlak olsun. | İstenen: orta yuvarlak biçim, Fuşya, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Klasik oje | Düğün değil dernek değil, canım gece laciverti oje çekti. oval yapar mısın? | İstenen: orta oval biçim, Gece laciverti, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Klasik oje | Düğün değil dernek değil, canım şeftali oje çekti. yuvarlak yapar mısın? | İstenen: orta yuvarlak biçim, Şeftali, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Klasik oje | Sade olsun, kiraz olsun. oval kes, gerisi sende. | İstenen: orta oval biçim, Kiraz, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Klasik oje | Sade olsun, nane olsun. kare kes, gerisi sende. | İstenen: orta kare biçim, Nane, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Puantiyeli | Krem üstüne siyah puantiye. Anneannemin eteği gibi. | İstenen: orta kare biçim, Krem, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Puantiyeli | Neşem yerine gelsin: lavanta zemin, kar beyazı noktalar. | İstenen: orta oval biçim, Lavanta, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Puantiyeli | Şeftali üstüne kar beyazı puantiye. Anneannemin eteği gibi. | İstenen: orta yuvarlak biçim, Şeftali, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Taşlı tırnak | Mercan sür, yüzük parmağıma da inci kondur. | İstenen: orta yuvarlak biçim, Mercan, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Taşlı tırnak | Taşsız olmaz. gece laciverti zemine inci, abartmadan. Peki, biraz abart. | İstenen: orta badem biçim, Gece laciverti, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k28 tirnak | Taşlı tırnak | Taşsız olmaz. lavanta zemine inci, abartmadan. Peki, biraz abart. | İstenen: kısa yuvarlak biçim, Lavanta, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k29 boya | Çikolata boya | Baştan aşağı Çikolata istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k29 kas | Düz kaş | Şu düz ve sakin kaşlardan yapalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k29 kas | Kalın doğal kaş + laminasyon | Kalın kalsın, sadece çevresini temizle. Laminasyonla yukarı tarayalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k29 kas | Kalın doğal kaş | Dolgun ve doğal dursun, alınmış gibi görünmesin. | Önce iki kaşın arası, sonra altı, en son üstü.
+k29 kas | Köşeli kaş + laminasyon | Tepesi belirgin, köşeli olsun. Laminasyonla yukarı tarayalım, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k29 kas | Yuvarlak kaş + boya | Sert durmasın, yuvarlak hat istiyorum. Rengi kahve olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k29 kas | İnce klasik kaş | İncecik olsun, eski film yıldızları gibi. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k29 kesim | Küt kesim | Küt olsun, önler arkadan bir tık uzun. Cesaretimi topladım, hadi. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k29 kesim | Uçlardan 5 santim | Sadece uçlardan 5 santim. Geçen seferki gibi yarısını kesme de... | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k29 tirnak | Ayna tırnak | Zemini kar beyazı, üstü ayna. Uzaylı gelin gibi, ama şık. | İstenen: orta yuvarlak biçim, Kar beyazı, ayna tozu, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k29 tirnak | French manikür | French istiyorum, uçları kar beyazı, incecik. oval olsun. | İstenen: orta oval biçim, uçlar kar beyazı, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k29 tirnak | French manikür | İş görüşmem var, temiz dursun. badem kes, uçlara fuşya french yap. | İstenen: orta badem biçim, uçlar fuşya, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k29 tirnak | Geçişli oje | Dipte pudra, uçta gül kurusu. Araları yumuşacık geçsin. | İstenen: orta badem biçim, Pudra ile Gül kurusu geçişi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k29 tirnak | Geçişli oje | Gün batımı gibi olsun: kiraz başlasın, siyah bitsin. badem güzel gider. | İstenen: orta badem biçim, Kiraz ile Siyah geçişi, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k29 tirnak | Klasik oje | Düğün değil dernek değil, canım şeftali oje çekti. oval yapar mısın? | İstenen: orta oval biçim, Şeftali, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k29 tirnak | Klasik oje | Sade olsun, sütlü kahve olsun. badem kes, gerisi sende. | İstenen: orta badem biçim, Sütlü kahve, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k29 tirnak | Simli oje | Kına gecesi var, ışığı görünce parlasın. rose üstüne sim! | İstenen: orta badem biçim, Rose, sim, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k30 boya | Altın sarısı boya | Aynaya bakınca sıkılıyorum. Altın sarısı yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k30 kas | Kalın doğal kaş | Dolgun ve doğal dursun, alınmış gibi görünmesin. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k30 kas | Köşeli kaş | Tepesi belirgin, köşeli olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k30 tirnak | Kedi gözü | Elimi çevirdikçe çizgisi oynasın. siyah kedi gözü olur mu? | İstenen: orta badem biçim, Siyah, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k30 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. balerin protez tak, kiraz jel sür. | İstenen: protez uç, çok uzun balerin biçim, Kiraz, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k30 tirnak | Puantiyeli | Neşem yerine gelsin: krem zemin, gece laciverti noktalar. | İstenen: orta badem biçim, Krem, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k31 boya | Dip boyası: Kestane | Beyazlar dipten merhaba dedi. Kestane ile kapatıver. | Boyayı yalnız diplere sür.
+k31 cilt | Arındırıcı bakım | Çikolatayı abarttım, yüzüme vurdu. | Köpük ve peelingle arınsın, serumla yatışsın.
+k31 cilt | Davet öncesi ışıltı | Akşama düğün var, yüzüm ampul gibi parlasın; ama yağdan değil. | Kâğıt maske, serum ve ruloyla yüz ışıldasın.
+k31 fon | Sıkı bukleler | Sıkı sıkı bukle yap, dans edince zıplasınlar. | Önce kurut, ısı koruyucuyu unutma.
+k31 fon | İri dalgalar | Deniz tatilinden yeni dönmüşüm gibi iri dalgalar. | Önce kurut, ısı koruyucuyu unutma.
+k31 kas | Düz kaş + boya | Düz kaş istiyorum, kemeri belli olmasın. Rengi koyu kahve olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k31 kas | Kalkık kaş + laminasyon | Kaşımın ucu kalkık olsun. Laminasyonla yukarı tarayalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k31 kesim | Omuz hizası | Omuz hizasında dümdüz bitsin. Yıllardır uzun, artık yeter. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k31 makyaj | Gece daveti | Gece için iddialı bir göz, sakin bir dudak. | Göz gece mavisi ışıltı, sütlü kahve, siyah, kuyruklu eyeliner, takma kirpik, bronz allık, parlak tarçın ruj.
+k31 tirnak | Desenli tırnak | Hardal zemine kalp çizer misin? Küçük, tatlı olsun. | İstenen: orta badem biçim, Hardal, kalp, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k31 tirnak | Simli oje | Kan kırmızı olsun, simi bol olsun. Avizeyle yarışacağım. | İstenen: orta oval biçim, Kan kırmızı, sim, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k31 tirnak | Simli oje | Siyah olsun, simi bol olsun. Avizeyle yarışacağım. | İstenen: orta kare biçim, Siyah, sim, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k31 yikama | Yıkama ve bakım | Geçen yerde saçımda köpük kaldı, iyice durula lütfen. | Önce suyu ayarla.
+k32 boya | Karamel boya | Baştan aşağı Karamel istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k32 tirnak | Ayna tırnak | Zemini bebek pembesi, üstü ayna. Uzaylı gelin gibi, ama şık. | İstenen: kısa badem biçim, Bebek pembesi, ayna tozu, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k32 tirnak | French manikür | İş görüşmem var, temiz dursun. kare kes, uçlara kar beyazı french yap. | İstenen: orta kare biçim, uçlar kar beyazı, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k33 boya | Bal köpüğü boya | Baştan aşağı Bal köpüğü istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k33 kas | Kalkık kaş | Kaşımın ucu kalkık olsun. Boşlukları kalemle doldur, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k33 kas | Kemerli kaş + laminasyon | Bakışımı açan kemerli bir kaş istiyorum. Laminasyonla yukarı tarayalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k33 kas | Köşeli kaş | Şöyle iddialı, köşeli bir kaş yap. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k33 makyaj | İş görüşmesi | Müdür olacağım inşallah, ona göre yap. | Göz krem, kahve ince eyeliner, gül kurusu allık, mat nude ruj.
+k33 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. kare protez tak, kan kırmızı jel sür. | İstenen: protez uç, uzun kare biçim, Kan kırmızı, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k33 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. kare protez tak, siyah jel sür. | İstenen: protez uç, çok uzun kare biçim, Siyah, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k33 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. sivri protez tak, kan kırmızı jel sür. | İstenen: protez uç, uzun sivri biçim, Kan kırmızı, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k33 tirnak | Protez tırnak | Uzun, kare, siyah. Klavyeye nasıl basacağımı sonra düşünürüm. | İstenen: protez uç, uzun kare biçim, Siyah, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k33 tirnak | Taşlı tırnak | Taşsız olmaz. fuşya zemine altın boncuk, abartmadan. Peki, biraz abart. | İstenen: orta oval biçim, Fuşya, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k33 topuz | At kuyruğu | Toplantım var, derli toplu yüksek bir kuyruk olsun. | Önce bütün saçı bağlama yerine topla.
+k35 boya | Açma: Küllü kumral | Cesaretimi topladım, bütün saç Küllü kumral olacak. Elini korkak alıştırma. | Önce aç, sonra tonla.
+k35 boya | Bakır boya | Aynaya bakınca sıkılıyorum. Bakır yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k35 boya | Küllü kumral boya | Aynaya bakınca sıkılıyorum. Küllü kumral yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k35 cilt | Canlandırıcı bakım | Aynaya bakınca annemi gördüm, beni bir kendime getir. | Kâğıt maske ve salatalıkla göz altı dinlensin, serumla canlansın.
+k35 cilt | Kil maskesi bakımı | Yüzüm tava gibi yağlanıyor, bir çaresine bak. | Buhar gözenekleri açsın, kil maskesi kuruyunca bezle silinsin.
+k35 fon | Bukleler | Yumuşak bukleler olsun, masal gibi. | Önce kurut, ısı koruyucuyu unutma.
+k35 kas | Kalkık kaş | Uçları yukarı kalksın, bakışım canlansın. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k35 kas | Kalın doğal kaş | Dolgun ve doğal dursun, alınmış gibi görünmesin. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+k35 kas | Yuvarlak kaş + boya | Sert durmasın, yuvarlak hat istiyorum. Rengi kumral olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k35 kas | Yuvarlak kaş + laminasyon | Yumuşacık, yuvarlak bir kaş olsun. Laminasyonla yukarı tarayalım, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k35 kesim | Katlı kesim | Boyu çok gitmesin ama üstler 21 santim katlı olsun, hareket gelsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k35 makyaj | Doğal nude | Herkes “cildin ne güzel” desin, makyaj demesin. | Göz krem, toprak, mat doğal ten ruj.
+k35 makyaj | Retro kırmızı ruj | Babaannemin gençlik fotoğrafındaki gibi olsun. | Göz krem, toprak, kuyruklu eyeliner, pembe allık, mat klasik kırmızı ruj.
+k35 tirnak | Desenli tırnak | Kızım seçti: pudra oje, çilek. İtiraz hakkım yok. | İstenen: kısa kare biçim, Pudra, çilek, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k35 tirnak | French manikür | İş görüşmem var, temiz dursun. badem kes, uçlara kar beyazı french yap. | İstenen: orta badem biçim, uçlar kar beyazı, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k35 tirnak | Geçişli oje | Dipte gece laciverti, uçta turkuaz. Araları yumuşacık geçsin. | İstenen: orta oval biçim, Gece laciverti ile Turkuaz geçişi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k35 tirnak | Geçişli oje | Gün batımı gibi olsun: limon başlasın, turuncu bitsin. kare güzel gider. | İstenen: orta kare biçim, Limon ile Turuncu geçişi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k35 tirnak | Taşlı tırnak | Bordo sür, yüzük parmağıma da ametist kondur. | İstenen: kısa kare biçim, Bordo, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k35 tirnak | Taşlı tırnak | Taşsız olmaz. kan kırmızı zemine pırlanta, abartmadan. Peki, biraz abart. | İstenen: orta oval biçim, Kan kırmızı, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k35 topuz | At kuyruğu | Tepede sıkı bir at kuyruğu, spora gidiyorum. | Önce bütün saçı bağlama yerine topla.
+k36 boya | Dip boyası: Fındık | Beyazlar dipten merhaba dedi. Fındık ile kapatıver. | Boyayı yalnız diplere sür.
+k36 kas | Köşeli kaş | Şöyle iddialı, köşeli bir kaş yap. | Önce iki kaşın arası, sonra altı, en son üstü.
+k36 kesim | Katlı kesim | Boyu çok gitmesin ama üstler 24 santim katlı olsun, hareket gelsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k36 tirnak | Desenli tırnak | Şeftali zemine çiçek çizer misin? Küçük, tatlı olsun. | İstenen: orta oval biçim, Şeftali, çiçek, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k36 tirnak | El bakımı | Ellerim çamaşır suyundan kupkuru. Bir bakım yap, lavanta de sürersin. | İstenen: kısa yuvarlak biçim, Lavanta, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k36 tirnak | Klasik oje | Düğün değil dernek değil, canım kan kırmızı oje çekti. yuvarlak yapar mısın? | İstenen: orta yuvarlak biçim, Kan kırmızı, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k38 kas | Düz kaş + boya | Düz kaş istiyorum, kemeri belli olmasın. Rengi koyu kahve olsun, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k38 kas | Kendi şekli kaş + boya | Şeklini bozma, fazlalıkları al yeter. Rengi koyu kahve olsun, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k38 tirnak | Kedi gözü | Elimi çevirdikçe çizgisi oynasın. gece laciverti kedi gözü olur mu? | İstenen: orta oval biçim, Gece laciverti, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k38 tirnak | Simli oje | Kına gecesi var, ışığı görünce parlasın. bordo üstüne sim! | İstenen: orta oval biçim, Bordo, sim, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k39 boya | Dip boyası: Koyu kahve | Beyazlar dipten merhaba dedi. Koyu kahve ile kapatıver. | Boyayı yalnız diplere sür.
+k39 kas | Düz kaş | Düz kaş istiyorum, kemeri belli olmasın. | Önce iki kaşın arası, sonra altı, en son üstü.
+k39 kas | Kalın doğal kaş | Kalın kalsın, sadece çevresini temizle. | Önce iki kaşın arası, sonra altı, en son üstü.
+k39 kas | Yuvarlak kaş | Yumuşacık, yuvarlak bir kaş olsun. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k39 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 4 numara, üste 6,5 santim. | Yanlara makine, tepeye parmak arası makas.
+k39 kesim | Klasik kesim | Düğün var, efendi gibi bir kesim. Yanlara 6 numara, üste 6 santim. | Yanlara makine, tepeye parmak arası makas.
+k39 kesim | Makineyle kısa | Uğraşmayalım usta, yanlara 1, üste 6 numara vur gitsin. | Önce yanlar ve arka, sonra tepe.
+k39 makyaj | Gelin makyajı | Gelin oluyorum, fotoğraflarda ışıl ışıl çıkayım. | Göz pembe ışıltı, gül kurusu, şampanya ışıltı, kuyruklu eyeliner, takma kirpik, şeftali allık, saten gül kurusu ruj.
+k39 makyaj | Günlük makyaj | Çok belli olmasın, sadece dinlenmiş görüneyim. | Şeftali allık, saten pudra pembe ruj.
+k39 tirnak | French manikür | İş görüşmem var, temiz dursun. kare kes, uçlara altın french yap. | İstenen: orta kare biçim, uçlar altın, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k39 tirnak | Kedi gözü | Elimi çevirdikçe çizgisi oynasın. mürdüm kedi gözü olur mu? | İstenen: orta badem biçim, Mürdüm, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k39 tirnak | Klasik oje | Bulaşıktan ojem kalktı. mürdüm sür de elim ele benzesin, oval olsun. | İstenen: orta oval biçim, Mürdüm, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k39 tirnak | Klasik oje | Düğün değil dernek değil, canım nar çiçeği oje çekti. yuvarlak yapar mısın? | İstenen: kısa yuvarlak biçim, Nar çiçeği, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k39 tirnak | Simli oje | Bordo olsun, simi bol olsun. Avizeyle yarışacağım. | İstenen: orta kare biçim, Bordo, sim, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k39 tirnak | Simli oje | Kına gecesi var, ışığı görünce parlasın. mürdüm üstüne sim! | İstenen: orta oval biçim, Mürdüm, sim, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k40 boya | Dip boyası: Fındık | Dipler uzadı, iki renk geziyorum. Dipleri Fındık yap. | Boyayı yalnız diplere sür.
+k40 boya | Dip boyası: İnci sarısı | Dipler uzadı, iki renk geziyorum. Dipleri İnci sarısı yap. | Boyayı yalnız diplere sür.
+k40 boya | Platin boya | Baştan aşağı Platin istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k40 boya | Siyah boya | Aynaya bakınca sıkılıyorum. Siyah yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k40 kas | Kalkık kaş + laminasyon | Uçları yukarı kalksın, bakışım canlansın. Laminasyonla yukarı tarayalım, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k40 kas | Yuvarlak kaş | Yumuşacık, yuvarlak bir kaş olsun. Jelle de sabitle, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k40 tirnak | Klasik oje | Bulaşıktan ojem kalktı. fuşya sür de elim ele benzesin, oval olsun. | İstenen: orta oval biçim, Fuşya, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k40 tirnak | Klasik oje | Bulaşıktan ojem kalktı. pudra sür de elim ele benzesin, yuvarlak olsun. | İstenen: kısa yuvarlak biçim, Pudra, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k40 tirnak | Klasik oje | Bulaşıktan ojem kalktı. şeftali sür de elim ele benzesin, oval olsun. | İstenen: orta oval biçim, Şeftali, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k40 tirnak | Klasik oje | Bulaşıktan ojem kalktı. şeftali sür de elim ele benzesin, yuvarlak olsun. | İstenen: kısa yuvarlak biçim, Şeftali, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k40 tirnak | Kına ve bakım | Yeğenimin kınası var. Tırnaklarım bakımlı olsun, elime de parmak ucu kınası yap. | İstenen: kısa oval biçim, parmak ucu kınası. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k40 topuz | Gelin başı | Bugün benim günüm! Ensede yumuşak bir topuz, üstüne de duvak. | Önce bütün saçı bağlama yerine topla.
+k41 boya | Dip boyası: Küllü kumral | Beyazlar dipten merhaba dedi. Küllü kumral ile kapatıver. | Boyayı yalnız diplere sür.
+k41 kas | Köşeli kaş + laminasyon | Şöyle iddialı, köşeli bir kaş yap. Laminasyonla yukarı tarayalım, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k41 kas | İnce klasik kaş | Eski usul ince kaş severim ben. Jelle de sabitle, uzun telleri de kırp. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k41 kesim | Katlı kesim | Boyu çok gitmesin ama üstler 19 santim katlı olsun, hareket gelsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k41 tirnak | Desenli tırnak | Kızım seçti: nane oje, nazar boncuğu. İtiraz hakkım yok. | İstenen: orta oval biçim, Nane, nazar boncuğu, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k41 tirnak | Kedi gözü | Elimi çevirdikçe çizgisi oynasın. bordo kedi gözü olur mu? | İstenen: orta badem biçim, Bordo, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k42 boya | Dip boyası: Karamel | Dipler uzadı, iki renk geziyorum. Dipleri Karamel yap. | Boyayı yalnız diplere sür.
+k42 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. balerin protez tak, zümrüt jel sür. | İstenen: protez uç, uzun balerin biçim, Zümrüt, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k42 tirnak | Puantiyeli | Neşem yerine gelsin: mercan zemin, kar beyazı noktalar. | İstenen: orta oval biçim, Mercan, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k42 tirnak | Taşlı tırnak | Taşsız olmaz. pudra zemine altın boncuk, abartmadan. Peki, biraz abart. | İstenen: orta kare biçim, Pudra, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k43 boya | Dip boyası: Kestane | Dipler uzadı, iki renk geziyorum. Dipleri Kestane yap. | Boyayı yalnız diplere sür.
+k43 boya | Dip boyası: Kızıl | Beyazlar dipten merhaba dedi. Kızıl ile kapatıver. | Boyayı yalnız diplere sür.
+k43 boya | Ombre: Bal köpüğü | Dipler kendi rengim kalsın, uçlara doğru Bal köpüğü olsun. | Açıcıyı yarıdan aşağı sür.
+k43 fon | Hacimli fön | Hacim istiyorum hacim! Uçları da dışa kıvır. | Fırçayı dipten uca çalıştır.
+k43 kas | Düz kaş | Şu düz ve sakin kaşlardan yapalım. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k43 kas | Kemerli kaş | Bakışımı açan kemerli bir kaş istiyorum. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k43 kas | Kendi şekli kaş | Kendi kaşım güzel, sadece temizle. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k43 kas | Köşeli kaş | Tepesi belirgin, köşeli olsun. Jelle de sabitle. | Önce iki kaşın arası, sonra altı, en son üstü.
+k43 kesim | Katlı kesim | Boyu çok gitmesin ama üstler 25 santim katlı olsun, hareket gelsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k43 tirnak | Ayna tırnak | Zemini siyah, üstü ayna. Uzaylı gelin gibi, ama şık. | İstenen: orta kare biçim, Siyah, ayna tozu, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k43 tirnak | French manikür | French istiyorum, uçları fuşya, incecik. badem olsun. | İstenen: orta badem biçim, uçlar fuşya, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k43 tirnak | Klasik oje | Düğün değil dernek değil, canım kiraz oje çekti. yuvarlak yapar mısın? | İstenen: kısa yuvarlak biçim, Kiraz, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k43 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. sivri protez tak, nar çiçeği jel sür. | İstenen: protez uç, çok uzun sivri biçim, Nar çiçeği, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k43 tirnak | Puantiyeli | Neşem yerine gelsin: fuşya zemin, krem noktalar. | İstenen: orta kare biçim, Fuşya, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k44 boya | Dip boyası: Bakır | Dipler uzadı, iki renk geziyorum. Dipleri Bakır yap. | Boyayı yalnız diplere sür.
+k44 kesim | Uçlardan 4 santim | Sadece uçlardan 4 santim. Geçen seferki gibi yarısını kesme de... | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k44 tirnak | El bakımı | Bu eller çok yufka açtı. Hak ettiler, güzelce bak. sütlü kahve de yakışır. | İstenen: kısa oval biçim, Sütlü kahve, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k44 tirnak | Geçişli oje | Dipte kiraz, uçta siyah. Araları yumuşacık geçsin. | İstenen: kısa badem biçim, Kiraz ile Siyah geçişi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k44 tirnak | Puantiyeli | Neşem yerine gelsin: nane zemin, kar beyazı noktalar. | İstenen: kısa oval biçim, Nane, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k45 kas | Köşeli kaş + boya | Tepesi belirgin, köşeli olsun. Rengi açık kahve olsun, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k45 tirnak | Klasik oje | Bulaşıktan ojem kalktı. gül kurusu sür de elim ele benzesin, kare olsun. | İstenen: kısa kare biçim, Gül kurusu, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k45 tirnak | Protez tırnak | Tırnağım uzamadan kırılıyor. balerin protez tak, gül kurusu jel sür. | İstenen: protez uç, uzun balerin biçim, Gül kurusu, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k45 tirnak | Taşlı tırnak | Taşsız olmaz. şeftali zemine pırlanta, abartmadan. Peki, biraz abart. | İstenen: orta kare biçim, Şeftali, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k46 boya | Bordo boya | Aynaya bakınca sıkılıyorum. Bordo yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k46 boya | Kızıl boya | Baştan aşağı Kızıl istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k46 cilt | Arındırıcı bakım | Sivilceler toplantı yapmış alnımda, dağıtalım. | Köpük ve peelingle arınsın, serumla yatışsın.
+k46 cilt | Kil maskesi bakımı | Alnım öyle parlıyor ki fenere gerek yok. | Buhar gözenekleri açsın, kil maskesi kuruyunca bezle silinsin.
+k46 fon | Dümdüz fön | Bir teli bile kıvrılmasın, dümdüz istiyorum. | Önce kurut, ısı koruyucuyu unutma.
+k46 kas | Düz kaş + laminasyon | Şu düz ve sakin kaşlardan yapalım. Laminasyonla yukarı tarayalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k46 kas | Kendi şekli kaş | Kendi kaşım güzel, sadece temizle. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k46 kas | Kendi şekli kaş | Şeklini bozma, fazlalıkları al yeter. | Önce iki kaşın arası, sonra altı, en son üstü.
+k46 kesim | Uçlardan 5 santim | Uzatıyorum ama uçları kırılmış. 5 santim al, fazlasına kıyamam. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k46 kesim | Uçlardan 6 santim | Uzatıyorum ama uçları kırılmış. 6 santim al, fazlasına kıyamam. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k46 makyaj | Buğulu göz | Gözlerim buğulu buğulu baksın istiyorum. | Göz antrasit, sütlü kahve, ince eyeliner, takma kirpik, saten nude ruj.
+k46 makyaj | Kına gecesi | Bu akşam kınam var, bindallıma yakışsın. | Göz altın ışıltı, tarçın, bordo, kuyruklu eyeliner, takma kirpik, gül kurusu allık, mat kiraz ruj.
+k46 tirnak | Desenli tırnak | Nane zemine çiçek çizer misin? Küçük, tatlı olsun. | İstenen: orta oval biçim, Nane, çiçek, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k46 tirnak | Geçişli oje | Dipte limon, uçta turuncu. Araları yumuşacık geçsin. | İstenen: orta yuvarlak biçim, Limon ile Turuncu geçişi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k46 tirnak | Klasik oje | Sade olsun, pudra olsun. kare kes, gerisi sende. | İstenen: orta kare biçim, Pudra, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k46 topuz | Gelin başı | Heyecandan elim ayağım titriyor. Gelin başımı sana emanet ediyorum. | Önce bütün saçı bağlama yerine topla.
+k46 topuz | Tek örgü | Arkadan tek kalın örgü. Anneannem örerdi, onun gibi olsun. | Önce bütün saçı bağlama yerine topla.
+k46 topuz | Topuz | Balerin gibi sıkı bir topuz istiyorum. | Önce bütün saçı bağlama yerine topla.
+k46 yikama | Yıkama ve bakım | Saçım kuru, kremi bol tut. Ama tepeme değil, uçlara. | Önce suyu ayarla.
+k47 kas | Kalın doğal kaş | Kalın kalsın, sadece çevresini temizle. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k47 kas | Kemerli kaş + boya | Kaşlarım güzel bir kemer yapsın, çok inceltme. Rengi kestane olsun, uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k47 kas | İnce klasik kaş + laminasyon | İncecik olsun, eski film yıldızları gibi. Laminasyonla yukarı tarayalım. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k47 kas | İnce klasik kaş | İncecik olsun, eski film yıldızları gibi. Uzun telleri de kırp. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k47 tirnak | Kedi gözü | Bizim kedi kıskansın: zümrüt kedi gözü istiyorum, oval. | İstenen: orta oval biçim, Zümrüt, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k47 tirnak | Klasik oje | Bulaşıktan ojem kalktı. şeftali sür de elim ele benzesin, badem olsun. | İstenen: orta badem biçim, Şeftali, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k47 tirnak | Klasik oje | Sade olsun, turkuaz olsun. badem kes, gerisi sende. | İstenen: kısa badem biçim, Turkuaz, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k47 tirnak | Puantiyeli | Neşem yerine gelsin: kan kırmızı zemin, altın noktalar. | İstenen: orta yuvarlak biçim, Kan kırmızı, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k47 tirnak | Taşlı tırnak | Bordo sür, yüzük parmağıma da yakut kondur. | İstenen: orta yuvarlak biçim, Bordo, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k47 tirnak | Taşlı tırnak | Siyah sür, yüzük parmağıma da yakut kondur. | İstenen: kısa yuvarlak biçim, Siyah, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k48 boya | Dip boyası: Siyah | Beyazlar dipten merhaba dedi. Siyah ile kapatıver. | Boyayı yalnız diplere sür.
+k48 boya | Küllü kumral boya | Baştan aşağı Küllü kumral istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k48 kas | Köşeli kaş | Tepesi belirgin, köşeli olsun. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k48 kesim | Uçlardan 6 santim | Sadece uçlardan 6 santim. Geçen seferki gibi yarısını kesme de... | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k48 makyaj | Doğal nude | Var ama yok gibi; anladın sen onu. | Göz krem, toprak, mat doğal ten ruj.
+k48 tirnak | Klasik oje | Bulaşıktan ojem kalktı. bebek pembesi sür de elim ele benzesin, yuvarlak olsun. | İstenen: orta yuvarlak biçim, Bebek pembesi, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k48 tirnak | Puantiyeli | Petrol üstüne krem puantiye. Anneannemin eteği gibi. | İstenen: kısa oval biçim, Petrol, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k48 tirnak | Taşlı tırnak | Mercan sür, yüzük parmağıma da pırlanta kondur. | İstenen: orta yuvarlak biçim, Mercan, taşlar, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k48 tirnak | Taşlı tırnak | Taşsız olmaz. kan kırmızı zemine inci, abartmadan. Peki, biraz abart. | İstenen: orta oval biçim, Kan kırmızı, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k50 tirnak | Puantiyeli | Neşem yerine gelsin: gül kurusu zemin, altın noktalar. | İstenen: orta yuvarlak biçim, Gül kurusu, noktalar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k50 tirnak | Taşlı tırnak | Taşsız olmaz. fuşya zemine safir, abartmadan. Peki, biraz abart. | İstenen: orta kare biçim, Fuşya, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k52 boya | Açma: İnci sarısı | Cesaretimi topladım, bütün saç İnci sarısı olacak. Elini korkak alıştırma. | Önce aç, sonra tonla.
+k52 boya | Bordo boya | Baştan aşağı Bordo istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k52 boya | Dip boyası: Karamel | Beyazlar dipten merhaba dedi. Karamel ile kapatıver. | Boyayı yalnız diplere sür.
+k52 kas | Köşeli kaş + laminasyon | Şöyle iddialı, köşeli bir kaş yap. Laminasyonla yukarı tarayalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k52 kas | Köşeli kaş | Şöyle iddialı, köşeli bir kaş yap. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k52 tirnak | Ayna tırnak | Tırnağıma bakıp rujumu tazeleyeceğim, ayna gibi olsun! | İstenen: orta badem biçim, Siyah, ayna tozu, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k52 tirnak | Klasik oje | Düğün değil dernek değil, canım turkuaz oje çekti. kare yapar mısın? | İstenen: orta kare biçim, Turkuaz, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k53 boya | Karamel boya | Aynaya bakınca sıkılıyorum. Karamel yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k53 kas | Düz kaş + boya | Şu düz ve sakin kaşlardan yapalım. Rengi kumral olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k53 kas | Kemerli kaş + boya | Kaşlarım güzel bir kemer yapsın, çok inceltme. Rengi kumral olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k53 kesim | Uçlardan 4 santim | Sadece uçlardan 4 santim. Geçen seferki gibi yarısını kesme de... Kâkül de kaşlarımın hemen üstünde bitsin. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k53 tirnak | Desenli tırnak | Kızım seçti: mercan oje, kelebek. İtiraz hakkım yok. | İstenen: kısa oval biçim, Mercan, kelebek, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k53 tirnak | French manikür | İş görüşmem var, temiz dursun. oval kes, uçlara kar beyazı french yap. | İstenen: orta oval biçim, uçlar kar beyazı, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k53 tirnak | Kedi gözü | Bizim kedi kıskansın: mürdüm kedi gözü istiyorum, kare. | İstenen: orta kare biçim, Mürdüm, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k53 tirnak | Kedi gözü | Elimi çevirdikçe çizgisi oynasın. petrol kedi gözü olur mu? | İstenen: kısa oval biçim, Petrol, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k53 tirnak | Taşlı tırnak | Kiraz sür, yüzük parmağıma da zümrüt kondur. | İstenen: kısa badem biçim, Kiraz, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k56 boya | Kestane boya | Baştan aşağı Kestane istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k56 tirnak | Klasik oje | Düğün değil dernek değil, canım pudra oje çekti. oval yapar mısın? | İstenen: kısa oval biçim, Pudra, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k57 kas | Kemerli kaş | Bakışımı açan kemerli bir kaş istiyorum. | Önce iki kaşın arası, sonra altı, en son üstü.
+k57 kas | Kendi şekli kaş + boya | Şeklini bozma, fazlalıkları al yeter. Rengi kestane olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k57 kas | İnce klasik kaş | Eski usul ince kaş severim ben. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k57 tirnak | Desenli tırnak | Kiraz zemine kalp çizer misin? Küçük, tatlı olsun. | İstenen: orta oval biçim, Kiraz, kalp, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k57 tirnak | El bakımı | Bu eller çok yufka açtı. Hak ettiler, güzelce bak. kiraz de yakışır. | İstenen: kısa yuvarlak biçim, Kiraz, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k57 tirnak | Simli oje | Rose olsun, simi bol olsun. Avizeyle yarışacağım. | İstenen: orta oval biçim, Rose, sim, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k58 kas | Kendi şekli kaş | Şeklini bozma, fazlalıkları al yeter. Boşlukları kalemle doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k58 kas | Yuvarlak kaş + boya | Sert durmasın, yuvarlak hat istiyorum. Rengi açık kahve olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k58 kesim | Uçlardan 3 santim | Sadece uçlardan 3 santim. Geçen seferki gibi yarısını kesme de... | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k58 kesim | Uçlardan 3 santim | Uzatıyorum ama uçları kırılmış. 3 santim al, fazlasına kıyamam. | Kafayı çevir, çizgiyi önden, yanlardan ve arkadan takip et.
+k58 tirnak | Desenli tırnak | Kızım seçti: sütlü kahve oje, pati. İtiraz hakkım yok. | İstenen: orta yuvarlak biçim, Sütlü kahve, pati, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k58 tirnak | El bakımı | Bu eller çok yufka açtı. Hak ettiler, güzelce bak. gül kurusu de yakışır. | İstenen: kısa oval biçim, Gül kurusu, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k58 tirnak | Kına ve bakım | Bir gelin kınası yakıver, ama önce tırnaklarıma bir bak. | İstenen: kısa yuvarlak biçim, gelin kınası. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k62 tirnak | Desenli tırnak | Mercan zemine kalp çizer misin? Küçük, tatlı olsun. | İstenen: orta oval biçim, Mercan, kalp, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k64 boya | Koyu kahve boya | Baştan aşağı Koyu kahve istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k64 boya | Siyah boya | Baştan aşağı Siyah istiyorum, tek renk olsun. | Rengi seç, bütün saçı kapla.
+k64 kas | Kemerli kaş | Kaşlarım güzel bir kemer yapsın, çok inceltme. Uzun telleri de kırp. | Önce iki kaşın arası, sonra altı, en son üstü.
+k64 kas | İnce klasik kaş + laminasyon | İncecik olsun, eski film yıldızları gibi. Laminasyonla yukarı tarayalım, uzun telleri de kırp. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k64 kas | İnce klasik kaş | İncecik olsun, eski film yıldızları gibi. Jelle de sabitle, uzun telleri de kırp. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k64 tirnak | Desenli tırnak | Kızım seçti: pudra oje, yaprak. İtiraz hakkım yok. | İstenen: orta yuvarlak biçim, Pudra, yaprak, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k64 tirnak | Klasik oje | Düğün değil dernek değil, canım gül kurusu oje çekti. oval yapar mısın? | İstenen: kısa oval biçim, Gül kurusu, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k64 tirnak | Klasik oje | Düğün değil dernek değil, canım sütlü kahve oje çekti. oval yapar mısın? | İstenen: orta oval biçim, Sütlü kahve, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k68 boya | Açma: Bal köpüğü | Cesaretimi topladım, bütün saç Bal köpüğü olacak. Elini korkak alıştırma. | Önce aç, sonra tonla.
+k68 kas | Kemerli kaş + laminasyon | Kaşlarım güzel bir kemer yapsın, çok inceltme. Laminasyonla yukarı tarayalım. | Önce iki kaşın arası, sonra altı, en son üstü.
+k68 kas | Kendi şekli kaş + boya | Kendi kaşım güzel, sadece temizle. Rengi açık kahve olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k68 makyaj | Günlük makyaj | Pazara da giderim işe de, hafif bir şey olsun. | Pembe allık, saten nude ruj.
+k68 tirnak | El bakımı | Ellerim çamaşır suyundan kupkuru. Bir bakım yap, kiraz de sürersin. | İstenen: kısa oval biçim, Kiraz, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k68 tirnak | Geçişli oje | Gün batımı gibi olsun: lavanta başlasın, bulut mavisi bitsin. oval güzel gider. | İstenen: orta oval biçim, Lavanta ile Bulut mavisi geçişi, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k68 tirnak | Simli oje | Kına gecesi var, ışığı görünce parlasın. siyah üstüne sim! | İstenen: orta yuvarlak biçim, Siyah, sim, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k71 boya | Bal köpüğü boya | Aynaya bakınca sıkılıyorum. Bal köpüğü yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k71 boya | Dip boyası: Bakır | Beyazlar dipten merhaba dedi. Bakır ile kapatıver. | Boyayı yalnız diplere sür.
+k71 boya | Koyu kahve boya | Aynaya bakınca sıkılıyorum. Koyu kahve yap, komşular tanımasın. | Rengi seç, bütün saçı kapla.
+k71 cilt | Siyah maske bakımı | Şu siyah soyulan maskeden yapalım, çok merak ediyorum. | Siyah maske iyice kurusun, kenarından tutup tek parça soy.
+k71 kas | Kemerli kaş + laminasyon | Kaşlarım güzel bir kemer yapsın, çok inceltme. Laminasyonla yukarı tarayalım, seyrek yerlerini de doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k71 kas | Yuvarlak kaş | Sert durmasın, yuvarlak hat istiyorum. Seyrek yerlerini de doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k71 kas | İnce klasik kaş | İncecik olsun, eski film yıldızları gibi. Boşlukları kalemle doldur. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k71 tirnak | El bakımı | Bu eller çok yufka açtı. Hak ettiler, güzelce bak. pudra de yakışır. | İstenen: kısa oval biçim, Pudra, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k71 tirnak | El bakımı | Ellerim çamaşır suyundan kupkuru. Bir bakım yap, pudra de sürersin. | İstenen: kısa oval biçim, Pudra, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k71 tirnak | Kedi gözü | Bizim kedi kıskansın: petrol kedi gözü istiyorum, oval. | İstenen: kısa oval biçim, Petrol, mıknatısla, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k76 kas | Yuvarlak kaş | Yumuşacık, yuvarlak bir kaş olsun. | Önce iki kaşın arası, sonra altı, en son üstü.
+k76 tirnak | El bakımı | Bu eller çok yufka açtı. Hak ettiler, güzelce bak. mercan de yakışır. | İstenen: kısa oval biçim, Mercan, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k76 tirnak | Taşlı tırnak | Taşsız olmaz. pudra zemine pırlanta, abartmadan. Peki, biraz abart. | İstenen: orta oval biçim, Pudra, taşlar, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k78 boya | Dip boyası: Altın sarısı | Beyazlar dipten merhaba dedi. Altın sarısı ile kapatıver. | Boyayı yalnız diplere sür.
+k78 boya | Ombre: Gül kurusu | Dipler kendi rengim kalsın, uçlara doğru Gül kurusu olsun. | Açıcıyı yarıdan aşağı sür.
+k78 kas | Kemerli kaş | Bakışımı açan kemerli bir kaş istiyorum. Seyrek yerlerini de doldur. | Önce iki kaşın arası, sonra altı, en son üstü.
+k78 kas | İnce klasik kaş | Eski usul ince kaş severim ben. Seyrek yerlerini de doldur. | Büyük alanı iple veya ağdayla al, kenarı cımbızla düzelt.
+k78 tirnak | El bakımı | Ellerim çamaşır suyundan kupkuru. Bir bakım yap, sütlü kahve de sürersin. | İstenen: kısa oval biçim, Sütlü kahve, parlak son kat, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+k78 tirnak | Protez tırnak | Uzun, kare, fuşya. Klavyeye nasıl basacağımı sonra düşünürüm. | İstenen: protez uç, uzun kare biçim, Fuşya, parlak son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter.
+RAF 3. koltuk: Bir çalışan daha aynı anda müşteri alabilir. 8000 Önce dükkânı büyüt
+Yeni boya ve lambri: Duvar yenilenir, ücretlerin yüzde 3 artar. 3500 
+Parlak karo: Zemin yenilenir, ücretlerin yüzde 3 artar. 3500 
+Döşemesi yeni koltuk: Koltuklar yenilenir, ücretlerin yüzde 3 artar. 3500 
+Geniş ayna: Aynalar yenilenir, ücretlerin yüzde 3 artar. 3500 
+Spot lambalar: Aydınlatma yenilenir, ücretlerin yüzde 3 artar. 3500 
+Cam önü çiçekleri: Bitki ve süs yenilenir, ücretlerin yüzde 3 artar. 3500 
+Işıklı tabela: Tabela yenilenir, ücretlerin yüzde 3 artar. 3500 
+Yan bölme açıldı: Dükkân yenilenir, ücretlerin yüzde 3 artar. 15000 
+Cımbız ve ip takımı: Bu işin ücreti yüzde 6 artar. 2500 
+Usta makası: Bu işin ücreti yüzde 6 artar. 2500 
+Ustura ve tıraş makinesi: Bu işin ücreti yüzde 6 artar. 2500 
+Yıkama köşesi: Bu işin ücreti yüzde 6 artar. 2500 
+Fön ve maşa takımı: Bu işin ücreti yüzde 6 artar. 2500 
+Fırça takımı: Bu işin ücreti yüzde 6 artar. 2500 
+Manikür masası: Bu işin ücreti yüzde 6 artar. 2500 
+Boya takımı: Bu işin ücreti yüzde 6 artar. 2500 
+Buhar ve bakım takımı: Bu işin ücreti yüzde 6 artar. 2500 
+Topuz ve toka takımı: Bu işin ücreti yüzde 6 artar. 2500 
+Semaver: Çay demini alır, ikram ettiğinin sabrı daha çok tazelenir. 1400 
+İnce belli bardak takımı: Çayın yanı dolu, bahşiş yüzde 5 artar. 900 Pazarcı yarın getirecek
+Kapı önüne mama kabı: Kedi alıştı, sevmeye gelen müşteri oluyor. Günde bir kişi fazla uğrar. 650 2 gün sonra gelir
+Gazete aboneliği: Bulmacayı çözen beklediğini unutur. Sabır yüzde 10 artar. 1100 3 gün sonra gelir
+İlk kazandığın paraya çerçeve: Kasanın üstünde durur, gaza getirir. Deneyim yüzde 8 artar. 1600 4 gün sonra gelir
+Saç boyası geniş kartela: Bu işin ücreti yüzde 10 artar. 9000 
+Profesyonel makyaj paleti: Bu işin ücreti yüzde 10 artar. 6500 
+Oje ve taş koleksiyonu: Bu işin ücreti yüzde 10 artar. 5000 
+Bülent Çelik: Boya ve röfle, Saç yıkama, Cilt bakımı, Kaş, Saç kesimi 4100 
+Nilay Kaplan: Saç kesimi, Topuz ve örgü, Makyaj, Saç yıkama, Fön ve şekil 3900 
+İlker Yalçın: Topuz ve örgü, Fön ve şekil, Sakal ve bıyık, Saç kesimi, Saç yıkama 4000 
+burcu:Burcu Şen 27k grafik tasarımcı; nilgun:Nilgün Arslan 46k eczacı; melis:Melis Kaya 23k üniversite öğrencisi; selin:Selin Aksoy 31k avukat; derya:Derya Yıldız 35k pilates eğitmeni; zeynep:Zeynep Demir 26k hemşire; elif:Elif Karaca 29k öğretmen; ayse:Ayşe Korkmaz 58k emekli terzi; hatice:Hatice Yılmaz 71k emekli, dört torunlu; gulsen:Gülşen Öztürk 52k pastane sahibi; ceren:Ceren Aydın 26k müzisyen; seda:Seda Polat 33k emlakçı; nehir:Nehir Tan 24k barista; pinar:Pınar Güneş 39k mimar; emine:Emine Şahin 64k pazarcı; irem:İrem Çetin 25k spiker; fatma:Fatma Kılıç 43k aşçı; amara:Amara Diallo 28k yüksek lisans öğrencisi; lena:Lena Yurt 48k çevirmen; suna:Suna Erdem 78k emekli tiyatrocu; mert:Mert Aslan 26e yazılımcı; kemal:Kemal Doğan 54e taksici; emre:Emre Koç 31e basketbol antrenörü; hasan:Hasan Usta 67e emekli marangoz; can:Can Yavuz 25e kurye; baris:Barış Tekin 37e doktor; yusuf:Yusuf Kurt 23e berber çırağı adayı; orhan:Orhan Bey 61e emekli müdür; tolga:Tolga Ersoy 42e balıkçı; ibrahim:İbrahim Sönmez 48e manav; deniz:Deniz Acar 29e fotoğrafçı; samuel:Samuel Okafor 34e mühendis; ali:Ali Rıza Dede 76e emekli öğretmen; okan:Okan Bulut 45e nikâh memuru; u5000:Burak Acar 36e aşçı; u5001:Rıza Yaman 29e aşçı; u5002:Gamze Yalçın 28k sekreter; u5003:Ebru Er 44k banka çalışanı; u5004:Nermin Keskin 30k turist rehberi; u5005:Kübra Ekinci 26k yazar; u5006:Hüseyin Bal 46e aşçı; u5007:Çiğdem Çelik 33k fizik öğretmeni; u5008:Bora Akın 37e bahçıvan; u5009:Özge Soylu 28k aşçı; u5010:Oya Sarı 27k garson; u5011:Figen Sarı 41k sekreter; u5012:Kerem Arı 62e emekli polis; u5013:Metin Kara 34e postacı; u5014:Esra Bozkurt 47k sekreter; u5015:Selim Gül 45e oto tamircisi; u5016:İsmail Keskin 48e müzik öğretmeni; u5017:Begüm Altun 57k emekli hâkim; u5018:Kaan Toprak 30e balıkçı; u5019:Buse Sarı 68k emekli seramikçi; u5020:Murat Uçar 40e saatçi; u5021:Leyla Ünal 56k garson; u5022:Murat Akın 29e bankacı; u5023:Reyhan Köse 24k veteriner; u5024:Cem Bilgin 56e polis; u5025:Osman Eren 62e emekli postacı; u5026:Leyla Bal 42k kasiyer; u5027:Aslı Uçar 40k eczane kalfası; u5028:Şebnem Kaplan 53k eczane kalfası; u5029:Sarp Soylu 38e avukat; u5030:Hale Işık 36k veteriner; u5031:Kaan Bal 73e polis; u5032:Feride Taş 28k fizik öğretmeni; u5033:Erdem Sezer 53e fırıncı; u5034:Zehra Başar 35k diş hekimi; u5035:Zerrin Toprak 45k çiçekçi; u5036:Eray Toprak 43e müzik öğretmeni; u5037:Esra Coşkun 27k hâkim; u5038:Leyla Bilgin 40k diş hekimi; u5039:Berna Başar 39k banka çalışanı; u5040:Zafer Coşkun 52e oto tamircisi; u5041:Hakan Ateş 49e avukat; u5042:Mustafa Ateş 46e itfaiyeci; u5043:Nazlı Toprak 28k moda tasarımcısı; u5044:Handan Başar 47k sekreter; u5045:Cem Mutlu 29e güvenlik görevlisi; u5046:Nur Altun 26k veteriner; u5047:Müge Altun 53k banka çalışanı; u5048:İlker Er 23e avukat; u5049:Uğur Bilgin 34e bahçıvan; u5050:Yiğit Er 73e emekli güvenlik görevlisi; u5051:Hale Sezer 32k yazar; u5052:Ufuk Toprak 58e emekli itfaiyeci; u5053:Mustafa Avcı 59e emekli bahçıvan; u5054:Cem Güler 29e müzik öğretmeni; u5055:Arda Uçar 47e balıkçı; u5056:Kaan Avcı 51e aşçı; u5057:Şule Bilgin 48k seramikçi; u5058:Nazlı Bozkurt 45k otobüs şoförü; u5059:Ahmet Uslu 47e oto tamircisi; u5060:Rıza Bozkurt 56e elektrikçi; u5061:Ufuk Ateş 23e tesisatçı; u5062:Mine Keskin 28k garson; u5063:Ebru Toprak 38k kasiyer; u5064:Selim Keskin 25e oto tamircisi; u5065:Aslı Ekinci 29k eczane kalfası; u5066:Çiğdem Acar 44k garson; u5067:Özge Yaman 43k kasiyer; u5068:Nazlı Yaman 50k fizik öğretmeni; u5069:Hülya Yüksel 24k aşçı; u5070:Volkan Sarı 46e fırıncı; u5071:Mine Er 25k banka çalışanı; u5072:Hakan Eren 29e itfaiyeci; u5073:Rüya Arı 29k sekreter; u5074:Özge Kara 27k eczane kalfası; u5075:Ata Işık 42e saatçi; u5076:Müge Bal 62k emekli banka çalışanı; u5077:Aykut Duman 72e emekli avukat; u5078:Jale Keskin 76k emekli muhasebeci; u5079:Eray Gül 35e postacı

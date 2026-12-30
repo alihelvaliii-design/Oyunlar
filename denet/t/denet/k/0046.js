@@ -1,0 +1,4 @@
+await cek([[90,735],[300,735]],{px:14});await bekle(.3);await dok(241,735);await bekle(.4);yaz(await ev('SAHNE.T.alet'));
+globalThis.K2={bas:[[104,350],[112,322],[135,302],[165,299],[195,312]],isaret:[[135,300],[146,278],[185,266],[220,276],[230,300]],orta:[[150,295],[162,275],[195,266],[230,275],[242,295]],yuzuk:[[154,295],[165,275],[200,266],[235,275],[247,295]],serce:[[175,332],[186,318],[206,313],[226,321],[236,338]]};
+const r=[];for(const k in K2){await gorus(Y[k]);const L=K2[k].map(([x,y])=>[x,y+60]),R=[...L].reverse();const c=[k=='bas'?150:k=='serce'?205:192,k=='serce'?390:375];
+ await cek([[c[0],c[1]],...L,...R.slice(1),...L.slice(1)],{px:5,son:false});if(k==='isaret'){await fr(1);await shot('P1')}await S('touchEnd',[]);await bekle(.3);r.push(await st())}yaz(r);await fr(1);await shot('P2');

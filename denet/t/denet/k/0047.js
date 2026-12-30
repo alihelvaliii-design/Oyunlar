@@ -1,0 +1,4 @@
+globalThis.alet=async id=>{for(let i=0;i<6;i++){const r=await ev(`(()=>{const r=document.querySelector('.alg [data-b="alet:${id}"]').getBoundingClientRect();return [r.left,r.width,r.top+r.height/2]})()`);const s=await ev(`document.querySelector('[data-b=diger]').getBoundingClientRect().left`);if(r[0]>8&&r[0]+r[1]<s+4){await dok(r[0]+r[1]/2,r[2]);await bekle(.4);if(await ev('SAHNE.T.alet')===id)return 1;continue}const d=r[0]<=8?120:-120;await cek([[200-d/2,r[2]],[200+d/2,r[2]]],{px:10});await bek(500)}return 0};
+yaz(await alet('itici'));const r=[];
+for(const k in K2){await gorus(Y[k]);const L=K2[k].map(([x,y])=>[x,y+60]),R=[...L].reverse();const c=[k=='bas'?150:k=='serce'?205:192,k=='serce'?390:375];
+ await cek([[c[0],c[1]],...L,...R.slice(1),...L.slice(1)],{px:5,son:false});if(k==='isaret'){await fr(1);await shot('P1')}await S('touchEnd',[]);await bekle(.3);r.push(await st())}yaz(r);await fr(1);await shot('P2');

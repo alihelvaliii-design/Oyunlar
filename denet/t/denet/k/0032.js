@@ -1,0 +1,1 @@
+await dok(120,36);await bekle(.5);await dok(249,814);await bekle(.6);yaz('göz düğmesi:',await ev('document.querySelector(".hz [data-b=gozler]").className'));await fr(1);await shot('B0');await dok(356,814);await bekle(.5);await bek(300);await fr(1);await shot('B1');yaz((await metin()).split('\n').filter(x=>/gorus/.test(x)).join('\n'));

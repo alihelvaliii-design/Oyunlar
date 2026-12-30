@@ -1,0 +1,46 @@
+["Baz sür, %0","Baz sür, %0","Baz sür, %0","Baz sür, %0","Oje sür, %0"]
+1
+[["renk","Renk","renk","mercan"],["bitis","Bitiş","liste","krem"],["jel","Tür","liste","oje"]]
+secim:renk|kan [] 21,634,44,44
+secim:renk|kiraz [] 70,634,44,44
+secim:renk|mercan [] 120,634,44,44
+secim:renk|nar [] 169,634,44,44
+secim:renk|bordo [] 218,634,44,44
+secim:renk|fusya [] 267,634,44,44
+secim:renk|pembe [] 317,634,44,44
+secim:renk|gulkurusu [] 366,634,44,44
+secim:renk|pudra [] 415,634,44,44
+secim:renk|ten [] 464,634,44,44
+secim:renk|sutlu [] 514,634,44,44
+secim:renk|cikolata [] 563,634,44,44
+secim:renk|karamel [] 612,634,44,44
+secim:renk|seftali [] 661,634,44,44
+secim:renk|turuncu [] 711,634,44,44
+secim:renk|hardal [] 760,634,44,44
+secim:renk|sari [] 809,634,44,44
+secim:renk|nane [] 858,634,44,44
+secim:renk|cimen [] 908,634,44,44
+secim:renk|zumrut [] 957,634,44,44
+secim:renk|petrol [] 1006,634,44,44
+secim:renk|turkuaz [] 1055,634,44,44
+secim:renk|bulut [] 1105,634,44,44
+secim:renk|kot [] 1154,634,44,44
+secim:renk|gece [] 1203,634,44,44
+secim:renk|lavanta [] 1252,634,44,44
+secim:renk|mor [] 1302,634,44,44
+secim:renk|leylak [] 1351,634,44,44
+secim:renk|gri [] 1400,634,44,44
+secim:renk|siyah [] 1449,634,44,44
+secim:renk|beyaz [] 1499,634,44,44
+secim:renk|krem [] 1548,634,44,44
+secim:renk|altin [] 1597,634,44,44
+secim:renk|gumus [] 1646,634,44,44
+secim:renk|bakir [] 1696,634,44,44
+secim:renk|rose [] 1745,634,44,44
+secim:bitis|krem [Düz] 1805,634,48,44
+secim:bitis|sedef [Sedefli] 1859,634,68,44
+secim:bitis|simli [Simli] 1932,634,54,44
+secim:bitis|kedi [Kedi gözü] 1991,634,87,44
+secim:jel|oje [Ojekendi kurur] 2095,634,76,44
+secim:jel|jel [Jellambada donar] 2176,634,97,44
+[23647 ms]

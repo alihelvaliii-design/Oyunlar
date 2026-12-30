@@ -1,0 +1,3 @@
+await ev(`ISLETME.yolla(ISLETME.sira[0].no)`);await dok(210,374);
+globalThis.koy=async(is,s,zor)=>{for(let i=0;i<80;i++){const ok=await ev(`(()=>{const q=ISLETME.sira.find(q=>q.kimlik.cins==='k'&&!q.ozel_);if(!q){const m=ISLETME.sira.find(q=>q.kimlik.cins!=='k'&&!q.ozel_);if(m)ISLETME.yolla(m.no);return 0}q.isler=[{id:'${is}',istek:ISLER.get('${is}').istek(rasgele(${s}),q.kimlik,${zor}),puan:null}];q.ozel_=1;return q.kimlik.ad+' '+q.isler[0].istek.baslik+' '+q.isler[0].istek.soz+' '+JSON.stringify(q.isler[0].istek.hedef)})()`);if(ok)return ok;await bekle(2);if(await ev('UI.sayfaAdi'))return 'sayfa '+await ev('UI.sayfaAdi')}return 'yok'};
+yaz(await koy('tirnak',11,.3));await bekle(3);await bek(300);await fr(1);await shot('y1');yaz(await metin());

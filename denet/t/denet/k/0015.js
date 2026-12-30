@@ -1,0 +1,2 @@
+const st=()=>ev('document.querySelector(".adk").textContent');
+await S('touchStart',[[60,480]]);await adim(3);for(let x=65;x<=120;x+=5){await S('touchMove',[[x,477]]);await adim(1)}await fr(1);await shot('k1');for(let x=125;x<=220;x+=5){await S('touchMove',[[x,478+(x-125)*.2]]);await adim(1)}await adim(6);await fr(1);await shot('k2');await S('touchEnd',[]);await bekle(1.5);await fr(1);await shot('k3');yaz(await st());

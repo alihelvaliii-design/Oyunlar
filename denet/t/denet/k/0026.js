@@ -1,0 +1,1 @@
+await dok(143,448);await bek(500);await bekle(1.5);await fr(1);await shot('v1');await bekle(1.5);await bek(300);await fr(1);await shot('v2');await bekle(2.5);await fr(1);await shot('v3');await bekle(4);await fr(1);await shot('v4');yaz(await metin(),await ev('UI.ekran'));
