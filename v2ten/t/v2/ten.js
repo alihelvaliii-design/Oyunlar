@@ -1,7 +1,7 @@
 // faces of several people, portrait (p), from the side (y) and brow bench distance (k), for before/after sheets: KIM=melis,mert,hatice:aok GOR=pyk W H small. name:skin wears another skin
 const fs=require('fs'),path=require('path');
 module.exports=async({pg,ev,yaz,w,h})=>{const on=process.argv[4],kim=(process.env.KIM||'melis').split(','),gor=(process.env.GOR||'pk').split('');
-await ev('document.querySelector("#ui")&&(document.querySelector("#ui").style.display="none")');
+await ev('document.querySelector("#ui")&&(document.querySelector("#ui").style.opacity=0)');
 if(process.env.JS)await ev(process.env.JS);
 for(const q of kim){const [id,ten]=q.split(':');await ev(`(()=>{let k=Object.assign({},KISILER.bul('${id}')||KISILER.uret(${+id||1}));${ten?`k.ten='${ten}';`:''}SAHNE.isKapa();SAHNE.isAc(k,'${process.env.IS||'kas'}',null,{tohum:1});SAHNE.T.kilavuz=false;SAHNE.T.imlec=()=>null;SAHNE.M.kafa.canli=false;V.kes={ust:0,alt:0,sol:0,sag:0};window.__k=0;${process.env.JS2||''}})()`);
 await ev('new Promise(ok=>{const f=()=>KAFA.hazirMi()?ok():setTimeout(f,50);f()})');

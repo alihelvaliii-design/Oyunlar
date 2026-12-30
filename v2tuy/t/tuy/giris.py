@@ -22,6 +22,7 @@ S=sys.argv[1];L=[
 ('salon.js',"['Saç kesimi', 'kesim', 750],","['Yüz ağdası', 'tuy', 400], ['Saç kesimi', 'kesim', 750],"),
 ('halk.js',"cilt: 'boya', yikama: 'tara'","cilt: 'boya', tuy: 'boya', yikama: 'tara'"),
 ('alet.js',"cilt: `M10 25q14 6","tuy: `M9 13q13 -7 30 -1v15q-9 3 -16 0t-14 1zM39 27q0 9 -9 8|M9 13q13 -7 30 -1M12 35v7M18 34v8M24 35v7|${PAR(41, 40, 4)}`, cilt: `M10 25q14 6"),
+('alet.js',"""T.allik = F({ h: [1.35, 1.05, 3.1], c: '#5c4032', b: 18, sr: .5, n: 230, t: .75 }, '#d9707a');""","""T.allik = F({ h: [1.35, 1.05, 3.1], c: '#5c4032', b: 18, sr: .5, n: 230, t: .75 }, '#d9707a'); T.tuyPudra = F({ h: [1.15, .9, 2.8], c: '#cdb9a2', b: 16, sr: .5, n: 220, t: .7 }, '#fbf6ee');"""),
 ('sahne.js',"const YUZ = /^(kas|sakal|makyaj|cilt)$/","const YUZ = /^(kas|sakal|makyaj|cilt|tuy)$/"),
 ('sahne.js',"M.sac.geriTopla(/^(kas|makyaj|cilt)$/.test(isId))","M.sac.geriTopla(/^(kas|makyaj|cilt|tuy)$/.test(isId))"),
 ('sahne.js',"makyaj: 'yuz', cilt: 'yuz', tirnak: 'tirnak' }","makyaj: 'yuz', cilt: 'yuz', tuy: 'yuz', tirnak: 'tirnak' }"),
