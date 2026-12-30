@@ -259,7 +259,7 @@ for k,f in SKN.items():
 b64=lambda a:base64.b64encode(np.ascontiguousarray(a).tobytes()).decode();OLC=4000;KY={}
 for ad,d in SKL.items(): m=np.abs(d).max();KY[ad]=[float(m/32000),b64(np.round(d/m*32000).astype('<i2'))]
 JD={f'{f}':[JT[f,k][0].round(3).tolist() for k in(1,2,3,4)]+[JT[f,1][1].round(4).tolist(),JT[f,1][2].round(4).tolist()] for f in range(1,6)}
-V=dict(olc=2000,n=n,P=b64(np.round(X0*2000).astype('<i2')),F=b64(F1.astype('<u2')),T=b64(TA.astype('<u2')),A=b64(np.round(np.clip(UALL/2048,0,1)*65535).astype('<u2')),W=b64(np.round(fw5*255).astype('<u1')),K=KY,J=JD,TIR=TIR,pxcm=float(PXC/2048))
+V=dict(olc=1400,n=n,P=b64(np.round(X0*1400).astype('<i2')),F=b64(F1.astype('<u2')),T=b64(TA.astype('<u2')),A=b64(np.round(np.clip(UALL/2048,0,1)*65535).astype('<u2')),W=b64(np.round(fw5*255).astype('<u1')),K=KY,J=JD,TIR=TIR,pxcm=float(PXC/2048))
 js='// Baked by t/pisir/el.py from the CC0 MakeHuman base mesh and skins: hand on the table, palm down, fingers to +z\nconst TIRNAK_VERI = '+json.dumps(V,separators=(',',':'))[:-1]+",\ndetay:'data:image/webp;base64,"+base64.b64encode(det).decode()+"',\nmaske:'data:image/webp;base64,"+base64.b64encode(kiz).decode()+"',\nten:{\n"+',\n'.join(R)+'\n}};\n'
 open(KOK+'src/tirnak_veri.js','w').write(js);print('KB: detail',len(det)//1024,'mask',len(kiz)//1024,'skins',top//1024,'file',len(js)//1024)
 g=Image.new('RGB',(1536,1024));[g.paste(kat5[i].resize((384,384)),(j%4*384,j//4*384)) for j,i in enumerate((0,4,10,14))];g.paste(ek(DE).resize((768,768)),(768,384) if 0 else (0,384));g.paste(Image.open(io.BytesIO(kiz)).resize((640,640)),(800,384));g.save(KOK+'o/el_doku.jpg',quality=90)

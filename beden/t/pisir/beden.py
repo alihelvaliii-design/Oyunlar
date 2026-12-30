@@ -76,10 +76,10 @@ def bolCeket(g,m):
     return o
 # hem of loose tops a little lower and wider, so that no skin shows when a person sits; layers: tops stay outside of the trousers
 PARCA=[
- giy('tisort','male_casualsuit06',ustte,R1,'tisort',3000,820),
- giy('kazak','male_casualsuit02',ustte,R1,'kazak',2408,820),
- giy('gomlek','male_casualsuit03',ustte,R1,'gomlek',2700,860),
- giy('bluz','female_elegantsuit01',ustte,R1,'bluz',2800,860),
+ giy('tisort','male_casualsuit06',ustte,R1,'tisort',3000,940),
+ giy('kazak','male_casualsuit02',ustte,R1,'kazak',2408,900),
+ giy('gomlek','male_casualsuit03',ustte,R1,'gomlek',2700,940),
+ giy('bluz','female_elegantsuit01',ustte,R1,'bluz',2800,940),
  giy('ceket','male_casualsuit05',ustte,bolCeket,'ceket',3600,1150),
  giy('takim','male_elegantsuit01',lambda g:g['c']!=0,bolTakim,'takim',4200,1250),
  giy('jean','male_casualsuit06',altta,R3,'jean',1712,560),
@@ -153,13 +153,41 @@ def onlukP():
     for i,x in enumerate(X):
         r2=((B-x)**2).sum(1);g=np.exp(-r2/40);w[i]=(BW*g[:,None]).sum(0)/(g.sum()+1e-12)
     q.w=w/(w.sum(1)[:,None]+1e-9);return q
-PARCA.append(onlukP())
+q_=onlukP()
+def aski(q):
+    "neck loop and waist strings as narrow bands that lie on the clothes"
+    T=[p for p in PARCA if p.ad in('gomlek','kazak','jean','jeanK','tisort','boyun')];no0=q.ot;n0=len(q.w);m=14
+    def uz(P):
+        S=[];N=[]
+        for p in T:
+            k=p.w[:,[KEM.index(a+y) for y in 'LR' for a in('on','bil','el')]].sum(1)<.1;X=p.ot(P);S.append(X[k]);N.append(dikler(X,p.F)[k])
+        S=np.concatenate(S);N=np.concatenate(N);A=no0(P);ny,nx=27,17;A3=A.reshape(ny,nx,3);kv=CM(eklem('neck',P)[None])[0]-CM(eklem('neck',P0)[None])[0];O=[]
+        def otur(p,ek=.75):
+            d=((S-p)**2).sum(1);i=np.argsort(d)[:10];g=np.exp(-d[i]/(d[i[0]]+4));g/=g.sum();c=(S[i]*g[:,None]).sum(0);n=(N[i]*g[:,None]).sum(0);n/=np.linalg.norm(n)+1e-9;h=(S[i]-c)@n;return c+n*(max(0,h.max())*.6+ek),n
+        def bant(K,en):
+            K=np.array(K);l=np.r_[0,np.cumsum(np.linalg.norm(np.diff(K,axis=0),axis=1))];Q=np.stack([np.interp(np.linspace(0,l[-1],m),l,K[:,c]) for c in range(3)],1);R=[otur(p) for p in Q];C=np.array([r[0] for r in R]);C[0]=K[0]
+            for _ in range(2): C[1:-1]=(C[:-2]+2*C[1:-1]+C[2:])/4
+            for i in range(m):
+                t=C[min(m-1,i+1)]-C[max(0,i-1)];b=np.cross(t,R[i][1]);b/=np.linalg.norm(b)+1e-9;O.extend([C[i]-b*en,C[i]+b*en])
+        for y in(1,-1):
+            a=A3[0,-1 if y>0 else 0]+[-1.2*y,-1.,.1];bant([a,kv+[y*8.2,-9.5,1.5],kv+[y*7,-6.5,-4],kv+[0,-7.,-8.5]],.9)
+            i=int(np.argmin(abs(A3[:,0,1]-(-48.5+kv[1]*.7))));b=A3[i,-1 if y>0 else 0]+[-.8*y,0,.1];h=b[1];bant([b,[y*18,h,-1],[y*12,h-.5,-11],[0,h-1,-13]],1.)
+        return np.concatenate([A,np.array(O)])
+    q.ot=uz;F=[]
+    for k in range(4):
+        o=n0+k*m*2
+        for i in range(m-1): F.append([o+2*i,o+2*i+1,o+2*i+3,o+2*i+2])
+    F=np.array(F);X=uz(P0);fl=np.cross(X[F[:,2]]-X[F[:,0]],X[F[:,3]]-X[F[:,1]]);c=X[F].mean(1)-[0,0,-1.];c[:,1]=0;ters=(fl*c).sum(1)<0;F[ters]=F[ters][:,::-1];q.F=np.concatenate([q.F,F]);q.FT=q.F.copy();q.UV=np.concatenate([q.UV,np.tile([[.03,.5]],(4*m*2,1))]);q.UV[n0:,0]=.2;q.UV[n0:,1]=.33;q.bol=np.full(len(q.F),7);q.tri=(960,312)
+    B_=np.concatenate([p.ot(P0) for p in T]);BW=np.concatenate([p.w for p in T]).copy();BW[:,[KEM.index(a+y) for y in 'LR' for a in('ust','on','bil','el')]]=0;ek=[]
+    for x in X[n0:]: g=np.exp(-((B_-x)**2).sum(1)/6);w=(BW*g[:,None]).sum(0);ek.append(w/(w.sum()+1e-12))
+    q.w=np.concatenate([q.w,ek]);return q
+PARCA.append(aski(q_))
 # ================================================================ reduce
 for q in PARCA:
     X=q.ot(P0);Xm=q.ot(Pm);q.K={}
     for k in KEY: q.K[k]=(q.ot(P0+MAKRO[k])-X) if k not in ERK else (q.ot(Pm+MAKRO[k])-Xm)
-    F,FT_=q.F,q.FT;T=np.concatenate([F[:,[0,1,2]],F[:,[0,2,3]]],1).reshape(-1,3);U=np.concatenate([FT_[:,[0,1,2]],FT_[:,[0,2,3]]],1).reshape(-1,3);bo=np.repeat(q.bol,2);k,T1,U1=sade(X,T,U,q.UV,q.tri[0],bo);b1=bo[k]
-    k0,T0_,U0=sade(X,T1,U1,q.UV,q.tri[1],b1);b0=b1[k0]
+    F,FT_=q.F,q.FT;T=np.concatenate([F[:,[0,1,2]],F[:,[0,2,3]]],1).reshape(-1,3);U=np.concatenate([FT_[:,[0,1,2]],FT_[:,[0,2,3]]],1).reshape(-1,3);bo=np.repeat(q.bol,2);ek2=lambda a,b:sum(np.minimum(q.w[:,KEM.index(a+y)],q.w[:,KEM.index(b+y)]) for y in 'LR');dg=1+18*np.minimum(1,3*(ek2('ust','on')+ek2('uyl','bal')))+6*np.minimum(1,3*ek2('kop','ust'));k,T1,U1=sade(X,T,U,q.UV,q.tri[0],bo,kk=30,deger=dg);b1=bo[k]
+    k0,T0_,U0=sade(X,T1,U1,q.UV,q.tri[1],b1,kk=30,deger=dg);b0=b1[k0]
     s1=np.repeat(q.sira,2)[k] if hasattr(q,'sira') else (X[T1].mean(1)[:,1] if q in ALT else None)
     s0=s1[k0] if s1 is not None else None
     if s1 is None: # neighbours one after the other
@@ -210,6 +238,8 @@ def kon(q):
                 if r[2]<=c[0]<=r[4] and r[3]<=c[1]<=r[5]: m|=a==i
         O[m,0]=(r[7]+PAY+(q.UV[m,0]-r[2])*r[6])/AW;O[m,1]=(r[8]+PAY+(r[5]-q.UV[m,1])*r[6])/AH
     return O
+def kutu(M,r):
+    P=np.pad(M,r+1,mode='constant').cumsum(0).cumsum(1);n=2*r+1;Q=P[n:,n:]-P[:-n,n:]-P[n:,:-n]+P[:-n,:-n];return Q[:M.shape[0],:M.shape[1]]/n/n
 def resim():
     from PIL import ImageDraw
     Yc=np.full((AH,AW),.5);Nx=np.zeros((AH,AW));Ny=np.zeros((AH,AW));src={}
@@ -226,20 +256,29 @@ def resim():
             px=pay*(x1-x0)/w;py=pay*(y1-y0)/h;return np.asarray(Image.fromarray(A.astype(np.float32),'F').resize((w+2*pay,h+2*pay),Image.BOX if (x1-x0)/w>2 else Image.BILINEAR,box=(max(0,x0-px),max(0,y0-py),min(n,x1+px),min(n,y1+py))))
         mk=Image.new('L',(w+2*PAY,h+2*PAY));dr=ImageDraw.Draw(mk);a=comps(len(q.UV),q.FT)
         for t in q.FT[a[q.FT[:,0]]==r[1]]: dr.polygon([(PAY+(u[0]-r[2])*r[6],PAY+(r[5]-u[1])*r[6]) for u in q.UV[t]],fill=255)
-        ic=np.asarray(mk)>0
+        ic=np.asarray(mk.filter(ImageFilter.MinFilter(3)))>0 if min(w,h)>14 else np.asarray(mk)>0
         l=al(L);A=al(ao) if ao is not None else 1.;
         if ao is not None: # black in their shadow picture means 'hidden under another cloth': no shadow for us
             A=np.asarray(A).copy();koy=np.asarray(Image.fromarray(((A<.2)*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2)))/255.;A=A*(1-koy)+(np.median(A[ic&(A>.2)]) if (ic&(A>.2)).any() else 1)*koy;A=np.clip(A,.5,1)
         if q.ad in('tisort','kazak','gomlek','bluz','etek'): s=A
         elif q.ad=='kumas': s=np.maximum(l,np.median(l[ic])*.9)
         else: s=l*(A if q.ad in('jean',) else 1.)
+        if q.ad=='ceket': # black there means 'under the lapel'
+            md_=np.median(s[ic]) if ic.any() else 1.;kb=s<md_*.3;kb=np.asarray(Image.fromarray((kb*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)))>0;s=np.where(kb,md_*.92,s)
         s=np.broadcast_to(s,l.shape).copy();md=np.median(s[ic]) if ic.any() else 1;s=s/max(md,.02)
         if q.tile in('spor','klasik','bot'): s=1+(s-1)*.8
         s=np.clip(s,.15,1.75);
-        if ic.any() and (~ic).any(): s[~ic]=np.where(np.asarray(mk.filter(ImageFilter.MaxFilter(7)))[~ic]>0,s[~ic],1.)
+        def doldur(Z):
+            if not ic.any() or ic.all(): return Z
+            Z=np.where(ic,Z,0.);w_=ic.astype(float);O=Z.copy();dolu=ic.copy()
+            for rr in(1,2,4,8,16):
+                g=lambda M:np.asarray(Image.fromarray(M.astype(np.float32),'F').filter(ImageFilter.BoxBlur(rr)) if False else kutu(M,rr));a_,b_=g(Z),g(w_);y=(~dolu)&(b_>1e-4);O[y]=a_[y]/b_[y];dolu|=y
+            O[~dolu]=Z[ic].mean();return O
+        s=doldur(s)
+        if False: s[~ic]=np.where(np.asarray(mk.filter(ImageFilter.MaxFilter(7)))[~ic]>0,s[~ic],1.)
         X,Y=int(round(r[7])),int(round(r[8]));hh,ww=min(s.shape[0],AH-Y),min(s.shape[1],AW-X);Yc[Y:Y+hh,X:X+ww]=(.5*s)[:hh,:ww]
         if nm is not None and q.ad not in('bot','klasik','spor'):
-            gx,gy,gz=[al(nm[...,c])*2-1 for c in range(3)];ko=ic|True;g=1/np.maximum(gz,.35);kot=gz<.2;gx=np.where(kot,0,gx*g);gy=np.where(kot,0,gy*g);Nx[Y:Y+hh,X:X+ww]=gx[:hh,:ww];Ny[Y:Y+hh,X:X+ww]=gy[:hh,:ww]
+            gx,gy,gz=[al(nm[...,c])*2-1 for c in range(3)];ko=ic|True;g=1/np.maximum(gz,.35);kot=gz<.2;gx=np.where(kot,0,gx*g);gy=np.where(kot,0,gy*g);Nx[Y:Y+hh,X:X+ww]=doldur(gx)[:hh,:ww];Ny[Y:Y+hh,X:X+ww]=doldur(gy)[:hh,:ww]
     e=lambda A:np.clip(128+A*110,20,235).astype(np.uint8);im=Image.merge('YCbCr',[Image.fromarray(np.clip(Yc*255,8,247).astype(np.uint8)),Image.fromarray(e(Nx)),Image.fromarray(e(Ny))]).convert('RGB');return im
 # ================================================================ skin tones of the hands for all head skins
 def tonlar():

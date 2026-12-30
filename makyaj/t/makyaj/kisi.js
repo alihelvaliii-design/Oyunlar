@@ -8,3 +8,5 @@ window.KS=[
 {id:'t5',ad:'F',yas:45,cins:'k',ten:'ok2',goz:'#3a4a5a',sekil:{ustDudak:-.7,altDudak:-.4,kafa_yuvarlak:.5},tohum:7}];
 window.AC=(i,is,b,o={})=>{const k=KS[i];let ist=null;if(b)ist=ISLER.L[is].bakisIstek(b,rasgele(o.tohum||2),k);SAHNE.isAc(k,is,ist,Object.assign({tohum:o.tohum||2},o));const H=SAHNE.M.kafa;H.canli=false;return SAHNE.T.istek};
 window.BITIR=(n=900)=>{const T=SAHNE.T;let c=0;while(c++<n){const O=T.olcum(),i=T.isler.find(q=>O[q.id].kap<(q.iki||q.olc?.9:.965)&&!(q._n>60));if(!i)break;i._n=(i._n||0)+1;T.bir(i,10)}return [c,T.puan().puan,T.puan().kalem.map(k=>k.ad+':'+k.puan+' '+k.soz).join(' | ')]};
+
+if(window.EXPO)0;

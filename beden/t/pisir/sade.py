@@ -1,6 +1,6 @@
 # fewer triangles: half edge collapse with quadrics. Corners carry their own uv number (place, uv); seams, open edges and regions stay
 import numpy as np,heapq
-def sade(P,T,U,UV,hedef,bolge=None,sabit=None):
+def sade(P,T,U,UV,hedef,bolge=None,sabit=None,kk=3,deger=None):
     """P places (n,3); T triangles (m,3) places; U triangles (m,3) uv numbers; hedef triangle count.
     → index of kept triangles and the new T, U (places are a subset of the old ones)"""
     T=[list(map(int,t)) for t in T];U=[list(map(int,t)) for t in U];n=len(P);Q=np.zeros((n,4,4));vf=[set() for _ in range(n)]
@@ -13,11 +13,11 @@ def sade(P,T,U,UV,hedef,bolge=None,sabit=None):
     kenar=np.zeros(n,bool)
     for (a,b),L in ed.items():
         if len(L)==1:
-            m,A=duz(*P[T[L[0]]]);d=P[b]-P[a];l=np.linalg.norm(d);q=np.cross(d,m);q/=np.linalg.norm(q)+1e-12;p=np.r_[q,-q@P[a]];K=np.outer(p,p)*l*l*3;Q[a]+=K;Q[b]+=K;kenar[a]=kenar[b]=1
+            m,A=duz(*P[T[L[0]]]);d=P[b]-P[a];l=np.linalg.norm(d);q=np.cross(d,m);q/=np.linalg.norm(q)+1e-12;p=np.r_[q,-q@P[a]];K=np.outer(p,p)*l*l*kk;Q[a]+=K;Q[b]+=K;kenar[a]=kenar[b]=1
     sur=np.zeros(n,int);sil=np.zeros(n,bool);canli=[True]*len(T);say=len(T)
     if sabit is None: sabit=np.zeros(n,bool)
     def bedel(u,v):
-        p=np.r_[P[v],1.];e=p@(Q[u]+Q[v])@p;return max(e,0)+1e-5*((P[u]-P[v])**2).sum()
+        p=np.r_[P[v],1.];e=p@(Q[u]+Q[v])@p;return (max(e,0)+1e-5*((P[u]-P[v])**2).sum())*(1 if deger is None else deger[u])
     H=[]
     def koy(u,v):
         if not sabit[u]: heapq.heappush(H,(bedel(u,v),u,v,sur[u],sur[v]))
