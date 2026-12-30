@@ -1,0 +1,10 @@
+4. gün bitti / Kasa defteri / 0 iş / 0 ₺ / Bahşiş / 0 ₺ / Hedef ödülü / 500 ₺ / Kira ve faturalar / −570 ₺ / Malzeme / −0 ₺ / Maaşlar / −1.400 ₺ / Sana kalan / −1.470 ₺ / Hedefler / Bir işte 85 puanı geç / 600 ₺ / Bahşişten 220 ₺ topla / 0 / 220 / ✓ / Beklemekten sıkılıp giden olmasın / +500 ₺ / Yarın: Dedikodu günü / Misafir defteri / Bugün deftere yazan olmadı. / Pazar / Yeni güne geç
+5. gün / Dedikodu günü / Herkesin anlatacak bir şeyi var, kimse saate bakmıyor. / Bugün uğrarım diyenler / Zeynep / Hüseyin / İlker / Pazarda yeni / İlk kazandığın paraya çerçeve / Pazara bak / Dükkânı aç
+Ayarlar / Sesler / Müzik / Kalite / Otomatik / Düşük / Orta / Yüksek / Yardım / Çok / Normal / Az / Titreşim / Solak düzeni / Aletler sola geçer. / Tam ekran / Kayıt dosyası / Başka cihaza taşımak için. / Dosyaya al / Dosyadan yükle / Oyun hakkında / Künye
+indi ilay-kuafor-kayit.json
+bozuk.json Ayarlar / Sesler / Müzik / Kalite / Otomatik / Düşük / Orta / Yüksek / Yardım / Çok / Normal / Az / Titreşim / Solak düzeni / Aletler sola geçer. / Tam ekran / Kayıt dosyası / Başka cihaza taşımak için. / Dosyaya al / Dosyadan yükle / Oyun hakkında / Künye || Kayıt yüklensin mi? / Şu anki dükkânının yerine dosyadaki gelecek. / Vazgeç / Yükle || tost Kayıt dosyası indirildi.
+bozuk.json sonra salon Bu dosya bir İlay Kuaför kaydı değil.
+kayit12.json Ayarlar / Sesler / Müzik / Kalite / Otomatik / Düşük / Orta / Yüksek / Yardım / Çok / Normal / Az / Titreşim / Solak düzeni / Aletler sola geçer. / Tam ekran / Kayıt dosyası / Başka cihaza taşımak için. / Dosyaya al / Dosyadan yükle / Oyun hakkında / Künye || Kayıt yüklensin mi? / Şu anki dükkânının yerine dosyadaki gelecek. / Vazgeç / Yükle || tost Bu dosya bir İlay Kuaför kaydı değil.
+kayit12.json sonra menu Kayıt yüklendi.
+Devam et / 12. gün, Başusta, 48.000 ₺ / Serbest çalışma / Günün müşterisi / Albüm / Rozetler / Nasıl oynanır / Ayarlar / Yeni salon / Kayıt yüklendi.
+12. gün / Bayram arifesi / Bütün mahalle bayrama hazırlanıyor. Bugün kapı hiç durmaz. / Bugün uğrarım diyenler / Zeynep / Hüseyin / İlker / Pazarda yeni / 5. koltuk Taş kaplama Terrazo Hidrolik deri koltuk ve 7 şey daha / Pazara bak / Dükkânı aç

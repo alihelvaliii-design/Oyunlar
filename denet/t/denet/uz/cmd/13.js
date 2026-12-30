@@ -1,0 +1,3 @@
+await L.git('.say [data-b=pazar]'); await L.git('[data-b="pz:personel"]'); for (let i=0;i<3;i++) await L.git('.say [data-b^="al_:personel"]'); await L.git('[data-b="pz:alet"]'); await fr(1); await shot('pz_alet12'); yaz(await L.yazi('.say:last-child')); await L.git('[data-b="pz:stil"]'); yaz(await L.yazi('.say:last-child')); await L.git('[data-b="pz:koltuk"]'); yaz(await L.yazi('.say:last-child')); await L.git('.say:last-child [data-b=kapat]');
+await ev('ISLETME.D.ayar.hiz=1'); await L.git('[data-b=gunAc]'); for (let i=0;i<30&&await ev('ISLETME.sira.length')<3;i++) await L.sure(.8); await fr(1); await shot('d12'); yaz(await L.yazi()); 
+await L.is('d12'); await fr(1); await shot('d12b'); yaz(await L.yazi());

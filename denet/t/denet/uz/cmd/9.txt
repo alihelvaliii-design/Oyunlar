@@ -12,3 +12,6 @@ ALIŞ Kapı önüne mama kabı artık senin. | Cımbız ve ip takımı artık se
   tost Zafer bir işi bitirdi, 860 ₺ / Seda beklemekten sıkıldı, gitti. / Barış beklemekten sıkıldı, gitti.
   bekleyen Elif Karaca / Saç kesimi / Fön ve şekil / Çene hizasında küt istiyorum. Hafifleyeyim biraz. / Velilerle konuşur gibi konuşur. / Koltuğa al / 2.580 ₺
   tost Seda beklemekten sıkıldı, gitti. / Barış beklemekten sıkıldı, gitti.
+BEKLENDI UI.sayfaAdi==="rapor"
+RAPOR 509s 
+ALIŞ  5640

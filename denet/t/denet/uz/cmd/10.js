@@ -1,0 +1,1 @@
+yaz(await ev('[UI.ekran,UI.sayfaAdi,ISLETME.D.gun,ISLETME.saat(),ISLETME.sira.length]')); if(await ev('ISLETME.D.gun')===3){ await L.git('.ub [data-b=hiz]'); yaz(await L.yazi('.tost')); await L.git('.ub [data-b=hiz]'); await L.gun(2,1); await L.alis(); await L.git('[data-b=yarin]'); }
