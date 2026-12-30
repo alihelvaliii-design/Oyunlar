@@ -50,7 +50,7 @@ const KAFA = (() => {
     /** proportions of a grown face: longer middle and lower face, narrow below the cheekbones, chin forward, lower crown */
     olgun(a, y, z) {
       const on = sstep(-1.5, 3.5, z), t = 6.9 - y, us = t <= 0 ? 0 : t < 1 ? t * t / 2 : t - .5, kol = max(0, a - 2.3) * sstep(2.3, 3.6, a); let dy = -us * .118 * on * sstep(-6, -1, y) - .85 * sstep(8, 20, y) * (1.25 - .25 * sstep(0, 7, a));
-      let dx = -kol * egri([[7.4, 0], [6, .01], [5, .06], [4, .115], [2.5, .165], [1, .235], [-.6, .24], [-2.4, .08], [-4, 0]], y) * sstep(-2, 2.5, z), dz = 0; const k = top_(a, y, z, 5.4, 6.2, 8.7, 1.5), o = top_(a, y, z, 5.3, 3.3, 8.6, 1.8), c = top_(a * .8, y, z, 0, .1, 10.4, 1.9); dx += .14 * k - .08 * o; dz += .16 * k - .1 * o + .32 * c; return [dx, dy, dz];
+      let dx = -kol * egri([[7.4, 0], [6, .01], [5, .05], [4, .1], [2.5, .135], [1, .2], [-.6, .225], [-2.4, .08], [-4, 0]], y) * sstep(-2, 2.5, z), dz = 0; const k = top_(a, y, z, 5.4, 6.2, 8.7, 1.5), o = top_(a, y, z, 5.3, 3.3, 8.6, 1.8), c = top_(a * .8, y, z, 0, .1, 10.4, 1.9); dx += .14 * k - .08 * o; dz += .16 * k - .1 * o + .32 * c; return [dx, dy, dz];
     },
     /** longer and a little narrower, nothing else (for the guard below) */
     uzat(a, y, z) { const t = 6.9 - y, us = t <= 0 ? 0 : t < 1 ? t * t / 2 : t - .5; return [-.03 * a * sstep(-5, 0, y) * sstep(-8, 0, z), -us * .1 * sstep(-1.5, 3.5, z) * sstep(-6, -1, y), 0]; },

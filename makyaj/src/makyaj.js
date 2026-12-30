@@ -65,11 +65,14 @@ const MAKYAJ = (() => {
   // ================================================================ products as a film: noise pictures for the shader and the brushes
   let GRT = null, NT = null; const TEK = 256; const gren = () => { if (GRT) return GRT; const n = TEK, a = KAFA.deg(n, 64, 2, 11), b = KAFA.deg(n, 8, 3, 12), r = rasgele(13); return GRT = Float32Array.from(a, (x, i) => clamp(.5 + (x - .5) * 1.5 + (b[i] - .5) * .25 + (r() - .5) * .5)); };
   /** tiled 512: R soft clouds, G distance to the nearest crack, B round bubbles, A white grains */
-  function gurultu() {
-    if (NT) return NT; const n = 512, d = new Uint8Array(n * n * 4), a = KAFA.deg(n, 8, 5, 21), r = rasgele(22), m = 26, S = Array.from({ length: m * m }, (_, i) => [(i % m + r.a(.08, .92)) * n / m, (floor(i / m) + r.a(.08, .92)) * n / m]);
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const X = x + (a[y * n + x] - .5) * 26, Y = y + (a[y * n + (x + 200) % n] - .5) * 26, ci = floor(X / n * m), cj = floor(Y / n * m); let e = 1e9, f = 1e9; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const s = S[((cj + j) % m + m) % m * m + ((ci + i) % m + m) % m]; let dx = abs(s[0] - X), dy = abs(s[1] - Y); dx = min(dx, abs(n - dx)); dy = min(dy, abs(n - dy)); const q = hypot(dx, dy); if (q < e) { f = e; e = q; } else if (q < f) f = q; } const o = (y * n + x) * 4; d[o] = a[y * n + x] * 255; d[o + 1] = clamp((f - e) / 13) * 255; d[o + 3] = r() * 255; }
+  let NG = null; const gurultu = () => { while (!NT) gurAdim(512); return NT; };
+  /** the picture is worked out in slices of rows while the shop is on the screen */
+  const isit = () => { if (NT) return; if (!GRT) gren(); else gurAdim(16); setTimeout(isit, 60); };
+  function gurAdim(satir) {
+    if (NG) return NG(satir); const n = 512, d = new Uint8Array(n * n * 4), a = KAFA.deg(n, 8, 5, 21), r = rasgele(22), m = 26, S = Array.from({ length: m * m }, (_, i) => [(i % m + r.a(.08, .92)) * n / m, (floor(i / m) + r.a(.08, .92)) * n / m]);
+    let y0 = 0; NG = k => { const y1 = min(n, y0 + k); for (let y = y0; y < y1; y++) for (let x = 0; x < n; x++) { const X = x + (a[y * n + x] - .5) * 26, Y = y + (a[y * n + (x + 200) % n] - .5) * 26, ci = floor(X / n * m), cj = floor(Y / n * m); let e = 1e9, f = 1e9; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const s = S[((cj + j) % m + m) % m * m + ((ci + i) % m + m) % m]; let dx = abs(s[0] - X), dy = abs(s[1] - Y); dx = min(dx, abs(n - dx)); dy = min(dy, abs(n - dy)); const q = hypot(dx, dy); if (q < e) { f = e; e = q; } else if (q < f) f = q; } const o = (y * n + x) * 4; d[o] = a[y * n + x] * 255; d[o + 1] = clamp((f - e) / 13) * 255; d[o + 3] = r() * 255; } y0 = y1; if (y0 < n) return;
     const K = new Float32Array(n * n); for (let k = 0; k < 5200; k++) { const x = r() * n, y = r() * n, R = r.a(2.2, r() < .12 ? 11 : 5); for (let j = -Math.ceil(R); j <= R; j++) for (let i = -Math.ceil(R); i <= R; i++) { const q = (i * i + j * j) / R / R; if (q < 1) { const o = ((floor(y) + j + n) % n) * n + (floor(x) + i + n) % n; K[o] = max(K[o], sqrt(1 - q) * R / 11); } } } for (let i = 0; i < n * n; i++) d[i * 4 + 2] = K[i] * 255;
-    NT = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); NT.wrapS = NT.wrapT = THREE.RepeatWrapping; NT.magFilter = THREE.LinearFilter; NT.minFilter = THREE.LinearMipmapLinearFilter; NT.generateMipmaps = true; NT.anisotropy = 4; NT.needsUpdate = true; return NT;
+    NT = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); NT.wrapS = NT.wrapT = THREE.RepeatWrapping; NT.magFilter = THREE.LinearFilter; NT.minFilter = THREE.LinearMipmapLinearFilter; NT.generateMipmaps = true; NT.anisotropy = 4; NT.needsUpdate = true; }; NG(satir);
   }
   // ================================================================ shader: put into the skin material of any owner, before the light is counted
   const doku = (w, h) => { const t = new THREE.DataTexture(new Uint8Array(w * h * 4), w, h, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; }; let BOS = null; const bos = () => BOS || (BOS = doku(1, 1));
@@ -233,7 +236,7 @@ diffuseColor.rgb=max(ck,vec3(0.));roughnessFactor=clamp(roughnessFactor,.05,1.);
     if (durum) mk.yukle(durum); return mk;
   }
   
-  const ic = { yap, maskeOku, KAT, WD, EKS, MASKE, ALAN, KIR_UST, KIR_ALT, KANAT, egri, kenar, icte, ornek, gren, kod, hx, taban, gurultu, get TB() { return TB; } }; return ic;
+  const ic = { yap, maskeOku, KAT, WD, EKS, MASKE, ALAN, KIR_UST, KIR_ALT, KANAT, egri, kenar, icte, ornek, gren, kod, hx, taban, gurultu, get TB() { return TB; } }; if (typeof setTimeout !== 'undefined') setTimeout(isit, 6000); return ic;
 })();
 // ================================================================ helpers of the two benches: guide on the skin, ring, lashes, dust, tools
 const MKY = (() => {
