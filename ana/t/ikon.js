@@ -1,0 +1,4 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{let s=fs.readFileSync(__dirname+'/ikon.svg','utf8'),w='',h='';
+for(let i=0;i<8;i++){const x=i*64;w+=`<path d="M${x} 0H${x+64}V92a32 30 0 0 1 -64 0Z" fill="${i%2?'#fff4dc':'#d2645f'}"/>`}w+='<rect width="512" height="16" fill="#0b2422" opacity=".25"/>';
+for(let i=0;i<22;i++){const t=i/21,x=112+t*240,y=212-Math.sin(t*3.14)*38;h+=`<path d="M${x} ${y+8}C${72+t*310} 300 ${66+t*322} 400 ${92+t*362} 520" stroke="${i%4?'#b56a3c':'#e8ad72'}" opacity="${i%4?.3:.5}"/>`}
+s=s.replace('AWN',w).replace('STR',h);const b=await chromium.launch();for(const n of [180,192,512]){const p=await b.newPage({viewport:{width:n,height:n}});await p.setContent(`<style>*{margin:0}svg{display:block;width:${n}px;height:${n}px}</style>${s}`);await p.screenshot({path:__dirname+`/../icons/icon-${n}.png`});}await b.close()})()

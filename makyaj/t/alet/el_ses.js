@@ -1,0 +1,7 @@
+// live: do rubbing loops follow the hand, does the clipper bite, does a tool without its own sound get one
+module.exports=async({pg,yaz})=>{yaz(await pg.evaluate(async()=>{SND.ac();const O=[],b=ms=>new Promise(r=>setTimeout(r,ms)),c=SAHNE.R.domElement,cr=GainNode.prototype,P=[];const say=[];const K=SND.ctx;await b(1500);const an=K.createAnalyser();an.fftSize=8192;
+const eski=AudioNode.prototype.connect;let lim=null;AudioNode.prototype.connect=function(d,...a){if(this instanceof AudioBufferSourceNode){const q=K.createGain();eski.call(this,d,...a);return d}return eski.call(this,d,...a)};
+const tum=[];AudioNode.prototype.connect=function(d,...a){if(d&&d.context===K&&this instanceof GainNode&&d instanceof GainNode&&!tum.includes(this))tum.push(this);return eski.call(this,d,...a)};
+const olc=()=>tum.slice(-1);const mv=(x,y,t='pointermove')=>dispatchEvent(new PointerEvent(t,{clientX:x,clientY:y,bubbles:true}));
+const dene=async(ad,k)=>{tum.length=0;SND.dongu(ad,true,{k:1});await b(300);const g=tum.filter(n=>n.gain);const dur=()=>g.map(n=>n.gain.value.toFixed(2)).join('/');const s0=dur();let x=300;for(let i=0;i<14;i++){x+=k;mv(x,300);await b(30)}const s1=dur();await b(500);const s2=dur();SND.dongu(ad,false);await b(300);O.push(ad+' v'+k+': dururken '+s0+' yururken '+s1+' durunca '+s2)};
+await dene('torpu',4);await dene('torpu',20);await dene('makine',20);await dene('fon',20);return O.join('\n')}))};

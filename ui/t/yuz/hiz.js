@@ -1,0 +1,4 @@
+// time of the moving face in node (no picture)
+const {KAFA,KISILER}=require('./dugum')(+(process.argv[2]||2));let a=performance.now();const m=ad=>{const b=performance.now();console.log(ad,(b-a).toFixed(1));a=performance.now()};KAFA.duzey(2);m('duzey');let H=KAFA.yap(KISILER.liste[0]);m('yap1');H=KAFA.yap(KISILER.liste[1]);m('yap2');
+const L=KAFA.ifadeler.map(x=>x);const t=(ad,n)=>{const r=[];for(let i=0;i<n;i++){const b=performance.now();H.tik(.033);r.push(performance.now()-b)}const s=r.slice().sort((x,y)=>x-y);console.log(ad.padEnd(14),'orta',s[n>>1].toFixed(2),'%95',s[Math.floor(n*.95)].toFixed(1),'en',s[n-1].toFixed(1))};
+t('isinma',200);t('bos',150);H.duygu('mutlu');t('mutlu',40);H.konus(3);t('konus',90);H.duygu('sasir');t('sasir',40);H.duygu('normal');t('normal',40);H.kapat(1);t('kapat',5);H.ifade('kisikL',.5);t('kisik ilk',2);H.ifade('kisikL',.3);H.ifade('kisikR',.3);t('kisik',5);

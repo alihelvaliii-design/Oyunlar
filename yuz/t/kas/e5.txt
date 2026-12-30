@@ -1,0 +1,10 @@
+<<<
+else { if (S.L[i] > .036) AR.jilet.n++; kes1(i, .035); } });
+===
+else { if (S.L[i] > .03) AR.jilet.n++; kes1(i, .018); } });
+>>>
+<<<
+if (d > .035 && tr !== 3) { const a = agir(i);
+===
+if (d > .035 && tr !== 3) { if (S.L[i] < .03) { o.dis += .05; continue; } /* shaved flush: a faint shade is left */ const a = agir(i);
+>>>

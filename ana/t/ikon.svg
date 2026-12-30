@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<linearGradient id="z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5bb7a9"/><stop offset="1" stop-color="#1f5b57"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d58f"/><stop offset=".5" stop-color="#c99a45"/><stop offset="1" stop-color="#94682a"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#dfe8e6"/><stop offset=".52" stop-color="#a9bbb8"/><stop offset="1" stop-color="#e9f0ee"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d4a2a"/><stop offset=".45" stop-color="#5a2a17"/><stop offset="1" stop-color="#2f140b"/></linearGradient>
+<filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#0b2422" flood-opacity=".5"/></filter></defs>
+<rect width="512" height="512" fill="url(#z)"/>
+<g>AWN</g>
+<g filter="url(#g)"><path d="M70 512C40 420 60 270 132 206C196 150 300 156 352 214C404 272 380 330 392 392C402 440 440 470 470 512Z" fill="url(#s)"/>
+<g fill="none" stroke-linecap="round" stroke-width="5">STR</g></g>
+<g filter="url(#g)" transform="translate(286 330) rotate(38)">
+<path d="M-6 -232Q22 -120 18 16L-14 22Q-16 -100 -6 -232Z" fill="url(#m)" transform="rotate(-15)"/><path d="M6 -232Q-22 -120 -18 16L14 22Q16 -100 6 -232Z" fill="url(#m)" transform="rotate(15)"/>
+<path d="M-4 14Q-20 44 -34 62" stroke="url(#a)" stroke-width="19" fill="none" stroke-linecap="round"/><path d="M4 14Q20 44 34 62" stroke="url(#a)" stroke-width="19" fill="none" stroke-linecap="round"/>
+<ellipse cx="-52" cy="96" rx="33" ry="42" transform="rotate(24 -52 96)" fill="none" stroke="url(#a)" stroke-width="18"/><ellipse cx="52" cy="96" rx="33" ry="42" transform="rotate(-24 52 96)" fill="none" stroke="url(#a)" stroke-width="18"/>
+<circle r="11" fill="url(#a)" stroke="#6f4c1c" stroke-width="3"/></g></svg>
