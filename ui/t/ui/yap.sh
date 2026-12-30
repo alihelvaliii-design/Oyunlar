@@ -4,7 +4,7 @@ cd "$(dirname "$0")/../.." && python3 -I t/ui/kabuk.py && python3 -I build.py &&
 # birlik.html: this tree together with the newest modules of the other trees beside it (only read)
 python3 -I - <<'P'
 import os,re
-s=open('dev.html',encoding='utf8').read().replace('<head>','<head><base href="../../">',1);sahip=dict(isik='yuz',kafa='yuz',kisiler='yuz',alet='alet',snd='alet',sac='sac',kas='kas',makyaj='makyaj',tirnak_veri='tirnak',tirnak='tirnak',beden_veri='beden',beden='beden',salon='salon',halk='salon')
+s=open('dev.html',encoding='utf8').read().replace('<head>','<head><base href="../../">',1);sahip=dict(kafa_veri='yuz',kdoku='yuz',isik='yuz',kafa='yuz',kisiler='yuz',alet='alet',snd='alet',sac='sac',kas='kas',makyaj='makyaj',tirnak_veri='tirnak',tirnak='tirnak',beden_veri='beden',beden='beden',salon='salon',halk='salon')
 sira='core kafa_veri kdoku kafa isik kisiler alet snd sac kas makyaj tirnak_veri tirnak beden_veri beden salon sahne isletme halk portre ui'.split();T=[]
 for m in sira:
     t=sahip.get(m);p=f'../{t}/src/{m}.js' if t else f'src/{m}.js'

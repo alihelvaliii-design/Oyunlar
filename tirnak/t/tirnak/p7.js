@@ -1,5 +1,5 @@
     // ================================================================ hand of the player
-    const isinO = q => q.dokunma ? SAHNE.isin(q.x, max(14, q.y - 60)).clone() : q.ray, pay = d => (d ? .42 : .24);
+    const isinO = q => q.dokunma ? SAHNE.isin(q.x, max(14, q.y - 60)).clone() : q.ray, pay = d => (d ? .5 : .32) + (/^(torpu|makas|cubuk|itici|protez)$/.test(alet) ? .28 : 0);
     const imle = v => { vurY = v; };
     function bas(q) {
       if (!alet || lamba) return !!lamba; const ray = isinO(q), v = vurTirnak(ray, pay(q.dokunma)); if (alet === 'tamamla') { if (!v && !vurEl(ray)) return false; T.yardim(1600); return true; } if (alet === 'lamba') { if (!v && !vurEl(ray)) return false; kayit = { N: N.map(al) }; lambaYak(); tut = { n: null, bos: 1 }; yazKayit(); return true; }
@@ -20,11 +20,11 @@
       if (!tut.bos) yazKayit(); tut = null; ADM = null; sonY = tt; if (q && q.dokunma) vurY = null; bak();
     }
     /** after a stroke: which nails are left, next picture */
-    function bak() { if (serbest || !alet) return; const a = AD.find(q => q.id === alet && adimO(q) < .93), L = eksikler(alet); if (!a && AD.some(q => q.id === alet)) { const s = adimlar().find(q => !q.bitti); if (s && !tamamS.has(alet + s.ad)) { tamamS.add(alet + s.ad); de(`${PARMAK.length && 'Tamam'}. Sırada: ${s.ad}.`); SES('tamam', .5); } return; } const g = SAHNE.K.g && GOR.indexOf(SAHNE.K.g.id); if (g >= 0 && L.length && !L.includes(g)) { oto = .55; otoG = SAHNE.K.g; } if (L.length && L.length < 3 && !(mesT > 1 && /ıslak/.test(mesaj))) de(`${L.map(f => PARMAK[f]).join(' ve ')} kaldı.`); }
+    function bak() { if (serbest || !alet) return; const a = AD.find(q => q.id === alet && adimO(q) < .93), L = eksikler(alet); if (!a && AD.some(q => q.id === alet)) { const s = adimlar().find(q => !q.bitti); if (s && !tamamS.has(alet + s.ad)) { tamamS.add(alet + s.ad); de(`${PARMAK.length && 'Tamam'}. Sırada: ${s.ad}.`); SES('tamam', .5); } return; } const g = SAHNE.K.g && GOR.indexOf(SAHNE.K.g.id); if (g >= 0 && L.length && !L.includes(g)) { oto = .8; otoG = SAHNE.K.g; } if (L.length && L.length < 3 && !(mesT > 1 && /ıslak/.test(mesaj))) de(`${L.map(f => PARMAK[f]).join(' ve ')} kaldı.`); }
     const tamamS = new Set(); let otoG = null;
     // ================================================================ time
-    let sayac = 0, ilkT = true, kremZ = 0; function tik(dt) {
-      tt += dt; if (ilkT) { ilkT = false; if (typeof ISIK !== 'undefined') ISIK.mod('tirnak', { merkez: G.getWorldPosition(V3()).add(V3(0, -5, 0)) }); } if (mesT > 0) mesT -= dt; sayac += dt;
+    let sayac = 0, ilkT = true, kremZ = 0, gorS = null, gorA = 0; function tik(dt) {
+      tt += dt; if (ilkT) { ilkT = false; if (typeof ISIK !== 'undefined') ISIK.mod('tirnak', { merkez: G.getWorldPosition(V3()).add(V3(0, -5, 0)) }); } { const Q = SAHNE.K; if (Q && Q.g && Q.a2 !== undefined) { if (Q.g !== gorS) { gorS = Q.g; gorA = Q.a2; } Q.e2 = clamp(Q.e2, .5, 1.25); Q.a2 = clamp(Q.a2, gorA - .8, gorA + .8); } } /* the eye stays over the table */ if (mesT > 0) mesT -= dt; sayac += dt;
       if (kremT && (kremZ += dt) > .1 && !(tut && alet === 'nem')) { kremZ = 0; let v = 0; for (let i = 0; i < krem.length; i += 4) if (krem[i] && krem[i + 1] > 110) { krem[i] = max(0, krem[i] - 5); v = 1; } if (v) kremT.needsUpdate = true; } // worked in cream sinks into the skin
       const gi = SAHNE.K.g ? GOR.indexOf(SAHNE.K.g.id) : -1; let hr = false; for (let f = 0; f < 5; f++) { const w = f === gi ? .1 : tut && tut.n && tut.n.f === f ? .035 : 0, a = E.kalk[f], b = abs(w - a) < .0015 ? w : lerp(a, w, yumus(tut ? 2 : 5, dt)); hr = kaldir(f, b) || hr; } if (hr) { if (N.some(n => n.tas.length)) taslar(); KGk = -1; } tersKur();
       for (const n of N) {
