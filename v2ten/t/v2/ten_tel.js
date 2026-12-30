@@ -1,0 +1,2 @@
+// what the player sees on a phone (real screen with the bars), first view of a bench, and the shop; times of the new pieces
+module.exports=async({ev,fr,shot,yaz})=>{yaz(await ev(`(()=>{const o={};let t=performance.now();const k=Object.assign({},KISILER.bul('hatice'),{tohum:99});const H=KAFA.yap(k);o.kafa=performance.now()-t;H.at&&H.at();return [V.q,o]})()`));await ev('for(let i=0;i<30;i++)SAHNE.adim(.033)');await fr(1);await shot('a');if(process.env.SALON){await ev('SAHNE.isKapa();for(let i=0;i<30;i++)SAHNE.adim(.033)');await fr(2);await shot('s')}};

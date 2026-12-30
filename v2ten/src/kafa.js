@@ -190,8 +190,8 @@ const KAFA = (() => {
   const TEN_ISIK = `
 float gol_=1.,ao_=1.,del_=1.,ince_=0.,oil_=1.,kur_=.1,lip_=0.,isl_=0.;vec3 duz_;
 void RE_Direct_Ten(const in IncidentLight L,const in GeometricContext g,const in PhysicalMaterial m,inout ReflectedLight o){
-float w=dot(g.normal,L.direction),y=dot(duz_,L.direction),sm=smoothstep(.12,-.1,y);vec3 b=.2+kur_*vec3(.62,.24,.13),x=mix(vec3(y),vec3(w),vec3(.4,.72,.9)),t=clamp(x+b,vec3(0.),2.*b),wn=mix(t*t/(4.*b),x,step(b,x));
-float s=mix(gol_,1.,sm*.75);vec3 gs=vec3(pow(s,.66),s,pow(s,1.1));vec3 I=L.color*3.14159265;o.directDiffuse+=wn*gs*I*mix(1.,ao_,.3)*del_*BRDF_Diffuse_Lambert(m.diffuseColor);
+float w=dot(g.normal,L.direction),y=dot(duz_,L.direction),sm=smoothstep(.12,-.1,y);vec3 b=.27+kur_*vec3(.62,.24,.13),x=mix(vec3(y),vec3(w),vec3(.4,.72,.9)),t=clamp(x+b,vec3(0.),2.*b),wn=mix(t*t/(4.*b),x,step(b,x));
+float s=mix(gol_,1.,sm*.75);vec3 gs=vec3(pow(s,.66),s,pow(s,1.1));/* light from behind reaches only what sees the sky: the outline, not the side of the nose */float ark=1.-smoothstep(.1,-.35,dot(L.direction,g.viewDir))*(1.-smoothstep(.84,.98,ao_));vec3 I=L.color*3.14159265*ark;o.directDiffuse+=wn*gs*I*mix(1.,ao_,.3)*del_*BRDF_Diffuse_Lambert(m.diffuseColor);
 o.directDiffuse+=ince_*del_*vec3(1.,.27,.13)*(.35+max(0.,-y))*(.3+.7*gol_)*L.color*m.diffuseColor*1.1;
 float nl=max(0.,w)*gol_;if(nl>0.){vec3 h=normalize(L.direction+g.viewDir);float nh=max(0.,dot(g.normal,h)),lh=max(.1,dot(L.direction,h)),r=m.specularRoughness,a1=r*r+.1,a2=r*r*.3+mix(.09,.035,max(isl_,lip_*.6)),q=nh*nh;a1*=a1;a2*=a2;float d1=q*(a1-1.)+1.,d2=q*(a2-1.)+1.,D=(.7*a1/(d1*d1)+.3*a2/(d2*d2))*.31831,f=.028+.972*pow(1.-lh,5.),e=D*f/(4.*max(.12,lh*lh))*nl*oil_*ao_*del_;o.directSpecular+=e*I/(1.+e*1.5);}
 gol_=1.;}
@@ -236,7 +236,7 @@ vec3 c_=tx_.rgb*uTon;{float ka_=(1.-smoothstep(.17,.46,ao_));c_*=mix(vec3(1.),ve
 if(!yuz_&&vUv.y<.285&&vUv.y>.115)c_=mix(vec3(.46,.16,.14),vec3(.34,.075,.065),smoothstep(9.,6.4,vP0.z))*(1.+1.1*smoothstep(1.7,2.6,abs(vP0.x))*smoothstep(7.4,8.6,vP0.z))*dot(tx_.rgb,vec3(.4))/max(.12,dot(tx_.rgb,vec3(.4)))*mix(uDudak,vec3(1.),.4);
 c_*=mix(vec3(1.),uDudak,min(1.,dud_*mix(1.,1.3,g2.a)));if(abs(vP0.y-1.35)<1.1&&abs(vP0.x)<2.5){/* deeper in the mouth is dark */float x2_=vP0.x*vP0.x,ic_=smoothstep(.06,.75,11.1-.12*x2_-.04*x2_*x2_-vP0.z)*smoothstep(1.1,.8,abs(vP0.y-1.35));c_*=mix(vec3(1.),vec3(.2,.1,.1),ic_);}
 /* what is in the skin takes its own colour out of the light: blood green and blue, brown mostly blue, veins and stubble red */
-float kan_=lk_.r*(.55+.9*g3.a)+(g2.a-.5)*.34+(g3.a-.5)*.26+oz_.g*1.1+uUtan*lk_.r*1.6,kah_=lk_.g*(.7+.6*g2.a)+(g3.b-.6)*.1*(1.-dud_);kan_*=1.-dud_*.6;
+float kan_=lk_.r*(.55+.9*g3.a)+(g2.a-.5)*.34+(g3.a-.5)*.26+oz_.g*1.45+uUtan*lk_.r*1.6,kah_=lk_.g*(.7+.6*g2.a)+(g3.b-.6)*.1*(1.-dud_);kan_*=1.-dud_*.6;
 c_*=exp(-kp_*(kan_*vec3(.1,.68,.56)+kah_*vec3(.38,.84,1.22)*(1.-.7*dud_)))*1.05;c_*=mix(vec3(1.),vec3(.58,.68,.8),lk_.b*(.8+.3*g1_.b)*mix(.7,1.,kp_)*(1.-dud_));
 c_*=1.-kp_*(.24*oy_+.1*lk_.a*smoothstep(.55,.2,g1_.b)*(1.-dud_));c_*=mix(vec3(1.),vec3(.9,.74,.68),cuk_*.3);c_*=mix(1.,.74+.42*g1_.b,dud_*.8);
 for(int i=0;i<2;i++){float q=length((hh-uBen[i].xy)*vec2(66.,24.));c_=mix(c_,vec3(.09,.035,.02),.8*(1.-smoothstep(uBen[i].z*.6,uBen[i].z+.001,q))*step(.001,uBen[i].z));}
