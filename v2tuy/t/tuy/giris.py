@@ -18,7 +18,7 @@ S=sys.argv[1];L=[
 ('ui.js',"cilt: 'Cilt bakımı', topuz: 'Topuz' })","cilt: 'Cilt bakımı', tuy: 'Yüz ağdası', topuz: 'Topuz' })"),
 ('ui.js',"tut = /^(kas|makyaj|cilt)$/.test(id)","tut = /^(kas|makyaj|cilt|tuy)$/.test(id)"),
 ('ui.js',"if (/^(kas|makyaj|cilt)$/.test(SAHNE.IS.id)","if (/^(kas|makyaj|cilt|tuy)$/.test(SAHNE.IS.id)"),
-('salon.js',"cilt: 1.3, topuz: 1.8 };","cilt: 1.3, tuy: .7, topuz: 1.8 };"),
+('salon.js',"cilt: 1.3, topuz: 1.8 };","cilt: 1.3, tuy: .85, topuz: 1.8 };"),
 ('salon.js',"['Saç kesimi', 'kesim', 750],","['Yüz ağdası', 'tuy', 450], ['Saç kesimi', 'kesim', 750],"),
 ('salon.js',"const y = 116 + i * 32; yaz(a, 30","const y = 112 + i * 29.5; yaz(a, 30"),
 ('halk.js',"cilt: 'boya', yikama: 'tara'","cilt: 'boya', tuy: 'boya', yikama: 'tara'"),
