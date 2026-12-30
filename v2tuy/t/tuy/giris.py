@@ -1,7 +1,7 @@
 # enters the job 'tuy' in the files of the others: python3 -I t/tuy/giris.py <src dir> [list]   (list: prints file, old, new for the merge)
 import sys
 S=sys.argv[1];L=[
-('isletme.js',"cilt: { sev: 5, uc: 1500, ort: 335, dk: 40, pay: 4 }","tuy: { sev: 2, uc: 400, ort: 270, dk: 20, pay: 6 }, cilt: { sev: 5, uc: 1500, ort: 335, dk: 40, pay: 4 }"),
+('isletme.js',"cilt: { sev: 5, uc: 1500, ort: 335, dk: 40, pay: 4 }","tuy: { sev: 2, uc: 450, ort: 270, dk: 20, pay: 5 }, cilt: { sev: 5, uc: 1500, ort: 335, dk: 40, pay: 4 }"),
 ('isletme.js',"['kas', 'tirnak']];","['kas', 'tirnak'], ['kas', 'tuy'], ['tuy', 'makyaj']];"),
 ('isletme.js',"    cilt: [['Yüzüm uyanmış gibi,","""    tuy: [['Yüzüm ipek gibi, elim kayıyor.', 'Cart dedi, bitti. Bıyıkla vedalaştık, gözyaşı yok.', 'O kadar hızlı çekti ki “ah” demeye fırsat bulamadım.', 'Şeftali girdim, nektarin çıktım.', 'Komşum yüzüme ne sürdüğümü sordu, hiçbir şey dedim.'],
       ['Tertemiz oldu, eli de hafifmiş.', 'Az kızardı, aloe sürünce geçti.', 'Bandı çekerken fıkra anlattı, acıyı unuttum.', 'Yüzüm hafifledi, yine gelirim.', 'Tüyler gitti, neşem kaldı.'],
@@ -19,7 +19,8 @@ S=sys.argv[1];L=[
 ('ui.js',"tut = /^(kas|makyaj|cilt)$/.test(id)","tut = /^(kas|makyaj|cilt|tuy)$/.test(id)"),
 ('ui.js',"if (/^(kas|makyaj|cilt)$/.test(SAHNE.IS.id)","if (/^(kas|makyaj|cilt|tuy)$/.test(SAHNE.IS.id)"),
 ('salon.js',"cilt: 1.3, topuz: 1.8 };","cilt: 1.3, tuy: .7, topuz: 1.8 };"),
-('salon.js',"['Saç kesimi', 'kesim', 750],","['Yüz ağdası', 'tuy', 400], ['Saç kesimi', 'kesim', 750],"),
+('salon.js',"['Saç kesimi', 'kesim', 750],","['Yüz ağdası', 'tuy', 450], ['Saç kesimi', 'kesim', 750],"),
+('salon.js',"const y = 116 + i * 32; yaz(a, 30","const y = 112 + i * 29.5; yaz(a, 30"),
 ('halk.js',"cilt: 'boya', yikama: 'tara'","cilt: 'boya', tuy: 'boya', yikama: 'tara'"),
 ('alet.js',"cilt: `M10 25q14 6","tuy: `M9 13q13 -7 30 -1v15q-9 3 -16 0t-14 1zM39 27q0 9 -9 8|M9 13q13 -7 30 -1M12 35v7M18 34v8M24 35v7|${PAR(41, 40, 4)}`, cilt: `M10 25q14 6"),
 ('alet.js',"""T.allik = F({ h: [1.35, 1.05, 3.1], c: '#5c4032', b: 18, sr: .5, n: 230, t: .75 }, '#d9707a');""","""T.allik = F({ h: [1.35, 1.05, 3.1], c: '#5c4032', b: 18, sr: .5, n: 230, t: .75 }, '#d9707a'); T.tuyPudra = F({ h: [1.15, .9, 2.8], c: '#cdb9a2', b: 16, sr: .5, n: 220, t: .7 }, '#fbf6ee');"""),

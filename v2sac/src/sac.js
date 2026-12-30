@@ -101,7 +101,7 @@ void main(){
  mv.xyz+=sd*position.x*g*.5+V*g*.12*(1.-abs(position.x));
  #ifndef DERIN
  vT=T;vVw=V;vU=vec2(position.x,s_);vC=vC_;vGr=gr_;vD=vD_;vS=vec4(aR.xyz,t);vN=normalize(N+sd*position.x*.22);
- float d0=1.-exp(-s_*.55);vS.w=t;float ao=mix(.64,1.,clamp(aL.y*.9+.3,0.,1.));if(uBant.w>0.)ao*=mix(1.,mix(.3,1.,smoothstep(-.3,1.1,abs(uBant.x*P.y+uBant.y*P.z+uBant.z)-uBant.w)),smoothstep(3.,5.,P.y));ao*=mix(.58,1.,d0);ao*=mix(.62,1.,smoothstep(-.5,.35,(inverseTransformDirection(N,viewMatrix)).y+.25*aL.y));
+ float d0=1.-exp(-s_*.55);vS.w=t;float ao=mix(.64,1.,clamp(aL.y*.9+.3,0.,1.));if(uBant.w>0.)ao*=mix(1.,mix(.3,1.,smoothstep(-.3,1.1,abs(uBant.x*P.y+uBant.y*P.z+uBant.z)-uBant.w)),smoothstep(3.,5.,P.y));ao*=mix(.58,1.,d0);ao*=mix(.62,1.,smoothstep(-.5,.35,(inverseTransformDirection(N,viewMatrix)).y+.25*aL.y));{/* single hairs at the forehead get light from everywhere: no dark drawn edge */float on=smoothstep(2.,5.5,P.z)*smoothstep(5.,9.,P.y)*exp(-s_*.3);ao=mix(ao,max(ao,.92),on);vC=mix(vC,vC*.7+vec3(.3)*vC.g+vec3(.05,.035,.025)*smoothstep(.12,.4,vC.g),on*.6);}
  vec3 Nw=inverseTransformDirection(vN,viewMatrix);vAm=cevre(Nw,1.)*ao;vec3 Np=normalize(V-T*dot(T,V)+N*.35);vSp=cevre(inverseTransformDirection(reflect(-V,Np),viewMatrix),mix(.42,.18,isl))*ao;
  vec3 transformedNormal=N;vec4 worldPosition=modelMatrix*vec4(P,1.);
  #include <shadowmap_vertex>

@@ -1,0 +1,6 @@
+// dye on the skin with a real pointer: forehead gets stained, towel takes it off
+module.exports=async({pg,ev,fr,shot,yaz})=>{await pg.waitForFunction(()=>KAFA.hazirMi());
+await ev(`SAHNE.isAc(KISILER.liste[5],'boya',null,{tohum:2,kisi:{}});SAHNE.T.istek`);await ev('for(let i=0;i<20;i++)SAHNE.adim(.05);0');
+const cz=async(al,y,g)=>{await ev(`SAHNE.T.alet='${al}';SAHNE.gorus('on',true);for(let i=0;i<20;i++)SAHNE.adim(.05);0`);const P=await ev(`(()=>{const r=[];for(let a=-6;a<=6;a++){const h=SAHNE.M.sac&&SAHNE.M.g.localToWorld(new THREE.Vector3(a*.8,${y},8));h.project(SAHNE.C||SAHNE.kamera);r.push([(h.x+1)/2*innerWidth,(1-h.y)/2*innerHeight])}return r})()`);await pg.mouse.move(P[0][0],P[0][1]);await pg.mouse.down();for(let k=0;k<g;k++)for(const p of k%2?P.slice().reverse():P){await pg.mouse.move(p[0],p[1]);await ev('for(let i=0;i<3;i++)SAHNE.adim(.033);0')}await pg.mouse.up();yaz(al,P[6],await ev('JSON.stringify([SAHNE.T.lk.length,SAHNE.T.lk.slice(0,3),SAHNE.T.ipucu()])'));await fr(2);await shot(al)};
+await ev('0');const t=await ev(`SAHNE.T.aletler().map(a=>a.id).join()`);yaz(t);
+await cz('boya',9.4,3);await cz('boya',7.5,1);yaz(await ev(`(()=>{const d=JSON.stringify(SAHNE.T.durum());return d.length})()`));await cz('havlu',9.4,4);await cz('havlu',7.5,3)}
