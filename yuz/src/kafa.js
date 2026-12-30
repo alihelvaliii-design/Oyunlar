@@ -45,24 +45,38 @@ const KAFA = (() => {
   // ---------------------------------------------------------------- shape keys on the control mesh
   // our own soft fields (mirror even), worked out on the template: what the bought keys do not know. f(a = |x|, y, z) → [outwards, up, forward]
   const top_ = (a, y, z, X, Y, Z, r) => exp(-((a - X) ** 2 + (y - Y) ** 2 + (z - Z) ** 2) / (r * r)), egri = (L, y) => { if (y >= L[0][0]) return L[0][1]; for (let i = 1; i < L.length; i++) if (y >= L[i][0]) return lerp(L[i][1], L[i - 1][1], sstep(L[i][0], L[i - 1][0], y)); return L[L.length - 1][1]; };
+  const S0 = [0, 0, 0], elma = (a, y, z) => { if (y > 8.2 || z < 4 || y < 1) return S0; const e = top_(a, y, z, 3.5, 4.9, 9.9, 1.75) * sstep(1.2, 2.4, a), g = top_(a * .8, y, z, 3.2 * .8, 6.3, 9.9, 1.15) * sstep(7.6, 6.95, y) * sstep(1.3, 2, a), k = top_(a, y, z, 5.3, 6.9, 8.4, 1.1) * sstep(7.8, 7.1, y); return [.16 * e, .4 * e + .2 * g + .12 * k, .4 * e + .07 * g]; };
   const ALAN = {
     /** proportions of a grown face: longer middle and lower face, narrow below the cheekbones, chin forward, lower crown */
     olgun(a, y, z) {
-      const on = sstep(-1.5, 3.5, z), t = 6.9 - y, us = t <= 0 ? 0 : t < 1 ? t * t / 2 : t - .5, kol = max(0, a - 2.3) * sstep(2.3, 3.6, a); let dy = -us * .135 * on * sstep(-6, -1, y) - sstep(9.5, 18.5, y);
-      let dx = -kol * egri([[7.4, 0], [6, .02], [5, .085], [4, .15], [2.5, .2], [1, .25], [-.6, .25], [-2.4, .08], [-4, 0]], y) * sstep(-2, 2.5, z), dz = 0; const k = top_(a, y, z, 5.4, 6.2, 8.7, 1.5), o = top_(a, y, z, 5.3, 3.3, 8.6, 1.8), c = top_(a * .8, y, z, 0, .1, 10.4, 1.9); dx += .16 * k - .16 * o; dz += .12 * k - .2 * o + .32 * c; return [dx, dy, dz];
+      const on = sstep(-1.5, 3.5, z), t = 6.9 - y, us = t <= 0 ? 0 : t < 1 ? t * t / 2 : t - .5, kol = max(0, a - 2.3) * sstep(2.3, 3.6, a); let dy = -us * .118 * on * sstep(-6, -1, y) - .85 * sstep(8, 20, y) * (1.25 - .25 * sstep(0, 7, a));
+      let dx = -kol * egri([[7.4, 0], [6, .01], [5, .06], [4, .115], [2.5, .165], [1, .235], [-.6, .24], [-2.4, .08], [-4, 0]], y) * sstep(-2, 2.5, z), dz = 0; const k = top_(a, y, z, 5.4, 6.2, 8.7, 1.5), o = top_(a, y, z, 5.3, 3.3, 8.6, 1.8), c = top_(a * .8, y, z, 0, .1, 10.4, 1.9); dx += .14 * k - .08 * o; dz += .16 * k - .1 * o + .32 * c; return [dx, dy, dz];
     },
+    /** longer and a little narrower, nothing else (for the guard below) */
+    uzat(a, y, z) { const t = 6.9 - y, us = t <= 0 ? 0 : t < 1 ? t * t / 2 : t - .5; return [-.03 * a * sstep(-5, 0, y) * sstep(-8, 0, z), -us * .1 * sstep(-1.5, 3.5, z) * sstep(-6, -1, y), 0]; },
+    /** cheeks and lower lid go up: the smile in the eyes (one side each) */
+    x_elmaL: (a, y, z, x) => x > 0 ? elma(a, y, z) : S0, x_elmaR: (a, y, z, x) => x < 0 ? elma(a, y, z) : S0,
     /** brow bone goes back, the place between brow and lid gets open */
     yumusak(a, y, z) { const k = top_(a, y * 1.15, z, 2.7, 9.35 * 1.15, 10.7, 1.5), g = top_(a, y, z, 0, 9.2, 11.1, 1.2); return [0, .1 * k, -.26 * k - .16 * g]; }
   };
-  const KO = {}; function anahtar(ad) { if (KO[ad]) return KO[ad]; if (ALAN[ad]) { const I = [], d = []; for (let v = 0; v < NP; v++) { if (v === CAPA.boyun || v === CAPA.bas || v === CAPA.gozL || v === CAPA.gozR || v === CAPA.gozOn) continue; const x = P0[v * 3], q = ALAN[ad](abs(x), P0[v * 3 + 1], P0[v * 3 + 2]); if (abs(q[0]) + abs(q[1]) + abs(q[2]) < 2e-3) continue; I.push(v); d.push(q[0] * sign(x), q[1], q[2]); } return KO[ad] = { i: Uint16Array.from(I), d: Float32Array.from(d) }; }
+  const KO = {}; function anahtar(ad) { if (KO[ad]) return KO[ad]; if (ALAN[ad]) { const I = [], d = []; for (let v = 0; v < NP; v++) { if (v === CAPA.boyun || v === CAPA.bas || v === CAPA.gozL || v === CAPA.gozR || v === CAPA.gozOn) continue; const x = P0[v * 3], q = ALAN[ad](abs(x), P0[v * 3 + 1], P0[v * 3 + 2], x); if (abs(q[0]) + abs(q[1]) + abs(q[2]) < 2e-3) continue; I.push(v); d.push(q[0] * sign(x), q[1], q[2]); } return KO[ad] = { i: Uint16Array.from(I), d: Float32Array.from(d) }; }
     const q = D.K[ad]; if (!q) return null; const v = q[0] ? i16(q[4]) : new Int8Array(b8(q[4])); return KO[ad] = { i: u16(q[3]), d: Float32Array.from(v, x => x * q[1]) }; }
   const topla = (P, ad, w) => { const k = anahtar(ad); if (!k) return; const { i, d } = k; for (let a = 0; a < i.length; a++) { const o = i[a] * 3; P[o] += d[a * 3] * w; P[o + 1] += d[a * 3 + 1] * w; P[o + 2] += d[a * 3 + 2] * w; } };
   const OLG = [1, .5];
+  /** no mix of keys may give a child-like face: three proportions are measured, what is missing comes from the grown field and a longer nose. Everything is linear, so one step is exact */
+  let OL = null; const olcuYap = () => { const q = (x, y, z) => { let b = 0, e = 1e9; for (let i = 0; i < NC; i++) { if (P0[i * 3 + 2] < z - 1.6) continue; const d = (P0[i * 3] - x) ** 2 + (P0[i * 3 + 1] - y) ** 2 + (P0[i * 3 + 2] - z) ** 2; if (d < e) { e = d; b = i; } } return b; }; return OL = { na: q(0, 8, 11), bu: q(0, 4.1, 11.3), ce: q(0, -.3, 10.2), ey: q(6.4, 6, 4.5), eh: q(6.7, 3.8, 5), ec: q(5.6, 1.2, 5.5) }; };
+  function oranlar(P) { const o = OL || olcuYap(), y = v => P[v * 3 + 1], x = v => P[v * 3] * 2, b = y(o.na) - y(o.ce); return { boy: b / x(o.ey), alt: x(o.ec) / x(o.ey), burun: (y(o.na) - y(o.bu)) / x(o.ey) }; }
+  const SINIR = { boy: .672, alt: .83, burun: .312 }, etk = {}, ETK = (ad, k) => { const n = ad + k; if (!etk[n]) { const Q = P0.slice(), a = oranlar(Q)[k]; topla(Q, ad, 1); etk[n] = oranlar(Q)[k] - a; } return etk[n]; };
+  function yetiskin(P) {
+    for (let i = 0; i < 2; i++) { const a = oranlar(P), w = clamp((a.alt - SINIR.alt) / -ETK('olgun', 'alt'), 0, 1.2); if (w > .01) topla(P, 'olgun', w); const b = clamp((SINIR.boy - oranlar(P).boy) / ETK('uzat', 'boy'), 0, 2.5); if (b > .01) topla(P, 'uzat', b); const c = clamp((SINIR.burun - oranlar(P).burun) / ETK('burunBoy+', 'burun'), 0, 1.2); if (c > .01) topla(P, 'burunBoy+', c); }
+  }
   /** sekil {name: weight}: pairs take −1..1. → control places relative to the neck joint */
-  function sekillen(sekil = {}) { const P = P0.slice(), er = sekil.erkek || 0; if (sekil.olgun === undefined) topla(P, 'olgun', OLG[0] - OLG[1] * er); if (sekil.yumusak === undefined) topla(P, 'yumusak', 1 - er); for (const ad in sekil) { const w = sekil[ad]; if (!w) continue; if (D.K[ad + '+']) topla(P, ad + (w > 0 ? '+' : '-'), abs(w)); else topla(P, ad, w); } const o = CAPA.boyun * 3, dx = P[o] - P0[o], dy = P[o + 1] - P0[o + 1], dz = P[o + 2] - P0[o + 2]; for (let i = 0; i < NP; i++) { P[i * 3] -= dx; P[i * 3 + 1] -= dy; P[i * 3 + 2] -= dz; } P.kay = [dx, dy, dz]; return P; }
+  function sekillen(sekil = {}) { const P = P0.slice(), er = sekil.erkek || 0; if (sekil.olgun === undefined) topla(P, 'olgun', (OLG[0] - OLG[1] * er) * (1 - .45 * clamp(sekil.kilo || 0))); if (sekil.yumusak === undefined) topla(P, 'yumusak', 1 - er); for (const ad in sekil) { const w = sekil[ad]; if (!w) continue; if (D.K[ad + '+']) topla(P, ad + (w > 0 ? '+' : '-'), abs(w)); else topla(P, ad, w); } yetiskin(P); const o = CAPA.boyun * 3, dx = P[o] - P0[o], dy = P[o + 1] - P0[o + 1], dz = P[o + 2] - P0[o + 2]; for (let i = 0; i < NP; i++) { P[i * 3] -= dx; P[i * 3 + 1] -= dy; P[i * 3 + 2] -= dz; } P.kay = [dx, dy, dz]; return P; }
+  /** expressions made of several: a squint comes from below too */
+  const KARMA = { kisikL: [['kisikL', .62], ['elmaL', .75]], kisikR: [['kisikR', .62], ['elmaR', .75]] };
   /** expression as differences on the fine mesh (the same for all people): { i places, d, k corners, y places whose normal changes } */
   function ifadeK(T, ad) {
-    const s = T.KX[ad]; if (s) return s; let P = new Float32Array(NP * 3); topla(P, 'x_' + ad, 1); const cap = P.slice(NC * 3); for (const b of T.B) P = incelt(b, P); const i = [], d = [], im = new Uint8Array(T.n); for (let v = 0; v < T.n; v++) { const x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2]; if (abs(x) + abs(y) + abs(z) > .0025) { i.push(v); d.push(x, y, z); im[v] = 1; } }
+    const s = T.KX[ad]; if (s) return s; let P = new Float32Array(NP * 3); for (const [q, w] of KARMA[ad] || [[ad, 1]]) topla(P, 'x_' + q, w); const cap = P.slice(NC * 3); for (const b of T.B) P = incelt(b, P); const i = [], d = [], im = new Uint8Array(T.n); for (let v = 0; v < T.n; v++) { const x = P[v * 3], y = P[v * 3 + 1], z = P[v * 3 + 2]; if (abs(x) + abs(y) + abs(z) > .0025) { i.push(v); d.push(x, y, z); im[v] = 1; } }
     const y = im.slice(); for (let q = 0; q < T.nq; q++) { const o = q * 4; if (im[T.F[o]] || im[T.F[o + 1]] || im[T.F[o + 2]] || im[T.F[o + 3]]) for (let k = 0; k < 4; k++) y[T.F[o + k]] = 1; } const Y = []; for (let v = 0; v < T.n; v++) if (y[v]) Y.push(v); const K = []; for (let r = 0; r < T.nr; r++) if (y[T.rp[r]]) K.push(r);
     const Q = []; for (let q = 0; q < T.nq; q++) { const o = q * 4; if (im[T.F[o]] || im[T.F[o + 1]] || im[T.F[o + 2]] || im[T.F[o + 3]]) Q.push(q); }
     return T.KX[ad] = { q: Uint32Array.from(Q), i: Uint32Array.from(i), d: Float32Array.from(d), y: Uint32Array.from(Y), k: Uint32Array.from(K), cap };
@@ -97,12 +111,12 @@ const KAFA = (() => {
   const BOYUN_N = 'float bw_=1.-smoothstep(-8.,-1.5,aP0.y+.3*min(0.,aP0.z));objectNormal=normalize(mix(objectNormal,(uTers*vec4(objectNormal,0.)).xyz,bw_));', BOYUN_P = 'transformed=mix(transformed,(uTers*vec4(transformed,1.)).xyz,bw_);';
   // light on skin: every colour goes a different way under it (red the furthest), the edge of a shadow is warm, thin parts (ears, wings of the nose) glow, two layers of gloss
   const TEN_ISIK = `
-float gol_=1.,ao_=1.,ince_=0.,oil_=1.;vec3 duz_;
+float gol_=1.,ao_=1.,del_=1.,ince_=0.,oil_=1.;vec3 duz_;
 void RE_Direct_Ten(const in IncidentLight L,const in GeometricContext g,const in PhysicalMaterial m,inout ReflectedLight o){
 float w=dot(g.normal,L.direction),y=dot(duz_,L.direction),sm=smoothstep(.1,-.12,y);vec3 a=vec3(.22,.115,.08),wn=max(vec3(0.),(mix(vec3(y),vec3(w),vec3(.45,.75,.95))+a)/(1.+a));wn*=mix(vec3(1.),wn,.12);
-float s=mix(gol_,1.,sm*.75);vec3 gs=vec3(pow(s,.72),pow(s,.95),pow(s,1.03));vec3 I=L.color*3.14159265;o.directDiffuse+=wn*gs*I*mix(1.,ao_,.28)*BRDF_Diffuse_Lambert(m.diffuseColor);
+float s=mix(gol_,1.,sm*.75);vec3 gs=vec3(pow(s,.72),pow(s,.95),pow(s,1.03));vec3 I=L.color*3.14159265;o.directDiffuse+=wn*gs*I*mix(1.,ao_,.28)*del_*BRDF_Diffuse_Lambert(m.diffuseColor);
 o.directDiffuse+=ince_*vec3(1.,.27,.13)*(.35+max(0.,-y))*(.3+.7*gol_)*L.color*m.diffuseColor*1.1;
-float nl=max(0.,w)*gol_;if(nl>0.){vec3 q=BRDF_Specular_GGX(L,g.viewDir,g.normal,m.specularColor,m.specularRoughness)*.72+BRDF_Specular_GGX(L,g.viewDir,g.normal,m.specularColor,max(.16,m.specularRoughness*.55))*.28;q*=nl*I*oil_*mix(1.,ao_,.8);o.directSpecular+=q/(1.+q*.9);}
+float nl=max(0.,w)*gol_;if(nl>0.){vec3 q=BRDF_Specular_GGX(L,g.viewDir,g.normal,m.specularColor,m.specularRoughness)*.72+BRDF_Specular_GGX(L,g.viewDir,g.normal,m.specularColor,max(.16,m.specularRoughness*.55))*.28;q*=nl*I*oil_*mix(1.,ao_,.8)*del_;o.directSpecular+=q/(1.+q*.9);}
 gol_=1.;}
 #undef RE_Direct
 #define RE_Direct RE_Direct_Ten
@@ -110,13 +124,13 @@ gol_=1.;}
   /** uniforms: uBoya paint on the map (premultiplied RGBA), uOzel map: R gloss, G redness, B A free; uTon tint, uPar gloss, uIslak wet, uUtan blush; uTers = inverse of the turn of the head (neck stays) */
   function tenYap(k) {
     const yas = k.yas || 30, m = new THREE.MeshStandardMaterial({ map: doku(k.ten || 'gk1'), roughness: .5, metalness: 0 }), dd = new THREE.Color(k.dudak || (k.cins === 'e' ? '#e9c8c4' : yas > 55 ? '#efc6c2' : '#eeb4b2')).convertSRGBToLinear(), ben = k.ben || [];
-    const U = m.userData.U = { uBoya: { value: bos() }, uOzel: { value: bos() }, uTon: { value: new THREE.Color(k.ton || '#ffffff').convertSRGBToLinear() }, uPar: { value: k.parlak === undefined ? 1 : k.parlak }, uIslak: { value: 0 }, uUtan: { value: 0 }, uGoz: { value: gozenek() }, uIsikH: { value: isikHarita() }, uDudak: { value: dd }, uKir: { value: clamp((yas - 18) / 45, .15, 1) }, uCil: { value: k.cil || 0 }, uBen: { value: [0, 1].map(i => new THREE.Vector4(...(ben[i] || [9, 9, 0]), 0)) }, uTers: { value: new THREE.Matrix4() } };
+    const U = m.userData.U = { uBoya: { value: bos() }, uOzel: { value: bos() }, uTon: { value: new THREE.Color(k.ton || '#ffffff').convertSRGBToLinear() }, uPar: { value: k.parlak === undefined ? 1 : k.parlak }, uIslak: { value: 0 }, uUtan: { value: 0 }, uGoz: { value: gozenek() }, uIsikH: { value: isikHarita() }, uDudak: { value: dd }, uKir: { value: clamp((yas - 10) / 52, .26, 1) }, uCil: { value: k.cil || 0 }, uBen: { value: [0, 1].map(i => new THREE.Vector4(...(ben[i] || [9, 9, 0]), 0)) }, uTers: { value: new THREE.Matrix4() } };
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, U); s.vertexShader = 'attribute vec3 aP0;varying vec3 vP0;uniform mat4 uTers;\n' + s.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + BOYUN_N).replace('#include <begin_vertex>', '#include <begin_vertex>\nvP0=aP0;' + BOYUN_P);
       s.fragmentShader = 'varying vec3 vP0;uniform sampler2D uBoya,uOzel,uGoz,uIsikH;uniform vec3 uTon,uDudak;uniform vec4 uBen[2];uniform float uPar,uIslak,uUtan,uKir,uCil;vec4 oz_;vec4 g1_;vec2 egim_;float dud_,pore_;\n' + GLSL_HARITA + s.fragmentShader.replace('#include <map_fragment>', `
 vec2 hh=harita(vP0);vec2 gx_=dFdx(hh),gy_=dFdy(hh);if(abs(gx_.x)>.4)gx_.x=0.;if(abs(gy_.x)>.4)gy_.x=0.;
 vec4 tx_=mapTexelToLinear(texture2D(map,vUv));vec4 by_=texture2DGradEXT(uBoya,hh,gx_,gy_);oz_=texture2DGradEXT(uOzel,hh,gx_,gy_);vec4 ih_=texture2D(uIsikH,vUv);
-ao_=mix(ih_.r,1.,.16);dud_=clamp(ih_.a*2.-1.,0.,1.);ince_=clamp(1.-ih_.a*2.,0.,1.);
+ao_=mix(ih_.r,1.,.16);del_=smoothstep(.17,.5,ao_);dud_=clamp(ih_.a*2.-1.,0.,1.);ince_=clamp(1.-ih_.a*2.,0.,1.);
 float fu_=abs(hh.x-.5);vec2 gp=vUv*vec2(16.98,21.4);g1_=texture2D(uGoz,mix(gp,gp*vec2(.55,2.1),dud_));vec4 g2=texture2D(uGoz,gp*.137+.31);
 pore_=.5+.75*exp(-pow(length((vec2(fu_,hh.y)-vec2(.035,.44))/vec2(.055,.09)),2.))+.35*smoothstep(.62,.7,hh.y)*(1.-smoothstep(.12,.2,fu_));pore_*=1.-.55*smoothstep(-1.,-4.,vP0.y);
 vec3 c_=tx_.rgb*uTon;c_*=mix(vec3(1.),uDudak,dud_*.8);c_*=mix(1.,.8+.3*g1_.b,.6*pore_*(1.-dud_*.5))*mix(vec3(.95,.9,.9),vec3(1.04,1.05,1.05),g2.a);
@@ -133,8 +147,8 @@ float roughnessFactor=.56-.13*yb_*uPar+.12*(1.-g1_.b);roughnessFactor=mix(roughn
         .replace('#include <lights_physical_fragment>', THREE.ShaderChunk.lights_physical_fragment + '\nmaterial.specularColor=vec3(.028);')
         .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/directLight\.color \*= (all\([^?]*\? getShadow\([^;]*: 1\.0);/g, 'gol_=$1;'))
         .replace('#include <aomap_fragment>', `reflectedLight.indirectDiffuse*=vec3(pow(ao_,.7),pow(ao_,.79),pow(ao_,.82));reflectedLight.indirectSpecular*=oil_*.8*ao_*ao_*mix(.35,1.,ao_);
-{float kn=1.-clamp(dot(duz_,normalize(vViewPosition)),0.,1.);kn=pow(kn,3.2);vec3 dd=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse;reflectedLight.indirectDiffuse+=(dd*.55+dot(dd,vec3(.33))*vec3(.4,.34,.3))*kn*TUY_*(1.-dud_)*(1.-uIslak);reflectedLight.directSpecular*=1.-.5*kn;}`).replace('#include <common>', '#include <common>\n#define TUY_ ' + (V.q > 1 ? '.24' : '.16'));
-    }; m.extensions = { derivatives: true, shaderTextureLOD: true }; m.customProgramCacheKey = () => 'ten2' + (V.q > 1); return m;
+{float kn=1.-clamp(dot(duz_,normalize(vViewPosition)),0.,1.);kn=pow(kn,3.2);vec3 dd=reflectedLight.directDiffuse+reflectedLight.indirectDiffuse;reflectedLight.indirectDiffuse+=(dd*.55+dot(dd,vec3(.33))*vec3(.4,.34,.3))*kn*TUY_*(1.-dud_)*(1.-uIslak);reflectedLight.directSpecular*=1.-.5*kn;}`).replace('#include <common>', '#include <common>\n#define GOLGE_B ' + [5, 8, 12][V.q] + '\n#define GOLGE_N ' + [9, 16, 28][V.q] + '\n#define TUY_ ' + (V.q > 1 ? '.24' : '.16'));
+    }; m.extensions = { derivatives: true, shaderTextureLOD: true }; m.customProgramCacheKey = () => 'ten3' + V.q; return m;
   }
   // ================================================================ eyes: ball with a cornea; +z of the group = gaze. Unit ball, scaled
   let GOG = null, DML = null; const damar = () => { if (DML) return DML; const n = 512, c = document.createElement('canvas'), x = c.getContext('2d'), r = rasgele(4); c.width = c.height = n; x.fillStyle = '#e9e1da'; x.fillRect(0, 0, n, n); const g = x.createRadialGradient(n / 2, n / 2, n * .26, n / 2, n / 2, n * .5); g.addColorStop(0, 'rgba(214,150,136,0)'); g.addColorStop(1, 'rgba(206,120,106,.55)'); x.fillStyle = g; x.fillRect(0, 0, n, n); for (let i = 0; i < 90; i++) { let a = r() * TAU, R = n * .5; if (abs(sin(a)) > .8 && r() < .6) continue; x.strokeStyle = `rgba(178,46,40,${r.a(.05, .26)})`; let w = r.a(.4, 1.5); const s = r.i(10) + 8, L = r.a(.3, .56); x.beginPath(); x.moveTo(n / 2 + cos(a) * R, n / 2 + sin(a) * R); for (let k = 0; k < s; k++) { R -= n * .5 * L / s; a += r.a(-.08, .08); x.lineTo(n / 2 + cos(a) * R, n / 2 + sin(a) * R); } x.lineWidth = w; x.stroke(); } DML = new THREE.CanvasTexture(c); DML.encoding = THREE.sRGBEncoding; return DML; };
@@ -209,8 +223,8 @@ vec4 m=modelViewMatrix*vec4(p,1.);vec3 q=normalize((modelViewMatrix*vec4(T,0.)).
   }
   // ================================================================ one head
   /** how far the relaxed eye is open (cm): grown and awake, a little less with the years */
-  const ACIK = k => (k.cins === 'e' ? .92 : 1) - .24 * sstep(42, 78, k.yas || 30);
-  const GOLM = new THREE.MeshBasicMaterial(), DUYGU = { normal: {}, mutlu: { gul: .55, gulUst: .26, kisikL: .16, kisikR: .16, kasYukL: .12, kasYukR: .12 }, sasir: { kasYukL: .85, kasYukR: .85, acikL: .5, acikR: .5, ac: .22 }, uzgun: { uzgun: .5, kasIcL: .75, kasIcR: .75, kisikL: .1, kisikR: .1 }, kizgin: { kasAsaL: .75, kasAsaR: .75, sik: .35, burunL: .25, burunR: .25, kisikL: .15, kisikR: .15 } };
+  const ACIK = k => (k.cins === 'e' ? .86 : .92) - .2 * sstep(42, 78, k.yas || 30) + (rasgele((k.tohum || 1) * 5 + 1)() - .55) * .13;
+  const GOLM = new THREE.MeshBasicMaterial(), DUYGU = { normal: { gul: .07, gerik: .06, elmaL: .14, elmaR: .14 }, mutlu: { gul: .42, gerik: .42, elmaL: .95, elmaR: .95, kasYukL: .1, kasYukR: .1 }, sasir: { kasYukL: .4, kasYukR: .4, kasIcL: .55, kasIcR: .55, acikL: .45, acikR: .45, ac: .17, buz: .2 }, uzgun: { uzgun: .5, kasIcL: .75, kasIcR: .75, kisikL: .1, kisikR: .1 }, kizgin: { kasAsaL: .75, kasAsaR: .75, sik: .35, burunL: .25, burunR: .25, kisikL: .15, kisikR: .15 } };
   function yap(k = {}) {
     const l = clamp(k.sv === undefined ? [1, 2, 2][V.q] : k.sv, 0, 2), T = duzey(l), KP = sekillen(k.sekil), g = new THREE.Group(); let X = KP.slice(0, NC * 3); for (const b of T.B) X = incelt(b, X);
     const P = X, N = new Float32Array(T.n * 3), W = {}, geo = new THREE.BufferGeometry(), pA = new Float32Array(T.nr * 3), nA = new Float32Array(T.nr * 3), cap = KP.slice(NC * 3), OZ = {}; // OZ: expressions fitted to this face (lids)
@@ -242,7 +256,7 @@ vec4 m=modelViewMatrix*vec4(p,1.);vec3 q=normalize((modelViewMatrix*vec4(T,0.)).
     const uygula = () => {
       if (!kirli) return; dam++; const { say, kom, rp } = T; let a0 = 1e9, a1 = -1; for (const ad of kirli) { const L = ifK(ad).q; for (let a = 0; a < L.length; a++) if (dq[L[a]] !== dam) { dq[L[a]] = dam; qn(L[a]); } }
       for (const ad of kirli) { const K = ifK(ad), L = K.y, M = K.k; for (let a = 0; a < L.length; a++) { const v = L[a]; if (dv[v] === dam) continue; dv[v] = dam; let x = 0, y = 0, z = 0; for (let k = say[v], e = say[v + 1]; k < e; k++) { const o = kom[k] * 3; x += QN[o]; y += QN[o + 1]; z += QN[o + 2]; } const n = 1 / (sqrt(x * x + y * y + z * z) || 1); N[v * 3] = x * n; N[v * 3 + 1] = y * n; N[v * 3 + 2] = z * n; } if (M.length) { a0 = min(a0, M[0]); a1 = max(a1, M[M.length - 1]); } }
-      for (const ad of kirli) { const M = ifK(ad).k; for (let a = 0; a < M.length; a++) { const r = M[a]; if (dk[r] === dam) continue; dk[r] = dam; const o = rp[r] * 3, q = r * 3; pA[q] = P[o]; pA[q + 1] = P[o + 1]; pA[q + 2] = P[o + 2]; nA[q] = N[o]; nA[q + 1] = N[o + 1]; nA[q + 2] = N[o + 2]; } if (/^(kapali|kisik|acik|gul|kas)/.test(ad)) kapakK = true; }
+      for (const ad of kirli) { const M = ifK(ad).k; for (let a = 0; a < M.length; a++) { const r = M[a]; if (dk[r] === dam) continue; dk[r] = dam; const o = rp[r] * 3, q = r * 3; pA[q] = P[o]; pA[q + 1] = P[o + 1]; pA[q + 2] = P[o + 2]; nA[q] = N[o]; nA[q + 1] = N[o + 1]; nA[q + 2] = N[o + 2]; } if (/^(kapali|kisik|acik|gul|kas|elma)/.test(ad)) kapakK = true; }
       kirli = null; for (const t of [geo.attributes.position, geo.attributes.normal]) { if (t.updateRange.count < 0 || t.surum_ === t.version) { t.updateRange.offset = a0 * 3; t.updateRange.count = (a1 - a0 + 1) * 3; } else { const e = max(t.updateRange.offset + t.updateRange.count, a1 * 3 + 3); t.updateRange.offset = min(t.updateRange.offset, a0 * 3); t.updateRange.count = e - t.updateRange.offset; } t.needsUpdate = true; } H.surum++; KB.s = -1; agizKoy(); if (kapakK) kapakKoy();
     }; for (const t of [geo.attributes.position, geo.attributes.normal]) t.onUpload(() => { t.surum_ = t.version; });
     /** everything that hangs on the lids: lashes, wet line, shadow on the ball */
@@ -285,7 +299,7 @@ vec4 m=modelViewMatrix*vec4(p,1.);vec3 q=normalize((modelViewMatrix*vec4(T,0.)).
         const q = H.kirpik, u = kir.U; if (q.renk !== kir.renk) { kir.renk = q.renk; u.uRenk.value.set(q.renk || '#1c120c').convertSRGBToLinear(); } u.uUz.value = q.uzun; u.uKiv.value = q.kivrim; u.uDol.value = q.dolgun; u.uTak.value = +q.takma || 0; kir.geo.instanceCount = q.takma ? kir.n : kir.asil;
       },
       at() { geo.dispose(); gG.dispose(); gM.dispose(); ten.dispose(); kir.at(); yasC.at(); goz.forEach(q => q.at()); if (AG) for (const q of [AG.dis, AG.dil]) q.m.geometry.dispose(); g.parent && g.parent.remove(g); }
-    }; kir = kirpikYap(H); yasC = yasYap(H); kapakKoy(); H.kir = kir; return H;
+    }; kir = kirpikYap(H); yasC = yasYap(H); for (const ad in DUYGU.normal) { DW[ad] = DUYGU.normal[ad]; yaz(ad); } uygula(); kapakKoy(); H.kir = kir; return H;
   }
   // teeth and gums (aEt), tongue: darker towards the throat
   let DISM = null, DILM = null; const agzIci = (m, renk) => { m.onBeforeCompile = s => { s.vertexShader = 'attribute float aEt;varying vec3 vY;varying float vEt;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvY=position;vEt=aEt;'); s.fragmentShader = 'varying vec3 vY;varying float vEt;float ko_;\n' + s.fragmentShader.replace('#include <map_fragment>', 'ko_=smoothstep(6.2,10.4,vY.z)*mix(.35,1.,smoothstep(3.4,1.2,abs(vY.x)));' + renk).replace('#include <aomap_fragment>', 'reflectedLight.indirectSpecular*=.5*ko_;reflectedLight.indirectDiffuse*=.8*ko_+.05;reflectedLight.directDiffuse*=.25+.75*ko_;'); }; return m; };
@@ -313,5 +327,5 @@ if(uSak.x>0.){float bi=smoothstep(2.75,3.05,vP0.y)*(1.-smoothstep(3.9,4.4,vP0.y+
 diffuseColor.rgb=c;}`).replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse*=mix(ao_,1.,.15);reflectedLight.directDiffuse*=mix(1.,ao_,.3);reflectedLight.indirectSpecular*=ao_*ao_*.6;'); }; m.customProgramCacheKey = () => 'uzak1';
     const g = new THREE.Group(), mesh = new THREE.Mesh(geo, m); mesh.castShadow = mesh.receiveShadow = true; g.add(mesh); return { g, mesh, at() { geo.dispose(); m.dispose(); g.parent && g.parent.remove(g); } };
   }
-  return { yap, uzak, harita, GLSL_HARITA, doku, hazirMi, deg, duzey, sekillen, P0, CAPA, get anahtarlar() { return Object.keys(D.K).filter(q => !q.startsWith('x_') && !q.endsWith('-')).map(q => q.replace('+', '')); }, get ifadeler() { return Object.keys(D.K).filter(q => q.startsWith('x_')).map(q => q.slice(2)); }, PAR, cift: ad => !!D.K[ad + '-'], tenler: Object.keys(KDOKU) };
+  return { yap, uzak, harita, GLSL_HARITA, doku, hazirMi, deg, duzey, sekillen, oranlar, P0, CAPA, get anahtarlar() { return Object.keys(D.K).filter(q => !q.startsWith('x_') && !q.endsWith('-')).map(q => q.replace('+', '')); }, get ifadeler() { return [...Object.keys(D.K), 'x_elmaL', 'x_elmaR'].filter(q => q.startsWith('x_')).map(q => q.slice(2)); }, PAR, cift: ad => !!D.K[ad + '-'], tenler: Object.keys(KDOKU) };
 })();

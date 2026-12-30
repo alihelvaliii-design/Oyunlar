@@ -95,7 +95,7 @@ const ISLETME = (() => {
   // ---------------------------------------------------------------- the day
   function gunBasla() {
     if (D.acik) return; bosalt(); D.acik = true; D.dk = AC; R = rasgele(D.tohum + D.gun * 7919); gunR = api.gunR = yeniR(); hedefKur(); const O = olay(); if (O) D.sayac.olay++;
-    const n = round(clamp(4 + D.sev * .55 + (D.itibar - 3) * 1.5 + D.personel.length * 2.4 + (D.gun % 7 === 6 ? 2 : 0) + kEtki('gel') + (O ? O.ek : 0), 4, 28)), T = []; for (let i = 0; i < n; i++) T.push(i < 1 ? AC + 1 : i < 2 ? AC + 12 : R.a(AC + 20, KAPA - 60)); T.sort((a, b) => a - b); plan = T.map(t => ({ t, kimlik: {} })); BUS.emit('gun', { k: 'basla', gun: D.gun }); kayit.yaz();
+    const n = round(clamp(4 + min(2.4, D.sev * .24) + (D.itibar - 3) * .7 + D.personel.length * 2 + (D.gun % 7 === 6 ? 2 : 0) + kEtki('gel') + (O ? O.ek : 0), 4, 28)), T = []; for (let i = 0; i < n; i++) T.push(i < 1 ? AC + 1 : i < 2 ? AC + 12 : R.a(AC + 20, KAPA - 60)); T.sort((a, b) => a - b); plan = T.map(t => ({ t, kimlik: {} })); BUS.emit('gun', { k: 'basla', gun: D.gun }); kayit.yaz();
   }
   const acikMi = () => D && D.acik, bitebilir = () => D.dk >= KAPA && !sira.length && !kol.some(k => k.no !== null);
   function gunBitir() {
@@ -151,11 +151,11 @@ const ISLETME = (() => {
     if (D.koltuk < 6) { const n = D.koltuk + 1, b = [0, 0, 0, 1, 1, 2, 3][n]; ek('koltuk', 'koltuk', n + '. koltuk', 'Bir çalışan daha aynı anda müşteri alabilir.', KF[n - 1], n, false, D.stil.buyukluk < b ? 'Önce dükkânı büyüt' : ''); }
     for (const k in STIL) { const n = D.stil[k] + 1; if (n < 5) ek('stil:' + k, 'stil', STIL[k][1][n], STIL[k][0] + ' yenilenir, ücretlerin yüzde 3 artar.', k === 'buyukluk' ? BF[n] : SF[n], [0, 1, 4, 8, 12][n]); else ek('stil:' + k, 'stil', STIL[k][1][4], STIL[k][0] + ' en iyi halinde.', 0, 1, true); }
     for (const k in ALETAD) { const n = (D.alet[k] || 0) + 1; ek('alet:' + k, 'alet', ALETAD[k] + (n > 1 ? ' ' + ['', '', 'pro', 'usta'][min(n, 3)] : ''), n > 3 ? 'En iyi takım sende.' : 'Bu işin ücreti yüzde 6 artar.', [2500, 7000, 18000][min(n, 3) - 1], max(IS[k].sev, [1, 5, 10][min(n, 3) - 1]), n > 3); }
-    for (const q of KUCUK) if (q.gun <= D.gun + 1 || kucuk(q.id)) { ek('kucuk:' + q.id, 'kucuk', q.ad, q.acik, q.fiyat, 1, kucuk(q.id), q.gun > D.gun ? 'Pazarcı yarın getirecek' : ''); L[L.length - 1].ikon = q.ikon; }
+    for (const q of KUCUK) if (q.gun <= D.gun + 4 || kucuk(q.id)) { ek('kucuk:' + q.id, 'kucuk', q.ad, q.acik, q.fiyat, 1, kucuk(q.id), q.gun > D.gun ? q.gun === D.gun + 1 ? 'Pazarcı yarın getirecek' : (q.gun - D.gun) + ' gün sonra gelir' : ''); L[L.length - 1].ikon = q.ikon; }
     for (const k in RENK) ek('renk:' + k, 'renk', RENK[k][0], 'Bu işin ücreti yüzde 10 artar.', RENK[k][1], IS[k].sev, D.renk.includes(k)); if (D.personel.length < 5) for (const p of adaylar()) { ek('personel:' + p.id, 'personel', p.ad, p.uzman.map(isAd).join(', '), p.maas * 2, 2, false, D.personel.length >= D.koltuk - 1 ? 'Boş koltuk yok' : ''); L[L.length - 1].kisi = p; } return L;
   }
   /** what the shelf shows for the first time (level or day reached): for the morning and the marks in the market */
-  const yeniler = () => raf().filter(u => !u.var && u.grup !== 'personel' && D.sev >= u.sev && !/yarın getirecek/.test(u.neden) && !D.gor[u.id + '|' + u.ad]), gordum = g => { for (const u of yeniler()) if (!g || g(u)) D.gor[u.id + '|' + u.ad] = 1; };
+  const yeniler = () => raf().filter(u => !u.var && u.grup !== 'personel' && D.sev >= u.sev && !/getirecek|sonra gelir/.test(u.neden) && !D.gor[u.id + '|' + u.ad]), gordum = g => { for (const u of yeniler()) if (!g || g(u)) D.gor[u.id + '|' + u.ad] = 1; };
   const isAd = id => { const i = var_('ISLER') && ISLER.get(id); return i ? i.ad : id; };
   function satinal(id) {
     const u = raf().find(q => q.id === id); if (!u || !u.alinir) return { neden: u ? u.neden || 'Zaten var' : 'Bulunamadı' }; const [g, k] = [id.split(':')[0], id.slice(id.indexOf(':') + 1)]; D.para -= u.fiyat;
