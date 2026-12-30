@@ -120,7 +120,9 @@ const HALK = (() => {
   const sor = (q, s) => new Promise(ok => { const t = V.t + s, z = setInterval(() => { if (q.olu || V.t > t || SALON.simdi !== 'vitrin') { clearInterval(z); ok(!q.olu); } }, 60); });
   /** comes along the houses from the far end, looks at the flowers of the neighbour, goes back */
   async function cicekci(q, zf) {
-    const W = SALON.olcu.W, x = -(W / 2 + 92), z = zf - 52, b = q.b; q.dis = 1; let ilk = true; while (!q.olu) { b.g.position.set(ilk ? x - 60 : x - 900, -12, z); b.g.rotation.y = PI / 2; b.poz('ayakta', { hemen: 1 }); ilk = false; if (!await b.yuru([v3(x, z)], 104, { son: .5 }) || q.olu) return; b.poz(R() < .5 ? 'telefon' : 'ayakta', { ayakta: 1, kol: 1 }); if (b.bak) b.bak(new THREE.Vector3(x + 20, 95, zf)); if (!await sor(q, R.a(14, 26))) return; if (b.bak) b.bak(null); if (!await b.yuru([v3(x - 900, z - 20)], 112) || q.olu) return; if (!await sor(q, R.a(4, 12))) return; }
+    const W = SALON.olcu.W, x = -(W / 2 + 92), z = zf - 52, b = q.b; q.dis = 1; let ilk = true; while (!q.olu) { b.g.position.set(ilk ? x - 60 : x - 900, -12, z); b.g.rotation.y = PI / 2; b.poz('ayakta', { hemen: 1 }); ilk = false; if (!await b.yuru([v3(x, z)], 104, { son: .5 }) || q.olu) return; b.poz(R() < .5 ? 'telefon' : 'ayakta', { ayakta: 1, kol: 1 }); if (b.bak) b.bak(new THREE.Vector3(x + 20, 95, zf)); if (!await sor(q, R.a(14, 26))) return; if (b.bak) b.bak(null);
+      if (R() < .55) { /* or goes on past the shop, looks in, and comes back later */ const z2 = zf - 118, u = W / 2 + 560; if (!await b.yuru([v3(x + 60, z2), v3(-20, z2)], 100) || q.olu) return; if (b.bak && R() < .7) b.bak(new THREE.Vector3(0, 130, zf + 60)); if (!await b.yuru([v3(120, z2), v3(u, z2)], 104) || q.olu) return; if (b.bak) b.bak(null); if (!await sor(q, R.a(8, 18))) return; b.g.rotation.y = -PI / 2; if (!await b.yuru([v3(x - 700, z2 - 8)], 108) || q.olu) return; }
+      else if (!await b.yuru([v3(x - 900, z - 20)], 112) || q.olu) return; if (!await sor(q, R.a(4, 12))) return; }
   }
   /** comes from the side of the door, goes in and sits down */
   async function gelen(q, zf) {
