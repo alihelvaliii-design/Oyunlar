@@ -18,7 +18,7 @@ const ISLETME = (() => {
   };
   /** the running day goes into the save too: waiting people, chairs, the work in hand. tam: also what was done on the bench so far (slow, only when leaving) */
   function halYaz(tam) {
-    if (!D.acik) { D.hal = null; return; } const eski = D.hal && D.hal.A; let a = null; if (A) { a = { no: A.no, i: A.i, gecen: A.gecen, sure: A.sure, m: A.m, once: A.once || null, kisi: null, durum: null }; const acik = var_('SAHNE') && SAHNE.mod === 'is' && SAHNE.T && SAHNE.M; if (tam && acik) try { a.durum = SAHNE.T.durum ? SAHNE.T.durum() : null; a.kisi = SAHNE.M.durum ? SAHNE.M.durum() : null; } catch (e) { console.error(e); } else if (eski && eski.no === A.no && eski.i === A.i) { a.durum = eski.durum; a.kisi = eski.kisi; } else if (A.durum || A.kisi) { a.durum = A.durum; a.kisi = A.kisi; } }
+    if (!D.acik) { D.hal = null; return; } const eski = D.hal && D.hal.A; let a = null; if (A) { a = { no: A.no, i: A.i, gecen: A.gecen, sure: A.sure, m: A.m, once: A.once || null, kisi: null, durum: null }; const acik = var_('SAHNE') && SAHNE.mod === 'is' && SAHNE.T && SAHNE.M; if (tam && acik) try { a.durum = SAHNE.T.durum ? SAHNE.T.durum() : null; a.kisi = SAHNE.M.durum ? SAHNE.M.durum() : null; if (a.kisi && SAHNE.T.ilkSac) a.kisi.sac = SAHNE.T.ilkSac; } catch (e) { console.error(e); } else if (eski && eski.no === A.no && eski.i === A.i) { a.durum = eski.durum; a.kisi = eski.kisi; } else if (A.durum || A.kisi) { a.durum = A.durum; a.kisi = A.kisi; } }
     D.hal = { sira, plan: plan.map(q => q.t), kol, no, gunR, A: a };
   }
   function halOku(h) {
