@@ -115,7 +115,7 @@ float hx=dFdx(kb_),hy=dFdy(kb_);vec3 g1=e1*hx+e0*hy;float de=dot(q0,e1);if(abs(d
       const L = s.bacak.L, R = s.bacak.R; T.bacak('L', { p: v3(1.5, L.by, dz - 3), yaw: .05, dir: v3(.1, 0, 1) }); T.bacak('R', { p: v3(12.5, L.by + 15 + nab(t, 1.9) * .5, dz + 10 + nab(t, 1.9) * .7), yaw: .22, egim: .5 + nab(t, 1.9) * .05, dir: v3(.32, .75, .8), par: 0 }); }
     else ayaklar(T, z, { x: 9 * kapa + 1.5, z: dz - (yuk < 45 ? 2 : -2) + (z.r[4] - .5) * 5, zL: z.r[5] * 4, y: o.ayakY || 0, dir: [.06 + .16 * (1 - (z.k ? 1 : 0)), 0, 1] }); }
   /** resting hand on the thigh */
-  const kucak = (T, y, u, z, dy = 0) => { const s = T.s, k = s.kol[y].k, a = s.p[B['uyl' + y]], b = s.p[B['bal' + y]], p = a.clone().lerp(b, u); p.y += 9.2 + dy; p.x += k * 1.5; return p; };
+  const kucak = (T, y, u, z, dy = 0) => { const s = T.s, k = s.kol[y].k, a = s.p[B['uyl' + y]], b = s.p[B['bal' + y]], p = a.clone().lerp(b, u); p.y += 10.1 + dy; p.x += k * 1.5; return p; };
   const POZ = {
     ayakta(T, t, o, z) {
       const s = T.s, w = nab(t, .27, z.r[0] * 6), sw = sstep(-.35, .35, w) * 2 - 1, n = nab(t, 1.5) * .008, h = dik(T, 0, sw * 1.9, -3.5); T.govde({ k: [sw * 1.9, h, 0], r: [0, nab(t, .19) * .03, -sw * .035], bel: [.02, 0, sw * .04], sirt: [.0 + n, 0, sw * .02], gogus: [.02 + n, 0, -sw * .012] }); ayaklar(T, z, { z: -3.5 });
@@ -397,7 +397,7 @@ diffuseColor.rgb*=c_;`).replace('#include <roughnessmap_fragment>', 'float rough
   /** the far hair knows one colour only: white hairs and grown out roots of the portrait are painted into its ribbons (geometry shared by all with the same hair: once) */
   function sacRenk(m, c) {
     const g = m && m.geometry; if (!g || g.userData.rk || !g.attributes.color || !(c.beyaz > 0 || c.dip)) return; g.userData.rk = 1; const A = g.attributes.color, uv = g.attributes.uv, P = g.attributes.position, k0 = new THREE.Color(c.renk || '#2b1a10').convertSRGBToLinear(), bz = clamp(c.beyaz || 0), ak = new THREE.Color('#d6d2ca').convertSRGBToLinear(), d = c.dip ? new THREE.Color(c.dip).convertSRGBToLinear() : null, r = rasgele((c.tohum || 1) + 7); let sr = 0, serit = false;
-    for (let i = 0; i < A.count; i++) { const v = uv.getY(i); if (i % 2 === 0 && v > .999) { serit = r() < clamp(bz + (bz > 0 && P.getY(i) < 11 ? .18 : 0)); sr = 1; } else if (sr && v > .984 && v < .986) sr = 0; const l = max(.02, k0.r), t = A.getX(i) / l; let a = k0; const kok = d && (sr ? v > .84 : true); if (kok) a = d; const w = sr ? serit ? .9 : 0 : bz * .55; A.setXYZ(i, lerp(a.r, ak.r, w) * t, lerp(a.g, ak.g, w) * t, lerp(a.b, ak.b, w) * t); }
+    for (let i = 0; i < A.count; i++) { const v = uv.getY(i); if (i % 2 === 0 && v > .999) { serit = r() < clamp(bz + (bz > 0 && P.getY(i) < 11 ? .18 : 0)); serit = serit ? .45 + .4 * r() : bz * r() * .5; sr = 1; } else if (sr && v > .984 && v < .986) sr = 0; const l = max(.02, k0.r), t = A.getX(i) / l; let a = k0; const kok = d && (sr ? v > .84 : true); if (kok) a = d; const w = sr ? bz > .8 ? .9 : +serit : bz * .55; A.setXYZ(i, lerp(a.r, ak.r, w) * t, lerp(a.g, ak.g, w) * t, lerp(a.b, ak.b, w) * t); }
     A.needsUpdate = true;
   }
   // ================================================================ a whole person for the salon: body, far head, far hair
