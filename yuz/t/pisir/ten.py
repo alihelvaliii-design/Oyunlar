@@ -28,6 +28,8 @@ BOYUN=sst(.3,-2.2,Y+.25*np.maximum(0,Z-6.5))*deri                               
 KASM=np.exp(-((v-.592-.02*np.minimum(1,u/.05))/.034)**4)*sst(.003,.02,u)*(1-sst(.105,.135,u))*deri                                                              # brows
 YANAK=np.exp(-((u-.095)/.04)**2-((v-.42)/.05)**2)*deri;AGIZ=np.exp(-(X/3.4)**4-((Y-2.75)/1.5)**4)*sst(8,9.5,Z)*deri
 GOZC=np.exp(-((abs(X)-3.1)/2.7)**4-((Y-8.35)/1.75)**4)*sst(6.5,8,Z)*(1-np.exp(-((abs(X)-2.95)/1.45)**4-((Y-7.42)/.46)**4))*deri # round the eyes without the rims
+KAPAK=np.exp(-((abs(X)-2.95)/1.75)**6)*sst(7.42,7.6,Y+.05*(abs(X)-2.95)**2)*(1-sst(8.25,8.65,Y))*sst(6.,7.4,Z)*deri
+SAKAK=sst(.128,.155,u)*(1-sst(.225,.25,u))*sst(.26,.36,v)*(1-sst(.6,.7,v))*deri
 os.makedirs(KOK+'src/doku',exist_ok=True);J=[];top=0;dudak=None;lin=lambda c:(c/255)**2.2
 for k,f in S.items():
     im=Image.open(D+'skins/textures/'+f+'.png').convert('RGB');o=Image.new('RGB',(AW,AH))
@@ -49,6 +51,10 @@ for k,f in S.items():
     if koyu: b_=blur(n,10);n=n+(b_+np.clip(n-b_,-6,6)-n)*np.maximum(sst(-.13,-.05,v-sac),sst(.12,.15,u))[...,None]*deri[...,None]
     # round the eyes: the old picture has shadows and make-up in it; the soft part goes, lines and lids stay
     alc=blur(n,9);n=n+(alc*(h/np.clip(alc,25,255))**.68*[1.,.985,.985]-alc)*(GOZC*(1-.0*SAC))[...,None]
+    # upper lid from the lashes to the fold: gets long when the eye closes, so no old make-up and no streaks there
+    ku=blur(n,16);n=n+(h*[.955,.90,.885]*.75+ku*.25+np.clip(n-blur(n,3),-4,4)-n)*(KAPAK*.94)[...,None]
+    # temples to the ears: weak spots of the old picture (hair, patches) go, fine structure stays
+    tb=blur(n,34);n=n+(tb+np.clip(n-blur(n,5),-7,7)*.8-n)*(SAKAK*.85)[...,None]
     # inside of the lids: flesh, not red
     et=h*[.74,.52,.48];n=n+(et+(n-blur(n,8))*.4-n)*(ykr(dol((yz[...,3]>3.5).astype(float),var))>.5)[...,None]*.85
     ag=(ykr(dol(((yz[...,3]>2.5)&(yz[...,3]<3.5)).astype(float),var))>.5)[...,None];n=n+(h*[.60,.29,.27]+(n-blur(n,8))*.4-n)*ag*.9
