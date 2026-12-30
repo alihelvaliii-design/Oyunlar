@@ -1,0 +1,14 @@
+["salon","rapor",13,67220,3.7540448115514953]
+12. gün bitti / Kasa defteri / 12 iş / 26.630 ₺ / Bahşiş / 3.890 ₺ / Hedef ödülü / 2.250 ₺ / Kira ve faturalar / −1.160 ₺ / Malzeme / −790 ₺ / Maaşlar / −4.800 ₺ / Sana kalan / 26.020 ₺ / Ortalama 74 puan / 6 kişi beklemekten sıkıldı / Hedefler / ✓ / 12 müşteri ağırla / +1.200 ₺ / ✓ / Ekibin 6 iş bitirsin / +1.050 ₺ / 3 misafire çay ikram et / 0 / 3 / Yarın: Elektrik kesintisi / Misafir defteri / Ata Işık / Fena değil ama tam tarif ettiğim gibi olmadı. / Ata Işık / Beğendim, eşim de beğenir. / Ata Işık / Ufak bir iki yer dışında çok iyi. / Mustafa Avcı / Beğendim, eşim de beğenir. / Pazar / Yeni güne geç
+13. gün / Elektrik kesintisi / Öğlene kadar elektrik yok. O saate kadar elde yapılan işler gelir, mahalle hâlden anlar. / Bugün uğrarım diyenler / Zeynep / İlker / Yusuf / Pazarda yeni / Sessiz klima / Pazara bak / Dükkânı aç
+Serbest çalışma / Kim gelsin? / Burcu / Nilgün / Melis / Selin / Derya / Zeynep / Elif / Ayşe Hanım / Hatice Hanım / Gülşen Hanım / Ceren / Seda / Nehir / Pınar / Emine Hanım / İrem / Fatma / Amara / Lena / Suna Hanım / Mert / Kemal Bey / Emre / Hasan Usta / Can / Barış / Yusuf / Orhan Bey / Tolga / İbrahim / Deniz / Samuel / Ali Rıza Dede / Okan / Ne yapılsın? / Kaş / Saç kesimi / Sakal ve bıyık / Saç yıkama / Fön ve şekil / Makyaj / Tırnak / Boya ve röfle / Cilt bakımı / Topuz ve örgü / Kendi müşterini tasarla / Koltuğa al
+sakal seçildi Burcu için uygun değil, Mert gelsin.
+Yüz / Göz / Burun / Ağız / Çene / Ten / Saç / Kaş / Cinsiyet / Kadın / Erkek / Yaş / Yüz biçimi / Oval / Yuvarlak / Köşeli / Uzun / Kalp / Elmas / Üçgen / Belirginlik / Dolgunluk / İncelik / Yanak dolgunluğu / Elmacık kemiği / Yanak çukuru / İnce ayar / Kaydet / Koltuğa al
+İpek Kara
+goz Göz rengi / Göz büyüklüğü / Göz aralığı / Göz yüksekliği / Badem göz / Dış köşe / Kapak kıvrımı / Göz altı / İnce ayar
+sac Model / Dalgalı / Küt / Düz / At kuyruğu / Topuz / Bukleli / Kıvırcık / Kısa bob / Pixie kisa / Örgü / Afro kıvırcık / Renk / Uzunluk / Dalga / Kıvırcık / Ayrım / Ön / Kâkül / Yana
+kas Renk / Kırlık / Bitişik kaş / Dağınıklık / Seyreklik / Kavis / Uzunluk / Kalınlık / Kaş yüksekliği / Kaş eğimi / Kaş kemiği / İnce ayar
+ten Ten / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / 10
+yok sakal
+işıl ışık artık senin müşterin.
+Serbest çalışma / Benimkiler / işıl / Kim gelsin? / Burcu / Nilgün / Melis / Selin / Derya / Zeynep / Elif / Ayşe Hanım / Hatice Hanım / Gülşen Hanım / Ceren / Seda / Nehir / Pınar / Emine Hanım / İrem / Fatma / Amara / Lena / Suna Hanım / Mert / Kemal Bey / Emre / Hasan Usta / Can / Barış / Yusuf / Orhan Bey / Tolga / İbrahim / Deniz / Samuel / Ali Rıza Dede / Okan / Ne yapılsın? / Kaş / Saç kesimi / Sakal ve bıyık / Saç yıkama / Fön ve şekil / Makyaj / Tırnak / Boya ve röfle / Cilt bakımı / Topuz ve örgü / Kendi müşterini tasarla / Koltuğa al

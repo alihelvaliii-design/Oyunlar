@@ -39,7 +39,7 @@ vec3 don(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 vec4 ornek(sampler2D t,float g,float r){float f=floor(r);ivec2 i=ivec2(int(g),int(f));return mix(texelFetch(t,i,0),texelFetch(t,i+ivec2(0,1),0),r-f);}
 /* one guide: place of the hair beside it */
 vec3 yanK(float g,float r,vec3 o,float sik,out vec4 q,out vec3 t,out float amp){float f=min(floor(r),${M - 2}.);int j=int(f);ivec2 i=ivec2(int(g),j);vec4 a=texelFetch(tP,i,0),b=texelFetch(tP,i+ivec2(0,1),0);q=normalize(mix(texelFetch(tQ,i,0),texelFetch(tQ,i+ivec2(0,1),0),r-f));t=b.xyz-a.xyz;float w=mix(a.w,b.w,r-f);float yay=floor(mix(floor(a.w),floor(b.w),r-f))/200.;amp=mix(fract(a.w),fract(b.w),r-f)*4.;return mix(a.xyz,b.xyz,r-f)+don(q,o*yay*sik);}
-vec3 vT_;vec3 vN_;vec3 vC_;vec4 vD_;float s_;
+vec3 vT_;vec3 vN_;vec3 vC_;vec4 vD_;float s_;float gr_=0.;
 #ifdef BEBEK
 /* baby hairs: single short hairs on the hairline; they follow the hair beside them. aO1 root + length, aO2 normal + density */
 vec3 kil(float t){
@@ -63,14 +63,18 @@ vec3 kil(float t){
  float fq=mix(1.,.5,step(22.,uLm)),fz=e2.x*uDal*(.25+1.*aR.y*aR.y*aR.y)*smoothstep(0.,6.,s)*(.5+s*.045);vec2 f1=vec2(sin(s*fq*(.55+aR.z*.5)+aR.x*40.),cos(s*fq*(.45+aR.w*.6)+aR.z*31.))*fz+vec2(sin(s*1.9+aR.w*50.),cos(s*2.2+aR.y*50.))*fz*.22*step(uLm,22.);P+=n*f1.x+b*f1.y;T=normalize(T+(n*cos(s*fq*(.55+aR.z*.5)+aR.x*40.)*.6-b*sin(s*fq*(.45+aR.w*.6)+aR.z*31.)*.6)*fz*fq);
  /* never through the head */
  vec3 k=P-uKM;float R=length(k);vec2 kv=vec2(atan(k.x,k.z)/6.2831853+.5,asin(clamp(k.y/R,-1.,1.))/3.1415927+.5);vec2 kq=kv*vec2(128.,64.)-.5,k0=floor(kq),kf=kq-k0;ivec2 ka_=ivec2(int(mod(k0.x,128.)),int(clamp(k0.y,0.,63.))),kb_=ivec2(int(mod(k0.x+1.,128.)),int(clamp(k0.y+1.,0.,63.)));float R0=mix(mix(texelFetch(tK,ka_,0).r,texelFetch(tK,ivec2(kb_.x,ka_.y),0).r,kf.x),mix(texelFetch(tK,ivec2(ka_.x,kb_.y),0).r,texelFetch(tK,kb_,0).r,kf.x),kf.y);float mi=.03+(.02+aL.y*.14)*min(1.,s*.4);if(P.y>1.5&&R<R0+mi)P+=k/R*(R0+mi-R)*smoothstep(.4,1.8,aL.x);
- float br=clamp(s/uLm,0.,.999)*float(${B - 1});vec4 cr=ornek(tR,aG.x,br);vC_=mix(cr.rgb,vec3(.76,.75,.735)*(.86+.16*aR.z),step(fract(aR.x*7.31+aR.w*3.17),cr.a-.004));vD_=ornek(tD,aG.x,br);
+ float br=clamp(s/uLm,0.,.999)*float(${B - 1});vec4 cr=ornek(tR,aG.x,br);gr_=cr.a;vC_=cr.rgb;
+ #ifdef INCE
+ vC_=mix(cr.rgb,vec3(.76,.75,.735)*(.86+.16*aR.z),step(fract(aR.x*7.31+aR.w*3.17),cr.a-.004));
+ #endif
+ vD_=ornek(tD,aG.x,br);
  vT_=T;vN_=normalize(mix(n,k/R,P.y>2.?.45:.15));return P;}
 #endif
 `;
   const V_ANA = `#include <common>
 #include <shadowmap_pars_vertex>
 ${G_CEV}${G_KIL}
-varying vec3 vT,vN,vVw,vC,vAm,vSp;varying vec4 vD,vS;varying vec2 vU;varying float vAl;
+varying vec3 vT,vN,vVw,vC,vAm,vSp;varying vec4 vD,vS;varying vec2 vU;varying float vAl,vGr;
 void main(){
  float t=position.y;vec3 P=kil(t);vec4 mv=modelViewMatrix*vec4(P,1.);vec3 T=normalize(normalMatrix*vT_),N=normalize(normalMatrix*vN_),V=normalize(-mv.xyz);
  float isl=vD_.r,kop=vD_.g,kr=vD_.b;float g=uGen*mix(.42,1.75,aR.z*aR.z)*(1.-.3*isl)*(1.+.7*kop+.35*kr);
@@ -87,7 +91,7 @@ void main(){
  #endif
  vec3 sd=cross(T,V);float sl=length(sd);sd=sl>.02?sd/sl:vec3(1.,0.,0.);g*=mix(.3,1.,smoothstep(.05,.45,sl));mv.xyz+=sd*position.x*g*.5+V*g*.12*(1.-abs(position.x));
  #ifndef DERIN
- vT=T;vVw=V;vU=vec2(position.x,s_);vC=vC_;vD=vD_;vS=vec4(aR.xyz,t);vN=normalize(N+sd*position.x*.22);
+ vT=T;vVw=V;vU=vec2(position.x,s_);vC=vC_;vGr=gr_;vD=vD_;vS=vec4(aR.xyz,t);vN=normalize(N+sd*position.x*.22);
  float d0=1.-exp(-s_*.55);vS.w=t;float ao=mix(.64,1.,clamp(aL.y*.9+.3,0.,1.));ao*=mix(.58,1.,d0);ao*=mix(.62,1.,smoothstep(-.5,.35,(inverseTransformDirection(N,viewMatrix)).y+.25*aL.y));
  vec3 Nw=inverseTransformDirection(vN,viewMatrix);vAm=cevre(Nw,1.)*ao;vec3 Np=normalize(V-T*dot(T,V)+N*.35);vSp=cevre(inverseTransformDirection(reflect(-V,Np),viewMatrix),mix(.42,.18,isl))*ao;
  vec3 transformedNormal=N;vec4 worldPosition=modelMatrix*vec4(P,1.);
@@ -102,7 +106,7 @@ void main(){
 #include <lights_pars_begin>
 #include <shadowmap_pars_fragment>
 uniform sampler2D tL;uniform float uZ,uPar,uOrt,uSaydam,uLm;uniform vec3 uKrem,uAmber,uKop;
-varying vec3 vT,vN,vVw,vC,vAm,vSp;varying vec4 vD,vS;varying vec2 vU;varying float vAl;
+varying vec3 vT,vN,vVw,vC,vAm,vSp;varying vec4 vD,vS;varying vec2 vU;varying float vAl,vGr;
 float lob(vec3 T,vec3 H,float e){float d=dot(T,H);return smoothstep(-1.,0.,d)*pow(sqrt(max(0.,1.-d*d)),e);}
 void main(){
  float isl=vD.r,kop=clamp(vD.g*1.3,0.,1.),kr=clamp(vD.b*1.25,0.,1.);
@@ -114,7 +118,11 @@ void main(){
  float uc=smoothstep(.72+.24*l.b,1.,vS.w);al*=1.-uc*step(.02,vS.w);al=mix(al,step(.1,e),max(kop,kr)*.7);
  al=(al-.5)/max(fwidth(al),.02)+.5;if(al<.12)discard;al=clamp(al,0.,1.);
  #endif
- vec3 c=pow(vC,vec3(2.25));c*=.92-.24*smoothstep(.35,.7,c.g);float tn=.74+.42*l.r+.2*(vS.x-.5);c*=mix(tn,1.,max(kop,kr)*.7);c=mix(c,c*c*.5+c*.28,isl*(1.-kr));
+ vec3 hc=vC;
+ #ifndef INCE
+ if(vGr>.004){float gx=vU.x*4.+vS.x*37.+.4*sin(vU.y*.35+vS.y*20.),gh=fract(sin(floor(gx)*12.9898+vS.y*78.233)*43758.5453);hc=mix(hc,vec3(.76,.75,.735)*(.84+.18*fract(gh*7.)),mix(step(gh,vGr),vGr,smoothstep(.3,.9,fwidth(gx))));}
+ #endif
+ vec3 c=pow(hc,vec3(2.25));c*=.92-.24*smoothstep(.35,.7,c.g);float tn=.74+.42*l.r+.2*(vS.x-.5);c*=mix(tn,1.,max(kop,kr)*.7);c=mix(c,c*c*.5+c*.28,isl*(1.-kr));
  c=mix(c,uKrem*(.85+.25*l.r),kr);c=mix(c,vec3(.86,.88,.9),kop);
  vec3 T=normalize(vT),N=normalize(vN),V=normalize(vVw);float jt=(l.r-.5)*.16+(vS.x-.5)*.05;vec3 T1=normalize(T+N*(-.09+jt)),T2=normalize(T+N*(.14+jt));
  float par=uPar*(1.+1.5*isl)*(1.-.8*kop)*(1.-.5*kr),e1=mix(80.,200.,isl),e2=mix(11.,18.,isl);vec3 tc=pow(max(c,vec3(1e-4)),vec3(.55));
@@ -440,7 +448,7 @@ void main(){vec3 c=pow(vC,vec3(2.2))*.5;float n=hs(vP*16.)*.5+hs(vP*9.+3.)*.5;fl
     const n = [90, 190, 300][V.q], e = new THREE.IcosahedronGeometry(1, 1), nm = e.attributes.position, r = rasgele(9); for (let i = 0; i < nm.count; i++) { const x = nm.getX(i), y = nm.getY(i), z = nm.getZ(i), k = 1 + .16 * sin(x * 5 + y * 7) * cos(z * 6 + x * 3); nm.setXYZ(i, x * k, y * k * .8, z * k); } e.computeVertexNormals(); const m = new THREE.InstancedMesh(e, new THREE.MeshStandardMaterial({ color: '#f7f9fb', roughness: .55, envMapIntensity: .9 }), n), P = []; for (let i = 0; i < n; i++) { let g = r.i(S.G), k = r.i(9) + 1; P.push({ g, k, s: r.a(.45, 1.15), h: r.a(.1, .75), n: 0 }); } m.frustumCulled = false; m.receiveShadow = true; const o = new THREE.Object3D(); return { m, tik(dt) { let v = 0; for (let i = 0; i < n; i++) { const q = P[i], s = S.SK[q.k], b = min(B - 1, round(s / S.Lm * (B - 1))), f = s < S.boyL[q.g] + 1 ? S.hal[(b * S.G + q.g) * 4 + 1] / 255 : 0; q.n += (sstep(.25, .9, f) - q.n) * yumus(6, dt); if (q.n > .02) { v++; const a = (q.g * K + q.k) * 3, x = S.X[a], y = S.X[a + 1], z = S.X[a + 2], d = S.A.f(x, y, z), nn = S.A.n(x, y, z, d); o.position.set(x + nn[0] * q.h, y + nn[1] * q.h, z + nn[2] * q.h); o.rotation.set(q.g, q.k, 0); o.scale.setScalar(q.s * q.n); } else o.scale.setScalar(0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); } m.visible = v > 0; if (v) m.instanceMatrix.needsUpdate = true; }, at() { e.dispose(); m.material.dispose(); m.parent && m.parent.remove(m); } };
   }
   /** dashed line in the room: list of places → small bars */
-  function cizgiYap(L, renk = '#ffffff', en = .09) { const G_ = new THREE.BoxGeometry(1, 1, 1), n = []; for (const Q of L) { let top = 0; for (let i = 1; i < Q.length; i++) { const a = Q[i - 1], b = Q[i], l = a.distanceTo(b); let s = 0; while (s < l) { const f = (top + s) % 1.7; const d = min(l - s, f < 1 ? 1 - f : 1.7 - f); if (f < 1 && d > .05) n.push([a.clone().lerp(b, s / l), a.clone().lerp(b, (s + d) / l)]); s += max(d, .02); } top += l; } } const m = new THREE.InstancedMesh(G_, new THREE.MeshBasicMaterial({ color: renk, transparent: true, opacity: .95, depthWrite: false, toneMapped: false }), max(1, n.length)), o = new THREE.Object3D(); n.forEach(([a, b], i) => { o.position.copy(a).add(b).multiplyScalar(.5); o.lookAt(b); o.scale.set(en, en, a.distanceTo(b)); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.count = n.length; m.frustumCulled = false; m.renderOrder = 8; m.at = () => { G_.dispose(); m.material.dispose(); m.parent && m.parent.remove(m); }; return m; }
+  function cizgiYap(L, renk = '#ffffff', en = .09) { const G_ = new THREE.BoxGeometry(1, 1, 1), n = []; for (const Q of L) { let top = 0; for (let i = 1; i < Q.length; i++) { const a = Q[i - 1], b = Q[i], l = a.distanceTo(b); let s = 0; while (s < l) { const f = (top + s) % 1.7; const d = min(l - s, f < 1 ? 1 - f : 1.7 - f); if (f < 1 && d > .05) n.push([a.clone().lerp(b, s / l), a.clone().lerp(b, (s + d) / l)]); s += max(d, .02); } top += l; } } const m = new THREE.InstancedMesh(G_, new THREE.MeshBasicMaterial({ color: renk, transparent: true, opacity: .95, depthWrite: false, toneMapped: false }), max(1, n.length)), o = new THREE.Object3D(); n.forEach(([a, b], i) => { o.position.copy(a).add(b).multiplyScalar(.5); o.lookAt(b); o.scale.set(en, en, a.distanceTo(b)); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.count = n.length; m.frustumCulled = false; m.renderOrder = 8; /* lies over up to 3 cm of hair, never through the head */ m.material.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvec4 q_=projectionMatrix*vec4(mvPosition.xy,mvPosition.z+3.*length(modelViewMatrix[0].xyz),1.);gl_Position.z=q_.z/q_.w*gl_Position.w;'); }; m.at = () => { G_.dispose(); m.material.dispose(); m.parent && m.parent.remove(m); }; return m; }
   // ================================================================ what all five benches share
   const GOR = { on: { id: 'on', ad: 'Ön', bak: [0, 5, 0], yon: [0, .06, 1] }, sol: { id: 'sol', ad: 'Sol', bak: [0, 5, 0], yon: [1, .06, .12] }, sag: { id: 'sag', ad: 'Sağ', bak: [0, 5, 0], yon: [-1, .06, .12] }, arka: { id: 'arka', ad: 'Arka', bak: [0, 5, 0], yon: [0, .08, -1] }, ust: { id: 'ust', ad: 'Üst', bak: [0, 11, 0], yon: [0, 1.5, .8] } };
   const YER = { on: 'önde', sol: 'solda', sag: 'sağda', arka: 'arkada', ust: 'tepede' };
@@ -471,7 +479,7 @@ void main(){vec3 c=pow(vC,vec3(2.2))*.5;float n=hs(vP*16.)*.5+hs(vP*9.+3.)*.5;fl
       ek: [], ekle(e, g) { T.ek.push(e); if (g) S.g.add(g); return e; },
       get kilavuz() { return T.kil; }, set kilavuz(on) { T.kil = !!on; T.isaretle(); },
       /** amber on the hair where work is missing: D.eksik(T, i) → [from cm, to cm, strength] */
-      isaretle() { const h = S.hal; let v = 0; D.olc && !T.serbest && D.olc(T); let guc = 0; if (T.kil && !T.serbest && D.eksik) { const a = T.adimlar().find(a => !a.bitti), ist = T.istek_ !== undefined && T.t - T.istek_ < 5; if (a) guc = D.acikGoster && D.acikGoster(T) || a.oran > .66 ? 1 : ist ? lerp(.5, 1, sstep(.1, .6, a.oran)) : 0; D.eksik(T, 0); } const goz = guc > 0; for (let i = 0; i < G; i++) { const e = goz ? D.eksik(T, i) : null; for (let b = 0; b < B; b++) { const s = b / (B - 1) * S.Lm, a = e && s >= e[0] - .6 * S.Lm / B && s <= e[1] ? floor(e[2] * guc * 255) : 0, q = (b * G + i) * 4 + 3; if (h[q] !== a) { h[q] = a; v = 1; } } } if (v) S.halGuncel(); },
+      isaretle() { const h = S.hal; let v = 0; D.olc && !T.serbest && D.olc(T); let guc = 0; if (T.CZ) { const a = T.kil && !T.serbest && T.adimlar().find(a => !a.bitti), g = !!a && /makine|makas|ustura/.test(a.al); T.CZ.forEach(c => { c.visible = g; }); } if (T.kil && !T.serbest && D.eksik) { const a = T.adimlar().find(a => !a.bitti), ist = T.istek_ !== undefined && T.t - T.istek_ < 5; if (a) guc = D.acikGoster && D.acikGoster(T) || a.oran > .66 ? 1 : ist ? lerp(.5, 1, sstep(.1, .6, a.oran)) : 0; D.eksik(T, 0); } const goz = guc > 0; for (let i = 0; i < G; i++) { const e = goz ? D.eksik(T, i) : null; for (let b = 0; b < B; b++) { const s = b / (B - 1) * S.Lm, a = e && s >= e[0] - .6 * S.Lm / B && s <= e[1] ? floor(e[2] * guc * 255) : 0, q = (b * G + i) * 4 + 3; if (h[q] !== a) { h[q] = a; v = 1; } } } if (v) S.halGuncel(); },
       /** sides seen by the player: share of missing work */
       /** next place of missing work, head space; the marks show for a while */
       sonraki() { if (T.serbest) return null; if (T.istek_ === undefined || T.t - T.istek_ > 4) { T.istek_ = T.t; T.isaretle(); } if (D.sonraki) { const p = D.sonraki(T); if (p !== undefined) return p; } const C = H.g.worldToLocal(SAHNE.C.position.clone()), X = S.X; let en = -1e9, ep = null; for (let i = 0; i < G; i++) { const e = D.eksik(T, i); if (!e || e[2] < .15) continue; let k = 1; while (k < K - 2 && SK[k] < min(e[0] + 2.5, S.boyL[i] * .8)) k++; const a = (i * K + k) * 3, x = X[a], y = X[a + 1], z = X[a + 2], cx = C.x - x, cy = C.y - y, cz = C.z - z, l = hypot(cx, cy, cz), d = S.A.f(x, y, z), n = S.A.n(x, y, z, d), v = (cx * n[0] + cy * n[1] + cz * n[2]) / l + e[2] * .3 - abs(y - 8) * .015; if (v > en) { en = v; ep = [x, y, z]; } } return ep; },

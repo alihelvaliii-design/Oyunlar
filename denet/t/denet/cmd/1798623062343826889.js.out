@@ -1,0 +1,8 @@
+%13 %95 sc:GölgeAçık gölge || sc:YoğunlukHafifOrtaYoğun || sc:Fırça boyu1
+%13 %96 sc:RenkDoğal ten || sc:BitişMatSatenParlak || sc:Boy1
+say ort:Bitirelim mi?Şunlar yarım: Yüz: kontür, Dudak: ruj.Böyle bitsinÇırak tamamlasınDevam edeyim
+Önce | Sonra | Eline sağlık | 80 | Hazırlık | 100 | Tertemiz | Ten | 99 | Tertemiz | Yüz | 8 | Aydınlatıcı: yapılmadı | Far | 99 | Tertemiz | Maskara | 100 | Tertemiz | Dudak | 94 | Güzel | En iyi yanı: Hazırlık. Bir dahaki sefere buna dikkat: Yüz. | Ücret | 220 ₺ | Bahşiş | 30 ₺ | Deneyim | +46 | 2 iyi iş üst üste, bahşiş +%5 | Albüm | İndir | Paylaş | Devam | +250 ₺ 
+ trn:BurcuUfak bir iki yer dışında çok iyi.Aynaya bak || snc:ÖnceSonra
+      Eline sağlık80Hazırlık100TertemizTen99TertemizYüz8Aydınlatıcı: yapılmadıFar99TertemizMaskara100TertemizDudak94GüzelEn iyi yanı: Hazırlık. Bir dahaki sefere buna dikkat: Yüz.
+      Ücret220 ₺Bahşiş30 ₺Deneyim+462 iyi iş üst üste, bahşiş +%5AlbümİndirPaylaşDevam || uc:+250 ₺
+[67746ms]

@@ -8,3 +8,33 @@ ekibe Zafer / Bu işi bilmiyor / Songül / Bu işi bilmiyor / Gürkan / Bu işi 
   tost Songül bir işi bitirdi, 4.380 ₺ / Zafer bir işi bitirdi, 480 ₺ / Songül bir işi bitirdi, 4.810 ₺
   tost Zafer bir işi bitirdi, 480 ₺ / Songül bir işi bitirdi, 4.810 ₺ / Zeynep beklemekten sıkıldı, gitti.
 KART Hüseyin Bal / Tırnak / Nişan var, yüzük takılacak, herkes elime bakacak. Bir toparla. / Geçen seferki kaşlarımı sorup durdular, gururla anlattım. / Koltuğa al / 1.420 ₺
+DILEK Erkek manikürü / Hüseyin Bal, 2. gelişi. Geçen sefer kaş, 80 puan / Nişan var, yüzük takılacak, herkes elime bakacak. Bir toparla. / İstenen: kısa yuvarlak biçim, krem masajı. İkinci ele de aynısı yapılır, sen birini bitir yeter. / 1 / Kiri temizle / %0 / 2 / 
+SONUC 110 Eline sağlık / 80 / Biçim / 100 / Beşi de aynı boyda, kenarlar pürüzsüz. / Tırnak eti / 100 / Tırnak dibi tertemiz. / Temizlik / 100 / Eski oje, toz, hiçbir şey yok. / Parlatma / 100 / Doğal bir parlaklık. / Bakım / 100 / Pamuk gibi oldu. / Çırak da el attı, o yüzden puan 80’i geçmiyor. / Ücret / 1.420 ₺ / Bahşiş / 180 ₺ / Deneyim / +52 / 4 iyi iş üst üste, bahşiş +%15 / Albüm / İndir / Paylaş / Devam
+KART Çiğdem Çelik / Tırnak / Düğün değil dernek değil, canım kiraz oje çekti. kare yapar mısın? / Hüseyin Bal adresini verdi, “selamımı söyle” dedi. / Koltuğa al / 1.420 ₺
+DILEK Klasik oje / Çiğdem Çelik, ilk gelişi / Düğün değil dernek değil, canım kiraz oje çekti. kare yapar mısın? / İstenen: orta kare biçim, Kiraz, mat son kat. İkinci ele de aynısı yapılır, sen birini bitir yeter. / 1 / Eski ojeyi sil / %0 / 2 / Kes ve törpüle / %0
+SONUC 128 Eline sağlık / 80 / Biçim / 100 / Beşi de aynı boyda, kenarlar pürüzsüz. / Tırnak eti / 100 / Tırnak dibi tertemiz. / Temizlik / 100 / Eski oje, toz, hiçbir şey yok. / Kapatma / 100 / Boşluk yok, kenara kadar dolu. / Renk / 100 / Tam istediği renk. / Düzgünlük / 100 / Fırça izi görünmüyor. / Taşma / 100 / Ete hiç bulaşmamış. / Son kat / 100 / Kadife gibi mat. / Çırak da el attı, o yüzden puan 80’i geçmiyor. / Ücret / 1.420 ₺ / Bahşiş / 210 ₺ / Deneyim / +55 / 5 iyi iş üst üste, bahşiş +%20 / Yeni rozet: Eli ısındı / Albüm / İndir / Paylaş / Devam
+KART Melis Kaya / Makyaj / Bugün düğünüm var! Ağlasam da akmasın, ne olur. / Geçen seferki kaşlarımı sorup durdular, gururla anlattım. / Koltuğa al / 6.430 ₺
+DILEK Gelin makyajı / Melis Kaya, 2. gelişi. Geçen sefer kaş, 80 puan / Bugün düğünüm var! Ağlasam da akmasın, ne olur. / Göz pembe ışıltı, gül kurusu, şampanya ışıltı, kuyruklu eyeliner, takma kirpik, şeftali allık, saten gül kurusu ruj. / 1 / Hazırlık: temizle / %
+SOR Bitirelim mi? / Şunlar yarım: Hazırlık: temizle, Ten: fondöten, Yüz: kontür ve 5 adım daha. / Böyle bitsin / Çırak tamamlasın / Devam edeyim
+SONUC 148 Bir dahaki sefere / 1 / Hazırlık / 11 / Nemlendir: yapılmadı / Ten / 0 / Fondöten: yapılmadı / Yüz / 0 / Kontür: yapılmadı / Far / 0 / Kapak: yapılmadı / Eyeliner ve kuyruk / 0 / Yapılmadı / Kirpik / 0 / Maskara: yapılmadı / Dudak / 0 / Dudak kalemi: yapılmadı / Sabitle / 0 / Yapılmadı / Bir dahaki sefere önce buna dikkat: Ten. / Ücret / 3.220 ₺ / Deneyim / +34 / Albüm / İndir / Paylaş / Devam
+  bekleyen İlker Er / Cilt bakımı / Makyaj / Şu siyah soyulan maskeden yapalım, çok merak ediyorum. / Geçen seferki kaşlarımı sorup durdular, gururla anlattım. / Koltuğa al / 9.250 ₺
+  tost Zafer bir işi bitirdi, 480 ₺
+  tost Zafer bir işi bitirdi, 480 ₺ / Gürkan bir işi bitirdi, 3.100 ₺
+  tost Gürkan bir işi bitirdi, 3.100 ₺ / Ekibin 6 iş bitirsin, +1.050 ₺ / Songül bir işi bitirdi, 4.360 ₺
+  tost Ekibin 6 iş bitirsin, +1.050 ₺ / Songül bir işi bitirdi, 4.360 ₺ / Gürkan bir işi bitirdi, 3.010 ₺
+  tost Songül bir işi bitirdi, 4.360 ₺ / Gürkan bir işi bitirdi, 3.010 ₺ / Gürkan bir işi bitirdi, 3.020 ₺
+  tost Gürkan bir işi bitirdi, 3.020 ₺ / 12 müşteri ağırla, +1.200 ₺ / Zafer bir işi bitirdi, 430 ₺
+  tost 12 müşteri ağırla, +1.200 ₺ / Zafer bir işi bitirdi, 430 ₺ / İlker beklemekten sıkıldı, gitti.
+  bekleyen Zeynep Demir / Kaş / Tırnak / İncecik olsun, eski film yıldızları gibi. / Geçen sefer koltuğunda on dakika uyudum, haftanın en iyi uykusuydu. / Koltuğa al / 3.210 ₺
+  tost Zafer bir işi bitirdi, 430 ₺ / İlker beklemekten sıkıldı, gitti. / Zeynep beklemekten sıkıldı, gitti.
+  bekleyen Yusuf Kurt / Makyaj / Sahneye çıkıyoruz, ışıkta soluk durmayayım. / Geçen seferki kaşlarımı sorup durdular, gururla anlattım. / Koltuğa al / 4.490 ₺
+  tost İlker beklemekten sıkıldı, gitti. / Zeynep beklemekten sıkıldı, gitti. / Yusuf beklemekten sıkıldı, gitti.
+  bekleyen Emine Şahin / Boya ve röfle / Fön ve şekil / Cesaretimi topladım, bütün saç Gül kurusu olacak. Elini korkak alıştırma. / Pazarlık etmeden kalkmaz. / Koltuğa al / 13.260 ₺
+  tost Zeynep beklemekten sıkıldı, gitti. / Yusuf beklemekten sıkıldı, gitti. / Emine Hanım beklemekten sıkıldı, gitti.
+  bekleyen Mustafa Avcı / Saç yıkama / Saç kesimi / Su ılık olsun, masajı da eksik etme. Uyursam horluyorum, uyandır. / Geçen seferki kaşlarımı sorup durdular, gururla anlattım. / Koltuğa al / 3.220 ₺
+  tost Yusuf beklemekten sıkıldı, gitti. / Emine Hanım beklemekten sıkıldı, gitti. / Mustafa Bey beklemekten sıkıldı, gitti.
+HATA page.screenshot: Timeout 120000ms exceeded.
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+
