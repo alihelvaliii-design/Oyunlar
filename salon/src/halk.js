@@ -70,7 +70,7 @@ const HALK = (() => {
     p.hal = 'yolda'; if (!await kalk(p, no)) return; p.y = y; if (y.koltuk !== undefined) { bosDon.delete(y.koltuk); don2.set(y.koltuk, PI); }
     if (p.yeni && !q.calisan) { p.yeni = false; await git(p, SALON.yer('kapi').p); if (!taze(p, no)) return; selamla(p); await bekle(p, .5); if (!taze(p, no)) return; }
     const h = y.once || y.p; if (uz2(b.g.position, h) > 4 || !y.once) { const ok = await git(p, h, 0, y.once ? y.onceYon : y.yon); if (!ok || !taze(p, no)) return; } if (y.otur) { oturt(p, y); await bekle(p, .8); if (!taze(p, no)) return; if (y.koltuk !== undefined) { await dondur(p, y.koltuk, 0); if (!taze(p, no)) return; } } else b.poz(y.poz, y.o);
-    if (y.cape) { b.onluk(true, { renk: kap(p), ac: true }); p.cape = true; b.g.traverse(m => { m.castShadow = false; }); SES('cal', 'havlu', { k: .3 }); } p.hal = 'yerinde'; if (y.bak && P.get(y.bak)) { p.bakK = y.bak; }
+    if (y.cape) { b.onluk(true, { renk: kap(p), ac: true }); p.cape = true; b.g.traverse(m => { m.castShadow = false; if (m.isSkinnedMesh) m.frustumCulled = false; }); SES('cal', 'havlu', { k: .3 }); } p.hal = 'yerinde'; if (y.bak && P.get(y.bak)) { p.bakK = y.bak; }
   }
   const KR = ['siyah', 'petrol', 'bordo', 'lacivert', 'murdum'], kap = p => KR[(p.i || 0) % KR.length], koltukA = (i, a) => { DON[i] = a; SALON.koltukDon(i, a); }, don2 = new Map();
   /** somebody without work near the door says hello */
@@ -79,13 +79,13 @@ const HALK = (() => {
   let kasaDolu = null;
   /** out: with money by way of the desk */
   async function cikis(p, o = {}) {
-    const no = ++p.is_; p.git = true; p.bakK = null; if (p.no !== undefined) SALON.kisi(p.no, null); if (!await kalk(p, no)) return; if (o.puan >= 80) { p.b.poz('sevin', { kisa: 1 }); await bekle(p, 1.3); if (!taze(p, no)) return; }
+    const no = ++p.is_; p.git = true; p.bakK = null; if (p.no !== undefined) SALON.kisi(p.no, null); if (p.y && p.y.koltuk !== undefined && p.oturdu) { if (p.cape) { p.b.onluk(false); p.cape = false; } await bekle(p, 1.1); if (!taze(p, no)) return; } if (!await kalk(p, no)) return; if (o.puan >= 80) { p.b.poz('sevin', { kisa: 1 }); await bekle(p, 1.3); if (!taze(p, no)) return; }
     if (o.para) { let n = 0; while (kasaDolu && !kasaDolu.olu && kasaDolu !== p && n++ < 14) { await bekle(p, .5); if (!taze(p, no)) return; } kasaDolu = p; const k = SALON.yer('kasa'); await git(p, k.p, 0, k.yon); if (!taze(p, no)) return; p.b.poz('ayakta', { kol: 0 }); SES('cal', 'para', { k: .5 }); SES('konus', p.b.kimlik, 800); await bekle(p, 1.7); if (kasaDolu === p) kasaDolu = null; if (!taze(p, no)) return; }
     await git(p, SALON.yer('kapi').p, o.kizgin ? 142 : 0); if (!taze(p, no)) return; const d = SALON.yer('disari').p; await p.b.yuru([d, v3(d.x + (R() < .5 ? -330 : 260), d.z - 30)], p.hiz); if (taze(p, no)) sil(p.k);
   }
   function sil(k) { const p = P.get(k); if (!p) return; p.olu = true; P.delete(k); if (kasaDolu === p) kasaDolu = null; if (p.no !== undefined && SALON.kisi) SALON.kisi(p.no, null); for (const t of p.T) t[1](); try { p.b.at(); } catch (e) { console.error(e); } }
-  const enCok = () => [7, 11, 14][V.q];
-  function yap(k, q) { const b = BEDEN.kisi(q.kimlik, q.calisan ? { kiyafet: 'calisan' } : {}), r = rasgele((q.kimlik.tohum || 1) + 5), p = { k, b, no: q.no, calisan: !!q.calisan, is_: 0, hal: 'yeni', T: [], bosT: 0, hiz: r.a(98, 124) * ((q.kimlik.yas || 30) > 62 ? .78 : 1), bakT: 0, sab: r.a(3, 9) }; b.g.traverse(m => { m.castShadow = false; }); P.set(k, p); SAHNE.S.add(b.g); if (q.no !== undefined) SALON.kisi(q.no, b.g); return p; }
+  const enCok = () => [6, 11, 13][V.q];
+  function yap(k, q) { const b = BEDEN.kisi(q.kimlik, q.calisan ? { kiyafet: 'calisan' } : {}), r = rasgele((q.kimlik.tohum || 1) + 5), p = { k, b, no: q.no, calisan: !!q.calisan, is_: 0, hal: 'yeni', T: [], bosT: 0, hiz: r.a(98, 124) * ((q.kimlik.yas || 30) > 62 ? .78 : 1), bakT: 0, sab: r.a(3, 9) }; b.g.traverse(m => { m.castShadow = false; if (m.isSkinnedMesh) m.frustumCulled = false; }); P.set(k, p); SAHNE.S.add(b.g); if (q.no !== undefined) SALON.kisi(q.no, b.g); return p; }
   function uyum(hemen) {
     const M = istenen(); for (const [k, p] of P) { if (M.has(k) || p.git || p.ozel) continue; if (hemen || gizli) { sil(k); continue; } const o = ODE.get(p.no) || {}; ODE.delete(p.no); cikis(p, o); }
     while (CIK.length && !gizli) { const o = CIK.shift(); if (V.t - o.t > 90 || P.size >= enCok()) continue; const k = 'c' + o.no, p = yap(k, { kimlik: o.kim, no: undefined }), y = SALON.yer(o.yer || 'koltuk0'); if (o.yer) { p.b.g.position.copy(on(y, 70)); p.b.g.rotation.y = y.yon; } else { p.y = yerOf(p, { tur: 'koltuk', i: 0 }); p.b.g.position.copy(p.y.p); p.b.g.rotation.y = p.y.yon; p.b.poz('koltuk', { hemen: 1 }); p.oturdu = true; } cikis(p, o); yapT = .3; }
@@ -118,17 +118,19 @@ const HALK = (() => {
     const G = [], az = V.q === 0; bez ^= 1; let n = 0; for (const p of P.values()) {
       if (p.don) { const d = p.don; d.t = min(1, d.t + dt / d.s); const a = lerp(d.a0, d.a1, sstep(0, 1, d.t)); koltukA(d.i, a); p.b.g.rotation.y = p.y.yon + a; if (d.t >= 1) { p.don = null; d.ok(); } }
       for (const t of p.T.slice()) if ((t[0] -= dt) <= 0) { p.T.splice(p.T.indexOf(t), 1); t[1](); } if (p.bosT > 0 && p.hal === 'yerinde') p.bosT -= dt; if (p.bakT > 0 && (p.bakT -= dt) <= 0 && p.b.bak) p.b.bak(null); if (p.bakK && p.bakT <= 0) { const m = P.get(p.bakK); if (m && p.tur === 'calis' && !p.hz) bakis(p, m, .3); else { p.bakK = null; p.b.bak(null); } }
-      if (az && !p.b.yuruyor && !p.don) { if ((n++ & 1) === bez) p.b.tik(dt * 2); } else p.b.tik(dt); G.push(p.b.g); } SALON.ayaklar(G);
+      if (az && !p.b.yuruyor && !p.don) { if ((n++ & 1) === bez) p.b.tik(dt * 2); } else p.b.tik(dt); G.push(p.b.g); } SALON.ayaklar(G); if (V.q) aynaSec();
   }
+  /** in the mirrors: only the few who are near the camera */
+  const AY = new Map(); function aynaSec() { AY.clear(); const c = SAHNE.C.position; [...P.values()].map(p => [p.b.g.position.distanceTo(c), p.b.g]).sort((a, b) => a[0] - b[0]).slice(0, V.q > 1 ? 5 : 3).forEach(([, g]) => AY.set(g, 1)); }
   function gizle() { if (gizli) return; gizli = true; for (const p of P.values()) p.b.g.visible = false; SALON.ayaklar([]); }
   if (typeof BUS !== 'undefined') BUS.on('musteri', o => { if (!o) return; if (o.k === 'gitti') { ODE.set(o.no, { para: o.para, puan: o.puan, kizgin: o.para === undefined }); if (o.para !== undefined && o.kim && !o.personel) { const g = ISLETME.D && ISLETME.D.gecmis[o.kim.id], q = Object.assign({}, o.kim), d = g && g.degis; if (d) for (const a in d) if (d[a] && typeof d[a] === 'object') q[a] = Object.assign({}, q[a], d[a]); CIK.push({ no: o.no, kim: q, para: o.para, puan: o.puan, t: V.t }); } } if (o.k === 'kalkti' && o.koltuk === 0) sonKalkan = o.no; });
   addEventListener('pointerdown', () => { if (atla) atla(); }, true);
   /** the player takes customer no: the person walks to chair 0, the camera follows. Promise after at most o.sn (1.9) s or at a tap; then call ISLETME.al(no) */
   function buyur(no, o = {}) {
-    const p = P.get('m' + no); if (!p || gizli || p.git) return Promise.resolve(false); p.ozel = true; const n = ++p.is_, y = SALON.yer('koltuk0'), a = on(y, -64), t0 = V.t; SALON.odak('koltuk0', 2.6); odakBen = true; (async () => { if (p.hal === 'yolda') p.oturdu = false; p.hal = 'yolda'; if (!await kalk(p, n)) return; p.y = { ad: 'k0', p: y.p, yon: y.yon, once: a, onceYon: y.yon + PI, otur: 1, koltuk: 0, poz: 'koltuk', o: {} }; don2.set(0, PI); await git(p, a, 178, y.yon + PI); if (!taze(p, n)) return; don2.delete(0); oturt(p, p.y); await bekle(p, .5); await dondur(p, 0, 0, .7); })();
+    const p = P.get('m' + no); if (!p || gizli || p.git) return Promise.resolve(false); p.ozel = true; const n = ++p.is_, y = SALON.yer('koltuk0'), a = on(y, -64), t0 = V.t; SALON.odak(p.b.g, 2.4); odakBen = true; (async () => { if (p.hal === 'yolda') p.oturdu = false; p.hal = 'yolda'; if (!await kalk(p, n)) return; p.y = { ad: 'k0', p: y.p, yon: y.yon, once: a, onceYon: y.yon + PI, otur: 1, koltuk: 0, poz: 'koltuk', o: {} }; don2.set(0, PI); await git(p, a, 178, y.yon + PI); if (!taze(p, n)) return; don2.delete(0); oturt(p, p.y); await bekle(p, .5); await dondur(p, 0, 0, .7); })();
     return new Promise(ok => { let son_ = false; const bit = () => { if (son_) return; son_ = true; if (atla === bit) atla = null; clearInterval(z); if (!p.olu) { koltukA(0, 0); don2.delete(0); if (p.don) p.don = null; } ok(true); }, z = setInterval(() => { if (V.t - t0 > (o.sn || 1.9) || p.olu || gizli) bit(); }, 40); setTimeout(() => { if (!son_) atla = bit; }, 0); });
   }
   /** first person costs the most: unpack everything behind the loading picture */
-  async function isit() { if (!var_('BEDEN')) return; try { await BEDEN.hazir; await BEDEN.isit(); } catch (e) { console.error(e); } ACIK = true; if (var_('SALON') && SALON.aynada) SALON.aynada((c, x) => { for (const p of P.values()) if (p.b.g === c) return abs(c.position.x - x) < (V.q > 1 ? 300 : 190); return false; }); }
+  async function isit() { if (!var_('BEDEN')) return; try { await BEDEN.hazir; await BEDEN.isit(); } catch (e) { console.error(e); } ACIK = true; if (var_('SALON') && SALON.aynada) SALON.aynada((c, x) => AY.get(c) !== undefined && abs(c.position.x - x) < 270 && c.position.x * x > 0); }
   return { tik, isit, P, buyur, yol, GEC, get acik() { return ACIK; }, hepsi() { for (let i = 0; i < 20; i++) { yapT = 0; uyum(true); } }, temizle() { for (const k of [...P.keys()]) sil(k); vitrinSil(); } };
 })();
