@@ -24,8 +24,8 @@ const UI = (() => {
   // ================================================================ toasts, question, sheets
   /** one bubble at a time; it stays as long as the words need. A prize is not wiped away by the next small word */
   function de(s, ms = 2600, cls = '') {
-    const K = $('.tost'); if (!K) return null; ms = max(ms, 900 + 52 * String(s).replace(/<[^>]*>/g, '').length); const es = [...K.children].find(e => e.soz_ === s && !e.classList.contains('git')); if (es) { sureVer(es, ms); return es; }
-    const o = K.firstElementChild; if (o && o.od_ && !o.classList.contains('git') && Date.now() - o.z < 1500) { setTimeout(() => de(s, ms, cls), 1500 - (Date.now() - o.z)); return null; }
+    const K = $('.tost'); if (!K || SAY.length && SAY[SAY.length - 1].ad === 'rapor') return null; /* the evening book says it itself */ ms = max(ms, 900 + 52 * String(s).replace(/<[^>]*>/g, '').length); const es = [...K.children].find(e => e.soz_ === s && !e.classList.contains('git')); if (es) { sureVer(es, ms); return es; }
+    const o = K.firstElementChild; if (o && o.od_ && !o.classList.contains('git') && Date.now() - o.z < 1500) { setTimeout(() => cls === 'od' ? odBek(s) : de(s, ms, cls), 1500 - (Date.now() - o.z)); return null; }
     const e = E(`<div class="${cls}">${cls === 'od' || /^</.test(s) ? s : kac(s)}</div>`); K.textContent = ''; e.soz_ = s; e.z = Date.now(); e.od_ = cls === 'od'; K.append(e); sureVer(e, ms); return e;
   }
   function sureVer(e, ms) { clearTimeout(e.zam); e.son = Date.now() + ms; e.zam = setTimeout(() => { e.classList.add('git'); setTimeout(() => e.remove(), 320); }, ms); }
@@ -81,7 +81,7 @@ const UI = (() => {
     if (!SAHNE.M) return null; FOT = 1; const T = SAHNE.T, K = SAHNE.K, k0 = V.kes, s = { a: K.a, e: K.e, u: K.u, fov: K.fov, a2: K.a2, e2: K.e2, u2: K.u2, f2: K.f2, yak: K.yak, g: K.g }, v = [K.bak.clone(), K.b2.clone(), K.kay.clone()], M = SAHNE.M, can = M.kafa.canli, ry = M.g.rotation.y; let im, kg, tk, c = null, gw = 0; const id = SAHNE.IS && SAHNE.IS.id;
     try {
       den(() => { gw = M.kafa.ifade('kapaliL'); }); if (T) { im = T.imlec; kg = T.kilavuz; tk = T.tik; try { T.imlec = () => null; if (kg) T.kilavuz = false; } catch (e) { } if (T.gez) den(() => T.gez(BOSTA())); /* the pointer leaves the face: no ring */ if (tk) { den(() => tk.call(T, /^(kas|sakal)$/.test(id) ? .36 : .001)); /* the marks go with the guide */ try { T.tik = () => { }; } catch (e) { } } }
-      V.kes = { ust: 0, alt: 0, sol: 0, sag: 0 }; M.kafa.canli = false; den(() => { M.kafa.kapat(0); M.kafa.bak(null); }); const g = yuzu ? { id: '_yz', ad: '', bak: [0, 7.2, 4], yon: [.14, .02, 1], uzak: 74, fov: 24, oran: .8 } : K.G[0], G0 = K.G; if (yuzu) K.G = [g]; if (g) SAHNE.gorus(g.id, true); K.G = G0;
+      V.kes = { ust: 0, alt: 0, sol: 0, sag: 0 }; M.kafa.canli = false; den(() => { M.kafa.kapat(0); M.kafa.bak(null);  for (let i = 0; i < 5; i++) M.tik(.05); }); /* a blink that has begun runs to its end, the look comes to the front */ const g = yuzu ? { id: '_yz', ad: '', bak: [0, 7.2, 4], yon: [.14, .02, 1], uzak: 74, fov: 24, oran: .8 } : K.G[0], G0 = K.G; if (yuzu) K.G = [g]; if (g) SAHNE.gorus(g.id, true); K.G = G0;
       if (ayni) { K.bak.fromArray(ayni.b); K.b2.copy(K.bak); K.a = K.a2 = ayni.a; K.e = K.e2 = ayni.e; K.u = K.u2 = ayni.u; K.fov = K.f2 = ayni.f; } if (!yuzu) KAM_ = { b: K.bak.toArray(), a: K.a, e: K.e, u: K.u, f: K.fov };
       SAHNE.adim(.001); c = SAHNE.foto({ w, h });
     } catch (e) { console.error('FOTO', e); }
