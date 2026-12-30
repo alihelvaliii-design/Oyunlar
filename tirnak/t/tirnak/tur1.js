@@ -1,0 +1,4 @@
+// list of wishes on fixed people, finished by the apprentice, one picture per item: LI=person:kind:view,…  clean page area (no UI)
+module.exports=async({ev,fr,shot,yaz,bek,pg})=>{const e=process.env;if(!e.UI)await pg.addStyleTag({content:'#ui{opacity:0!important}'});let i=0;for(const s of e.LI.split(',')){const [k,tur,g,y]=s.split(':');
+yaz(await ev(`(()=>{const k=KISILER.liste[${k}],m=ISLER.get('tirnak');let q=null;for(let s=1;s<4000;s++){q=m.istek(rasgele(s),k,.7);if('${tur}'==='bos'||q.hedef.tur==='${tur}')break}window.TT=SAHNE.isAc(k,'tirnak',q,{tohum:3,zor:.4,kolay:.6});${y==='0'?'':'TT.yardim();'}return [k.ad,k.yas,k.ten,k.ton,q.hedef.tur,q.hedef.renk].join(' ')})()`));
+await ev(`V.kes={ust:0,alt:0,sol:0,sag:0};${e.JS||''}`);for(let t=0;t<4;t++){await ev('for(let i=0;i<10;i++)SAHNE.adim(.05)');await bek(250)}await ev(`SAHNE.gorus('${g}',true)`);await fr(2,.05);await shot('t'+String.fromCharCode(97+i++))}};

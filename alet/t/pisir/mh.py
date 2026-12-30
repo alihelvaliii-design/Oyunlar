@@ -27,7 +27,7 @@ def giysi(klas,ad):
         if q[0] in('x_scale','y_scale','z_scale'): sc['xyz'.index(q[0][0])]=(int(q[1]),int(q[2]),float(q[3]));continue
         if q[0]=='verts': mod='v';continue
         if q[0]=='delete_verts': mod='d';continue
-        if q[0][0].isalpha(): mod='';continue
+        if q[0][0].isalpha(): mod='' if R or mod=='d' else mod;continue
         if mod=='v':
             if len(q)==1: R.append([int(q[0])]*3);W.append([1,0,0]);O.append([0.,0.,0.])
             else: R.append([int(x) for x in q[:3]]);W.append([float(x) for x in q[3:6]]);O.append([float(x) for x in q[6:9]] if len(q)>=9 else [0.,0.,0.])

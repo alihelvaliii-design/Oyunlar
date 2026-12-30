@@ -63,3 +63,12 @@ On touch the tool tip stands about 60 px above the finger (each bench does it wi
 ## Testing
 Server http://localhost:8127 runs. In your tree run `python3 -I build.py` (dev.html). Page: http://localhost:8127/w/<team>/dev.html ; `?is=kas&kim=3&tohum=2&q=0&serbest&zor=.5` opens a bench at once.
 `URL='http://localhost:8127/w/kas/dev.html?is=kas' <root>/t/tar.sh timeout 300 node t/oyna.js 1280 720 pre_ t/kas/x.js` runs a scenario `module.exports = async ({pg, ev, fr, shot, yaz, bas, bek}) => {…}`: time stands still between `fr(n, dt)`; TOUCH=1 phone; pictures in o/. ONLY through tar.sh (three browser places for everybody, 4 cores). Software drawing: .3 to 1 s per picture; advance with `SAHNE.adim(dt)` without drawing where you can; few pictures, joined with `python3 -I t/grid.py out.jpg columns scale a.png b.png …`. Example: t/bas1.js, t/tez.js, t/halk1.js; t/bos_is.js is an empty bench.
+
+## ROUND 2 (joined game: play, judge, fix, polish)
+- State: all modules are joined on branch ana; your tree equals it (hair module still an early state; its team works on it and round 2 of hair follows).
+- Order of work: play your part to the end with real pointer input through the real UI (mouse at 1280x720, TOUCH=1 at 390x844 and 844x390), list the worst faults, fix them, then raise the looks. A picture for a judgement: DSF=2 (t/oyna.js) shows what a PC player sees.
+- EVERY person in the game must read at once as a grown adult (22 or older): adult proportions, no child-like round face with big eyes and tiny nose. Clothed, no body shaming.
+- Careful hand work of a normal person reaches 90+; no dead end; a step never looks done at the start; when something lacks, show where.
+- A customer who sits in the chair stays the same person in the shop, on the card (portrait), in the bench and in the album: same skin tone on face and hands, same hair and clothes.
+- Files belong to the same teams as before; team salon also owns beden.js and beden_veri.js now. Changes wanted elsewhere go to `needs` (file, exact old text, exact new text).
+- Licence: models from the MakeHuman project (assets released as CC0), font Caladea (SIL OFL). No other foreign material.

@@ -1,0 +1,45 @@
+<<<
+      irkil(k) { if (!H.canli && !o.serbest) { } B.aci
+===
+      irkil(k) { B.aci
+>>>
+<<<
+(!B.dok && B.ucT > 5)) return null;
+===
+(!B.dok && B.ucT > 90)) return null;
+>>>
+<<<
+      atTaban() { K.tez = false; {
+===
+      atTaban() { document.removeEventListener('pointerover', cik); document.removeEventListener('pointerout', cik); K.tez = false; {
+>>>
+<<<
+    return B;
+  }
+  const yildiz = p
+===
+    // the pointer went to the bars or out of the window: the tool and its ring go too
+    const cik = e => { const t = e.type === 'pointerout' ? e.relatedTarget : e.target; if (B.basili || t === SAHNE.R.domElement) return; B.ucT = 99; halka.op = 0; B.cikti && B.cikti(); }; document.addEventListener('pointerover', cik); document.addEventListener('pointerout', cik);
+    /** all redness and rests away: the last step of the helper */
+    B.sakinles = () => { const d = y.alan.image.data; for (let i = 3; i < d.length; i += 4) d[i] = 0; if (B.kremSil !== false) y.kat.image.data.fill(0); y.b.visible = false; y.kirlet('alan'); y.kirlet('kat'); B.sayi++; };
+    /** a hand that works without finding anything: say so once, softly */
+    B.bos = (l, n, soz) => { if (n) { B.bosL = -4; return; } B.bosL = (B.bosL || 0) + l; if (B.bosL > 3.2) { B.bosL = -9; if (!B.mesaj) B.soyle(soz, 2); } };
+    return B;
+  }
+  const yildiz = p
+>>>
+<<<
+      yardim(ms) { B.cirak = 1; B.cirakT = max(.3, (ms || 4000) / 1000); B.cirakL = null; B.kaydet(); }, at() { B.kesG();
+===
+      yardim(ms) { return cirak(ms || 4000); }, sonraki, at() { B.kesG();
+>>>
+<<<
+        kalanGoster(dt); if (B.cirakT > 0) cirak(dt); kil.ms
+===
+        kalanGoster(dt); kil.ms
+>>>
+<<<
+A && A.birak && A.birak(p, p && p.iptal); B.parmak.birak(); B.sayi++; }
+===
+A && A.birak && A.birak(p, p && p.iptal); B.parmak.birak(); B.sayi++; if (B.dok) { halka.op = 0; if (!IP) isaret([]); } }
+>>>

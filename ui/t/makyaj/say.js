@@ -1,0 +1,2 @@
+module.exports=async({pg,ev,fr,shot,yaz})=>{await pg.addScriptTag({path:__dirname+'/kisi.js'});await ev(`AC(0,'makyaj','gece')`);await fr(2);await pg.waitForFunction('KAFA.hazirMi()');await fr(1);
+for(const [k,b] of [[0,'gece'],[2,'gelin'],[4,'kamera'],[3,'bugulu'],[1,'kina'],[5,'nude']]){await ev(`AC(${k},'makyaj','${b}')`);await fr(2);yaz(b,await ev(`(()=>{let n=0;while(n++<400&&SAHNE.T.yardim(200))SAHNE.adim(.05);const O=SAHNE.T.olcum();return n+' '+SAHNE.T.puan().puan+' '+JSON.stringify(Object.keys(O).filter(k=>O[k].kap<.9).map(k=>[k,+O[k].kap.toFixed(2)]))})()`))}}
