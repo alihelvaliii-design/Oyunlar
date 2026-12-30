@@ -1,0 +1,7 @@
+// opens the bench with a wish: TUR=klasik,… KIM=0..3, GOR=views, KES=ust,alt,sol,sag ; YAP=1 lets the apprentice finish
+const KISI=`[...SAHNE.ORNEK,{id:'d3',ad:'Koyu',yas:30,cins:'k',ten:'ak1',goz:'#2a1a10',sekil:{},tohum:6}]`;
+module.exports=async({pg,ev,fr,shot,yaz,T})=>{const e=process.env;let i=0;for(const tur of (e.TUR||'klasik').split(',')){
+yaz(await ev(`(()=>{const k=${KISI}[${e.KIM||0}],m=ISLER.get('tirnak');let q=null;for(let s=1;s<4000;s++){q=m.istek(rasgele(s),k,${e.ZOR||.7});if(q.hedef.tur==='${tur}')break}${e.EK?`Object.assign(q.hedef,${e.EK});`:''}const kes='${e.KES||''}'.split(',').map(Number);V.kes=kes.length>3?{ust:kes[0],alt:kes[1],sol:kes[2],sag:kes[3]}:undefined;const t=performance.now();window.TT=SAHNE.isAc(k,'tirnak',q,{tohum:${e.TOHUM||3},zor:.4,kolay:.6});return JSON.stringify([Math.round(performance.now()-t),q.soz,q.ipucu,TT.aletler().map(a=>a.id).join(' ')])})()`));
+await fr(3,.05);await pg.waitForTimeout(500);if(e.YAP){await ev('TT.yardim();for(let i=0;i<30;i++)SAHNE.adim(.05)')}
+for(const g of (e.GOR||'el').split(',')){await ev(`SAHNE.gorus('${g}',true)`);await fr(2,.05);await shot(String.fromCharCode(97+i++)+'_'+tur+'_'+g)}}
+yaz(await ev('(()=>{const t=performance.now(),p=TT.puan();return JSON.stringify([+(performance.now()-t).toFixed(1),p.puan,p.kalem.map(k=>k.ad+" "+k.puan).join(", "),JSON.stringify(TT.durum()).length,SAHNE.R.info.render.calls,SAHNE.R.info.render.triangles])})()'))};

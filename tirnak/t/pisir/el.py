@@ -26,7 +26,7 @@ def yay(A,it,w=.5):
     return A
 _w=yay(W,5);_k=np.clip((_w[:,1]+_w[:,0]*(yay((W[:,1:4].sum(1,keepdims=True)>.05).astype(float),3)[:,0]>.02))*1.,0,1)[:,None];W=W*(1-_k)+_w*_k;W/=W.sum(1,keepdims=True) # softer base of the thumb
 # ---- pose: splay (deg, + = little finger side), pitch of the three phalanges (deg, down), roll
-POZ={1:(-44,(24,-7,-6),52),2:(-11,(-1,13,9),13),3:(-1.5,(0,14,10),0),4:(8,(0,14,10),-4),5:(20,(1,13,9),-9)}
+POZ={1:(-44,(22,-6,-5),34),2:(-11,(-1,13,9),13),3:(-1.5,(0,14,10),0),4:(8,(0,14,10),-4),5:(20,(1,13,9),-9)}
 def rod(k,a,v): k=nz(k);return v*np.cos(a)+np.cross(k,v)*np.sin(a)+k*(v@k)*(1-np.cos(a))
 YS={}
 def tirnakYon(X,J,f):

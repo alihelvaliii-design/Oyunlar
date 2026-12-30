@@ -16,6 +16,8 @@ float ac_=6.2831853*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.0
 for(int i=0;i<${b};i++){float k=sqrt((float(i)+.5)/${b}.),t=float(i)*2.3999632+ac_;vec2 o=vec2(cos(t),sin(t))*k*ar_*te_;float d=unpackRGBAToDepth(texture2D(shadowMap,shadowCoord.xy+o));if(d<shadowCoord.z+clamp(dot(o,eg_),-.02,.02)-.0006){bl_+=d;nb_++;}}
 if(nb_>0.){bl_/=nb_;float pw_=clamp((shadowCoord.z-bl_)*shadowRadius,1.4,ar_);shadow=0.;for(int i=0;i<${n};i++){float k=sqrt((float(i)+.5)/${n}.),t=float(i)*2.3999632+ac_+1.7;vec2 o=vec2(cos(t),sin(t))*k*pw_*te_;shadow+=step(shadowCoord.z+clamp(dot(o,eg_),-.02,.02),unpackRGBAToDepth(texture2D(shadowMap,shadowCoord.xy+o)));}shadow/=${n}.;}}
 ` + a.slice(j);
+    // float targets do not clamp: hairs whose coverage runs a little out of 0..1 would leave black or white dots
+    C.tonemapping_fragment += '\n{vec4 k_=gl_FragColor;gl_FragColor=k_.r>=0.&&k_.g>=0.&&k_.b>=0.&&k_.a>=0.?min(k_,vec4(40.,40.,40.,1.)):vec4(0.);}';
     C.tonemapping_pars_fragment = C.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }', TON + 'vec3 CustomToneMapping(vec3 color){return film_(color*toneMappingExposure);}');
   }
   // ---------------------------------------------------------------- what surfaces mirror: a room with soft light areas
@@ -32,7 +34,7 @@ if(nb_>0.){bl_/=nb_;float pw_=clamp((shadowCoord.z-bl_)*shadowRadius,1.4,ar_);sh
   function mod(ad, o = {}) {
     simdi = ad; if (o.saat !== undefined) saat = o.saat; const M = SAHNE.M, sal = ad === 'salon' || !M && ad !== 'tirnak', m = o.merkez ? v3().copy(o.merkez) : M ? M.kafa.g.getWorldPosition(v3()) : v3(0, sal ? 0 : 5, 0), y = M ? M.g.rotation.y : 0, up = v3(0, 1, 0), koy = (l, d, u, i) => { l.target.position.copy(m); if (!sal) l.target.position.y += ad === 'tirnak' ? 0 : 5; l.position.copy(d).applyAxisAngle(up, sal ? 0 : y).multiplyScalar(u).add(l.target.position); l.target.updateMatrixWorld(); l.intensity = i; };
     const ak = sstep(16.5, 20, saat), w = sal ? 760 : ad === 'tirnak' ? 34 : 27, uz = sal ? 1400 : 120, c = key.shadow.camera, der = sal ? 2600 : 240;
-    koy(key, sal ? v3(-.35, .8, .5).normalize() : YON, uz, sal ? lerp(.95, .5, ak) : ad === 'sac' ? 1.02 : 1.06); koy(dolgu, v3(.8, .22, .55).normalize(), uz, sal ? .22 : .2); koy(rim, v3(.62, .6, -.75).normalize(), uz, sal ? .2 : ad === 'sac' ? .62 : .36);
+    koy(key, sal ? v3(-.35, .8, .5).normalize() : YON, uz, sal ? lerp(.95, .5, ak) : ad === 'sac' ? 1.02 : 1.06); koy(dolgu, v3(.8, .22, .55).normalize(), uz, sal ? .22 : .2); koy(rim, v3(.62, .6, -.75).normalize(), uz, sal ? .2 : ad === 'sac' ? .5 : .28);
     key.color.set('#fff3e8').lerp(new THREE.Color('#ffd2a0'), sal ? ak : 0); Object.assign(c, { left: -w, right: w, top: w, bottom: -w, near: 10, far: der }); c.updateProjectionMatrix(); key.shadow.radius = .42 * (der - 10) / (2 * w / key.shadow.mapSize.x); key.shadow.normalBias = sal ? 2 : .1; key.shadow.bias = sal ? -.0008 : -.0005; S.environment = ortam(sal ? 'salon' : 'yuz'); KAFA.PAR.uAna.value.copy(key.position).sub(key.target.position).normalize(); R.toneMappingExposure = 1.06 * kat; R.shadowMap.needsUpdate = true;
   }
   // ================================================================ film

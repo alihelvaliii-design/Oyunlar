@@ -21,9 +21,9 @@ def dol(q,w,rs=(2,4,8,16,32,64,128,400)): # fill what is not covered with the ne
     for r in rs:
         rz=lambda z:np.asarray(g1(z).resize((max(1,w_//r),max(1,h_//r)),Image.BOX).resize((w_,h_),Image.BILINEAR));bw=rz(w);y=(~dolu)&(bw>.02);son[y]=np.stack([rz(ac[...,c]) for c in range(q.shape[2])],-1)[y]/bw[y][...,None];dolu|=y
     son[~dolu]=q[w>0].mean(0);return son[...,0] if sk else son
-var=(yz[...,3]>.5).astype(float);ykr=lambda z:np.asarray(g1(z).resize((AW,AH),Image.BILINEAR));X,Y,Z=[ykr(dol(yz[...,c],var)) for c in range(3)];deri=ykr(((yz[...,3]>.5)&(yz[...,3]<2.5)).astype(float))
+var=(yz[...,3]>.5).astype(float);ykr=lambda z:np.asarray(g1(z).resize((AW,AH),Image.BILINEAR));X,Y,Z=[ykr(dol(yz[...,c],var)) for c in range(3)];deri=ykr(dol(((yz[...,3]>.5)&(yz[...,3]<2.5)).astype(float),var))
 m4=4*sst(-3,3,Y);q=Y+(1-sst(0,3,Y))*.5*(np.maximum(0,Z)-8);u=abs(np.arctan2(X,Z-m4)/6.2831853);v=np.where(q>3,(q+5)/24,(q+9)/36)
-sac=np.interp(u,[0,.06,.12,.165,.19,.215,.25,.27,.3,.4,.5],[.755,.75,.735,.69,.57,.52,.60,.48,.30,.19,.16]);SAC=sst(-.06,.05,v-sac)*deri          # scalp
+sac=np.interp(u,[0,.06,.12,.165,.19,.215,.25,.27,.3,.4,.5],[.755,.75,.735,.66,.53,.44,.52,.48,.30,.19,.16]);SAC=sst(-.06,.05,v-sac)*deri          # scalp
 BOYUN=sst(.3,-2.2,Y+.25*np.maximum(0,Z-6.5))*deri                                                                                                 # neck and under the chin
 KASM=np.exp(-((v-.592-.02*np.minimum(1,u/.05))/.034)**4)*sst(.003,.02,u)*(1-sst(.105,.135,u))*deri                                                              # brows
 YANAK=np.exp(-((u-.095)/.04)**2-((v-.42)/.05)**2)*deri;AGIZ=np.exp(-(X/3.4)**4-((Y-2.75)/1.5)**4)*sst(8,9.5,Z)*deri

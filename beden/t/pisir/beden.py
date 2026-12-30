@@ -99,7 +99,7 @@ def tenP(ad,m,sira,t1,t0):
 c=C0[bf].mean(1);koldur=W[bf][:,:,[KEM.index(a+y) for y in 'LR' for a in ['ust','on','bil','el']+[f'p{i}{s}' for i in range(1,6) for s in 'ab']]].sum(2).mean(1)
 d=lambda y:((c-jn('ust'+y))@(jn('el'+y)-jn('ust'+y)))/((jn('el'+y)-jn('ust'+y))**2).sum();KS=np.where(c[:,0]>0,d('L'),d('R')) # 0 shoulder .. 1 wrist
 PARCA.append(tenP('kol',(koldur>.9)&(KS>.2),-KS,3400,520))
-PARCA.append(tenP('bacak',(c[:,1]<jn('balL')[1]+6),c[:,1],1500,360))
+PARCA.append(tenP('bacak',(c[:,1]<jn('balL')[1]+13),c[:,1],1500,360))
 # neck line: the ring just under the edge of the head mesh, no lower than an open top button
 on_=np.clip((c[:,2]+2)/9,0,1);sec=(C0[bf][:,:,1].min(1)>-10.2+on_*3.4)&(abs(C0[bf][:,:,0]).max(1)<15.5);PARCA.append(tenP('boyun',(c[:,1]>-14.5)&(c[:,1]<-4.5)&(abs(c[:,0])<8.5+0*c[:,0])&(c[:,2]>2)&(BN[bf].mean(1)[:,2]>.2)&~sec|sec&(c[:,1]<-5)&(abs(c[:,0])<9)&(c[:,2]>2),-c[:,1],400,120))
 if __name__=='__main__' and 'bak' in sys.argv:

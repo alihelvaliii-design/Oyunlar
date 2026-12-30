@@ -3,7 +3,7 @@
 const BEDEN = (() => {
   const D = BEDEN_VERI, v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), qt = () => new THREE.Quaternion(), KANEPE = 43, KOLTUK = 52;
   /** the hairdresser's chair as the bodies expect it: seat, arm rests (top, middle, half width, from, to), back rest, foot rest */
-  const KOLTUK_OLCU = { oturak: 52, kolluk: { y: 71, x: 29, en: 3.5, z0: -14, z1: 24 }, sirtlik: -21, ayaklik: { y: 15, z: 38 } };
+  const KOLTUK_OLCU = { oturak: 52, kolluk: { y: 72.6, x: 30, en: 4, z0: -16, z1: 23.5 }, sirtlik: -20.5, ayaklik: { y: 13.8, z: 44 } };
   const var_ = n => { try { return eval('typeof ' + n) !== 'undefined'; } catch (e) { return false; } };
   // ================================================================ unpacking: raw deflate, then byte planes of differences
   function ac_(s, n) {
@@ -141,7 +141,7 @@ float hx=dFdx(kb_),hy=dFdy(kb_);vec3 g1=e1*hx+e0*hy;float de=dot(q0,e1);if(abs(d
     }
   };
   // ================================================================ wardrobe
-  const RENK = { ust: '#f1ece2 #262a31 #6e2c33 #2c4e59 #b8807a #c2a878 #5f7360 #8b8fa3 #3d5270 #a99bb0 #d8d2c6 #45434a #8f5a48 #dcc6bf #7d8f9c #e6e0d4'.split(' '), pant: '#23262d #3a3f4a #6b5b4b #8a7f70 #2f3b33 #4a4a4e'.split(' '), kot: '#2f4a6e #46688f #223248 #5b7fa6 #2a2d33 #6f7f8f'.split(' '), ayak: '#2a1a12 #5a3420 #15161a #7a4a2a #8c8478'.split(' '), spor: '#e9e6e0 #23262d #c9cdd2 #7a8a99 #d8b9b4'.split(' ') };
+  const RENK = { ust: '#f1ece2 #262a31 #6e2c33 #2c4e59 #b8807a #c2a878 #5f7360 #8b8fa3 #3d5270 #a99bb0 #d8d2c6 #45434a #8f5a48 #dcc6bf #7d8f9c #e6e0d4'.split(' '), pant: '#23262d #3a3f4a #6b5b4b #8a7f70 #2f3b33 #4a4a4e'.split(' '), kot: '#2f4a6e #46688f #223248 #5b7fa6 #2a2d33 #6f7f8f'.split(' '), ayak: '#2a1a12 #5a3420 #15161a #7a4a2a #4a3a32'.split(' '), spor: '#e9e6e0 #23262d #c9cdd2 #7a8a99 #d8b9b4'.split(' ') };
   /** one line per way to dress: cins k women, e men, h both; yas from-to */
   const HAZIR = {
     tisort: { c: 'h', y: [18, 45], ust: 'tisort', alt: 'jean', ayak: 'spor', d: ['duz', 'marin', 'kirci', 'duz'] }, kazak: { c: 'h', y: [18, 99], ust: 'kazak', alt: 'jean', ayak: 'bot', d: ['triko', 'triko', 'marin', 'kirci'] }, hirka: { c: 'h', y: [40, 99], ust: 'kazak', alt: 'kumas', ayak: 'klasik', d: ['triko', 'kirci'] },
@@ -156,7 +156,7 @@ float hx=dFdx(kb_),hy=dFdy(kb_);vec3 g1=e1*hx+e0*hy;float de=dot(q0,e1);if(abs(d
     else if (typeof ne === 'string' && HAZIR[ne]) h = HAZIR[ne]; else { const L = Object.values(HAZIR).filter(q => (q.c === 'h' || q.c === c) && y >= q.y[0] && y <= q.y[1]); h = /avukat|banka|müdür|mudur|damat|iş insan/i.test(k.is || '') && c === 'e' ? HAZIR.takim : r.sec(L); if (h === HAZIR.takim && !/avukat|banka|müdür|mudur|damat/i.test(k.is || '') && r() < .6) h = HAZIR.klasik; }
     const o = Object.assign({ ust: h.ust, alt: h.alt, ayak: h.ayak, onluk: !!h.onluk }, x), cl = ne === 'calisan', koyu = '#1d2126', d = r.sec(h.d || ['duz']), kot = o.alt === 'jean', a = cl ? r.sec([koyu, '#23393b', '#f0ebe0', koyu]) : o.ust === 'takim' ? r.sec(['#262a33', '#343842', '#3d3a38', '#22304a']) : o.ust === 'ceket' ? r.sec(['#4b5340', '#2b2f36', '#6a4a30', '#3b4a63', '#8a7a62']) : d === 'kot' ? r.sec(RENK.kot) : r.sec(RENK.ust), ac = new THREE.Color(a).getHSL({}).l; const ik = d === 'ekose' ? r.sec(['#1c2430', '#5c1a20', '#274236', '#e8ddc8']) : ac > .5 ? r.sec(['#2b3f5c', '#a2434a', '#33584c', '#c08a3c', '#7a4a6b']) : r.sec(['#f0e8d8', '#d9b26a', '#c9cfd8', '#e0a8a0']);
     const t = D.ton[k.ten] || D.ton.gk2, kd = new THREE.Color(k.ton || '#ffffff'), ten = q => { const z = new THREE.Color(q); return '#' + z.multiply(kd).getHexString(); }, corap = o.alt === 'etek';
-    o.renk = Object.assign([ten(t[0]), a, o.ust === 'takim' ? r.sec(['#f2efe8', '#e4e9f0', '#efe6e2']) : r.sec(['#ece7dc', '#5b6b7d', '#8c3b3b', '#c9c2b4']), kot && !cl ? r.sec(RENK.kot) : cl ? koyu : o.alt === 'tayt' ? r.sec(['#1c1e22', '#2b2f3a', '#3b2a35']) : r.sec(RENK.pant), o.ust === 'takim' ? r.sec(['#7b1f2b', '#22365c', '#3d5a4a', '#8a6a2f']) : ten(t[1]), o.ayak === 'spor' ? r.sec(RENK.spor) : r.sec(RENK.ayak), o.ayak === 'spor' ? '#d9d5cc' : '#1c1613', typeof o.onluk === 'string' ? o.onluk : '#1f3b39', r.sec(['#2a2226', '#1b1b1f', '#4a3a38', '#c79a80'])], x.renk || []);
+    o.renk = Object.assign([ten(t[0]), a, o.ust === 'takim' ? r.sec(['#f2efe8', '#e4e9f0', '#efe6e2']) : r.sec(['#ece7dc', '#5b6b7d', '#8c3b3b', '#c9c2b4']), o.ust === 'takim' && o.alt === 'kumas' ? a : kot && !cl ? r.sec(RENK.kot) : cl ? koyu : o.alt === 'tayt' ? r.sec(['#1c1e22', '#2b2f3a', '#3b2a35']) : r.sec(RENK.pant), o.ust === 'takim' ? r.sec(['#7b1f2b', '#22365c', '#3d5a4a', '#8a6a2f']) : ten(t[1]), o.ayak === 'spor' ? r.sec(RENK.spor) : r.sec(RENK.ayak), o.ayak === 'spor' ? '#d9d5cc' : '#1c1613', typeof o.onluk === 'string' ? o.onluk : '#1f3b39', r.sec(['#2a2226', '#1b1b1f', '#4a3a38', '#c79a80'])], x.renk || []);
     o.ikinci = Object.assign(['#ffffff', ik, '#8c3b3b', '#ffffff', '#ffffff', '#ffffff', '#ffffff', '#c79a4b', '#ffffff'], x.ikinci || []); o.desen = Object.assign(['deri', o.ust === 'takim' && d === 'duz' ? 'duz' : d, o.ust === 'takim' ? 'duz' : 'cizgi', kot ? 'kot' : 'duz', o.ust === 'takim' ? 'cizgi' : 'deri', 'deri', 'deri', 'duz', 'duz'], x.desen || []); return o;
   }
   // ================================================================ geometry of one dressed person
