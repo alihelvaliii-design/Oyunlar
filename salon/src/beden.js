@@ -200,8 +200,12 @@ vec2 q_=vK.xy;float fw=length(fwidth(q_)),ya=1.-smoothstep(.014,.034,fw),yb=1.-s
 if(vK.z<.5){ // woven nylon with small creases
  float w1=sin(q_.x*31.)*.5+.5,w2=sin(q_.y*31.)*.5+.5;kb_=(w1*w2*.10+.05*w1)*ya;float cr=vn_(q_*vec2(.33,.16)),cr2=vn_(q_*vec2(.85,.4)+9.);kb_+=(1.-abs(cr*2.-1.))*.42+(1.-abs(cr2*2.-1.))*.12;
  float kbb;if(uDes>.5)c_=desen_(uA,uB,q_,uDes,kbb);c_*=.93+.1*w1*w2*ya+.06*cr;
+ // soft folds: gathers that run from the collar, slack across the chest, thread that shows a little at arm's length
+ {float an=q_.x*.0314159,yc=1.-smoothstep(.05,.16,fw),bz=vn_(vec2(an*1.6,q_.y*.03)+uDes);float g1=sin(an*13.+bz*5.+q_.y*.012),g2_=sin(an*29.+bz*9.);float ev=smoothstep(.6,7.,q_.y)*(1.-.75*smoothstep(26.,70.,q_.y));
+ float rd_=vn_(vec2(q_.x*.055+q_.y*.03,q_.y*.085-q_.x*.012)+3.),sl=1.-abs(rd_*2.-1.);sl=sl*sl*sl;float kat=(.5+.5*g1)*(.55+.45*bz)*ev;kb_+=(kat*3.4+(.5+.5*g2_)*.8*ev*(1.-smoothstep(9.,24.,q_.y))+sl*2.6*smoothstep(4.,12.,q_.y))*(1.-smoothstep(.5,1.6,fw));
+ c_*=mix(.8,1.06,kat*.6+.4)*(.97+.06*sl);float ip=vn_(q_*vec2(11.,2.6))*.6+vn_(q_*vec2(2.6,11.))*.6;c_*=1.+(ip-.6)*.34*yc;kb_+=ip*.12*yc;}
  float kn=vK.y;/* seam where the cloth is sewn to the band */c_*=mix(.72,1.,smoothstep(.0,1.1,kn));kb_*=1.-smoothstep(.12,.45,fw);
- rg_=.64+.1*cr;}
+ rg_=.78+.12*cr;}
 else if(vK.z<1.5){ // collar band: ribs of thread, stitches in the second colour
  float w1=sin(q_.x*22.),w2=sin(q_.y*30.);kb_=.09*w1*w2*yb*ya;c_=uA*1.12;float d=min(abs(q_.y-.45),abs(q_.y-1.75));float st=smoothstep(.075+fw,.03,d)*smoothstep(.2,.3,abs(fract(q_.x*2.6)-.5));c_=mix(c_,uB,st*.85);kb_+=.25*smoothstep(.12,.0,d);rg_=.62;}
 else{ // crepe paper strip
@@ -209,7 +213,7 @@ else{ // crepe paper strip
 diffuseColor.rgb*=c_;`).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=rg_;').replace('#include <normal_fragment_maps>', `
 {vec3 q0=dFdx(-vViewPosition),q1_=dFdy(-vViewPosition);vec3 N=normalize(normal),e1=cross(q1_,N),e0=cross(N,q0);float hx=dFdx(kb_),hy=dFdy(kb_),de=dot(q0,e1);if(abs(de)>1e-9){vec3 g_=(e1*hx+e0*hy)*sign(de)/abs(de);float l_=length(g_)*.12;normal=normalize(N-g_*.12*min(1.,.9/max(l_,1e-4)));}}`)
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n{float f_=1.-abs(dot(normalize(vViewPosition),normal));if(vK.z<.5){diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.5+.02,f_*f_*f_*.7);if(!gl_FrontFacing)diffuseColor.rgb*=.45;}}');
-    }; m.customProgramCacheKey = () => 'cape2'; return m;
+    }; m.customProgramCacheKey = () => 'cape3'; return m;
   }
   // ================================================================ things in the hands: one geometry with colours each
   const ESY = {}; let ESM = null; const esm = () => ESM || (ESM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .38, metalness: .15, side: THREE.DoubleSide }));
