@@ -1,0 +1,25 @@
+<<<
+yol(q, (a, b) => { biceK(a, b, 1.15, i => { if (kopukVar(kX(i))) return; if (F && kolay > .3 && ic[i] > .5 && L < boy * .8) { kisalt(i, boy * (.94 + .1 * S.rnd[i])); return; } kisalt(i, L * (.94 + .1 * S.rnd[i])); }
+===
+yol(q, (a, b, l) => { let n = 0; biceK(a, b, 1.15, i => { if (kopukVar(kX(i))) { n++; return; } if (F && kolay > .3 && ic[i] > .5 && L < boy * .8) { n += kisalt(i, boy * (.94 + .1 * S.rnd[i])); return; } n += kisalt(i, L * (.94 + .1 * S.rnd[i])); }
+>>>
+<<<
+(i, e) => { if (y.kat.image.data[i + 3] < 26) golge(i, .72 + .28 * sstep(.7, 1, e)); }); if
+===
+(i, e) => { if (y.kat.image.data[i + 3] < 26) golge(i, .72 + .28 * sstep(.7, 1, e)); }); B.bos(l, n, SE.numara ? 'Burada bu uçtan uzun kıl yok. Daha kısa uç seç ya da başka yere geç.' : 'Burada kesilecek kıl kalmadı.'); if
+>>>
+<<<
+yol(q, (a, b) => { biceK(a, b, .42, i => { if (F && ic[i] > .5 && S.rnd[i] < kolay * 1.6) return; kisalt(i, .02); },
+===
+yol(q, (a, b, l) => { let n = 0; biceK(a, b, .42, i => { if (F && ic[i] > .5 && S.rnd[i] < kolay * 1.6) return; n += kisalt(i, .02); },
+>>>
+<<<
+golge(i, .3 + .7 * sstep(.7, 1, e)); });
+===
+golge(i, .3 + .7 * sstep(.7, 1, e)); }); B.bos(l, n, 'Burası temiz, kenar çizgisine geç.');
+>>>
+<<<
+ y.kirlet('kat'); y.kirlet('alan'); }); if (n) { damla
+===
+ y.kirlet('kat'); y.kirlet('alan'); }); B.bos(hypot(q.o.dx, q.o.dy) / B.pxcm(q.p), n || kopukVar(q.X), 'Burada tıraş edilecek kıl kalmadı.'); if (n) { damla
+>>>

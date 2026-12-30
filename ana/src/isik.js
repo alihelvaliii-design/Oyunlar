@@ -1,7 +1,7 @@
 // ISIK: lights, environment, soft shadows, exposure, film (tone curve, bloom, depth of field, grading). Owner: team yuz
 // Light of a portrait studio inside a salon: one big soft window at the front left, warm room, weak rim. q2 all of it, q1 without depth of field, q0 draws straight to the screen with the same tone curve
 const ISIK = (() => {
-  let R, S, key, dolgu, rim, simdi = 'yuz', saat = 11, kat = 1, post = null, kare = 0, aktif = false; const _bg = new THREE.Color(), ENV = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z), YON = v3(-.5, .46, .78).normalize();
+  let R, S, key, dolgu, rim, simdi = 'yuz', saat = 11, kat = 1, post = null, kare = 0, aktif = false; const _bg = new THREE.Color(), ENV = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z), YON = v3(-.74, .5, .66).normalize();
   // ---------------------------------------------------------------- tone curve (straight in the middle, soft shoulder: skin keeps its colour in the light), the same text in every material (no post) and in the last pass (post)
   const TON = `
 vec3 egri_(vec3 x){const float a=1.02,m=.2,l=.42,c=1.22;const float l0=(1.-m)*l/a,S0=m+l0,S1=m+a*l0,C2=a/(1.-S1);vec3 w0=1.-smoothstep(vec3(0.),vec3(m),x),w2=step(vec3(m+l0),x),w1=1.-w0-w2;return m*pow(max(x,1e-6)/m,vec3(c))*w0+(m+a*(x-m))*w1+(1.-(1.-S1)*exp(-C2*(x-S0)))*w2;}
