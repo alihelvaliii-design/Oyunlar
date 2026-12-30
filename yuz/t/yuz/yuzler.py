@@ -2,7 +2,7 @@
 import re
 Y='''burcu kafa_oval .3 yanakHac .45 gozBoy .15 gozDis .25 burunUc .4 burunBoy -.3 altDudak .2 agizEn .1 ceneBoy -.2 kasYer .2
 nilgun kafa_kare .25 kafaYag .25 yanakHac .3 agizEn .3 burunKemer .35 burunBoy .15 gidi .2 gozAra .2
-melis kafa_yuvar .45 yanakHac .5 burunUc .5 burunBoy -.35 gozBoy .12 gozAra .3 agizEn -.15 ustDudak .2 ceneBoy -.1 gamze .3
+melis kafa_yuvar .3 yanakHac .4 burunUc .45 burunBoy -.2 gozBoy .05 gozAra .3 agizEn -.1 ustDudak .2 ceneCik .15 gamze .3
 selin kafa_elmas .6 yanakKem .6 gozDis .6 cekik .15 burunBoy .2 burunKemer .15 agizEn .2 ustDudak .25 altDudak .35 kafaYag -.2
 derya kafa_uzun .35 yanakKem .5 ceneEn .4 agizEn .45 burunBoy .1 gozAra .3 ustDudak -.15 kafaYag -.1
 zeynep kafa_ters .5 gozBoy .25 gozH2 .3 gozDis -.35 altDudak .35 ustDudak .15 burunEn2 .25 yanakHac .45 agizEn -.2 ceneBoy -.2 kafaEn .1
