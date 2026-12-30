@@ -1,7 +1,7 @@
   // ---------------------------------------------------------------- the smile, made for each face: closed ('gul') and what the open one adds ('gulAc')
   // The lips are rings of 20 columns a side round the slit (column 0 = middle above, 11 = corner, 19 = middle below). Their edges get wanted curves, the lips hang on the edges
   // and get thinner, the skin round them follows softly; cheeks, fold and wings of the nose come on top
-  const GU = { en: .6, yuk: .54, geri: .42, us: .84, al: .78, on: .2, onA: .1, enA: .18, yukA: .06, geriA: .1, usA: .8, alA: .7, dis: .68, elma: 1.5, oluk: 1.6, k: .016 }; let GH = null;
+  const GU = { en: .6, yuk: .54, geri: .42, us: .84, al: .78, on: .2, onA: .1, enA: .18, yukA: .06, geriA: .1, usA: .8, alA: .7, dis: .68, elma: 1.15, oluk: 1.5, k: .008 }; let GH = null;
   function dudakHalka() {
     if (GH) return GH; const nf = F0.length / 4, vf = Array.from({ length: NC }, () => []); for (let f = 0; f < nf; f++) for (let k = 0; k < 4; k++) vf[F0[f * 4 + k]].push(f);
     const kom = vf.map((L, v) => { const s = new Set(); for (const f of L) for (let k = 0; k < 4; k++) if (F0[f * 4 + k] === v) { s.add(F0[f * 4 + (k + 1) % 4]); s.add(F0[f * 4 + (k + 3) % 4]); } return [...s]; });
@@ -31,26 +31,28 @@
       const dU = oy(us, A, U, 1), dA = oy(al, U, A, -1); [[us, dU], [al, dA]].forEach(([L, D]) => L.forEach((j, i) => { for (let r = 1; r < n; r++) KP[H[r][g][j] * 3 + 1] -= D[i] * sstep(0, .75, r / (n - 2)); }));
     }
   }
-  /** KP: control places of this face, cap: its anchors → { gul, gulAc } differences on the control mesh */
+  /** KP: control places of this face, cap: its anchors → { gul, gulAc, yuvar (rounded for talking) } differences on the control mesh */
   function gulusAlan(KP, cap) {
-    const { H, cilt, kom, kw } = dudakHalka(), ic = H.length - 1, ke = max(0, H.findIndex(h => P0[h[0][0] * 3 + 1] < 1.5)), K = new Float32Array(NP * 3), A = new Float32Array(NP * 3), y = v => KP[v * 3 + 1], x = v => KP[v * 3], z = v => KP[v * 3 + 2];
-    const dU = cap[1] - P0[CAPA.ustO * 3 + 1], kes = .9 + dU; // edge of the upper front teeth of this face
+    const { H, cilt, kom, kw } = dudakHalka(), ic = H.length - 1, ke = max(0, H.findIndex(h => P0[h[0][0] * 3 + 1] < 1.5)), K = new Float32Array(NP * 3), A = new Float32Array(NP * 3), O = new Float32Array(NP * 3), y = v => KP[v * 3 + 1], x = v => KP[v * 3], z = v => KP[v * 3 + 2];
+    const dU = cap[1] - P0[CAPA.ustO * 3 + 1], kes = 1.05 + dU; // edge of the upper front teeth of this face
     for (let g = 0; g < 2; g++) {
       const yo = g ? -1 : 1, E = H[ke][g], xk = (abs(x(E[10])) + abs(x(E[11])) + abs(x(E[12]))) / 3, yk = (y(E[10]) + y(E[11]) + y(E[12])) / 3, yu = y(E[0]), ya = y(E[19]);
       // the edge first
       const kenar = E.map((v, j) => {
         const t = clamp(abs(x(v)) / xk, 0, 1.03), t2 = t * t, us = clamp((12.5 - j) / 3), k = [yo * (GU.en * (.75 * t + .25 * t2)), GU.yuk * t2 * (.55 + .45 * t2) - .02 * (1 - t2), -GU.geri * t2 * (.4 + .6 * t) - GU.on * (1 - t2)];
-        const hu = kes + GU.dis - yu, ha = kes + .02 - ya, q = clamp(1 - t ** (us > .5 ? 2.2 : 1.9), 0, 1), a = [yo * GU.enA * t, GU.yukA * t2 + q * (us > .5 ? hu : ha), -GU.geriA * t2 - GU.onA * q]; return { k, a };
+        const hu = kes + GU.dis - yu, ha = kes + .02 - ya, q = clamp(1 - t ** (us > .5 ? 2.2 : 1.9), 0, 1), a = [yo * GU.enA * t, GU.yukA * t2 + q * (us > .5 ? hu : ha), -GU.geriA * t2 - GU.onA * q]; return { k, a, o: [-yo * .5 * t ** 1.5, (us > .5 ? .1 : -.2) * (1 - t2) + .03, .3 - .02 * t2] };
       });
       for (let r = 0; r <= ic; r++) for (let j = 0; j < 20; j++) {
         const v = H[r][g][j], e = E[j], d = kenar[j], o = v * 3, ox = x(v) - x(e), oy = y(v) - y(e), oz = z(v) - z(e), us = clamp((12.5 - j) / 3), dis = r <= ke ? 1 : 0, s1 = lerp(GU.al, GU.us, us), s2 = lerp(GU.alA, GU.usA, us);
-        K[o] = d.k[0]; K[o + 1] = d.k[1] + dis * oy * (s1 - 1); K[o + 2] = d.k[2] + dis * oz * -.25; A[o] = d.a[0]; A[o + 1] = d.a[1] + dis * oy * s1 * (s2 - 1); A[o + 2] = d.a[2] + dis * oz * -.2;
+        K[o] = d.k[0]; K[o + 1] = d.k[1] + dis * oy * (s1 - 1); K[o + 2] = d.k[2] + dis * oz * -.25; A[o] = d.a[0]; A[o + 1] = d.a[1] + dis * oy * s1 * (s2 - 1); A[o + 2] = d.a[2] + dis * oz * -.2; for (let c = 0; c < 3; c++) O[o + c] = d.o[c];
       }
     }
     // the skin follows
-    for (let it = 0; it < 90; it++) for (let a = 0; a < cilt.length; a++) { const v = cilt[a], L = kom[v], w = kw[a]; let q = 0, s = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < L.length; i++) { const c = L[i] * 3, u = w[i]; q += u; s[0] += K[c] * u; s[1] += K[c + 1] * u; s[2] += K[c + 2] * u; s[3] += A[c] * u; s[4] += A[c + 1] * u; s[5] += A[c + 2] * u; } const o = v * 3, m = (1 - GU.k * (1 + 5 * sstep(3, 5, P0[o + 1]) * (1 - sstep(1.2, 2.2, abs(P0[o]))))) / q; for (let i = 0; i < 3; i++) { K[o + i] = s[i] * m; A[o + i] = s[3 + i] * m; } }
+    for (let it = 0; it < 100; it++) for (let a = 0; a < cilt.length; a++) { const v = cilt[a], L = kom[v], w = kw[a], o = v * 3; let q = 0; for (let i = 0; i < L.length; i++) q += w[i]; const m = (1 - GU.k * (1 + 9 * sstep(3, 5, P0[o + 1]) * (1 - sstep(1.2, 2.2, abs(P0[o]))))) / q; for (const Q of [K, A, O]) { let x = 0, y = 0, z = 0; for (let i = 0; i < L.length; i++) { const c = L[i] * 3, u = w[i]; x += Q[c] * u; y += Q[c + 1] * u; z += Q[c + 2] * u; } Q[o] = x * m; Q[o + 1] = y * m; Q[o + 2] = z * m; } }
     // cheeks rise and get round, the fold from the wing of the nose to the corner gets a little deeper
     for (const v of cilt) { const o = v * 3, x = P0[o], q = kivrim(abs(x), P0[o + 1], P0[o + 2]); if (!q) continue; K[o] += sign(x) * q[0]; K[o + 1] += q[1]; K[o + 2] += q[2]; }
-    return { gul: K, gulAc: A };
+    // no sharp crease beside the corner: the moved skin is smoothed there
+    for (let it = 0; it < 6; it++) for (let a = 0; a < cilt.length; a++) { const v = cilt[a], o = v * 3, m = .75 * exp(-(((abs(P0[o]) - 2.85) / 1) ** 2) - (((P0[o + 1] - 1.1) / 1.5) ** 2)); if (m < .02 || P0[o + 2] < 7.5) continue; const L = kom[v], w = kw[a]; let q = 0, x = 0, y = 0, z = 0; for (let i = 0; i < L.length; i++) { const c = L[i] * 3, u = w[i]; q += u; x += (KP[c] + K[c]) * u; y += (KP[c + 1] + K[c + 1]) * u; z += (KP[c + 2] + K[c + 2]) * u; } K[o] += (x / q - KP[o] - K[o]) * m; K[o + 1] += (y / q - KP[o + 1] - K[o + 1]) * m * .4; K[o + 2] += (z / q - KP[o + 2] - K[o + 2]) * m; }
+    return { gul: K, gulAc: A, yuvar: O };
   }
   // ---- end of the smile

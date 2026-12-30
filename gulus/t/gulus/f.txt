@@ -1,0 +1,15 @@
+0||H.duygu('mutlu',.35)|on
+0||H.duygu('memnun')|on
+0||H.duygu('mutlu')|on
+20||H.duygu('mutlu')|on
+21||H.duygu('mutlu')|on
+12||H.ifade('ac',.18);H.ifade('gerik',.3)|agiz
+12||H.ifade('ac',.08);H.ifade('yuvar',.9)|agiz
+12||H.duygu('mutlu');H.ifade('ac',.12);H.ifade('yuvar',.25)|agiz
+12||H.duygu('sasir')|agiz
+12||H.duygu('uzgun')|agiz
+3||H.duygu('mutlu')|agizc
+7||H.duygu('mutlu')|agiz
+18||H.duygu('mutlu')|agiz
+24||H.duygu('mutlu')|agiz
+28||H.duygu('mutlu')|agiz

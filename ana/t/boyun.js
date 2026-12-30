@@ -1,1 +1,1 @@
-module.exports=async({ev,fr,shot})=>{await ev("for(let i=0;i<8;i++)SAHNE.adim(.05);const g=SAHNE.K.G.find(q=>/boyun/i.test(q.id+q.ad));SAHNE.gorus(g.id,true);for(let i=0;i<25;i++)SAHNE.adim(.05);0");await fr(3);await shot('b')};
+module.exports=async({ev,fr,shot})=>{for(const v of['boyun','on','sol']){await ev(`for(let i=0;i<8;i++)SAHNE.adim(.05);{const g=SAHNE.K.G.find(q=>new RegExp('${v}','i').test(q.id+q.ad))||SAHNE.K.G[0];SAHNE.gorus(g.id,true)};for(let i=0;i<25;i++)SAHNE.adim(.05);0`);await fr(3);await shot(v)}};
