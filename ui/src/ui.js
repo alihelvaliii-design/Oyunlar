@@ -351,5 +351,5 @@ const UI = (() => {
     boyut(); const dv = /[#?&]davet=([0-9a-z-]+)/.exec(location.href); if (dv) kur.davet = dv[1];
   }
   function tik(dt) { if (FOT || !KOK) return; tikN++; if (ekran === 'is') { isTik(dt); dersTik(dt); } else if (ekran === 'salon') salonTik(dt); else if (ekran === 'sonuc') sonucTik(dt); else if (ekran === 'tasarim' && dzBek && !KT && (dzBek -= dt) <= 0) { dzBek = 0; dzKur(); } if (kur.davet && ekran === 'menu') { const v = den(() => ISLETME.koddan(kur.davet)); kur.davet = null; if (v) gunun(v); } }
-  return { kur, menu, salon, tik, de, sor, ipucu, sayfa, kapat, kes, foto: cek, portre: yuz, yuzKes, get ekran() { return ekran; }, get sayfaAdi() { return SOR ? 'sor' : SAY.length ? SAY[SAY.length - 1].ad : ''; }, get ders() { return DR ? DR.i : -1; }, get yon() { return yon; }, get olcek() { return olcek; } };
+  return { kur, menu, salon, tik, de, sor, ipucu, sayfa, kapat, kes, foto: cek, portre: yuz, yuzKes, get ekran() { return ekran; }, get mesgul() { return bitiyor && !SOR; }, get sayfaAdi() { return SOR ? 'sor' : SAY.length ? SAY[SAY.length - 1].ad : ''; }, get ders() { return DR ? DR.i : -1; }, get yon() { return yon; }, get olcek() { return olcek; } };
 })();

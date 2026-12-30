@@ -433,7 +433,7 @@ void main() {`).replace('#include <map_fragment>', 'vec4 hv_=texture2D(map,vUv);
     const isinO = q => q.dokunma ? SAHNE.isin(q.x, max(14, q.y - 60)).clone() : q.ray, pay = d => (d ? .5 : .32) + (/^(torpu|makas|cubuk|itici|protez)$/.test(alet) ? .28 : 0);
     const imle = v => { vurY = v; };
     function bas(q) {
-      if (!alet || lamba) return !!lamba; const ray = isinO(q), v = vurTirnak(ray, pay(q.dokunma)); if (alet === 'tamamla') { if (!v && !vurEl(ray)) return false; T.yardim(1600); return true; } if (alet === 'lamba') { if (!v && !vurEl(ray)) return false; kayit = { N: N.map(al) }; lambaYak(); tut = { n: null, bos: 1 }; yazKayit(); return true; }
+      if (!alet || lamba) return !!lamba; const ray = isinO(q), v = vurTirnak(ray, pay(q.dokunma)); const elde_ = () => v || vurEl(ray) || q.dokunma && (vurTirnak(q.ray, .5) || vurEl(q.ray)); /* lamp and helper: a tap on the hand itself, no stand-off */ if (alet === 'tamamla') { if (!elde_()) return false; T.yardim(1600); return true; } if (alet === 'lamba') { if (!elde_()) return false; kayit = { N: N.map(al) }; lambaYak(); tut = { n: null, bos: 1 }; yazKayit(); return true; }
       const e = ELDE[alet] || (!v && (alet === 'pamuk' && kina.cv || alet === 'tozal')) ? vurEl(ray) : null; if (ELDE[alet] ? !e : !v && !e) return false;
       for (const n of N) n.s.fill(0); kayit = { N: [], el: e ? elAl() : null }; tut = { n: v && !e ? v.n : null, x: v && v.x, z: v && v.z, yol: 0, el: e, T: tt }; imle(e ? { p: e.p } : v); DONGU(SESD[alet] || '', true);
       if (e) elIs(e, 0, true); else if (SUS[alet]) { if (!susBas(v.n, v.x, v.z)) tut.bos = 1; } else isle(v.n, v.x, v.z, 0, true, q); return true;
