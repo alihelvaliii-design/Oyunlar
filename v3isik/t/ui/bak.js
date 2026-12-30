@@ -1,0 +1,1 @@
+module.exports = async o => { const { ev, yaz, bek } = o, A = require('./arac.js')(o); await ev(`localStorage.clear();ISLETME.yeni();ISLETME.D.ilk.ders=1;UI.menu()`); await A.git('[data-b=serbest]'); await A.git('[data-b=serbestBasla]'); await A.bekle('UI.ekran==="is"', 100); await A.sure(1); yaz(JSON.stringify(await ev(process.env.JS1))); };

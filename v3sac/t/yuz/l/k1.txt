@@ -1,0 +1,12 @@
+0 | | H.duygu('mutlu') | on
+0 | | | on
+5 | | H.duygu('mutlu') | on
+5 | | | on
+10 | | H.duygu('mutlu') | on
+10 | | | on
+12 | | H.duygu('mutlu') | on
+12 | | | on
+16 | | | on
+15 | | | on
+3 | | | on
+6 | | | on

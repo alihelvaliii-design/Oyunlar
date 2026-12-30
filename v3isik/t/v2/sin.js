@@ -1,0 +1,5 @@
+module.exports=async({pg,ev,fr,yaz})=>{const k=()=>ev(`(()=>{const S=SAHNE.M.kas.S,C=SAHNE.C,v=new THREE.Vector3();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<S.n;i++){if(S.tur[i]>1||S.X[i*3]<0)continue;v.fromArray(S.M.at.iP.array,i*3).applyMatrix4(SAHNE.M.kafa.g.matrixWorld).project(C);const x=(v.x+1)/2*V.w,y=(1-v.y)/2*V.h;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}return[x0,x1,y0,y1,SAHNE.K.a,SAHNE.K.a2,SAHNE.K.e2,JSON.stringify(V.kes)].map(x=>typeof x==='number'?+x.toFixed(2):x)})()`);
+for(let i=0;i<8;i++){await fr(12);yaz(await k())}
+const cd=await pg.context().newCDPSession(pg),tp=(t,x,y)=>cd.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y,id:1}]});
+await ev(`window.LG=[];{const f=SAHNE.T.bas;SAHNE.T.bas=o=>{const r=f(o);LG.push(['bas',o.x,o.y,o.dokunma,!!o.vur,r,SAHNE.uc(o).y]);return r};const g=SAHNE.T.surukle;SAHNE.T.surukle=o=>{LG.push([o.x|0,o.y|0,!!o.vur]);g(o)}}`);
+await ev(`SAHNE.T.alet='ip'`);await tp('touchStart',200,340);await fr(1);for(let i=1;i<6;i++){await tp('touchMove',200+20*i,340);await fr(1)}yaz(await ev('JSON.stringify(LG)'));await tp('touchEnd');await fr(3);yaz(await k())}

@@ -1,0 +1,4 @@
+// left-handed layout, the picture of a finished job (head straight again), real time gliding
+module.exports=async o=>{const{pg,ev,fr,shot,yaz}=o,A=require('../ui/arac.js')(o);const T0=n=>ev(`for(let i=0;i<${n};i++)SAHNE.adim(.05)`);
+await ev("ISLETME.D&&(ISLETME.D.ayar.sol=true);SAHNE.isAc(KISILER.liste[5],'kas',null,{tohum:2,zor:.3})");await T0(20);await fr(2);await A.kontrol('solak');await shot('solak');
+await ev("SAHNE.bakis.koy(-1.4)");await T0(30);await ev("SAHNE.T.yardim&&0;document.querySelector('[data-b=bitti]').click()");for(let i=0;i<14;i++){await T0(4);await pg.waitForTimeout(120);await fr(1)}const s=await ev(`!!document.querySelector('.say .dg')`);if(s){await ev(`document.querySelector('.say .dg').click()`)}for(let i=0;i<40;i++){await T0(4);await pg.waitForTimeout(100)}yaz(await ev('[UI.ekran,SAHNE.K.a]'));await fr(1);await shot('bitis');A.ozet()};

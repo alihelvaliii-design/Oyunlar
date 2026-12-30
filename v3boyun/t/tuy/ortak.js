@@ -1,0 +1,15 @@
+// helpers for plays of the bench 'tuy': real pointer input at places of the skin picture [d cm from the middle (+ = right on the screen = her left), u]
+module.exports=async({pg,ev,fr,shot,yaz,T})=>{let cd=null;if(T)cd=await pg.context().newCDPSession(pg);
+const adim=n=>ev(`for(let i=0;i<${n};i++)SAHNE.adim(.033)`);
+const px=(d,u)=>ev(`(()=>{const T=SAHNE.T,a=T.mk.adres(${u},MAKYAJ.EKS-(${d})/53.5);if(!a)return null;const y=T.H.yer(a),p=T.H.g.localToWorld(y.p.clone()).project(SAHNE.C);return[(p.x+1)/2*V.w,(1-p.y)/2*V.h]})()`);
+const bas=async(x,y)=>T?cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]}):(await pg.mouse.move(x,y),pg.mouse.down());
+const git=async(x,y)=>T?cd.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y,id:1}]}):pg.mouse.move(x,y);
+const birak=async()=>T?cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}):pg.mouse.up();
+/** drag over places; n steps between them */
+const sur=async(L,n=5,o={})=>{const P=[];for(const q of L)P.push(await px(...q));await bas(...P[0]);await adim(1);for(let i=1;i<P.length;i++)for(let s=1;s<=n;s++){await git(P[i-1][0]+(P[i][0]-P[i-1][0])*s/n,P[i-1][1]+(P[i][1]-P[i-1][1])*s/n);await adim(1)}if(o.ara){await o.ara()}if(!o.tut)await birak();await adim(1)};
+const al=id=>ev(`SAHNE.T.alet='${id}'`);const isit=async()=>{const b=await pg.locator('button.k:visible');const q=await b.boundingBox();yaz('isit dugmesi',q);if(!q)return;const x=q.x+q.width/2,y=q.y+q.height/2;await bas(x,y);for(let i=0;i<80;i++){await adim(1);if(await ev('SAHNE.T.isi')>40)break}await birak();await adim(2)};
+/** the strip is on: rub, then flick against the growth. hiz: ms between steps */
+const ov=async()=>{const q=await ev(`(()=>{const B=SAHNE.T.BN;if(!B)return null;const f=i=>{const p=SAHNE.T.H.g.localToWorld(SAHNE.T.H.yer(B.A[i*11+5]).p.clone()).project(SAHNE.C);return[(p.x+1)/2*V.w,(1-p.y)/2*V.h]};return[f(4),f(26)]})()`);return q};
+const cek=async(sayi=4,ters=0,resim)=>{let q=await ov();if(!q){yaz('BANT YOK',await ev('SAHNE.T.mesaj'));return}await bas(...q[0]);for(let k=0;k<4;k++){for(let s=1;s<=3;s++)await git(q[k&1][0]+(q[k&1^1][0]-q[k&1][0])*s/3,q[k&1][1]+(q[k&1^1][1]-q[k&1][1])*s/3);await adim(1)}await birak();await adim(12);if(resim)await shot(resim+'_yapisti');q=await ov();if(ters)q=[q[1],q[0]];const a=q[1],b=q[0],e=[a[0]+(b[0]-a[0])*1.35,a[1]+(b[1]-a[1])*1.35];await bas(...a);await adim(1);for(let s=1;s<=sayi;s++){await git(a[0]+(e[0]-a[0])*s/sayi,a[1]+(e[1]-a[1])*s/sayi);if(resim&&s===1){await adim(1);await shot(resim+'_cek1')}}if(resim){await adim(1);await shot(resim+'_cek2')}await birak();await adim(1);if(resim){await adim(2);await shot(resim+'_cek3');await adim(14);await shot(resim+'_arka')}yaz('mesaj',await ev('SAHNE.T.mesaj'));await adim(90)};
+const say=()=>ev(`({p:SAHNE.T.puan().puan,k:SAHNE.T.puan().kalem.map(q=>q.ad+' '+q.puan+' '+q.soz),a:SAHNE.T.adimlar().map(q=>q.id+' '+q.oran.toFixed(2)).join(', '),al:SAHNE.T.alet,on:SAHNE.T.oneri(),m:SAHNE.T.mesaj,g:SAHNE.K.g.id})`);
+return{adim,px,bas,git,birak,sur,al,isit,cek,ov,say,cd}};

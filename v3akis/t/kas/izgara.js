@@ -1,0 +1,6 @@
+// paints a grid of the map on the faces, to author brow and beard borders
+module.exports=async({pg,ev,fr,shot,yaz})=>{await pg.addScriptTag({path:__dirname+'/../bos_is.js'});
+for(const i of [0,1]){await ev(`SAHNE.isAc(SAHNE.ORNEK[${i}],'bos')`);await fr(4);await pg.waitForFunction('KAFA.hazirMi()');
+await ev(`(()=>{const c=document.createElement('canvas');c.width=c.height=4096;const x=c.getContext('2d');x.lineWidth=2;x.font='22px sans-serif';for(let i=0;i<=200;i++){const u=i/200*4096;x.strokeStyle=x.fillStyle=i%10==0?'#f00':i%2==0?'rgba(0,0,255,.7)':'rgba(0,0,0,.25)';x.beginPath();x.moveTo(u,0);x.lineTo(u,4096);x.moveTo(0,4096-u);x.lineTo(4096,4096-u);x.stroke();if(i%4==0&&i>50&&i<150){for(let j=20;j<180;j+=8){x.fillStyle='#070';x.fillText((i/200).toFixed(2).slice(1),u+2,4096-j/200*4096-24);x.fillText((j/200).toFixed(2).slice(1),u+2,4096-j/200*4096-3)}}}const t=new THREE.CanvasTexture(c);t.anisotropy=8;SAHNE.M.kafa.U.uBoya.value=t;SAHNE.M.kafa.canli=false})()`);
+await ev(`SAHNE.K.G=[{id:'k',bak:[3,8.6,9],uzak:24,fov:24}];SAHNE.gorus('k',true)`);await fr(3);await shot('g'+i);
+await ev(`SAHNE.K.G=[{id:'k',bak:[2,.5,9],yon:[.45,-.25,1],uzak:42,fov:24}];SAHNE.gorus('k',true)`);await fr(3);await shot('h'+i);}}

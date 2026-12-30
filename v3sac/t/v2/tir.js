@@ -1,0 +1,2 @@
+module.exports=async({ev,fr,shot,yaz})=>{await ev('for(let i=0;i<60;i++)SAHNE.adim(.033)');await fr(2);yaz(await ev(`JSON.stringify([SAHNE.K.g&&SAHNE.K.g.id,V.kes,SAHNE.T.alet,SAHNE.T.aletler().map(a=>a.id)])`));
+yaz(await ev(`(()=>{let n=[];for(let y=V.kes.ust;y<V.h-V.kes.alt;y+=12)for(let x=10;x<V.w;x+=12){const o={x,y,dokunma:true,ray:SAHNE.isin(x,y).clone(),ilk:true};SAHNE.T.alet='oje';try{if(SAHNE.T.bas(o)){n.push([x,y]);SAHNE.T.birak(o)}}catch(e){n.push(e.message);return n}}return n.slice(0,12).concat(n.length)})()`));await shot('t')};

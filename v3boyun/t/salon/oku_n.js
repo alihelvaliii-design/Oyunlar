@@ -1,0 +1,5 @@
+// people from near without a browser: KIM, POZ list → o/n.jpg
+const N = require('./n.js'); N(); const { execSync } = require('child_process'); V.q = 2; const L = [], o = __dirname + '/../../o/', bak = JSON.parse(process.argv[4] || '[0,60,0]'); let i = 0;
+for (const po of (process.argv[2] || 'ayakta').split(',')) { const [kim, giy] = (process.argv[3] || '3').split(':'); const b = BEDEN.yap(KISILER.liste[+kim], { lod: +(process.env.LOD || 0), kiyafet: giy || undefined }); const [ad, yuk] = po.split(':'); b.poz(ad, Object.assign({ hemen: 1 }, yuk ? { yuk: +yuk } : {}, JSON.parse(process.env.OP || '{}'))); for (let q = 0; q < 10; q++)b.tik(.05); const T = N.govde(b); if (yuk) { const g = new THREE.CylinderGeometry(17, 17, 9, 24); g.translate(0, +yuk - 4.5, 0); T.push({ P: g.attributes.position.array, I: g.index.array, renk: [170, 70, 60] }); }
+  for (const p of JSON.parse(process.argv[5] || '[[120,140,300],[260,120,-160]]')) { const f = o + `n_${i++}.ppm`; N.ciz(T, { p, bak, fov: +(process.env.FOV || 32) }, 420, 520, f); L.push(f); } }
+execSync(`cd ${o}.. && python3 -I t/grid.py o/n.jpg ${process.env.KOL || 4} 1 ${L.join(' ')}`);

@@ -1,0 +1,5 @@
+// looks for the torn strip: every finger view of a few people. LI=person indexes  JS=extra
+module.exports=async({ev,fr,shot,yaz,bek,pg})=>{const e=process.env;yaz(await ev(`KISILER.liste.map((k,i)=>[i,k.ad,k.yas,k.cins,k.ten].join(' ')).filter(s=>/Fatma|Nazl|Gülşen|İrem|Seda|Çiğdem/.test(s)).join(', ')`));
+for(const s of (e.LI||'0').split(',')){const [k,tur,y]=s.split(':');yaz(s,await ev(`(()=>{const k=KISILER.liste.find(q=>q.ad.startsWith('${k}'))||KISILER.liste[+'${k}'||0],m=ISLER.get('tirnak');let q=null;for(let s=1;s<3000;s++){q=m.istek(rasgele(s),k,.7);if(q.hedef.tur==='${tur||'klasik'}')break}window.TT=SAHNE.isAc(k,'tirnak',q,{tohum:+'${e.TOHUM||3}',zor:.4,kolay:.6});BUS.emit('deneme','tirnak');${y==='1'?'TT.yardim();':''}return k.ad+' '+TT._.E.T.nr})()`));for(let i=0;i<4;i++){await ev('for(let i=0;i<6;i++)SAHNE.adim(.05)');await bek(300)}
+if(!e.UI)await pg.addStyleTag({content:'#ui{opacity:0!important}'});if(e.JS)yaz(await ev(e.JS));
+for(const g of (e.GOR||'bas,isaret,orta,yuzukp,serce').split(',')){await ev(`SAHNE.gorus('${g}',true);for(let i=0;i<20;i++)SAHNE.adim(.05)`);await shot((k+(tur||'')).replace(/\W/g,'')+'_'+g)}}};

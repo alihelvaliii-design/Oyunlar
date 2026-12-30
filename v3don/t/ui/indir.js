@@ -1,0 +1,3 @@
+// the three ways of a file: plain page, claude.ai with its dialog, claude.ai without it. CL=yok|var|bos
+module.exports=async({pg,ev,yaz})=>{pg.on('download',d=>yaz('download',d.suggestedFilename()));await ev("ISLETME.basla();0");await ev("window.de0=[];new MutationObserver(m=>m.forEach(q=>q.addedNodes.forEach(n=>n.textContent&&de0.push(n.textContent.trim().slice(0,90))))).observe(document.body,{childList:true,subtree:true});0");
+await pg.click('[data-b="ayarlar"]');await ev("for(let i=0;i<10;i++)SAHNE.adim(.05);0");const b=pg.locator('[data-b="kayitAl"]').first();await b.scrollIntoViewIfNeeded();await b.click();await pg.waitForTimeout(1500);yaz(await ev("JSON.stringify([window.SAVED||null,de0.filter(t=>/indir|Dosya|Kayıt dos/.test(t)).slice(-3)])"))};

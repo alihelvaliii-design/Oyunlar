@@ -1,0 +1,4 @@
+[{"sc":"portre","p":"m1_","wh":"640x640","env":{"KIM":"3,16","G":"gy,agiz","SUT":"4","WH":"480x360","JS":"0@@H.ifade('ac',.4)"}},
+{"sc":"../kas/o1","p":"tk_","wh":"1280x720","url":"dev.html?is=kas&kim=10&tohum=2","env":{"SEK":"kemerli"}},
+{"sc":"../makyaj/oyun","p":"tm_","wh":"1280x720","url":"dev.html?is=makyaj&kim=3&tohum=2","env":{"IS":"makyaj","GERCEK":"1","KIM":"3","B":"gunluk","SON":"1"}},
+{"sc":"toren","p":"tt_","wh":"1280x720","url":"dev.html?is=kas&kim=16&serbest"}]

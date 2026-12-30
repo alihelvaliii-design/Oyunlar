@@ -88,3 +88,15 @@ Old saves must still open (fields may be added, never renamed or removed).
 - kas: Ağda tek alettir: sür, dokun (bant serilir), ov, çek. 'bant' yalnız eski kayıtlar için durur. sekil 'hic' = Hepsini al (yalnız serbest).
 - tuy (src/tuy.js): job 'tuy' "Yüz ağdası"; depends on makyaj.js shader text `float mkO_=1.;if(uMTur<1.5)` and on kafa.js BOYUN_Z (CENE_Z in tuy.js).
 - KAFA: `H.tepki(tur 'aci'|'gidik'|'soguk'|'ruzgar'|'hos', guc, yan)`, `H.ilgi(world point|null)`; sekil keys `dolgu` 0..2, `etli` 0..1.6, `gevse`, `uyumsuz`.
+
+## Round V3 (repair after the merge of V2)
+Lead's look at the merged game (pictures: o/V3_simdi.jpg q2, o/V3_simdi_q0.jpg phone quality, o/V3_tezgahlar.jpg all benches 390x844, o/V3_golge.png). The player's words still hold: "yüzler çok yapay". What makes them artificial NOW:
+1. No neck: the chin sits in the collar of the cape. A real client shows a neck; the cape is closed at its base.
+2. Women: egg-shaped head, broad empty cheeks, a straight funnel to a small chin, all features small and huddled in the middle. No jaw corner, no soft shadow under the jaw.
+3. Empty stare, a sulky closed mouth. A client in a salon is relaxed and friendly.
+4. Men: a hard dark red band where chin/neck meets the collar.
+5. Phone quality (q0): brown dotted shadow patch beside the nose and on the chin.
+6. Light still flat; the face hardly turns from light to shade.
+7. Loose long hair: two thin curtains ending in straggly points, dark noise on the cape around it, stringy ends; tied hair has a saw-tooth hairline.
+Rules: measured, compared before/after at the SAME view, judged honestly at 390x844 q0 first (that is what the player holds), then q2. Old saves must open. Everything stays free to the player (round V2 principles).
+Files: yuz = shape part of src/kafa.js + src/kisiler.js; boyun = src/beden.js, cape/collar, neck part of kafa.js (BOYUN_*), CENE_Z in tuy.js; isik = src/isik.js + skin shader blocks of kafa.js; sac = src/sac.js; kas = src/kas.js, src/tuy.js; don = src/sahne.js, src/makyaj.js, src/tirnak.js; akis = src/ui.js, t/ui/*, src/isletme.js, src/salon.js, src/halk.js. A fault in somebody else's file goes to needs[] with the exact old and new text.

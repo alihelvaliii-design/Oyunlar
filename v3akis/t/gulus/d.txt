@@ -1,0 +1,15 @@
+5||H.duygu('mutlu')|agiz
+9||H.duygu('mutlu')|agiz
+10||H.duygu('mutlu')|agiz
+16||H.duygu('mutlu')|agiz
+21||H.duygu('mutlu')|agiz
+u77||H.duygu('mutlu')|agiz
+0||H.duygu('normal')|agiz
+0||H.ifade('ac',.14);|agiz
+0||H.ifade('ac',.26)|agiz
+0||H.ifade('ac',.08);H.ifade('yuvar',.8)|agiz
+0||H.ifade('ac',.3);H.ifade('gerik',.3)|agiz
+0||H.ifade('ac',.08);H.ifade('yuvar',.8)|agizc
+0||H.duygu('mutlu');H.ifade('ac',.2)|agiz
+0||H.duygu('mutlu')|agizy
+0||H.duygu('mutlu')|alt

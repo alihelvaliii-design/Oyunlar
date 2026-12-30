@@ -1,0 +1,10 @@
+0|||agiz
+0||H.ifade('gul',.5)|agiz
+0||H.ifade('gul',1)|agiz
+0||H.ifade('gul',1);H.ifade('gulAc',1);H.ifade('elmaL',.5);H.ifade('elmaR',.5)|agiz
+0||H.ifade('gul',1);H.ifade('gulAc',1);H.ifade('elmaL',.5);H.ifade('elmaR',.5)|agizc
+12||H.ifade('gul',.5)|agiz
+12||H.ifade('gul',1)|agiz
+12||H.ifade('gul',1);H.ifade('gulAc',1);H.ifade('elmaL',.5);H.ifade('elmaR',.5)|agiz
+20||H.ifade('gul',1);H.ifade('gulAc',1);H.ifade('elmaL',.5);H.ifade('elmaR',.5)|agiz
+14||H.ifade('gul',1);H.ifade('gulAc',1);H.ifade('elmaL',.5);H.ifade('elmaR',.5)|agizc

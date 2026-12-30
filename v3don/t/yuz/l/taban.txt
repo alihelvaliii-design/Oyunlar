@@ -1,0 +1,12 @@
+burcu | k.sekil={olgun:0,yumusak:0,disi:0} | | on #plain MH woman
+burcu | k.sekil={} | | on #our guards only
+burcu | k.sekil=KISILER.temel('k',27,{}) | | on #our base woman
+burcu | | | on #burcu
+mert | k.sekil={erkek:1,olgun:0,yumusak:0} | | on #plain MH man
+mert | k.sekil=KISILER.temel('e',27,{}) | | on #our base man
+burcu | k.sekil={olgun:0,yumusak:0,disi:0} | | cap
+burcu | k.sekil={} | | cap
+burcu | k.sekil=KISILER.temel('k',27,{}) | | cap
+burcu | | | cap
+mert | k.sekil={erkek:1,olgun:0,yumusak:0} | | cap
+mert | k.sekil=KISILER.temel('e',27,{}) | | cap

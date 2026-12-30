@@ -1,0 +1,2 @@
+// the room with far heads (light mode 'salon'), day and evening
+module.exports=async({ev,fr,shot,yaz,bek})=>{await bek(1500);await ev(`SALON.mod('salon');window.UU=[1,2,8,17,21,24].map((i,n)=>{const u=KAFA.uzak(KISILER.liste[i]);u.g.position.set(-150+n*55,128,60+(n%2)*30);SAHNE.S.add(u.g);return u});0`);await fr(8,.05);await bek(500);await shot('a');yaz(await ev('[SAHNE.mod,ISIK.simdi,SAHNE.R.info.render.calls,SAHNE.R.info.render.triangles]'));await ev(`ISIK.mod('salon',{saat:20.5,merkez:new THREE.Vector3(0,110,0)});0`);await fr(4,.05);await shot('b')}

@@ -1,0 +1,2 @@
+// quick numbers without pictures: who is who, isin cost, oneri and steps
+module.exports=async c=>{const {ev,yaz}=c;yaz(await ev("KISILER.liste.map((k,i)=>i+k.ad.split(' ')[0]+k.cins+k.yas+(k.sakal?'S'+k.sakal.uzun+(k.sakal.tur||''):'')).join(' ')"));yaz(await ev(`(()=>{for(let i=0;i<30;i++)SAHNE.adim(.03);const r=SAHNE.isin(V.w/2,V.h/2).clone(),H=SAHNE.M.kafa;const t1=performance.now();for(let i=0;i<300;i++)H.isin(r);return 'isin '+((performance.now()-t1)/300).toFixed(3)+' '+JSON.stringify([SAHNE.T.oneri(),SAHNE.T.sonraki(),SAHNE.T.adimlar(),SAHNE.T.istek])})()`))}

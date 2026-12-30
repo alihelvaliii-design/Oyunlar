@@ -1,0 +1,11 @@
+// tools in the hand, ID=a,b YON=[[x,y,z],…] camera sides N=px; o/<AD>.jpg
+module.exports = async ({ ev, yaz }) => { const ids = process.env.ID.split(','), n = +(process.env.N || 300), Y = process.env.YON || '[[-.9,.35,.5],[.9,.5,.3]]', d = process.env.D || '{}', sut = +(process.env.SUT || 6);
+  await ev('BEDEN.hazir'); await ev('HALK.isit()');
+  const r = await ev(`(async()=>{const ids=${JSON.stringify(ids)},Y=${Y},n=${n},sut=${sut};const R=SAHNE.R,c=document.createElement('canvas');c.width=n*sut;c.height=(n+16)*Math.ceil(ids.length*Y.length/sut);const x=c.getContext('2d');x.fillStyle='#d9cfc0';x.fillRect(0,0,c.width,c.height);x.font='13px sans-serif';const o=[];
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(20,1,1,500);S.background=new THREE.Color('#5f8d88');S.environment=SAHNE.S.environment;const l=new THREE.DirectionalLight('#fff1dd',2.2);l.position.set(-20,40,30);S.add(l,new THREE.HemisphereLight('#dfe8ff','#8a6a50',.7));const rt=R.getRenderTarget();R.setRenderTarget(null);R.toneMappingExposure=1;R.setPixelRatio(1);R.setSize(n,n,false);let i=0;
+  for(const id of ids){let A,E;try{A=ALET.yap(id,{});E=BEDEN.el({ten:'gk1',cins:'k'},{alet:id});if(E){(A.g.children[0]||A.g).add(E.g);E.solukluk(1)}A.poz&&A.poz(${d},.1);S.add(A.g);A.g.updateMatrixWorld(true)}catch(e){o.push(id+' HATA '+e.message);continue}
+   const bx=new THREE.Box3();A.g.traverse(m=>{if(m.isMesh&&m.name!=='el'&&!(E&&E.mesh===m)){m.geometry.computeBoundingBox();bx.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld))}});o.push(id+(E?'':' EL YOK')+' '+[bx.min,bx.max].map(v=>v.toArray().map(q=>q.toFixed(1)).join(' ')).join(' | '));
+   for(const y of Y){C.position.set(...y).normalize().multiplyScalar(${process.env.U || 75}).add(new THREE.Vector3(0,0,${process.env.Z || -9}));C.lookAt(0,0,${process.env.Z || -9});R.render(S,C);const X=i%sut*n,Z=(i/sut|0)*(n+16);x.drawImage(R.domElement,X,Z,n,n);x.fillStyle='#000';x.fillText(id,X+4,Z+n+12);i++}
+   S.remove(A.g);E&&E.at();A.at&&A.at()}
+  R.setRenderTarget(rt);return[c.toDataURL('image/jpeg',.9),o.join('\\n')]})()`);
+  require('fs').writeFileSync(__dirname + '/../../o/' + (process.env.AD || 'eller') + '.jpg', Buffer.from(r[0].split(',')[1], 'base64')); yaz(r[1]); };

@@ -1,0 +1,6 @@
+// looks at hair: KL=3:kas,3:kesim (person:bench) AC=on,cap,yan,arka  UZ distance BY height; prints triangles and calls
+module.exports=async({pg,ev,fr,shot,yaz})=>{const Y={on:[0,.03,1],cap:[.75,.08,1],yan:[1,.04,.12],arka:[-.5,.12,-1],ust:[.25,.75,.8]},AC=(process.env.AC||'on,cap,yan').split(','),uz=+process.env.UZ||72,by=+(process.env.BY||7);
+await ev('document.querySelector("#ui")&&(document.querySelector("#ui").style.opacity=0)');
+for(const q of (process.env.KL||'3:kas').split(',')){const [k,is]=q.split(':');await ev(`SAHNE.isAc(${k[0]==="u"?`KISILER.bul('${k}')`:`KISILER.liste[${k}]`},'${is}',null,{tohum:2,serbest:true})`);await pg.waitForFunction(()=>KAFA.hazirMi());await ev(`V.kes={ust:0,alt:0,sol:0,sag:0};SAHNE.M.kafa.canli=false;SAHNE.K.G=[${AC.map(a=>`{id:'${a}',bak:[0,${by},${a==='yan'?0:2}],yon:${JSON.stringify(Y[a])},uzak:${uz},fov:22,oran:.8}`)}]`);
+for(const a of AC){await ev(`SAHNE.gorus('${a}',true);SAHNE.T&&(SAHNE.T.imlec=()=>null);for(let i=0;i<12;i++)SAHNE.adim(.033)`);await fr(2);await shot(`${k}_${is}_${a}`)}
+yaz(await ev(`(()=>{const S=SAHNE.M.sac;return [SAHNE.M.kimlik.ad,'${is}',S.N,S.NI,S.sr,S.sure.hep+'ms','cagri',SAHNE.R.info.render.calls,'ucgen',SAHNE.R.info.render.triangles].join(' ')})()`))}};

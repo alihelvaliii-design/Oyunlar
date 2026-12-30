@@ -1,0 +1,15 @@
+p='src/sac.js';s=open(p,encoding='utf8').read()
+def r(o,n,c=1):
+    global s
+    assert s.count(o)==c,(s.count(o),o[:90]); s=s.replace(o,n)
+r("T.ac0 = a; }","T.ac0 = a; if (r > 14 && r < 400) { /* how round the winding is */ const w = T.sarR || (T.sarR = [0, 0, 0]); w[0]++; w[1] += r; w[2] += r * r; } }")
+r("L.push({ ad: 'Topuz', w: 3, puan: o * 100, soz: o > .97 ? 'Sıkı ve yuvarlak' :","const q = T.sarR, cv = q && q[0] > 9 ? sqrt(max(0, q[2] / q[0] - (q[1] / q[0]) ** 2)) / (q[1] / q[0]) : 0; L.push({ ad: 'Topuz', w: 3, puan: o * 100 - max(0, cv - .13) * 190, soz: o > .97 ? cv < .2 ? 'Sıkı ve yuvarlak' : 'Topuz yamuk sarıldı, daireyi düzgün çiz' :")
+r("- max(0, d - .9) * 14, soz: T.pimler.length + '/5 toka' + (d > 1.4","- max(0, d - .4) * 60, soz: T.pimler.length + '/5 toka' + (d > .7")
+r("puan: dg / m * 100, soz: dg >= m ? 'Çok yakıştı'","puan: dg / m * 100 - max(0, sd - .4) * 55, soz: dg >= m ? sd > .8 ? 'Yerinden biraz kaymış' : 'Çok yakıştı'")
+r("dg = T.susler.filter(s => s.id === h.sus).length;","dg = T.susler.filter(s => s.id === h.sus).length, sd = T.susler.reduce((a, s) => a + (s.d || 0), 0) / max(1, T.susler.length);")
+r("max(0, e - .45) * 40","max(0, e - .3) * 130")
+r("e < .5 ? 'İlmekler birbirine eş' : 'İlmekler biraz düzensiz'","e < .36 ? 'İlmekler birbirine eş' : 'İlmekler düzensiz, elini eşit aç'")
+open(p,'w',encoding='utf8').write(s)
+k=open('t/sac/kor.js',encoding='utf8').read()
+k=k.replace("const j=BE<.7?16:5;","const j=BE<.7?46:9;").replace("c[0]+Math.cos(a)*42,c[1]+Math.sin(a)*42,30)","c[0]+Math.cos(a)*42*(1+(rnd()-.5)*(BE<.7?1.3:.25)),c[1]+Math.sin(a)*42*(1+(rnd()-.5)*(BE<.7?1.3:.25)),30)").replace("*(30+(rnd()-.5)*(BE<.7?30:8))","*(30+(rnd()-.5)*(BE<.7?44:8))")
+open('t/sac/kor.js','w',encoding='utf8').write(k)

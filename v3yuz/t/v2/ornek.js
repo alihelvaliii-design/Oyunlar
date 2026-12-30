@@ -1,0 +1,2 @@
+// what are the dark places: with and without hair
+module.exports=async({ev,fr,shot,yaz})=>{yaz(await ev('(()=>{const g=SAHNE.R.getContext();return [g.getContextAttributes().antialias,g.getParameter(g.SAMPLES),V.q]})()'));await ev('document.querySelector("#ui").style.opacity=0;SAHNE.K.G=[{id:"y",bak:[0,3,-3],yon:[1,.04,-.5],uzak:40,fov:20}];SAHNE.gorus("y",true);for(let i=0;i<9;i++)SAHNE.adim(.03)');await fr(1);await shot('a');await ev('SAHNE.M.sac.kep.visible=false');await shot('b');await ev('SAHNE.M.sac.g.visible=false');await shot('c')}

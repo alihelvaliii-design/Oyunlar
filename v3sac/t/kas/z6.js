@@ -1,0 +1,10 @@
+// the view: tilt limit, back to the front on another tool, right drag, wheel to the pointer, still picture when the panel opens; photo without a blink
+module.exports=async c=>{const {pg,ev,fr,shot,yaz}=c,Y=await require('./yar.js')(c),{P,ad}=Y;await pg.waitForFunction('KAFA.hazirMi()');await ad(60);const K=()=>ev('[SAHNE.K.a2-SAHNE.M.g.rotation.y,SAHNE.K.e2,SAHNE.K.yak,SAHNE.K.kay.x,SAHNE.K.kay.y].map(x=>+x.toFixed(2)).join()+" burun "+KT.X(0,5,12).map(Math.round)+" kes "+JSON.stringify(V.kes)');
+yaz('baş',await K());const L=await ev('SAHNE.T.aletler().map(a=>a.id+(a.secenek||[]).length)');yaz(L.join());const w=c.w,h=c.h,x0=w*.34,y0=h*.2;
+const A=L.filter(q=>/0$/.test(q)).map(q=>q.slice(0,-1)),S=L.filter(q=>!/0$/.test(q)).map(q=>q.replace(/\d+$/,''));
+for(const a of [S[0],A[0],S[0],A[0]])if(a){await ev(`SAHNE.T.alet='${a}'`);await ad(20);await pg.waitForTimeout(400);await ad(30);yaz(a,await K())}
+if(!c.T){for(let i=0;i<4;i++){await pg.mouse.move(x0,y0);await pg.mouse.down({button:'middle'});await pg.mouse.up({button:'middle'})}
+await ev('SAHNE.cevir=true');for(let i=0;i<5;i++)await P.cek([[x0,150],[x0,600]],8);yaz('aşağı çek',await K());await fr(2);await shot('v1');await ev('SAHNE.cevir=false');await ev(`SAHNE.T.alet='${A[1]||S[1]}'`);await ad(40);yaz('alet değişti',await K());await shot('v2');
+await pg.mouse.move(640,300);await pg.mouse.down({button:'right'});for(let i=1;i<=8;i++){await pg.mouse.move(640+i*20,300+i*6);await ad(1)}await pg.mouse.up({button:'right'});await ad(20);yaz('sağ tuş 160,48',await K());
+await ev("SAHNE.gorus(SAHNE.K.G[0].id,true)");await ad(10);const n=await ev('KT.X(3,8.8,10.5)');yaz('kaş yeri',n);await pg.mouse.move(...n);for(let i=0;i<4;i++){await pg.mouse.wheel(0,-150);await ad(12)}await ad(40);yaz('yakın',await ev('KT.X(3,8.8,10.5)'),await K());await shot('v3');for(let i=0;i<8;i++){await pg.mouse.wheel(0,200);await ad(8)}await ad(40);yaz('uzak',await K())}
+await ev(`(()=>{const M=SAHNE.M.kafa;M.canli=true;for(let i=0;i<400;i++){SAHNE.adim(.03);let m=0;const P=M.P;window._k=M;}})()`);}

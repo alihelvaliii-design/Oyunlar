@@ -1,0 +1,12 @@
+burcu | k.sekil=KISILER.temel('k',27,{narin:0}) | | on #old base
+burcu | k.sekil=KISILER.temel('k',27,{}) | | on #new base
+burcu | | | on #burcu
+nilgun | | | on
+zeynep | | | on
+nehir | | | on
+burcu | k.sekil=KISILER.temel('k',27,{narin:0}) | | cap
+burcu | k.sekil=KISILER.temel('k',27,{}) | | cap
+burcu | | | cap
+nilgun | | | cap
+zeynep | | | cap
+nehir | | | cap

@@ -1,0 +1,12 @@
+burcu | k.sekil={olgun:0,yumusak:0,disi:0} | | on
+burcu | k.sekil=KISILER.temel('k',27,{}) | | on
+burcu | | | on
+burcu | | H.duygu('mutlu') | on
+zeynep | | | on
+zeynep | | H.duygu('mutlu') | on
+ceren | | | on
+nehir | | | on
+fatma | | | on
+u105ky29 | | | on
+mert | | | on
+burcu | | | cap

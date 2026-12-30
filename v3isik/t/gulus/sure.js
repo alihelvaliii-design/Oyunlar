@@ -1,0 +1,1 @@
+const{kafa}=require('./cek.js');kafa('0');for(const i of ['1','2','14','20']){const t=process.hrtime.bigint();const[H]=kafa(i);console.log(i,Number(process.hrtime.bigint()-t)/1e6,'ms');const a=process.hrtime.bigint();H.duygu('mutlu');for(let j=0;j<30;j++)H.tik(.033);console.log(' 30 tik',Number(process.hrtime.bigint()-a)/1e6)}

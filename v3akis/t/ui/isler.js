@@ -1,0 +1,4 @@
+// every bench with a real wish at the size given: picture, tools, steps. IDS=makyaj,kesim
+module.exports = async o => { const { pg, ev, fr, shot, yaz, bek } = o, A = require('./arac.js')(o); try { await ev('localStorage.clear();ISLETME.yeni();ISLETME.D.ilk.ders=1;ISLETME.D.ilk.basladi=1;UI.menu()');
+  for (const s of (process.env.IDS || 'makyaj,boya,fon').split(',')) { const [id, tohum] = s.split(':'); await ev(`(()=>{const g=ISLETME.davet(${tohum || 7},'${id}');SAHNE.isAc(g.kimlik,'${id}',g.istek,g.o)})()`); await A.sure(1.5); await bek(900); await A.sure(.4); await fr(2); await A.kontrol(id); await shot(id); yaz(id, await ev('[V.kes,SAHNE.T.alet,SAHNE.T.aletler().map(a=>a.id+(a.oneri?"*":"")).join(),SAHNE.T.adimlar().map(a=>a.ad+":"+round(a.oran*100)).join()]')); }
+} finally { A.ozet(); } };

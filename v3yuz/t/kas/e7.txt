@@ -1,0 +1,5 @@
+<<<
+: ['sinek', 'sinek', 'kirli', 'biyik', 'top', 'keci'], tur = r.sec(L)
+===
+: uz > .38 ? ['sinek', 'sinek', 'kirli', 'biyik', 'top', 'keci'] : ['sinek', 'sinek', 'kirli'], tur = r.sec(L)
+>>>

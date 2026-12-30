@@ -1,0 +1,2 @@
+// cost of the bench: calls, triangles, time of a tik while talking; one picture
+module.exports=async({ev,fr,shot,yaz,bek})=>{await fr(10,.05);await bek(1500);await fr(4,.05);yaz(await ev(`(()=>{const H=SAHNE.M.kafa,i=SAHNE.R.info.render;H.konus(9);let t=performance.now();for(let k=0;k<60;k++)H.tik(.03);t=(performance.now()-t)/60;H.poz();return JSON.stringify({q:V.q,cag:i.calls,uc:i.triangles,tik:+t.toFixed(2),kapali:H.ifade('kapaliL'),tuy:!!H.tuy})})()`));await ev('SAHNE.M.kafa.canli=false;for(let i=0;i<30;i++)SAHNE.adim(.05);0');await shot('0')};

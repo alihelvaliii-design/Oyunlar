@@ -1,0 +1,24 @@
+burcu | | | yan
+nilgun | | | yan
+melis | | | yan
+selin | | | yan
+elif | | | yan
+ceren | | | yan
+irem | | | yan
+amara | | | yan
+burcu | | | goz
+selin | | | goz
+zeynep | | | goz
+nehir | | | goz
+elif | | | goz
+seda | | | goz
+fatma | | | goz
+suna | | | goz
+burcu | | H.kapat(1) | goz
+selin | | H.kapat(1) | goz
+zeynep | | H.kapat(1) | goz
+nehir | | H.kapat(1) | goz
+elif | | H.kapat(1) | goz
+irem | | H.kapat(1) | goz
+suna | | H.kapat(1) | goz
+derya | | H.kapat(1) | goz

@@ -1,0 +1,1 @@
+module.exports=async({ev,fr,shot})=>{await ev('for(let i=0;i<30;i++)SAHNE.adim(.033);document.querySelector("#ui")&&(document.querySelector("#ui").style.opacity=0)');await fr(2);await shot('a');await ev('SAHNE.don(-110,0);for(let i=0;i<30;i++)SAHNE.adim(.033)');await fr(1);await shot('b')};

@@ -1,0 +1,2 @@
+// the real page as a player opens it: JS after opening; one picture
+module.exports=async({ev,fr,shot,yaz})=>{if(process.env.AC)await ev(process.env.AC+';0');for(let i=0;i<6;i++){await fr(6,.05);await new Promise(r=>setTimeout(r,400))}await shot('a');if(process.env.JS){await ev(process.env.JS+';0');await fr(30,.05);await shot('b')}yaz(await ev('[SAHNE.R.info.render.calls,SAHNE.R.info.render.triangles]'))}

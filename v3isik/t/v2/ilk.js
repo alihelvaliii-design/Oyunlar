@@ -1,0 +1,1 @@
+module.exports=async({pg,ev,fr,shot,yaz})=>{await fr(30);yaz(await ev('Object.assign({},V.kes)'),await ev('[...document.querySelectorAll(".alg .at")].map(e=>e.innerText.trim())'));await shot('');yaz(await ev('SAHNE.K.G.map(g=>[g.id,g.ad,g.yon,g.uzak,g.fov,g.oran])'))};

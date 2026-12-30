@@ -1,0 +1,12 @@
+0 | | | goz
+15 | | | goz
+15 | | H.kirpik.uzun=0;H.kirpik.dolgun=0 | goz
+15 | | SAHNE.K.G[0].x=1;yaz_=H.bak;H.bak=()=>{} | goz
+12 | | H.kapat(1) | goz
+1 | | H.kapat(1) | goz
+0 | | | cap
+5 | | | cap
+12 | | | cap
+15 | | | cap
+1 | | | cap
+9 | | | cap

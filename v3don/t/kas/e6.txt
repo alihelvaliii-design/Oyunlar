@@ -1,0 +1,55 @@
+<<<
+float yk_(vec2 u){float h=texture2D(uKat,u).a;return h;}
+===
+float yk_(vec2 u){float h=texture2D(uKat,u).a;return h;}float bk_(vec2 u){return texture2D(uGoz,u*vec2(7.,5.)).r*.6+texture2D(uGoz,u*vec2(19.,13.)).g*.4;}
+>>>
+<<<
+float bo=(1.-cins_)*.05,h0=yk_(vU)+bn_*bo*2.;
+===
+float bo=(1.-cins_)*mix(.05,.022,kp_);
+>>>
+<<<
+float hx=(yk_(vU+a*2.)-yk_(vU-a*2.))*.25+dFdx(bn_)*bo,hy=(yk_(vU+b*2.)-yk_(vU-b*2.))*.25+dFdy(bn_)*bo;
+===
+float hx=(yk_(vU+a*2.)-yk_(vU-a*2.))*.25+(bk_(vU+a)-bk_(vU-a))*.5*bo,hy=(yk_(vU+b*2.)-yk_(vU-b*2.))*.25+(bk_(vU+b)-bk_(vU-b))*.5*bo;
+>>>
+<<<
+.replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.42,.8,kp_),.1,cins_);')
+===
+.replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(mix(.42,.62,kp_),.1,cins_);').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*kp_*.16;')
+>>>
+<<<
+kos = (x, z, w) => { const t = x * u[0] + z * u[1] + w * u[2]; if (t < -.18 || t > l + .1) return 9; return sqrt(max(0, x * x + z * z + w * w - t * t)); };
+===
+kos = (x, z, w) => { const t = x * u[0] + z * u[1] + w * u[2]; if (t < -.18 || t > l + .1) return 9; const d = sqrt(max(0, x * x + z * z + w * w - t * t)); return t < 0 && d < en ? max(d, en * (.8 - t * 1.1)) : d; };
+>>>
+<<<
+if (d[i + 3]) { d[i] = d[i + 1] = d[i + 2] = d[i + 3] = 0; } golge(i, .2 +
+===
+if (d[i + 3]) { const m = e < .84 ? 0 : sstep(.84, 1, e + .05 * sin(i * .37)); for (let c = 0; c < 4; c++) d[i + c] = m < .25 ? 0 : d[i + c] * m; } golge(i, .2 +
+>>>
+<<<
+(a, b, c) => abs(a) < 2.5 && c > 7 && b < dudakUst(a) + .12 && b > dudakAlt(a) - .14))
+===
+(a, b, c) => abs(a) < 3.1 && c > 7 && (abs(a) < 2.5 ? b < dudakUst(a) + .12 && b > dudakAlt(a) - .14 : b < 2.1 && b > .9)))
+>>>
+<<<
+const poz = id => { H.egim.x = id === 'boyun' ? -.42 : 0; }, gor
+===
+const poz = id => { H.egim.x = id === 'boyun' ? -.24 : 0; bakT = V.t + 1.6; }, gor
+>>>
+<<<
+      tik(dt) { B.tikTaban(dt); if (HV > 0) {
+===
+      tik(dt) { B.tikTaban(dt); if (V.t < bakT && SAHNE.K.g && T.K === SAHNE.K.G) { const K = SAHNE.K; H.g.localToWorld(K.b2.set(...K.g.bak)); } /* the head moves, the view goes with it */ if (HV > 0) {
+>>>
+<<<
+{ id: 'boyun', ad: 'Boyun', bak: [0, -2.4, 6.5], yon: [0, -.42, 1], uzak: 38,
+===
+{ id: 'boyun', ad: 'Boyun', bak: [0, -1.9, 6.5], yon: [0, -.5, 1], uzak: 36,
+>>>
+<<<
+      kamera() { return [{ id: 'on', ad: 'Karşıdan', bak: [0, 1.6, 8],
+===
+      kamera() { return T.K = [{ id: 'on', ad: 'Karşıdan', bak: [0, 1.4, 8],
+>>>
