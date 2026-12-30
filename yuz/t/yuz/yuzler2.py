@@ -1,6 +1,6 @@
 # writes traits of the fixed women into kisiler.js: python3 -I t/yuz/yuzler2.py
 import re
-Y='''burcu kafa_yuvar .3 yanakHac .3 burunBoy -.25 burunUc .3 burunUcEn .35 agizEn .3 altDudak .2 gozDis .3 gozBoy .1 gamze .35 kasYer .15
+Y='''burcu kafa_yuvar .3 yanakHac .3 burunBoy -.25 burunUc .3 burunUcEn .35 agizEn .1 altDudak .2 gozDis .3 gozBoy .1 gamze .35 kasYer .15
 nilgun kafa_kare .3 ceneEn .3 kafaYag .15 burunKemer .6 burunDer .15 burunBoy .3 burunUc -.15 ustDudak -.5 altDudak -.25 gozKat .5 agizEn .3 gidi .3 gozAra .15 agizKose -.12
 melis kafa_uzun .3 kafaEn -.15 burunUc .5 burunKemer -.4 gozAra .4 ceneEn .15 ceneCik .2 ustDudak .1 agizEn .1 gamze .3 gozH2 -.15
 selin kafa_elmas .3 yanakKem .5 kafaYag -.25 gozDis .75 gozH2 -.25 cekik .12 burunKemer .4 burunBoy .3 ceneUcgen .25 altDudak .35 ustDudak .25 kasAci .3

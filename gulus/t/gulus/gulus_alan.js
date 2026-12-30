@@ -1,7 +1,7 @@
   // ---------------------------------------------------------------- the smile, made for each face: closed ('gul') and what the open one adds ('gulAc')
   // The lips are rings of 20 columns a side round the slit (column 0 = middle above, 11 = corner, 19 = middle below). Their edges get wanted curves, the lips hang on the edges
   // and get thinner, the skin round them follows softly; cheeks, fold and wings of the nose come on top
-  const GU = { en: .6, yuk: .54, geri: .42, us: .84, al: .78, on: .2, onA: .1, enA: .18, yukA: .06, geriA: .1, usA: .8, alA: .7, dis: .68, elma: 1.15, oluk: 1.5, k: .008 }; let GH = null;
+  const GU = { en: .6, yuk: .6, geri: .42, us: .84, al: .78, on: .2, onA: .1, enA: .18, yukA: .06, geriA: .1, usA: .8, alA: .7, dis: .68, elma: 1.15, oluk: 1.5, k: .008 }; let GH = null;
   function dudakHalka() {
     if (GH) return GH; const nf = F0.length / 4, vf = Array.from({ length: NC }, () => []); for (let f = 0; f < nf; f++) for (let k = 0; k < 4; k++) vf[F0[f * 4 + k]].push(f);
     const kom = vf.map((L, v) => { const s = new Set(); for (const f of L) for (let k = 0; k < 4; k++) if (F0[f * 4 + k] === v) { s.add(F0[f * 4 + (k + 1) % 4]); s.add(F0[f * 4 + (k + 3) % 4]); } return [...s]; });
@@ -31,15 +31,15 @@
       const dU = oy(us, A, U, 1), dA = oy(al, U, A, -1); [[us, dU], [al, dA]].forEach(([L, D]) => L.forEach((j, i) => { for (let r = 1; r < n; r++) KP[H[r][g][j] * 3 + 1] -= D[i] * sstep(0, .75, r / (n - 2)); }));
     }
   }
-  /** KP: control places of this face, cap: its anchors → { gul, gulAc, yuvar (rounded for talking) } differences on the control mesh */
-  function gulusAlan(KP, cap) {
+  /** KP: control places of this face, cap: its anchors, yan: a little more to one side → { gul, gulAc, yuvar (rounded for talking) } differences on the control mesh */
+  function gulusAlan(KP, cap, yan = 0) {
     const { H, cilt, kom, kw } = dudakHalka(), ic = H.length - 1, ke = max(0, H.findIndex(h => P0[h[0][0] * 3 + 1] < 1.5)), K = new Float32Array(NP * 3), A = new Float32Array(NP * 3), O = new Float32Array(NP * 3), y = v => KP[v * 3 + 1], x = v => KP[v * 3], z = v => KP[v * 3 + 2];
     const dU = cap[1] - P0[CAPA.ustO * 3 + 1], kes = 1.05 + dU; // edge of the upper front teeth of this face
     for (let g = 0; g < 2; g++) {
-      const yo = g ? -1 : 1, E = H[ke][g], xk = (abs(x(E[10])) + abs(x(E[11])) + abs(x(E[12]))) / 3, yk = (y(E[10]) + y(E[11]) + y(E[12])) / 3, yu = y(E[0]), ya = y(E[19]);
+      const yo = g ? -1 : 1, gu = 1 + yo * yan, E = H[ke][g], xk = (abs(x(E[10])) + abs(x(E[11])) + abs(x(E[12]))) / 3, yk = (y(E[10]) + y(E[11]) + y(E[12])) / 3, yu = y(E[0]), ya = y(E[19]);
       // the edge first
       const kenar = E.map((v, j) => {
-        const t = clamp(abs(x(v)) / xk, 0, 1.03), t2 = t * t, us = clamp((12.5 - j) / 3), k = [yo * (GU.en * (.75 * t + .25 * t2)), GU.yuk * t2 * (.55 + .45 * t2) - .02 * (1 - t2), -GU.geri * t2 * (.4 + .6 * t) - GU.on * (1 - t2)];
+        const t = clamp(abs(x(v)) / xk, 0, 1.03), t2 = t * t, us = clamp((12.5 - j) / 3), k = [yo * gu * (GU.en * (.75 * t + .25 * t2)), gu * GU.yuk * t2 * (.55 + .45 * t2) - .02 * (1 - t2), -GU.geri * t2 * (.4 + .6 * t) - GU.on * (1 - t2)];
         const hu = kes + GU.dis - yu, ha = kes + .02 - ya, q = clamp(1 - t ** (us > .5 ? 2.2 : 1.9), 0, 1), a = [yo * GU.enA * t, GU.yukA * t2 + q * (us > .5 ? hu : ha), -GU.geriA * t2 - GU.onA * q]; return { k, a, o: [-yo * .5 * t ** 1.5, (us > .5 ? .1 : -.2) * (1 - t2) + .03, .3 - .02 * t2] };
       });
       for (let r = 0; r <= ic; r++) for (let j = 0; j < 20; j++) {

@@ -57,9 +57,13 @@ const KAFA = (() => {
     /** a woman's face: jaw clearly narrower than the cheekbones, small chin, lower third as long as the middle one, soft hollow under the cheekbone, temples a little in */
     narin(a, y, z) {
       const on = sstep(.5, 4, z), kol = max(0, a - 1.6) * sstep(1.6, 3.4, a), cn = top_(a, y, z, 6.1, 5.7, 6.2, 1.9), ck = top_(a, y, z, 4.7, 5.5, 9, 1.7), cu = top_(a, y, z, 4.9, 2.9, 8.2, 1.7), sk = top_(a, y, z, 6.2, 8.9, 6.6, 2), ch = top_(a * .7, y, z, 0, -.7, 10.2, 1.7);
-      const dx = -kol * egri([[8, 0], [6, .015], [4.6, .035], [3, .065], [1.4, .085], [0, .105], [-1.4, .1], [-2.7, .06], [-4.2, .015], [-5.5, 0]], y) * on + .13 * cn + .02 * ck - .03 * cu - .16 * sk - .035 * max(0, a - 2.4) * sstep(-3, 1, y) * sstep(13, 9, y) * on;
+      const dx = -kol * egri([[8, 0], [6, .015], [4.6, .025], [3, .048], [1.4, .072], [0, .1], [-1.4, .1], [-2.7, .06], [-4.2, .015], [-5.5, 0]], y) * on + .13 * cn + .02 * ck - .03 * cu - .16 * sk - .035 * max(0, a - 2.4) * sstep(-3, 1, y) * sstep(13, 9, y) * on;
       const dy = egri([[7, 0], [5, -.16], [3.4, -.17], [1.4, -.17], [-.5, .1], [-2.6, .34], [-4.5, .2], [-6.5, 0]], y) * sstep(1, 6, z);
       return [dx, dy, .1 * ck - .07 * cu + .06 * ch];
+    },
+    /** longer slit of the eye: the outer lid corner slides back round the ball */
+    badem(a, y, z) {
+      const X = a - 2.9, Z = z - 8.15, Y = y - 7.45, r = hypot(X, Z), t = atan2(X, Z); if (X < 0 || r > 3.4 || z < 7) return S0; const w = .13 * sstep(.05, .8, t) * sstep(1.75, 1.15, t) * sstep(1.5, .5, abs(Y)) * sstep(3.3, 1.8, r), u = t + w; return [r * (sin(u) - sin(t)), .03 * w / .13, r * (cos(u) - cos(t))];
     },
     /** cheeks and lower lid go up: the smile in the eyes (one side each) */
     x_elmaL: (a, y, z, x) => x > 0 ? elma(a, y, z) : S0, x_elmaR: (a, y, z, x) => x < 0 ? elma(a, y, z) : S0,
@@ -78,9 +82,9 @@ const KAFA = (() => {
     for (let i = 0; i < 2; i++) { const a = oranlar(P), w = clamp((a.alt - SINIR.alt) / -ETK('olgun', 'alt'), 0, 1.2); if (w > .01) topla(P, 'olgun', w); const b = clamp((SINIR.boy - oranlar(P).boy) / ETK('uzat', 'boy'), 0, 2.5); if (b > .01) topla(P, 'uzat', b); const c = clamp((SINIR.burun - oranlar(P).burun) / ETK('burunBoy+', 'burun'), 0, 1.2); if (c > .01) topla(P, 'burunBoy+', c); }
   }
   /** small bought keys that need a louder voice on women, so that eyes, noses and lips really differ */
-  const SES = { gozAra: 1.9, gozBoy: 1.25, gozDis: 1.5, gozIc: 1.3, gozH2: 1.3, agizEn: 1.6, ustDudak: 1.4, altDudak: 1.35, burunH: 1.8, burunEn1: 1.5, burunEn2: 1.8, burunEn3: 1.6, burunUcEn: 1.3, kasAci: 1.4 };
+  const SES = { gozAra: 1.9, gozBoy: 1.25, gozDis: 1.5, gozIc: 1.3, gozH2: 1.3, agizEn: 1.4, ustDudak: 1.4, altDudak: 1.35, burunH: 1.8, burunEn1: 1.5, burunEn2: 1.8, burunEn3: 1.6, burunUcEn: 1.3, kasAci: 1.4 };
   /** sekil {name: weight}: pairs take −1..1. → control places relative to the neck joint */
-  function sekillen(sekil = {}) { const P = P0.slice(), er = sekil.erkek || 0; if (sekil.olgun === undefined) topla(P, 'olgun', (OLG[0] - OLG[1] * er) * (1 - .45 * clamp(sekil.kilo || 0))); if (sekil.yumusak === undefined) topla(P, 'yumusak', 1 - er); if (!er && sekil.disi === undefined) topla(P, 'disi', .36); for (const ad in sekil) { const w = sekil[ad] * (SES[ad] ? lerp(SES[ad], 1, er) : 1); if (!w) continue; if (D.K[ad + '+']) topla(P, ad + (w > 0 ? '+' : '-'), abs(w)); else topla(P, ad, w); } yetiskin(P); if (sekil.narin === undefined) topla(P, 'narin', 1 - er); const o = CAPA.boyun * 3, dx = P[o] - P0[o], dy = P[o + 1] - P0[o + 1], dz = P[o + 2] - P0[o + 2]; for (let i = 0; i < NP; i++) { P[i * 3] -= dx; P[i * 3 + 1] -= dy; P[i * 3 + 2] -= dz; } P.kay = [dx, dy, dz]; return P; }
+  function sekillen(sekil = {}) { const P = P0.slice(), er = sekil.erkek || 0; if (sekil.olgun === undefined) topla(P, 'olgun', (OLG[0] - OLG[1] * er) * (1 - .45 * clamp(sekil.kilo || 0))); if (sekil.yumusak === undefined) topla(P, 'yumusak', 1 - er); if (!er && sekil.disi === undefined) topla(P, 'disi', .36); for (const ad in sekil) { const w = sekil[ad] * (SES[ad] ? lerp(SES[ad], 1, er) : 1); if (!w) continue; if (D.K[ad + '+']) topla(P, ad + (w > 0 ? '+' : '-'), abs(w)); else topla(P, ad, w); } yetiskin(P); if (sekil.narin === undefined) topla(P, 'narin', 1 - er); if (sekil.badem === undefined) topla(P, 'badem', 1 - er); const o = CAPA.boyun * 3, dx = P[o] - P0[o], dy = P[o + 1] - P0[o + 1], dz = P[o + 2] - P0[o + 2]; for (let i = 0; i < NP; i++) { P[i * 3] -= dx; P[i * 3 + 1] -= dy; P[i * 3 + 2] -= dz; } P.kay = [dx, dy, dz]; return P; }
   /** expressions made of several: a squint comes from below too */
   const KARMA = { kisikL: [['kisikL', .62], ['elmaL', .75]], kisikR: [['kisikR', .62], ['elmaR', .75]] };
   /** expression as differences on the fine mesh (the same for all people): { i places, d, k corners, y places whose normal changes } */
