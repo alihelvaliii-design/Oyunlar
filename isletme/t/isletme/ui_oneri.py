@@ -8,6 +8,7 @@ Y = [
 ("""<span>Hedef ödülü</span><b>${tl(r.hedefPara)}</b>` : ''}${r.gider.map(""", """<span>Hedef ödülü</span><b>${tl(r.hedefPara)}</b>` : ''}${(r.ek || []).map(g => `<span>${kac(g.ad)}</span><b>${tl(g.tutar)}</b>`).join('')}${r.gider.map("""),
 ("""${tl(r.net + r.hedefPara)}</b></div><div style="display:flex""", """${tl(r.net + r.hedefPara)}</b></div>${(r.notlar || []).map(n => `<p style="margin-top:.5rem">${kac(n)}</p>`).join('')}<div style="display:flex"""),
 ("""${r.sevler.length ? `<span class="rz b">${r.sev}. seviye</span>` : ''}""", """${r.sevler.length ? `<span class="rz b">${r.sev}. seviye</span>` : ''}${r.borc ? `<span class="rz r">Veresiye ${tl(r.borc)}</span>` : ''}${r.yaris ? `<span class="rz b">${kac(r.yaris.lig)} ligi, ${r.yaris.tur}. tur${r.yaris.sira ? ', ' + r.yaris.sira + '. sıra' : ''}</span>` : ''}"""),
+("const r = ISLETME.gunBitir(); if (!r) return;", "ISLETME.notSus = true; /* the page itself shows r.notlar */ const r = ISLETME.gunBitir(); if (!r) return;"),
 # 3 guest of the day: nothing for a job that was not done
 ("r.odul = p.puan >= 58 ? 750 : 300;", "r.odul = p.puan >= 58 ? 750 : p.puan >= 40 ? 300 : 0;"),
 # 4 "Ekibe ver": says what is missing; a worker may do the part he knows
