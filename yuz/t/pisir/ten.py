@@ -43,14 +43,14 @@ for k,f in S.items():
     h=np.array(HEDEF[k],float);kz=lin(h)/lin(ort);n=255*np.clip(lin(np.clip(n,1,255))*kz,0,1)**(1/2.2);gr=n.mean(-1,keepdims=True);n=gr+(n-gr)*1.06
     # even out big light and dark areas of the old picture (light comes from our lamps); dark skins: no grey shine
     L=lambda z:(z*[.3,.55,.15]).sum(-1,keepdims=True)
-    agz=np.maximum(AGIZ*.9,0)[...,None];genis=blur(n*(deri*(1-AGIZ)+1e-4)[...,None],55)/blur(deri*(1-AGIZ)+1e-4,55)[...,None];n=n*(h/np.clip(genis,20,255))**(.62*deri[...,None]*(1-agz))
-    koyu=k[0]=='a';ck=L(n)/L(h)*h;n=n+(ck-n)*((.72 if koyu else .22)*deri[...,None]*(1-agz))
+    agz=np.maximum(AGIZ*.9,0)[...,None];genis=blur(n*(deri*(1-AGIZ)+1e-4)[...,None],55)/blur(deri*(1-AGIZ)+1e-4,55)[...,None];n=n*(h/np.clip(genis,20,255))**((.85 if k[0]=='a' else .62)*deri[...,None]*(1-agz))
+    koyu=k[0]=='a';ck=L(n)/L(h)*h;n=n+(ck-n)*((.93 if koyu else .22)*deri[...,None]*(1-agz))
     if koyu: dk=np.array([158,92,84.])*(.95 if k[1]=='e' else 1.);n=n+(L(n)/L(dk)*dk-n)*(.75*np.maximum(0,ykr(DU))[...,None])
-    if koyu: b_=blur(n,10);n=n+(b_+np.clip(n-b_,-9,9)-n)*sst(-.13,-.05,v-sac)[...,None]*deri[...,None]
+    if koyu: b_=blur(n,10);n=n+(b_+np.clip(n-b_,-6,6)-n)*np.maximum(sst(-.13,-.05,v-sac),sst(.12,.15,u))[...,None]*deri[...,None]
     # round the eyes: the old picture has shadows and make-up in it; the soft part goes, lines and lids stay
     alc=blur(n,9);n=n+(alc*(h/np.clip(alc,25,255))**.68*[1.,.985,.985]-alc)*(GOZC*(1-.0*SAC))[...,None]
     # inside of the lids: flesh, not red
-    et=h*[.86,.62,.58];n=n+(et+(n-blur(n,8))*.4-n)*(ykr(dol((yz[...,3]>3.5).astype(float),var))>.5)[...,None]*.85
+    et=h*[.74,.52,.48];n=n+(et+(n-blur(n,8))*.4-n)*(ykr(dol((yz[...,3]>3.5).astype(float),var))>.5)[...,None]*.85
     ag=(ykr(dol(((yz[...,3]>2.5)&(yz[...,3]<3.5)).astype(float),var))>.5)[...,None];n=n+(h*[.60,.29,.27]+(n-blur(n,8))*.4-n)*ag*.9
     # scalp and neck: the tone of the skin, own structure stays weak
     alc=blur(n,14);ince=n-alc;kafa=h*[.985,.965,.95];boy=h*[.985,.96,.94];ince=np.clip(ince,-9,9);n=n+(kafa+ince*.42-n)*(SAC*.93)[...,None];n=n+(boy+ince*.6-n)*(BOYUN*(1-SAC))[...,None]

@@ -20,8 +20,8 @@
       if (!tut.bos) yazKayit(); tut = null; ADM = null; sonY = tt; if (q && q.dokunma) vurY = null; bak();
     }
     /** after a stroke: which nails are left, next picture */
-    function bak() { if (serbest || !alet) return; const a = AD.find(q => q.id === alet && adimO(q) < .93), L = eksikler(alet); if (!a && AD.some(q => q.id === alet)) { const s = adimlar().find(q => !q.bitti); if (s && !tamamS.has(alet + s.ad)) { tamamS.add(alet + s.ad); de(`${PARMAK.length && 'Tamam'}. Sırada: ${s.ad}.`); SES('tamam', .5); } return; } const g = SAHNE.K.g && GOR.indexOf(SAHNE.K.g.id); if (g >= 0 && L.length && !L.includes(g)) oto = .55; if (L.length && L.length < 3) de(`${L.map(f => PARMAK[f]).join(' ve ')} kaldı.`); }
-    const tamamS = new Set();
+    function bak() { if (serbest || !alet) return; const a = AD.find(q => q.id === alet && adimO(q) < .93), L = eksikler(alet); if (!a && AD.some(q => q.id === alet)) { const s = adimlar().find(q => !q.bitti); if (s && !tamamS.has(alet + s.ad)) { tamamS.add(alet + s.ad); de(`${PARMAK.length && 'Tamam'}. Sırada: ${s.ad}.`); SES('tamam', .5); } return; } const g = SAHNE.K.g && GOR.indexOf(SAHNE.K.g.id); if (g >= 0 && L.length && !L.includes(g)) { oto = .55; otoG = SAHNE.K.g; } if (L.length && L.length < 3) de(`${L.map(f => PARMAK[f]).join(' ve ')} kaldı.`); }
+    const tamamS = new Set(); let otoG = null;
     // ================================================================ time
     let sayac = 0, ilkT = true; function tik(dt) {
       tt += dt; if (ilkT) { ilkT = false; if (typeof ISIK !== 'undefined') ISIK.mod('tirnak', { merkez: G.getWorldPosition(V3()).add(V3(0, -5, 0)) }); } if (mesT > 0) mesT -= dt; sayac += dt;
@@ -31,7 +31,7 @@
         if (n.mikT !== undefined && tut && tut.n === n && alet === 'miknatis') n.kedi.g = min(1, n.kedi.g + dt * 1.25); n.zip = n.zip > 0 ? n.zip - dt : 0; if (n.kirli) n.yaz(); G4(n); n.U.uZaman.value = tt;
       }
       if (sayac > .25) { sayac = 0; const L = !serbest && !tut && alet && AD.some(q => q.id === alet && q.tek !== 'el') ? eksikler(alet) : []; N.forEach((n, i) => { n.ek = L.includes(i) ? 1 : 0; }); } for (const n of N) { const u = n.U.uEksik; u.value += ((n.ek && kilav && !tut ? 1 : 0) - u.value) * yumus(6, dt); }
-      if (oto > 0 && !tut) { oto -= dt; if (oto <= 0) { const L = eksikler(alet); if (L.length) { const g = SAHNE.K.g ? GOR.indexOf(SAHNE.K.g.id) : 0; SAHNE.gorus(GOR[L.find(f => f > g) ?? L[0]]); } } }
+      if (oto > 0 && !tut) { oto -= dt; if (SAHNE.K.g !== otoG) oto = 0; else if (oto <= 0) { const L = eksikler(alet); if (L.length) { const g = SAHNE.K.g ? GOR.indexOf(SAHNE.K.g.id) : 0; SAHNE.gorus(GOR[L.find(f => f > g) ?? L[0]]); } } }
       if (lamba) { lamba.t += dt; const t = lamba.t, a = sstep(0, .7, t) * (1 - sstep(2.6, 3.2, t)); lambaG.position.x = lerp(46, -1.4, a); lambaG.position.z = -2.2; if (t > 2.4 && !lamba.ok) { lamba.ok = 1; for (const n of N) { n.kuru = 1; n.surum++; } ADM = null; DONGU('lamba', false); SES('tamam', .7, 1.2); } if (t > 3.2) { lamba = null; lambaG.visible = false; bak(); } }
       // dust and cut pieces
       if (tozCan) { let c = 0; for (let i = 0; i < PM; i++) if (pl[i] > 0) { const o_ = i * 3; if (pv[o_ + 1] < -90) continue; pv[o_ + 1] -= 90 * dt; pp[o_] += pv[o_] * dt; pp[o_ + 1] += pv[o_ + 1] * dt; pp[o_ + 2] += pv[o_ + 2] * dt; if (pp[o_ + 1] < Y.y0 + .04) { pp[o_ + 1] = Y.y0 + .04; pv[o_ + 1] = -99; } c++; } pg.attributes.position.needsUpdate = true; tozCan = c > 0; }

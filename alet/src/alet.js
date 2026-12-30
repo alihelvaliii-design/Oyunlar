@@ -1,6 +1,7 @@
 // ALET: the tools of the salon, all built here from numbers, and the family of icons. Owner: team alet
 // yap(id, {renk}) → { g, poz(d, dt), at }. 1 = 1 cm. The working tip is the origin, +z goes into the work, the tool reaches back along -z, +y = its upper side.
 // Wide tools (tarak, firca, yuvarlakFirca, bigudi): their bristles point to +z, the long side lies on x, the handle goes to +x. fon, sprays: blow to +z, handle or bottle hangs down (-y).
+// havlu, bez, pamuk, kagit, salatalik: a pad with its face to +z. bant, folyo, motif lie in the x-z plane, y points away from the skin.
 // d (all optional): ac 0..1 opening, calis bool, guc 0..1, renk '#hex' colour of the cream/paint, yuru roll angle or stroke way. A tool held straight at the camera leans away by itself (lower right), so it never covers the work.
 const ALET = (() => {
   const T3 = THREE, v3 = (x, y, z) => new T3.Vector3(x, y, z);
