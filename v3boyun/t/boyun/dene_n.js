@@ -1,0 +1,1 @@
+const {KAFA,BEDEN,KISILER,THREE}=require('./yerel')(1);const k=KISILER.liste[5];const t=Date.now(),b=BEDEN.yap(k,{lod:1}),H=KAFA.yap(k);b.kafaYeri.add(H.g);b.poz('koltuk',{hemen:1});b.onluk(true);b.tik(.05);H.tik(.05);console.log(Date.now()-t,'ms',b.cape.m.geometry.attributes.position.count,H.geo.attributes.position.count,b.kafaYeri.position.toArray());
