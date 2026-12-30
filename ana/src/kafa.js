@@ -110,7 +110,7 @@ const KAFA = (() => {
   /** the neck stays with the shoulders while the head turns (uTers = inverse of the turn) */
   const BOYUN_N = 'float bw_=1.-smoothstep(-8.,-1.5,aP0.y+.3*min(0.,aP0.z));objectNormal=normalize(mix(objectNormal,(uTers*vec4(objectNormal,0.)).xyz,bw_));', BOYUN_P = 'transformed=mix(transformed,(uTers*vec4(transformed,1.)).xyz,bw_);';
   /** the body brings its own neck in the same place: ours lies .55 cm nearer to the eye there, so the two never mix in patches */
-  const BOYUN_Z = '#include <project_vertex>\n{vec4 q_=projectionMatrix*(mvPosition+vec4(0.,0.,.55*smoothstep(-.8,-2.4,aP0.y),0.));gl_Position.z=q_.z/q_.w*gl_Position.w;}';
+  const BOYUN_Z = '#include <project_vertex>\n{vec4 q_=projectionMatrix*(mvPosition+vec4(0.,0.,.6*smoothstep(-.8,-2.4,aP0.y)-1.4*smoothstep(4.9,6.1,length(aP0.xz))*smoothstep(-4.2,-5.8,aP0.y),0.));gl_Position.z=q_.z/q_.w*gl_Position.w;}';
   // light on skin: every colour goes a different way under it (red the furthest), the edge of a shadow is warm, thin parts (ears, wings of the nose) glow, two layers of gloss
   const TEN_ISIK = `
 float gol_=1.,ao_=1.,del_=1.,ince_=0.,oil_=1.;vec3 duz_;
@@ -133,10 +133,10 @@ gol_=1.;}
 {float k_=vP0.y+10.2-3.4*clamp((vP0.z+2.)/9.,0.,1.);if(k_<.25+.6*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;}
 vec2 hh=harita(vP0);vec2 gx_=dFdx(hh),gy_=dFdy(hh);if(abs(gx_.x)>.4)gx_.x=0.;if(abs(gy_.x)>.4)gy_.x=0.;
 vec4 tx_=mapTexelToLinear(texture2D(map,vUv));vec4 by_=texture2DGradEXT(uBoya,hh,gx_,gy_);oz_=texture2DGradEXT(uOzel,hh,gx_,gy_);vec4 ih_=texture2D(uIsikH,vUv);
-ao_=mix(ih_.r,1.,.16);if(vUv.x<.67){float ag_=exp(-pow(length(vec2(hh.x-.5,hh.y-.326)/vec2(.085,.02)),4.));ao_=mix(ao_,max(ao_,.4),ag_*.85);}/* the line between the lips stays warm, not black */del_=smoothstep(.17,.5,ao_);dud_=clamp(ih_.a*2.-1.,0.,1.);ince_=clamp(1.-ih_.a*2.,0.,1.);
+ao_=mix(ih_.r,1.,.16);if(vUv.x<.67){float ag_=exp(-pow(length(vec2(hh.x-.5,hh.y-.326)/vec2(.085,.02)),4.));ao_=mix(ao_,max(ao_,.4),ag_*.85);}/* the line between the lips stays warm, not black */del_=smoothstep(.17,.5,ao_);dud_=clamp(ih_.a*2.-1.,0.,1.);ince_=clamp(1.-ih_.a*2.,0.,1.)*mix(1.,smoothstep(.5,.85,ao_),smoothstep(.12,.08,abs(hh.x-.5))*step(vUv.x,.67));
 float fu_=abs(hh.x-.5);vec2 gp=vUv*vec2(16.98,21.4);g1_=texture2D(uGoz,mix(gp,gp*vec2(1.7,.5),dud_));vec4 g2=texture2D(uGoz,gp*.137+.31);
 pore_=.5+.75*exp(-pow(length((vec2(fu_,hh.y)-vec2(.035,.44))/vec2(.055,.09)),2.))+.35*smoothstep(.62,.7,hh.y)*(1.-smoothstep(.12,.2,fu_));pore_*=1.-.55*smoothstep(-1.,-4.,vP0.y);
-vec3 c_=tx_.rgb*uTon*mix(vec3(.42,.3,.3),vec3(1.),smoothstep(.17,.42,ao_));c_*=mix(vec3(1.),uDudak,dud_*.8);c_*=mix(1.,.8+.3*g1_.b,.6*mix(pore_,1.15,dud_))*mix(vec3(.95,.9,.9),vec3(1.04,1.05,1.05),g2.a);
+vec3 c_=tx_.rgb*uTon*mix(vec3(.42,.3,.3),vec3(1.),smoothstep(.17,.42,ao_));{float bd_=smoothstep(.075,.055,abs(hh.x-.5))*smoothstep(.355,.375,hh.y)*smoothstep(.47,.44,hh.y)*step(vUv.x,.67)*(1.-dud_)*(1.-smoothstep(.34,.72,ao_));c_=mix(c_,vec3(dot(c_,vec3(.3,.5,.2)))*vec3(.3,.17,.13),bd_);del_*=1.-.8*bd_;ince_*=1.-bd_;}/* nostrils are dark, not red */c_*=mix(vec3(1.),uDudak,dud_*.8);c_*=mix(1.,.8+.3*g1_.b,.6*mix(pore_,1.15,dud_))*mix(vec3(.95,.9,.9),vec3(1.04,1.05,1.05),g2.a);
 float yn=exp(-pow(length((vec2(fu_,hh.y)-vec2(.105,.41))/vec2(.05,.075)),2.)),bu_=exp(-pow(length((vec2(fu_,hh.y)-vec2(0.,.425))/vec2(.022,.03)),2.));c_*=mix(vec3(1.),vec3(1.06,.74,.72),clamp(yn*(.3+uUtan)+bu_*(.22+.3*uUtan)+oz_.g*.85,0.,1.));
 if(uCil>0.){vec2 q=hh*vec2(210.,132.),t=floor(q);float f=0.;for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 e=t+vec2(i,j),h=fract(sin(vec2(dot(e,vec2(127.1,311.7)),dot(e,vec2(269.5,183.3))))*43758.5453);f+=(1.-smoothstep(.1,.16+.3*h.y*h.x,length(q-e-h)))*step(h.x,.62);}c_*=mix(vec3(1.),vec3(.72,.5,.38),clamp(f,0.,1.)*uCil*.75*smoothstep(1.5,.6,length((vec2(fu_,hh.y)-vec2(.05,.455))/vec2(.1,.075)))*(1.-dud_));}
 for(int i=0;i<2;i++){float q=length((hh-uBen[i].xy)*vec2(66.,24.));c_=mix(c_,vec3(.09,.035,.02),.8*(1.-smoothstep(uBen[i].z*.6,uBen[i].z+.001,q))*step(.001,uBen[i].z));}

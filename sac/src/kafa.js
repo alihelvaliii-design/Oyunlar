@@ -133,7 +133,7 @@ gol_=1.;}
 {float k_=vP0.y+10.2-3.4*clamp((vP0.z+2.)/9.,0.,1.);if(k_<.25+.6*fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;}
 vec2 hh=harita(vP0);vec2 gx_=dFdx(hh),gy_=dFdy(hh);if(abs(gx_.x)>.4)gx_.x=0.;if(abs(gy_.x)>.4)gy_.x=0.;
 vec4 tx_=mapTexelToLinear(texture2D(map,vUv));vec4 by_=texture2DGradEXT(uBoya,hh,gx_,gy_);oz_=texture2DGradEXT(uOzel,hh,gx_,gy_);vec4 ih_=texture2D(uIsikH,vUv);
-ao_=mix(ih_.r,1.,.16);if(vUv.x<.67){float ag_=exp(-pow(length(vec2(hh.x-.5,hh.y-.326)/vec2(.085,.02)),4.));ao_=mix(ao_,max(ao_,.4),ag_*.85);}/* the line between the lips stays warm, not black */del_=smoothstep(.17,.5,ao_);dud_=clamp(ih_.a*2.-1.,0.,1.);ince_=clamp(1.-ih_.a*2.,0.,1.)*mix(1.,smoothstep(.5,.85,ao_),smoothstep(.12,.08,abs(hh.x-.5))*step(vUv.x,.67));
+ao_=mix(ih_.r,1.,.16);if(vUv.x<.67){float ag_=exp(-pow(length(vec2(hh.x-.5,hh.y-.326)/vec2(.085,.02)),4.));ao_=mix(ao_,max(ao_,.4),ag_*.85);}/* the line between the lips stays warm, not black */del_=smoothstep(.17,.5,ao_);dud_=clamp(ih_.a*2.-1.,0.,1.);ince_=clamp(1.-ih_.a*2.,0.,1.);
 float fu_=abs(hh.x-.5);vec2 gp=vUv*vec2(16.98,21.4);g1_=texture2D(uGoz,mix(gp,gp*vec2(1.7,.5),dud_));vec4 g2=texture2D(uGoz,gp*.137+.31);
 pore_=.5+.75*exp(-pow(length((vec2(fu_,hh.y)-vec2(.035,.44))/vec2(.055,.09)),2.))+.35*smoothstep(.62,.7,hh.y)*(1.-smoothstep(.12,.2,fu_));pore_*=1.-.55*smoothstep(-1.,-4.,vP0.y);
 vec3 c_=tx_.rgb*uTon*mix(vec3(.42,.3,.3),vec3(1.),smoothstep(.17,.42,ao_));c_*=mix(vec3(1.),uDudak,dud_*.8);c_*=mix(1.,.8+.3*g1_.b,.6*mix(pore_,1.15,dud_))*mix(vec3(.95,.9,.9),vec3(1.04,1.05,1.05),g2.a);
