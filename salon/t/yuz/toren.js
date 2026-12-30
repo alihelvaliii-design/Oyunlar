@@ -1,0 +1,3 @@
+// ceremony after the work in the real page: URL=…?is=kas&kim=1&serbest
+module.exports=async({ev,fr,shot,yaz,bek})=>{await ev(`BUS;for(let i=0;i<20;i++)SAHNE.adim(.05);0`);const T=()=>ev(`[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&/^(Bitti|Böyle bitsin)$/.test(b.textContent.trim())).map(b=>b.textContent.trim()+(b.click(),''))`);yaz(await T());await bek(500);yaz(await T());for(let i=0;i<10;i++){await bek(200)}
+yaz(await ev(`(()=>{let n=0;while(n++<400&&SAHNE.M.kafa.duygu()!=='mutlu')SAHNE.adim(.02);return [n,UI.ekran,SAHNE.M.kafa.duygu()]})()`));for(const [ad,n] of [['1',25],['2',35]]){await ev(`for(let i=0;i<${n};i++)SAHNE.adim(.02);0`);await shot(ad);yaz(ad,await ev(`['kapaliL','kisikL'].map(a=>SAHNE.M.kafa.ifade(a))`))}}

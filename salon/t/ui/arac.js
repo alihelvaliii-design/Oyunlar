@@ -1,7 +1,7 @@
 // helpers for the scenarios: checks of the layout, quick frames, real strokes on the face
 module.exports = ({ pg, ev, fr, shot, yaz, bas, bek, T }) => {
   const hata = [], A = {
-    hata, git: async (s, n = 3) => { const r = await bas(s); await A.kare(n); return r; }, kare: (n = 3, dt = .05) => pg.evaluate(([n, dt]) => { for (let i = 0; i < n; i++) SAHNE.adim(dt); }, [n, dt]), sure: async s => { for (let i = 0; i < s * 20; i += 40) await A.kare(Math.min(40, s * 20 - i)); },
+    hata, git: async (s, n = 3) => { const r = await bas(s); await A.kare(n); if (/bitti|say \.dg|sor/.test(s)) for (let i = 0; i < 150 && await ev('!!UI.mesgul'); i++) await bek(150); return r; }, kare: (n = 3, dt = .05) => pg.evaluate(([n, dt]) => { for (let i = 0; i < n; i++) SAHNE.adim(dt); }, [n, dt]), sure: async s => { for (let i = 0; i < s * 20; i += 40) await A.kare(Math.min(40, s * 20 - i)); },
     bekle: async (js, n = 60, dt = .1) => { for (let i = 0; i < n; i++) { if (await ev(js)) return true; await A.kare(3, dt); await bek(15); } hata.push('BEKLENDİ ' + js); return false; },
     /** nothing overlaps, nothing is cut off, everything can be hit */
     kontrol: async ad => { await bek(420); const L = await pg.evaluate(() => {
