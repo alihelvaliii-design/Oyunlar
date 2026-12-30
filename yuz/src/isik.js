@@ -9,7 +9,7 @@ vec3 film_(vec3 x){x=max(x,0.);float L=dot(x,vec3(.2126,.7152,.0722));vec3 a=egr
 `;
   // ---------------------------------------------------------------- shadows: the wider the further away the thing that throws it (blocker search, then a disc of samples). light.shadow.radius = texels of blur per unit of depth difference; small values = plain soft edge
   function golgeKur() {
-    const C = THREE.ShaderChunk, n = [5, 9, 14][V.q] || 9, b = [3, 5, 7][V.q] || 5, a = C.shadowmap_pars_fragment, i = a.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'), j = a.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', i); if (i < 0 || C.golge_) return; C.golge_ = a;
+    const C = THREE.ShaderChunk, n = [5, 9, 18][V.q] || 9, b = [3, 5, 8][V.q] || 5, a = C.shadowmap_pars_fragment, i = a.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'), j = a.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', i); if (i < 0 || C.golge_) return; C.golge_ = a;
     C.shadowmap_pars_fragment = `
 #ifndef GOLGE_N
 #define GOLGE_N ${n}

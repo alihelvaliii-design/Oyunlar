@@ -41,12 +41,12 @@ const HALK = (() => {
   function yerOf(p, q) {
     if (q.tur === 'bekle') { const s = p.slot = slot(p), y = SALON.yer('bekleme' + s) || SALON.yer('kapi'), r = rasgele((q.kimlik.tohum || 1) * 3 + (q.no || 0))(), poz = q.cay ? 'cay' : r < .34 ? 'telefon' : r < .58 ? 'dergi' : r < .8 ? 'otur' : 'bekle'; if (y.ayakta) return { ad: 'b' + s, p: y.p, yon: y.yon, poz: poz === 'otur' ? 'ayakta' : poz, o: { ayakta: 1 } }; return { ad: 'b' + s, p: y.p, yon: y.yon, once: on(y, 40), onceYon: y.yon, poz, o: { yuk: 43 }, otur: 1 }; }
     if (q.tur === 'koltuk') {
-      const a = yerAd(q); if (a.tur === 'tirnak') { const y = a.y; return { ad: a.ad, p: y.p, yon: y.yon, once: on(y, 4, y.p.x < 0 ? -58 : 58), onceYon: y.yon, poz: 'otur', o: { yuk: 52 }, otur: 1 }; }
-      if (a.tur === 'yikama') { const y = a.y; return { ad: a.ad, p: y.p, yon: y.yon, once: on(y, 74), onceYon: y.yon, poz: 'yatik', o: {}, otur: 1 }; }
+      const a = yerAd(q); if (a.tur === 'tirnak') { const y = a.y; return { ad: a.ad, p: y.p, yon: y.yon, once: on(y, 4, y.p.x < 0 ? -58 : 58), onceYon: y.yon, poz: 'manikur', o: { yuk: 52 }, otur: 1 }; }
+      if (a.tur === 'yikama') { const y = a.y; return { ad: a.ad, p: y.p, yon: y.yon, once: on(y, 100), onceYon: y.yon, poz: 'yatik', o: {}, otur: 1, cape: 1 }; }
       const y = a.y; return { ad: a.ad, p: y.p, yon: y.yon, once: on(y, -64), onceYon: y.yon + PI, poz: 'koltuk', o: {}, otur: 1, cape: 1, koltuk: q.i };
     }
     if (q.tur === 'calis') {
-      const a = yerAd(q), y = a.y, m = P.get(q.m), hz = m && m.hal === 'yerinde' && !m.don; p.hz = hz; if (a.tur === 'tirnak') return { ad: a.ad + 'c', p: on(y, 112), yon: y.yon + PI, once: on(y, 112, y.p.x < 0 ? -44 : 44), onceYon: y.yon + PI, poz: 'otur', o: { yuk: 48 }, otur: 1 };
+      const a = yerAd(q), y = a.y, m = P.get(q.m), hz = m && m.hal === 'yerinde' && !m.don; p.hz = hz; if (a.tur === 'tirnak') return { ad: a.ad + 'c', p: on(y, 112), yon: y.yon + PI, once: on(y, 112, y.p.x < 0 ? -44 : 44), onceYon: y.yon + PI, poz: 'manikurcu', o: { yuk: 52 }, otur: 1 };
       if (a.tur === 'yikama') { return { ad: a.ad + 'c' + hz, p: on(y, -58, 48), yon: y.yon - PI / 2, poz: hz ? 'calis' : 'ayakta', o: hz ? { is: 'tara', bas: [0, 104, 44] } : {} }; }
       return hz ? { ad: a.ad + 'c', p: on(y, -47), yon: y.yon, poz: 'calis', o: { is: ISP[q.is] || 'kes', bas: [0, 130, 47] }, bak: 0 } : { ad: a.ad + 'y', p: on(y, -34, 66), yon: y.yon - 1.1, poz: 'ayakta', o: { kol: 1 }, bak: q.m };
     }
