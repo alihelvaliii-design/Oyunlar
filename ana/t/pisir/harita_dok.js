@@ -1,0 +1,9 @@
+// node t/pisir/harita_dok.js out.bin W H u0 v0 u1 v1 : for each pixel of a map window the picture place (2 float32), -1 = none. Row 0 = top (v1)
+const fs=require('fs'),vm=require('vm'),R=__dirname+'/../../src/',[out,W,H,u0,v0,u1,v1]=process.argv.slice(2).map((x,i)=>i?+x:x);
+const c=vm.createContext({console,atob,KDOKU:{},THREE:{}});for(const f of['core','kafa_veri','kafa'])vm.runInContext(fs.readFileSync(R+f+'.js','utf8').replace(/^const (KAFA|KAFA_VERI)\b/m,'var $1'),c);
+const T=vm.runInContext('KAFA.duzey(2)',c),nq=T.nq,sira=[...Array(nq).keys()].sort((a,b)=>T.ada[a]-T.ada[b]||a-b),B=new Float32Array(W*H*2).fill(-1),Z=new Float32Array(W*H).fill(-1);
+sira.forEach((q,s)=>{if(T.ada[q]>1)return;for(let t=0;t<2;t++){const c=[0,1,2].map(k=>T.IX[s*6+t*3+k]),h=c.map(r=>[T.h[T.rp[r]*2],T.h[T.rp[r]*2+1]]);if(Math.max(...h.map(x=>x[0]))-Math.min(...h.map(x=>x[0]))>.5)continue;
+const p=h.map(([u,v])=>[(u-u0)/(u1-u0)*W,(v1-v)/(v1-v0)*H]),d=(p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[2][0]-p[0][0])*(p[1][1]-p[0][1]);if(Math.abs(d)<1e-9)continue;const z=c.map(r=>Math.hypot(T.aP0[r*3],T.aP0[r*3+2]-4));
+for(let y=Math.max(0,Math.floor(Math.min(...p.map(a=>a[1]))));y<Math.min(H,Math.ceil(Math.max(...p.map(a=>a[1])))+1);y++)for(let x=Math.max(0,Math.floor(Math.min(...p.map(a=>a[0]))));x<Math.min(W,Math.ceil(Math.max(...p.map(a=>a[0])))+1);x++){
+const X=x+.5-p[0][0],Y=y+.5-p[0][1],b1=(X*(p[2][1]-p[0][1])-(p[2][0]-p[0][0])*Y)/d,b2=((p[1][0]-p[0][0])*Y-X*(p[1][1]-p[0][1]))/d,b0=1-b1-b2;if(b0<-.001||b1<-.001||b2<-.001)continue;const zz=z[0]*b0+z[1]*b1+z[2]*b2,i=y*W+x;if(zz<=Z[i])continue;Z[i]=zz;B[i*2]=0;B[i*2+1]=0;c.forEach((r,k)=>{const w=[b0,b1,b2][k];B[i*2]+=T.uvA[r*2]*w;B[i*2+1]+=T.uvA[r*2+1]*w})}}});
+fs.writeFileSync(out,Buffer.from(B.buffer));console.log('n',T.n,'nr',T.nr,'nq',nq,'tri',T.IX.length/3);
