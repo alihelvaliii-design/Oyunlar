@@ -1,0 +1,2 @@
+// same people, same job, real page with its bars: for before and after pictures. KIM=5:kas,21:sakal
+module.exports=async({pg,ev,fr,shot,yaz})=>{for(const pk of (process.env.KIM||'5:kas').split(',')){const [p,is]=pk.split(':');await ev(`(()=>{SAHNE.isAc(KISILER.liste[${p}],'${is}',null,{tohum:2});const H=SAHNE.M.kafa;H.canli=false;for(let i=0;i<40;i++)SAHNE.adim(.04)})();0`);await pg.waitForFunction('KAFA.hazirMi()',null,{timeout:60000});await pg.waitForTimeout(700);await fr(4);await shot(p+is)}};

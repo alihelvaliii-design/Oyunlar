@@ -6,7 +6,9 @@ go agda 390 844 "is=kas&kim=5&tohum=2&q=0" t/v3/el.js SF=t/v3/b6.js &
 go hepsi 390 844 "is=kas&kim=5&tohum=2&q=0&serbest=1" t/v3/el.js SF=t/v3/f1.js &
 go cimbiz 390 844 "is=kas&kim=1&tohum=2&q=0" t/v2/dene1.js AL=jilet,cimbiz &
 go don 390 844 "q=0" t/v3/don2.js J=kas:5,kesim:5,sakal:21 &
-go eski1 390 844 "q=0" t/v3/eskioku.js IDS=kas,sakal,boya,kesim,agda,gun &
-go eski2 390 844 "q=0" t/v3/eskioku.js IDS=yikama,fon,makyaj,cilt,tirnak,topuz,gece &
+go eski1 390 844 "q=2" t/v3/eskioku.js IDS=sakal,kesim,gece &
+go eski2 390 844 "q=2" t/v3/eskioku.js IDS=makyaj,topuz,agda &
 go ilk 390 844 "q=0" t/v3/ilk.js &
+B=http://localhost:8127/dev.html; go gun1 390 844 "" t/ui/gun.js &
+go gun2 1280 720 "" t/ui/gun.js TOUCH= &
 wait; touch o/$P.bitti
