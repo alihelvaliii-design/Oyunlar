@@ -258,7 +258,7 @@ float nv=dot(n,v),kn=1.-clamp(abs(nv),0.,1.),g=.0024*(1.-.75*t),px=uPx*-m.z,e=ma
   }
   // ================================================================ one head
   /** how far the relaxed eye is open (cm): grown and awake, a little less with the years */
-  const ACIK = k => (k.cins === 'e' ? .8 : .86) - .2 * sstep(38, 74, k.yas || 30) + (rasgele((k.tohum || 1) * 5 + 1)() - .55) * .13;
+  const ACIK = k => (k.cins === 'e' ? .83 : .87) - .2 * sstep(38, 74, k.yas || 30) + (rasgele((k.tohum || 1) * 5 + 1)() - .55) * .13;
   const GULEN = { ac: .2, ileri: .25, gerik: .4, buz: 0 }, GOLM = new THREE.MeshBasicMaterial(), DUYGU = { normal: { gul: .03, elmaL: .06, elmaR: .06 }, mutlu: { gul: .4, gulUst: .24, gerik: .26, elmaL: .74, elmaR: .74, kasYukL: .14, kasYukR: .14 }, sasir: { kasYukL: .4, kasYukR: .4, kasIcL: .55, kasIcR: .55, acikL: .45, acikR: .45, ac: .24, buz: .2 }, uzgun: { uzgun: .5, kasIcL: .75, kasIcR: .75, kisikL: .1, kisikR: .1 }, kizgin: { kasAsaL: .75, kasAsaR: .75, sik: .35, burunL: .25, burunR: .25, kisikL: .15, kisikR: .15 } };
   function yap(k = {}) {
     const l = clamp(k.sv === undefined ? [1, 2, 2][V.q] : k.sv, 0, 2), T = duzey(l), KP = sekillen(k.sekil), g = new THREE.Group(); let X = KP.slice(0, NC * 3); for (const b of T.B) X = incelt(b, X);
@@ -311,6 +311,8 @@ float nv=dot(n,v),kn=1.-clamp(abs(nv),0.,1.),g=.0024*(1.-.75*t),px=uPx*-m.z,e=ma
       ifade(ad, w) { if (w === undefined) return B[ad] || 0; if (ad.startsWith('kapali')) goh[ad[6]] = w; B[ad] = w; yaz(ad); },
       /** both lids: 0 open .. 1 closed, kept until kapat(0) */
       kapat(w) { goh.L = goh.R = B.kapaliL = B.kapaliR = w; yaz('kapaliL'); yaz('kapaliR'); }, uygula,
+      /** for a photo: eyes open now, no blink for so many seconds */
+      poz(sn = 1.5) { H.kapat(0); kirp = kirpW = 0; kirpT = max(kirpT, sn); yaz('kapaliL'); yaz('kapaliR'); uygula(); },
       /** ray of the world → { p, n (head space), h: [u, v], t, adr } | null */
       isin(ray) {
         uygula(); g.updateWorldMatrix(true, false); mi.copy(g.matrixWorld).invert(); ry.copy(ray).applyMatrix4(mi); kureler(); const ox = ry.origin.x, oy = ry.origin.y, oz = ry.origin.z, dx = ry.direction.x, dy = ry.direction.y, dz = ry.direction.z, F = T.F, C = KB.c; let en = 1e9, bf = -1, b1 = 0, b2 = 0;
