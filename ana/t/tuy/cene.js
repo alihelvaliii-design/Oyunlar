@@ -1,0 +1,2 @@
+// only the chin: wax, strip, half pulled
+module.exports=async a=>{const{ev,shot,yaz}=a,o=await require('./ortak.js')(a);await o.adim(20);await ev('SAHNE.T.oto(false);SAHNE.gorus("cene",true);SAHNE.T.isi=40;SAHNE.T.alet="agda"');await o.adim(5);for(const d of [-1.3,-.5,.4,1.2])await o.sur([[d*.8,.552],[d,.565],[d*.9,.578]],5);await o.al('bant');const p=await o.px(0,.566);await o.bas(...p);await o.adim(1);await o.birak();await o.adim(12);await shot('b');await o.cek(4,0,'c');yaz(await ev('SAHNE.T.say'))};

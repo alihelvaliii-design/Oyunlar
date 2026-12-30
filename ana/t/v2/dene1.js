@@ -7,6 +7,6 @@ let k=await kas();yaz('kas',k);await shot('a');
 const cx=(k.x0+k.x1)/2,cy=(k.y0+k.y1)/2;await tp('touchStart',cx,cy);await fr(4);
 yaz('parmak',[cx,cy],'uc',await ev(`(()=>{const i=SAHNE.T.imlec();if(!i)return 0;const p=i.p.clone().project(SAHNE.C);return[(p.x+1)/2*V.w,(1-p.y)/2*V.h]})()`));await shot('b');await tp('touchEnd');await fr(5);
 for(const al of AL){await ev(`SAHNE.T.alet='${al}'`);await fr(3);const n0=(await kas()).n;const off=+(await ev('0'));
- for(let r=0;r<6;r++){const y=k.y0+(k.y1-k.y0)*(r/5),of=Math.max(12,Math.min(60,y*.5));await tp('touchStart',k.x0-4,y+of);await fr(1);for(let s=1;s<=8;s++){await tp('touchMove',k.x0+(k.x1-k.x0+8)*s/8,y+of);await fr(1)}await tp('touchEnd');await fr(1);await ev('for(let i=0;i<20;i++)SAHNE.adim(.033)')}
+ for(let r=0;r<6;r++){const y=k.y0+(k.y1-k.y0)*(r/5),of=0;await tp('touchStart',k.x0-4,y+of);await fr(1);for(let s=1;s<=8;s++){await tp('touchMove',k.x0+(k.x1-k.x0+8)*s/8,y+of);await fr(1)}await tp('touchEnd');await fr(1);await ev('for(let i=0;i<20;i++)SAHNE.adim(.033)')}
  yaz(al,n0,'->',(await kas()).n);await shot('c_'+al)}
 };

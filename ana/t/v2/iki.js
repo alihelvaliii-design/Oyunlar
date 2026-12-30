@@ -1,0 +1,3 @@
+// tray close up; long hair and a man with a beard all round; the photo; hair job back view
+module.exports=async({ev,fr,shot,yaz,w,h})=>{const A=n=>ev(`for(let i=0;i<${n};i++)SAHNE.adim(.05)`);
+for(const [ad,q,is] of JSON.parse(process.env.K||'[["uzun","k=>k.sac&&k.sac.uz>30&&k.cins!==\'e\'","cilt"],["sakal","k=>k.sakal","sakal"]]')){yaz(ad,await ev(`(()=>{const k=KISILER.liste.find(${q})||KISILER.liste[12];SAHNE.isAc(k,'${is}',null,{tohum:2,serbest:true,zor:.3});for(let i=0;i<20;i++)SAHNE.adim(.05);return k.ad})()`));for(const a of (process.env.ACI||'-1.95,-1.1,1.1,1.95').split(',')){await ev(`SAHNE.bakis.koy(${a})`);await A(45);await shot(ad+a)}}};

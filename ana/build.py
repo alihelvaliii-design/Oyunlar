@@ -1,7 +1,7 @@
 # Builds İlay Kuaför. No argument: dev.html (loads src/*.js). "hep": site/, pub/, offline.html. "site": also into the site repository and /home/user/ilay-kuafor.html
 import hashlib,json,os,re,shutil,sys
 B=os.path.dirname(os.path.abspath(__file__))+'/';SITE='site' in sys.argv[1:];HEP=SITE or 'hep' in sys.argv[1:];OFF='/home/user/ilay-kuafor.html' if SITE else B+'offline.html'
-MODS=[m for m in 'core kafa_veri kdoku kafa isik kisiler alet snd sac kas makyaj tirnak_veri tirnak beden_veri beden salon sahne isletme halk portre ui'.split() if os.path.exists(B+'src/'+m+'.js')]
+MODS=[m for m in 'core kafa_veri kdoku kafa isik kisiler alet snd sac kas makyaj tuy tirnak_veri tirnak beden_veri beden salon sahne isletme halk portre ui'.split() if os.path.exists(B+'src/'+m+'.js')]
 rd=lambda p:open(p,encoding='utf8').read()
 def wr(p,s):
     os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf8').write(s)

@@ -1,4 +1,4 @@
-# Bakes the head skins (only head, neck top, mouth inside, eye sockets) into our atlas: src/doku/*.webp and src/kdoku.js. Needs o/atlas.pkl (kafa.py) and o/ao.bin, o/poz.bin (ao.js)
+# Bakes the head skins (only head, neck top, mouth inside, eye sockets) into our atlas: src/doku/*.webp and src/kdoku.js. Needs o/atlas.pkl (kafa.py) and o/ao.bin, o/poz.bin, o/kiv.bin (ao.js)
 import os,sys,pickle,base64,io;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from mh import KOK,D;from PIL import Image,ImageDraw,ImageFilter;import numpy as np
 a=pickle.load(open(KOK+'o/atlas.pkl','rb'));AW,AH=a['AW'],a['AH'];px=a['A']*[AW,AH]
@@ -29,6 +29,7 @@ KASM=np.exp(-((v-.592-.02*np.minimum(1,u/.05))/.034)**4)*sst(.003,.02,u)*(1-sst(
 YANAK=np.exp(-((u-.095)/.04)**2-((v-.42)/.05)**2)*deri;AGIZ=np.exp(-(X/3.4)**4-((Y-2.75)/1.5)**4)*sst(8,9.5,Z)*deri
 GOZC=np.exp(-((abs(X)-3.1)/2.7)**4-((Y-8.35)/1.75)**4)*sst(6.5,8,Z)*(1-np.exp(-((abs(X)-2.95)/1.45)**4-((Y-7.42)/.46)**4))*deri # round the eyes without the rims
 KAPAK=np.exp(-((abs(X)-2.95)/1.75)**6)*sst(7.42,7.6,Y+.05*(abs(X)-2.95)**2)*(1-sst(8.25,8.65,Y))*sst(6.,7.4,Z)*deri
+ACIK=ykr(dol(ao[...,0],var));BURUNK=np.exp(-(X/2.35)**6)*sst(3.5,4.3,Y)*(1-sst(7.7,8.6,Y))*sst(8.3,9.4,Z)*sst(.5,.72,ACIK)*deri # sides of the nose
 SAKAK=sst(.128,.155,u)*(1-sst(.225,.25,u))*sst(.26,.36,v)*(1-sst(.6,.7,v))*deri
 os.makedirs(KOK+'src/doku',exist_ok=True);J=[];top=0;dudak=None;lin=lambda c:(c/255)**2.2
 for k,f in S.items():
@@ -51,6 +52,11 @@ for k,f in S.items():
     if koyu: b_=blur(n,10);n=n+(b_+np.clip(n-b_,-6,6)-n)*np.maximum(sst(-.13,-.05,v-sac),sst(.12,.15,u))[...,None]*deri[...,None]
     # round the eyes: the old picture has shadows and make-up in it; the soft part goes, lines and lids stay
     alc=blur(n,9);n=n+(alc*(h/np.clip(alc,25,255))**.68*[1.,.985,.985]-alc)*(GOZC*(1-.0*SAC))[...,None]
+    # skin under and round the brow: no darker band
+    ka=np.exp(-((v-.583-.012*np.minimum(1,u/.05))/.052)**4)*(1-sst(.12,.15,u))*deri;alc=blur(n,5);n=n+(alc*(h*[.995,.985,.98]/np.clip(alc,25,255))**.9-alc)*ka[...,None]
+    # sides of the nose and corners of the mouth: painted shadow goes, that is the work of our light; lips nearly as light as the skin, the colour comes from the shader
+    alc=blur(n,11);n=n+(alc*(h*[.985,.95,.945]/np.clip(alc,25,255))**(.45 if koyu else .8)-alc)*BURUNK[...,None]
+    if not koyu: dm=np.clip(ykr(DU)*1.05,0,1);alc=blur(n*dm[...,None],7)/np.maximum(blur(dm,7),.05)[...,None];n=n+(alc*(h*[.93,.885,.89]/np.clip(alc,25,255))**.86*1.-alc)*dm[...,None];e_=np.exp(-(X/4.1)**4-((Y-2.7)/1.9)**4)*sst(8,9.5,Z)*deri*(1-dm);alc=blur(n,9);n=n+(alc*(h*[.985,.955,.95]/np.clip(alc,25,255))**.7-alc)*e_[...,None]
     # upper lid from the lashes to the fold: gets long when the eye closes, so no old make-up and no streaks there
     ku=blur(n,16);n=n+(h*[.955,.90,.885]*.75+ku*.25+np.clip(n-blur(n,3),-4,4)-n)*(KAPAK*.94)[...,None]
     # temples to the ears: weak spots of the old picture (hair, patches) go, fine structure stays
@@ -61,7 +67,7 @@ for k,f in S.items():
     # scalp and neck: the tone of the skin, own structure stays weak
     alc=blur(n,14);ince=n-alc;kafa=h*[.985,.965,.95];boy=h*[.985,.96,.94];ince=np.clip(ince,-9,9);n=n+(kafa+ince*.42-n)*(SAC*.93)[...,None];n=n+(boy+ince*.6-n)*(BOYUN*(1-SAC))[...,None]
     n=np.clip(n,0,255).astype(np.uint8);o=Image.fromarray(n);b=io.BytesIO();o.save(b,'WEBP',quality=88,method=6);open(KOK+f'src/doku/{k}.webp','wb').write(b.getvalue());top+=len(b.getvalue());J.append(f"{k}:'data:image/webp;base64,{base64.b64encode(b.getvalue()).decode()}'")
-# light map: grey = open sky; alpha .5 + lips/2 - thin flesh/2
+# light map: R = open sky, G B = .5 + curvature / 2 (1/cm, + bulge, - hollow); alpha .5 + lips/2 - thin flesh/2
 A1=dol(ao[...,0],var);A1=np.where(yz[...,3]>2.5,np.minimum(A1,.25),A1);ince=np.clip(dol(ao[...,1],var)*2.2,0,1)*((yz[...,3]>.5)&(yz[...,3]<2.5))*sst(.25,.6,A1);du=DU;al=np.clip(.5+.5*du-.46*ince*(1-du),0,1)
-o=Image.fromarray(np.dstack([np.uint8(np.clip(A1,0,1)*255)]*3+[np.uint8(al*255)]),'RGBA');b=io.BytesIO();o.save(b,'WEBP',quality=88,method=6,exact=True);o.save(KOK+'o/isikharita.png');print('light map KB',len(b.getvalue())//1024)
-open(KOK+'src/kdoku.js','w').write('// Baked by t/pisir/ten.py from CC0 skins of MakeHuman: only head, neck and mouth. KDOKU_ISIK: open sky (grey), alpha .5 + lips/2 - thin flesh/2\nconst KDOKU = {\n'+',\n'.join(J)+"\n};\nconst KDOKU_ISIK = 'data:image/webp;base64,"+base64.b64encode(b.getvalue()).decode()+"';\n");print(len(J),'skins KB',top//1024)
+kv=dol(np.fromfile(KOK+'o/kiv.bin','<f4').reshape(H2,W2,4)[...,0],var);kv=np.uint8(np.clip(.5+.5*np.where(yz[...,3]>2.5,0,kv),0,1)*255);o=Image.fromarray(np.dstack([np.uint8(np.clip(A1,0,1)*255),kv,kv,np.uint8(al*255)]),'RGBA');b=io.BytesIO();o.save(b,'WEBP',quality=90,method=6,exact=True);o.save(KOK+'o/isikharita.png');print('light map KB',len(b.getvalue())//1024)
+open(KOK+'src/kdoku.js','w').write('// Baked by t/pisir/ten.py from CC0 skins of MakeHuman: only head, neck and mouth. KDOKU_ISIK: R open sky, G .5 + curvature/2, alpha .5 + lips/2 - thin flesh/2\nconst KDOKU = {\n'+',\n'.join(J)+"\n};\nconst KDOKU_ISIK = 'data:image/webp;base64,"+base64.b64encode(b.getvalue()).decode()+"';\n");print(len(J),'skins KB',top//1024)
