@@ -147,7 +147,7 @@ const HALK = (() => {
       if (az && !p.b.yuruyor && !p.don) { if ((n++ & 1) === bez) p.b.tik(dt * 2); } else p.b.tik(dt * yavas(p)); G.push(p.b.g); } SALON.ayaklar(G); if (V.q) aynaSec();
   }
   /** in the mirrors: only the few who are near the camera */
-  const AY = new Map(); function aynaSec() { AY.clear(); const c = SAHNE.C.position; [...P.values()].map(p => [p.b.g.position.distanceTo(c), p.b.g]).sort((a, b) => a[0] - b[0]).slice(0, V.q > 1 ? 5 : 3).forEach(([, g]) => AY.set(g, 1)); }
+  const AY = new Map(); function aynaSec() { AY.clear(); const c = SAHNE.C.position; [...P.values()].map(p => [p.b.g.position.distanceTo(c), p.b.g]).sort((a, b) => a[0] - b[0]).slice(0, V.q > 1 ? P.size > 8 ? 4 : 5 : 3).forEach(([, g]) => AY.set(g, 1)); }
   function gizle() { if (gizli) return; gizli = true; for (const p of P.values()) p.b.g.visible = false; SALON.ayaklar([]); }
   if (typeof BUS !== 'undefined') BUS.on('musteri', o => { if (!o) return; if (o.k === 'gitti') { const A = ISLETME.A, ben = !o.personel && A && A.no === o.no && o.puan !== undefined; /* the player's own customer: the message carries no person */ if (ben) o = { no: o.no, puan: o.puan, para: o.para || 1, kim: o.kim || A.m.kimlik }; ODE.set(o.no, { para: o.para, puan: o.puan, kizgin: o.para === undefined }); if (o.para !== undefined && o.kim && !o.personel) { const g = ISLETME.D && ISLETME.D.gecmis[o.kim.id], q = Object.assign({}, o.kim), d = g && g.degis; if (d) for (const a in d) if (d[a] && typeof d[a] === 'object') q[a] = Object.assign({}, q[a], d[a]); CIK.push({ no: o.no, kim: q, para: o.para, puan: o.puan, t: V.t }); } } if (o.k === 'kalkti' && o.koltuk === 0) sonKalkan = o.no; });
   addEventListener('pointerdown', () => { if (atla) atla(); }, true);
