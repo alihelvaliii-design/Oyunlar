@@ -1,7 +1,7 @@
 // KISILER: the people of the neighbourhood. liste = fixed cast (ids stay for ever: saves use them), uret(seed, {cins, yas}) = endless others, bul(id). Owner: team yuz
 // sekil holds only what differs from the basic face of a woman or man (temel); everybody is of age, dressed and pleasant to look at
 const KISILER = (() => {
-  const KB = { gozBoy: .26, gozH1: .3, gozH2: .35, gozDis: .15, ceneUcgen: .22, ceneEn: -.18, ceneKem: -.3, kafa_oval: .1, kafa_ters: .06, burunEn3: -.35, burunUcEn: -.3, burunH: -.38, burunKanat: -.25, burunUc: .1, ustDudak: .32, altDudak: .34, askYayi: .35, agizKose: .44, yanakKem: .12, kasCik: -.45, boyunEn: -.4, kulakAcik: -.5, kulakBoy: -.2 };
+  const KB = { gozBoy: .36, burunEn1: -.2, burunEn2: -.22, burunHac: -.15, gozH1: .3, gozH2: .35, gozDis: .15, ceneUcgen: .22, ceneEn: -.18, ceneKem: -.3, kafa_oval: .1, kafa_ters: .06, burunEn3: -.35, burunUcEn: -.3, burunH: -.38, burunKanat: -.25, burunUc: .1, ustDudak: .32, altDudak: .34, askYayi: .35, agizKose: .44, yanakKem: .12, kasCik: -.45, boyunEn: -.4, kulakAcik: -.5, kulakBoy: -.2 };
   const EB = { erkek: 1, gozBoy: .14, gozH1: .2, gozH2: .3, kasCik: -.25, kulakAcik: -.45, burunUcEn: -.15, burunH: -.18, altDudak: .15, ceneBoy: -.1, ceneUcgen: .1, agizKose: .34, yanakKem: .1 };
   /** own traits said a little louder, so that people differ at a glance */
   const vurgu = (s, w) => { const o = {}; for (const k in s) { const m = /^(burun|agiz|cene|yanak|gozAra|gozI|gozD|gozK|alin|ust|alt|kas[YA]|filtrum|asim)/.test(k) ? w : /^kafa/.test(k) ? 1.35 : 1; o[k] = +clamp(s[k] * m, -.85, .85).toFixed(3); } return o; };
