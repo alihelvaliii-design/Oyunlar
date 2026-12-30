@@ -1,0 +1,2 @@
+// how long are the eyes shut (blink) in the shop's bench, before and after the picture
+module.exports = async ({ ev, fr, yaz, bek, pg }) => { await fr(3, .05); const say = () => pg.evaluate(() => { let n = 0, L = []; for (let i = 0; i < 600; i++) { SAHNE.M.kafa.tik(.033); const a = SAHNE.M.kafa.ifade('kapaliL'); if (a > .5) { n++; } if (i % 60 === 0) L.push(+a.toFixed(2)); } return [n / 600, L]; }); yaz('önce', await say()); await bek(600); await fr(3, .05); await bek(300); await fr(3, .05); yaz('sonra', await say(), await ev('SAHNE.M.kafa.canli')); };
