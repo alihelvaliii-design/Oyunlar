@@ -87,13 +87,17 @@ def ic(klas,ad,az=None):
     t=giysi(klas,ad);X=(t['otur'](P0)-PV)*10;f=t['F'];cc=X[f].mean(1);nr=np.cross(X[f[:,2]]-X[f[:,0]],X[f[:,3]]-X[f[:,1]]);nr/=np.linalg.norm(nr,axis=1)[:,None]+1e-9
     if az: f=f[az(cc,nr)]
     v=np.unique(f);y=np.zeros(len(X),int);y[v]=np.arange(len(v));return X[v],y[f]
-dx,df=ic('teeth','teeth_base',lambda c,n:(n[:,2]>-.15)&(c[:,2]>4.6)); orta=(noktalar(C)[0,1]+noktalar(C)[2,1])/2
+dx,df=ic('teeth','teeth_base',lambda c,n:(n[:,2]>-.15)&(c[:,2]>5.4)&(c[:,1]>.1)&(c[:,1]<3.25)); orta=(noktalar(C)[0,1]+noktalar(C)[2,1])/2
 lx,lf=ic('tongue','tongue01');print('teeth',len(dx),len(df),'tongue',len(lx),len(lf),'ust/alt',noktalar(C)[:4].round(2).tolist())
 cd=dx[df].mean(1);par=np.arange(len(dx))
 for q in df:
     a=bul(q[0])
     for k in q[1:]: par[bul(k)]=a
 gr=np.array([bul(i) for i in range(len(dx))]);alt=np.zeros(len(dx),np.uint8)
-for g in np.unique(gr): alt[gr==g]=dx[gr==g][:,1].mean()<orta
-veri=dict(olc=OLC,n=len(V),nf=len(F2),P=b64(np.round(np.r_[C[V],noktalar(C)]*OLC).astype(np.int16)),F=b64(F2.astype(np.uint16)),T=b64(T2.astype(np.uint16)),nt=len(A),A=b64(np.round(A*65535).astype(np.uint16)),ada=b64(np.array([{4:0,1:1,3:2,0:3,2:3}[i] for i in fada],np.uint8)),gozR=float(GR_.mean()),dis=dict(n=len(dx),P=b64(np.round(dx*OLC).astype(np.int16)),F=b64(df.astype(np.uint16)),alt=b64(alt)),dil=dict(n=len(lx),P=b64(np.round(lx*OLC).astype(np.int16)),F=b64(lf.astype(np.uint16))),K=KY)
+et=np.zeros(len(dx),np.uint8) # gums are one big part for both jaws: alt = 0..255 goes with the lower jaw, et = 1 gum
+for g in np.unique(gr):
+    m=gr==g;p=dx[m]
+    if m.sum()>200: et[m]=1;alt[m]=np.uint8(255*np.clip((orta+.25-p[:,1])/.5,0,1))
+    else: alt[m]=255*(p[:,1].mean()<orta)
+veri=dict(olc=OLC,n=len(V),nf=len(F2),P=b64(np.round(np.r_[C[V],noktalar(C)]*OLC).astype(np.int16)),F=b64(F2.astype(np.uint16)),T=b64(T2.astype(np.uint16)),nt=len(A),A=b64(np.round(A*65535).astype(np.uint16)),ada=b64(np.array([{4:0,1:1,3:2,0:3,2:3}[i] for i in fada],np.uint8)),gozR=float(GR_.mean()),dis=dict(n=len(dx),P=b64(np.round(dx*OLC).astype(np.int16)),F=b64(df.astype(np.uint16)),alt=b64(alt),et=b64(et)),dil=dict(n=len(lx),P=b64(np.round(lx*OLC).astype(np.int16)),F=b64(lf.astype(np.uint16))),K=KY)
 s='// Baked by t/pisir/kafa.py from the CC0 data of MakeHuman. Do not edit\nconst KAFA_VERI = '+json.dumps(veri,separators=(',',':'))+';\n';open(KOK+'src/kafa_veri.js','w').write(s);print('keys',len(KY),'KB',len(s)//1024)

@@ -228,8 +228,11 @@ def resim():
         for t in q.FT[a[q.FT[:,0]]==r[1]]: dr.polygon([(PAY+(u[0]-r[2])*r[6],PAY+(r[5]-u[1])*r[6]) for u in q.UV[t]],fill=255)
         ic=np.asarray(mk)>0
         l=al(L);A=al(ao) if ao is not None else 1.;
-        if q.ad in('tisort','kazak','gomlek','bluz','etek'): s=np.asarray(A)**1.0
-        else: s=l*(np.asarray(A) if q.ad in('jean',) else 1.)
+        if ao is not None: # black in their shadow picture means 'hidden under another cloth': no shadow for us
+            A=np.asarray(A).copy();koy=np.asarray(Image.fromarray(((A<.2)*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(2)))/255.;A=A*(1-koy)+(np.median(A[ic&(A>.2)]) if (ic&(A>.2)).any() else 1)*koy;A=np.clip(A,.5,1)
+        if q.ad in('tisort','kazak','gomlek','bluz','etek'): s=A
+        elif q.ad=='kumas': s=np.maximum(l,np.median(l[ic])*.9)
+        else: s=l*(A if q.ad in('jean',) else 1.)
         s=np.broadcast_to(s,l.shape).copy();md=np.median(s[ic]) if ic.any() else 1;s=s/max(md,.02)
         if q.tile in('spor','klasik','bot'): s=1+(s-1)*.8
         s=np.clip(s,.15,1.75);
@@ -284,4 +287,4 @@ print('raw KB',len(ham)//1024,'packed KB',len(pk)//1024,{k:v//1024 for k,v in SA
 im=resim();im.save(KOK+'o/kumas.png');bb=io.BytesIO();im.save(bb,'WEBP',quality=int(os.environ.get('KAL',62)),method=6);print('picture KB',len(bb.getvalue())//1024)
 r2=lambda A:[[round(float(x),2) for x in v] for v in A]
 veri=dict(olc=OLC,boy=len(ham),kemik=KEM,ana=[KEM.index(ANA[k]) if ANA[k] else -1 for k in KEM],J=r2(J0),JK={k:r2(JK[k]) for k in KEY},key=KEY,parca=L_,ton=tonlar(),Z=b64(pk),resim='data:image/webp;base64,'+b64(bb.getvalue()))
-s='// Baked by t/pisir/beden.py from the CC0 data of MakeHuman. Do not edit\nconst BEDEN_VERI = '+json.dumps(veri,separators=(',',':'))+';\n';open(KOK+'src/beden_veri.js','w').write(s);print('file KB',len(s)//1024)
+s='// Baked by t/pisir/beden.py from the CC0 data of MakeHuman. Do not edit\nconst BEDEN_VERI = '+json.dumps(veri,separators=(',',':'))+';\n';f_=KOK+'src/beden_veri.js';es=[l for l in open(f_,encoding='utf8') if l.startswith('const BEDEN_ONLUK')] if os.path.exists(f_) else [];open(f_,'w').write(s+''.join(es));print('file KB',len(s)//1024)

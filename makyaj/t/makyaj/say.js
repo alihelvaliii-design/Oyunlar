@@ -1,0 +1,3 @@
+module.exports=async({pg,ev,fr,shot,yaz})=>{await pg.addScriptTag({path:__dirname+'/kisi.js'});await ev(`AC(1,'makyaj','gece')`);await fr(2);await pg.waitForFunction('KAFA.hazirMi()');await fr(1);await ev('BITIR()');
+yaz(await ev(`(()=>{const mk=SAHNE.M.makyaj,o=[];for(const [u,d] of [[.362,.05],[.3645,.05],[.3515,.053],[.361,.066]])o.push([u,d,mk.oku('far',u,.498+d).toFixed(2),mk.oku('far',u,.498+d,'p').toFixed(2)].join(' '));return o.join(' | ')+' ms '+mk.sure})()`))
+await ev(`SAHNE.gorus('gozSol',true);SAHNE.T.kilavuz=false;SAHNE.T.gozTut=1`);await fr(8,.05);await shot('k1');await ev(`SAHNE.T.gozTut=0;SAHNE.T.gozAc()`);await fr(8,.05);await shot('k2');require('child_process').execSync('python3 -I t/grid.py o/s.jpg 2 .8 o/m_k1.png o/m_k2.png')}

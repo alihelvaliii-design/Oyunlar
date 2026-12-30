@@ -1,5 +1,5 @@
-// baseline look: ORNEK people or KISILER by KIM=0,1,2 ; VIEWS
-module.exports=async({pg,ev,fr,shot,yaz})=>{await pg.addScriptTag({path:__dirname+'/../bos_is.js'});const L=(process.env.KIM||'0,1,2').split(',').map(Number),G=(process.env.G||'on,yan,yakin').split(',');
-yaz(await ev(`(()=>{const T=KAFA.duzey(2);return [T.nq,T.pay,T.n,T.nr,KAFA.duzey(1).nq]})()`));
-for(const i of L){await ev(`SAHNE.isAc((typeof KISILER!=='undefined'?KISILER.liste:SAHNE.ORNEK)[${i}],'bos')`);await fr(6);await pg.waitForFunction('KAFA.hazirMi()');for(const g of G){await ev(`SAHNE.gorus('${g}',true)`);await fr(1);await shot(i+g)}}
+// looks at people: KIM=0,1 (KISILER or ORNEK) G=on,goz,… ; JS="text run after opening (H = head)"
+const Y={on:{bak:[0,6,0],uzak:92},yan:{bak:[0,6,0],yon:[1,.05,.25],uzak:92},ark:{bak:[0,3,0],yon:[.2,.0,-1],uzak:92},alt:{bak:[0,1,5],yon:[.1,-.7,1],uzak:70},yakin:{bak:[0,6,8],yon:[.25,.05,1],uzak:52},goz:{bak:[3,8,9],yon:[.1,.0,1],uzak:27,fov:20},gozyan:{bak:[3,7.6,9],yon:[.9,.1,.8],uzak:27,fov:20},agiz:{bak:[0,3,10],yon:[.15,.0,1],uzak:27,fov:22},kas:{bak:[2.6,9.3,9],yon:[.1,.1,1],uzak:26,fov:15},port:{bak:[0,6.5,4],yon:[.35,.03,1],uzak:80,fov:20}};
+module.exports=async({pg,ev,fr,shot,yaz,bek})=>{await pg.addScriptTag({path:__dirname+'/../bos_is.js'});const E=process.env;for(const f of (E.EK||'').split(',').filter(Boolean))await pg.addScriptTag({path:f});const L=(E.KIM||'0,1,2').split(',').map(Number),G=(E.G||'on,yan,yakin').split(',');
+for(const i of L){await ev(`SAHNE.isAc((typeof KISILER!=='undefined'?KISILER.liste:SAHNE.ORNEK)[${i}],'bos');SAHNE.K.G=${JSON.stringify(Object.entries(Y).map(([id,v])=>({id,ad:id,...v})))};window.H=SAHNE.M.kafa;H.canli=${!!E.CANLI};0`);await fr(4);if(E.JS){await ev(E.JS+';0');await fr(12,.05)}await pg.waitForFunction('KAFA.hazirMi()');for(const g of G){await ev(`SAHNE.gorus('${g}',true)`);await fr(1);await shot(i+g)}}
 yaz(await ev(`SAHNE.R.info.render`))}

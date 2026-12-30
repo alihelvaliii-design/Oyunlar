@@ -28,9 +28,10 @@ _w=yay(W,5);_k=np.clip((_w[:,1]+_w[:,0]*(yay((W[:,1:4].sum(1,keepdims=True)>.05)
 # ---- pose: splay (deg, + = little finger side), pitch of the three phalanges (deg, down), roll
 POZ={1:(-44,(24,-7,-6),52),2:(-11,(-1,13,9),13),3:(-1.5,(0,14,10),0),4:(8,(0,14,10),-4),5:(20,(1,13,9),-9)}
 def rod(k,a,v): k=nz(k);return v*np.cos(a)+np.cross(k,v)*np.sin(a)+k*(v@k)*(1-np.cos(a))
+YS={}
 def tirnakYon(X,J,f):
     "where the nail looks: the flattest big patch round the end of the last phalanx"
-    a=J(f,3);b=J(f,3,'tail');e=nz(b-a);L=np.linalg.norm(b-a);c=X[F1];m=c.mean(1);z=(m-a)@e/L;r=np.linalg.norm((m-a)-((m-a)@e)[:,None]*e,axis=1);s=(z>.55)&(z<.92)&(r<1.2);v=np.cross(c[s][:,2]-c[s][:,0],c[s][:,3]-c[s][:,1]);w=np.linalg.norm(v,axis=1);N=v/w[:,None];k=(N@N.T>.97)@w;return nz(N[(N@N[k.argmax()]>.97)].mean(0))
+    a=J(f,3);b=J(f,3,'tail');e=nz(b-a);L=np.linalg.norm(b-a);c=X[F1];m=c.mean(1);z=(m-a)@e/L;r=np.linalg.norm((m-a)-((m-a)@e)[:,None]*e,axis=1);s=(z>.55)&(z<.92)&(r<1.2);s=YS.setdefault(('s',f),s);v=np.cross(c[s][:,2]-c[s][:,0],c[s][:,3]-c[s][:,1]);w=np.linalg.norm(v,axis=1);N=v/w[:,None];k=(N@N.T>.97)@w;q=YS.setdefault(('n',f),N@N[k.argmax()]>.97);return nz((N*w[:,None])[q].sum(0)) # the same quads for every shape
 def pozla(P):
     "whole body in dm → hand on the table in cm; origin on the table level under the middle knuckle"
     J=lambda f,k,e='head':JJ(P,f'finger{f}-{k}.L',e);w=JJ(P,'wrist.L','head');a=nz(J(3,1)-w);l=J(2,1)-J(5,1);l=nz(l-a*(l@a));u=np.cross(l,a);R0=np.stack([-l,u,a]);assert np.linalg.det(R0)>.99,np.linalg.det(R0)
@@ -50,7 +51,7 @@ def pozla(P):
 X0,JT=pozla(P0);yer=np.quantile(X0[:,1],.002)
 SKL={}
 for ad,dl in {**MAKRO,**{k:hedef(f'armslegs/l-hand-{v}') for k,v in {'uzunE':'fingers-length-incr','kisaE':'fingers-length-decr','kalinE':'fingers-diameter-incr','inceE':'fingers-diameter-decr'}.items()}}.items():
-    x,_=pozla(P0+dl);SKL[ad]=x-X0
+    x,_=pozla(P0+dl);d=x-X0;k=np.clip((X0[:,2]+13)/4,0,1)[:,None];d[:,2]*=.25+.75*k[:,0];SKL[ad]=d
 # ---- nail frames: cuticle middle, end of the bed, left and right edge → nearest control corner + difference
 TN={1:(0,.6,1.42,2.42),2:(.07,.52,1.03,2.28),3:(-.02,.54,1.04,2.2),4:(-.02,.51,1.08,2.28),5:(0,.41,1.03,1.68)};TIR=[]
 for f in range(1,6):
@@ -173,17 +174,19 @@ def bol(P,Fc,Uv,Tc,AT):
             eu[f,k]=j
     UL=np.concatenate([Uv,np.array(ex),Uv[Tc].mean(1)]);fu=nu+len(ex)+np.arange(nf);T2=np.stack([np.stack([Tc[:,k],eu[:,k],fu,eu[:,(k+3)%4]],1) for k in range(4)],1).reshape(-1,4)
     return inc(P,1),F2,UL,T2,inc(AT,0)
-fw5=np.stack([W[:,(f-1)*3+1:(f-1)*3+4].sum(1) for f in range(1,6)],1);UU=np.concatenate([UALL,MHU],1);P2,F2,U2,T2,A2=bol(X0,F1,UU,TA,fw5);P2,F2,U2,T2,A2=bol(P2,F2,U2,T2,A2)
+fw5=np.stack([W[:,(f-1)*3+1:(f-1)*3+4].sum(1) for f in range(1,6)],1);UU=np.concatenate([UALL,MHU],1);_p,_f,M2,Q2,_a=bol(X0,F1,UV1,T1,fw5);_p,_f,M2,Q2,_a=bol(_p,_f,M2,Q2,_a);P2,F2,U2,T2,A2=bol(X0,F1,UU,TA,fw5);P2,F2,U2,T2,A2=bol(P2,F2,U2,T2,A2)
 N2=np.zeros_like(P2);q=np.cross(P2[F2[:,2]]-P2[F2[:,0]],P2[F2[:,3]]-P2[F2[:,1]])
 for k in range(4): np.add.at(N2,F2[:,k],q)
 N2=nz(N2);AT=np.concatenate([P2,N2,A2],1);BUF=np.zeros((AH,AW,13),np.float32);DOL=np.zeros((AH,AW),bool)
-for t in np.concatenate([np.stack([F2[:,[0,1,2]],T2[:,[0,1,2]]],1),np.stack([F2[:,[0,2,3]],T2[:,[0,2,3]]],1)]):
+TEZ='tez' in sys.argv # reuse the drawn places
+for t in [] if TEZ else np.concatenate([np.stack([F2[:,[0,1,2]],T2[:,[0,1,2]],Q2[:,[0,1,2]]],1),np.stack([F2[:,[0,2,3]],T2[:,[0,2,3]],Q2[:,[0,2,3]]],1)]):
     uv=U2[t[1]];a,b,c_=uv[:,:2];x0,y0=np.maximum(np.floor(uv[:,:2].min(0)).astype(int)-1,0);x1,y1=np.minimum(np.ceil(uv[:,:2].max(0)).astype(int)+2,AW);d=c2(b-a,c_-a)
     if abs(d)<1e-6: continue
     yy,xx=np.mgrid[y0:y1,x0:x1]+.5;w1=((xx-a[0])*(c_[1]-a[1])-(yy-a[1])*(c_[0]-a[0]))/d;w2=((yy-a[1])*(b[0]-a[0])-(xx-a[0])*(b[1]-a[1]))/d;w0=1-w1-w2;m=(w0>-.02)&(w1>-.02)&(w2>-.02);m=m&(~DOL[y0:y1,x0:x1]|((w0>=0)&(w1>=0)&(w2>=0)))
     if not m.any(): continue
-    w=np.stack([w0[m],w1[m],w2[m]],1);v=np.concatenate([AT[t[0]],uv[:,2:]],1);BUF[y0:y1,x0:x1][m]=w@v;DOL[y0:y1,x0:x1]|=m
-if 0: np.savez(KOK+'o/el_buf.npz',B=BUF,D=DOL)
+    w=np.stack([w0[m],w1[m],w2[m]],1);v=np.concatenate([AT[t[0]],M2[t[2]]],1);BUF[y0:y1,x0:x1][m]=w@v;DOL[y0:y1,x0:x1]|=m
+if TEZ: q=np.load(KOK+'o/el_buf.npz');BUF,DOL=q['B'],q['D']
+else: np.savez(KOK+'o/el_buf.npz',B=BUF,D=DOL)
 # ---- big detail picture: R creases of the knuckles, G wrinkles of old skin, B veins and tendons (.5 = flat)
 p=BUF[...,:3];nn_=BUF[...,3:6];fk=BUF[...,6:11];rn=np.random.default_rng(11)
 def gur(cell,seed):
@@ -194,11 +197,11 @@ def eklemk(f,k,yari,adet,guc,rad,kizil):
     "creases over one joint: lens shaped lines that meet at the sides"
     global H1,KZ
     J,d1,u1=JT[f,k];d0=JT[f,k-1][1] if k>1 else np.array([0,0,1.]);d=nz(d0+d1);u=nz(u1-d*(u1@d));sx=np.cross(u,d);q=p-J.astype(np.float32);a=q@d.astype(np.float32);h=q@u.astype(np.float32);l=q@sx.astype(np.float32)
-    ph=np.arctan2(l,np.maximum(h,-.9)+.15);bn=ph/1.35;m=np.clip(fk[...,f-1]*2.2-(.2 if k>1 else -2),0,1)*(np.abs(bn)<1.5)*(np.abs(a)<yari*2.4)
+    ph=np.arctan2(l,np.maximum(h,-.9)+.15);bn=ph/1.7+n3*.05;m=np.clip(fk[...,f-1]*2.2-(.2 if k>1 else -2),0,1)*(np.abs(bn)<1.5)*(np.abs(a)<yari*2.4)
     if not m.any(): return
     env=np.exp(-(a/yari/1.15)**2)*np.clip(1.25-np.abs(bn)**2.2,0,1)*m;H=np.zeros_like(H1)
     for i in range(adet):
-        t=(i+.5)/adet*2-1;a0=t*yari+rn.uniform(-.03,.03);g=guc*rn.uniform(.55,1)*(1-.35*abs(t));w=rad*rn.uniform(.75,1.25);c0=rn.uniform(-.25,.25);ln=a-a0*(1-.62*np.clip(np.abs(bn-c0),0,1.1)**1.7)-n1*.035-n2*.016;kir=np.clip(.75+.9*gur(40,100+f*31+k*7+i),0,1);H-=g*kir*np.exp(-(ln/w)**2);H+=g*.25*np.exp(-(ln/w/3.2)**2)
+        t=(i+.5)/adet*2-1;a0=t*yari+rn.uniform(-.03,.03);g=guc*rn.uniform(.55,1)*(1-.35*abs(t));w=rad*rn.uniform(.75,1.25);c0=rn.uniform(-.25,.25);ln=a-a0*(1-.5*np.clip(np.abs(bn-c0),0,1.1)**1.7)-n1*.045-n2*.022;kir=np.clip(.75+.9*gur(40,100+f*31+k*7+i),0,1);H-=g*kir*np.exp(-(ln/w)**2);H+=g*.25*np.exp(-(ln/w/3.2)**2)
     for i in range(adet*2):                 # thin ones, a little slanted
         a0=rn.uniform(-1,1)*yari*1.1;g=guc*rn.uniform(.12,.3);w=rad*.5;s=rn.uniform(-.16,.16);ln=a-a0*(1-.5*np.abs(bn)**1.6)-s*l-n1*.05-n2*.03;H-=g*np.clip(gur(26,900+f*17+k*5+i)*1.6,0,1)*np.exp(-(ln/w)**2)
     H1+=H*env;KZ+=np.exp(-(a/yari/.9)**2)*np.clip(1.1-np.abs(bn)**2,0,1)*m*kizil
@@ -229,9 +232,14 @@ def dolgu(a,m,bl=None):
     for r in(4,8,16,32,64,256):
         s=(max(1,a.shape[1]//r),max(1,a.shape[0]//r));k=lambda c:np.asarray(Image.fromarray(c,'F').resize(s,Image.BOX).resize((a.shape[1],a.shape[0]),Image.BILINEAR));bw=k(w);b=np.stack([k(a[...,c]*w) for c in range(a.shape[2])],-1)/np.maximum(bw,1e-6)[...,None];y=(~d)&(bw>.02);o[y]=b[y];d|=y
     o[~d]=a[m].mean(0);return o
+def G(a,r):
+    a=a.astype(np.float32)
+    for _ in range(3):
+        for x in(0,1): q=np.concatenate([np.repeat(np.take(a,[0],x),r+1,x),a,np.repeat(np.take(a,[-1],x),r,x)],x).cumsum(x,dtype=np.float64);n_=a.shape[x];a=((np.take(q,np.arange(2*r+1,n_+2*r+1),x)-np.take(q,np.arange(0,n_),x))/(2*r+1)).astype(np.float32)
+    return a
 def webp(im,q): b=io.BytesIO();im.save(b,'WEBP',quality=q,method=6);return b.getvalue()
 ek=lambda a:Image.fromarray(np.clip(a,0,255).astype(np.uint8))
-DE=np.stack([.8+H1*.55,.85+YK*.5,.12+VN*.8],-1)*255;DE=dolgu(DE,DOL);det=webp(ek(DE),82)
+DE=np.stack([.8+H1*.55,.85+YK*.5,.12+VN*.8],-1)*255;DE=dolgu(DE,DOL);det=webp(ek(DE),86)
 K5=lambda a:np.asarray(Image.fromarray(a.astype(np.float32),'F').resize((512,512),Image.BOX))
 # places of the nails (they are cleaned from the skin pictures)
 TK=np.zeros((AH,AW),bool);UCU=np.zeros_like(H1)
@@ -242,7 +250,12 @@ SKN={'gk1':'young_lightskinned_female_diffuse','gk2':'young_lightskinned_female_
 R=[];top=0;kat5=[]
 for k,f in SKN.items():
     s=np.asarray(Image.open(D+'skins/textures/'+f+'.png').convert('RGB')).astype(np.float32);uv=BUF[...,11:13];x=np.clip(uv[...,0]*2048-.5,0,2046);y=np.clip((1-uv[...,1])*2048-.5,0,2046);xi,yi=x.astype(int),y.astype(int);fx,fy=(x-xi)[...,None],(y-yi)[...,None];o=(s[yi,xi]*(1-fx)+s[yi,xi+1]*fx)*(1-fy)+(s[yi+1,xi]*(1-fx)+s[yi+1,xi+1]*fx)*fy
-    o=dolgu(o,DOL&~TK);o=np.stack([K5(o[...,c]) for c in range(3)],-1);im=ek(o);b=webp(im,80);top+=len(b);R.append(f"{k}:'data:image/webp;base64,{base64.b64encode(b).decode()}'");kat5.append(im)
+    o=dolgu(o,DOL&~TK);o=np.stack([K5(o[...,c]) for c in range(3)],-1);md=np.stack([K5((DOL&~TK)*1.),]*3,-1)>.9;ort=np.median(o[md].reshape(-1,3),0)
+    kb=G(o,24);ku=G(o,3);lu=lambda a:a@np.array([.3,.59,.11],np.float32);kaba=ort*(1+np.clip(lu(kb)/lu(ort[None])-1,-.12,.1)[...,None]*.6);y=(ku-kb);yl=lu(y)[...,None];o=kaba+(kb-ort-(lu(kb)-lu(ort[None]))[...,None])*.35+yl*.55+(y-yl)*.3+(o-ku)*.5*(ort/200)
+    m5=[K5(KM[...,c])[...,None]/255 for c in range(3)];sc=np.array([.02,-.085,-.075]) if k[0]!='a' else np.array([-.13,-.15,-.14]);o=o*(1+sc*m5[0]*1.1+np.array([.03,-.06,-.05])*m5[2]*(k[0]!='a'))
+    yas={'y':1.,'o':.35}.get(k[0],0)*(k!='aok');r_=np.random.default_rng(len(R)+3);Y5,X5=np.mgrid[0:512,0:512];le=np.zeros((512,512))
+    for _ in range(int(95*yas)+(14 if k in('gk3','ge2') else 0)): cx,cy,rr,g=r_.uniform(120,400),r_.uniform(20,350),r_.uniform(.8,1.6)+r_.exponential(1.1)*yas,r_.uniform(.25,.8);le=np.maximum(le,g*np.clip(1.6-1.6*np.hypot(X5-cx,(Y5-cy)*r_.uniform(.8,1.25))/rr/1.5,0,1))
+    o=o*(1-le[...,None]*np.array([.2,.33,.42]));im=ek(o);b=webp(im,80);top+=len(b);R.append(f"{k}:'data:image/webp;base64,{base64.b64encode(b).decode()}'");kat5.append(im)
 b64=lambda a:base64.b64encode(np.ascontiguousarray(a).tobytes()).decode();OLC=4000;KY={}
 for ad,d in SKL.items(): m=np.abs(d).max();KY[ad]=[float(m/32000),b64(np.round(d/m*32000).astype('<i2'))]
 JD={f'{f}':[JT[f,k][0].round(3).tolist() for k in(1,2,3,4)]+[JT[f,1][1].round(4).tolist(),JT[f,1][2].round(4).tolist()] for f in range(1,6)}

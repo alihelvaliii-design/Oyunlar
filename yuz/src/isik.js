@@ -1,11 +1,11 @@
 // ISIK: lights, environment, soft shadows, exposure, film (tone curve, bloom, depth of field, grading). Owner: team yuz
 // Light of a portrait studio inside a salon: one big soft window at the front left, warm room, weak rim. q2 all of it, q1 without depth of field, q0 draws straight to the screen with the same tone curve
 const ISIK = (() => {
-  let R, S, key, dolgu, rim, simdi = 'yuz', saat = 11, kat = 1, post = null, kare = 0, aktif = false; const ENV = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z), YON = v3(-.5, .52, .75).normalize();
+  let R, S, key, dolgu, rim, simdi = 'yuz', saat = 11, kat = 1, post = null, kare = 0, aktif = false; const ENV = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z), YON = v3(-.5, .46, .78).normalize();
   // ---------------------------------------------------------------- tone curve (straight in the middle, soft shoulder: skin keeps its colour in the light), the same text in every material (no post) and in the last pass (post)
   const TON = `
 vec3 egri_(vec3 x){const float a=1.02,m=.2,l=.42,c=1.22;const float l0=(1.-m)*l/a,S0=m+l0,S1=m+a*l0,C2=a/(1.-S1);vec3 w0=1.-smoothstep(vec3(0.),vec3(m),x),w2=step(vec3(m+l0),x),w1=1.-w0-w2;return m*pow(max(x,1e-6)/m,vec3(c))*w0+(m+a*(x-m))*w1+(1.-(1.-S1)*exp(-C2*(x-S0)))*w2;}
-vec3 film_(vec3 x){x=max(x,0.);float L=dot(x,vec3(.2126,.7152,.0722));vec3 a=egri_(x),b=x*(egri_(vec3(L)).x/max(L,1e-5));b=b/max(1.,max(b.r,max(b.g,b.b)));vec3 c=mix(a,b,.3);float k=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(k),c,.97);return clamp(c*mix(vec3(.985,1.,1.02),vec3(1.012,1.,.975),smoothstep(.05,.7,k)),0.,1.);}
+vec3 film_(vec3 x){x=max(x,0.);float L=dot(x,vec3(.2126,.7152,.0722));vec3 a=egri_(x),b=x*(egri_(vec3(L)).x/max(L,1e-5));b=b/max(1.,max(b.r,max(b.g,b.b)));vec3 c=mix(a,b,.3);float k=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(k),c,mix(.86,.97,smoothstep(.1,.7,k)));return clamp(c*mix(vec3(.985,1.,1.02),vec3(1.012,1.,.975),smoothstep(.05,.7,k)),0.,1.);}
 `;
   // ---------------------------------------------------------------- shadows: the wider the further away the thing that throws it (blocker search, then a disc of samples). light.shadow.radius = texels of blur per unit of depth difference; small values = plain soft edge
   function golgeKur() {
