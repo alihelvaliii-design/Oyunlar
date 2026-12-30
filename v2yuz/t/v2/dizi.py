@@ -1,4 +1,4 @@
-# joins pictures of t/v2/sayfa.js: python3 -I t/v2/dizi.py out.jpg scale "prefix[,prefix2]" "kims" "views"  (one row of views for each person and prefix; T=1 persons as columns)
+# joins pictures of t/v2/yuzler.js: python3 -I t/v2/dizi.py out.jpg scale "prefix[,prefix2]" "kims" "views"  (one row of views for each person and prefix; T=1 persons as columns)
 import sys,os
 from PIL import Image,ImageDraw
 o,s,pr,km,gr=sys.argv[1:6];s=float(s);pr=pr.split(',');km=km.split(',');gr=gr.split(',');sut=int(sys.argv[6]) if len(sys.argv)>6 else 0

@@ -442,7 +442,7 @@ float nv=dot(n,v),kn=1.-clamp(abs(nv),0.,1.),g=.0024*(1.-.75*t),px=uPx*-m.z,e=ma
         if (cn) {
           const R_ = Math.random, yk = ilg ? ilgY : 0; /* 0..1 a tool is close to the eyes */ kirpT -= dt;
           // blink: 12 to 20 a minute, uneven, now and then two in a row; closing is quicker than opening
-          if (kirpT < 0) { kirpT = R_() < .1 ? .32 : (1.3 + 5.2 * R_() ** 1.6) * (1 - .3 * yk) * (kon > 0 ? .75 : 1); kirpH = .2 + R_() * .07; kirp = kirpH; }
+          if (kirpT < 0) { kirpT = R_() < .1 ? .32 : (1.9 + 5.6 * R_() ** 1.6) * (1 - .3 * yk) * (kon > 0 ? .75 : 1); kirpH = .2 + R_() * .07; kirp = kirpH; }
           // eyes: tiny steps round the point they look at; every few seconds a short look elsewhere, often begun with a blink
           sabT -= dt; if (sabT < 0) { sabT = .22 + R_() * .7; const m = .016; sab = [(R_() - .5) * m, (R_() - .5) * m * .7]; }
           sacT -= dt; if (sacT < 0) { if (sac[0] || sac[1]) { sac = [0, 0]; sacT = 1.6 + R_() * 4.2 + yk * 2; } else { const a = R_() * TAU, g = (.05 + .16 * R_() * R_()) * (bakV ? .8 : 1.15) * (1 - .6 * yk); sac = [cos(a) * g, sin(a) * g * .45 - .01]; sacT = .35 + R_() * 1.3; if (g > .12 && R_() < .6 && kirp <= 0) { kirpH = .2; kirp = kirpH; kirpT = max(kirpT, 1.4); } } }
