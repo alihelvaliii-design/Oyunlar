@@ -3,7 +3,7 @@ const {KAFA,KISILER,THREE}=require('../yuz/dugum')(+(process.env.SV||1));const f
 const [out,kim,gor='on,uc,yan',w=300,h=400]=process.argv.slice(2),W=+w,Hh=+h,G=gor.split(','),K=kim.split(',');
 const A={on:0,uc:.62,uc2:-.9,yan:1.45};const sw=W*G.length,sh=Hh*K.length,im=Buffer.alloc(sw*sh*3,205);
 const nrm=(x,y,z)=>{const l=Math.hypot(x,y,z)||1;return[x/l,y/l,z/l]},L1=nrm(-.5,.55,.75),L2=nrm(.9,.15,.45);const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-K.forEach((q,row)=>{let k=JSON.parse(JSON.stringify(q[0]==='u'?KISILER.uret(+q.slice(1)):KISILER.liste[+q]||KISILER.bul(q)));if(process.env.EK)eval(process.env.EK);const H=KAFA.yap(k);H.canli=false;for(let i=0;i<40;i++)H.tik(.05);const T=H.T,P=H.P,N=H.N,X=T.X;
+K.forEach((q,row)=>{let k=JSON.parse(JSON.stringify(q[0]==='u'?KISILER.uret(+q.slice(1)):KISILER.liste[+q]||KISILER.bul(q)));if(process.env.EK)eval(process.env.EK);const H=KAFA.yap(k);H.canli=false;eval(process.env.JSH||'');for(let i=0;i<40;i++)H.tik(.05);const T=H.T,P=H.P,N=H.N,X=T.X;
 const kol=new Float32Array(T.n*3);for(let v=0;v<T.n;v++){const x=X[v*3],y=X[v*3+1],z=X[v*3+2],m=KAFA.harita(x,y,z),u=Math.abs(m[0]-.5),vv=m[1];let c=[.80,.60,.50];const f=(a,b,t)=>a.map((q,i)=>q+(b[i]-q)*t);
  const ya=y-(.0);// lips on the template
  const lx=Math.abs(x),ust=2.55-.34*(lx/2.1)**2*2.2-(lx<.35?.1*(1-lx/.35):0),alt=.42+.95*(lx/2.1)**2.4;if(z>9&&lx<2.15&&y<ust&&y>alt)c=[.70,.36,.34];

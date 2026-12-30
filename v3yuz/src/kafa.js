@@ -82,7 +82,7 @@ const KAFA = (() => {
     /** a woman's nose: the whole of it a little smaller, narrower at the root, the tip round and a touch higher */
     burun_(a, y, z) {
       const w = sstep(2.5, 1.2, a) * sstep(2.9, 4, y) * sstep(9.4, 7.6, y) * sstep(9.2, 10.4, z); if (w < .01) return S0; const uc = top_(a, y, z, 0, 4.9, 12.6, 1.5);
-      return [-a * w * (.1 + .05 * sstep(5.5, 7.2, y)), .1 * w * sstep(7.5, 5, y) + .06 * uc, -.2 * uc - .05 * w];
+      return [-a * w * (.05 + .09 * sstep(5, 7, y)), .1 * w * sstep(7.5, 5, y) + .06 * uc, -.2 * uc - .05 * w];
     },
     /** width of the jaw at the height of the mouth, and of the chin; eyes apart; mouth: only for the harmony below */
     cene_(a, y, z) { const w = exp(-(((y - .3) / 1.7) ** 2)) * sstep(-1.5, 2, z) * sstep(1.4, 4.4, a); return w < .004 ? S0 : [w, 0, .12 * w]; },
@@ -109,7 +109,7 @@ const KAFA = (() => {
     duz(UY.go, L(1.45, 1.52), L(1.72, 1.76), 'gozAra+', 'gozAra-'); { /* the outer corner stands a little higher than the inner one */ const eg = () => (P[UY.gd * 3 + 1] - P[UY.go * 3 + 1]) / (x(UY.gd) - x(UY.go)), a = eg(), b = yumSin(a, L(.045, .02), L(.115, .1)); if (abs(b - a) > .003) { const ad = b > a ? 'gozIc+' : 'gozIc-', Q = P0.slice(); topla(Q, ad, 1); topla(P, ad, (b - a) * (x(UY.gd) - x(UY.go)) / (Q[UY.gd * 3 + 1] - P0[UY.gd * 3 + 1])); } } duz(UY.ag, L(2.05, 2.25), L(2.62, 2.85), 'agizEn+', 'agizEn-'); duz(UY.j3, zy * L(.72, .75), zy * L(.8, .86), 'cene_', 'cene_'); duz(UY.j1, zy * L(.53, .55), zy * L(.62, .69), 'cene2_', 'cene2_');
   }
   /** the outline of cheek, jaw and chin seen from the front: half widths against the cheekbone at six heights are brought near those of a real oval, own differences stay but are pressed together. [y, x, z of the place on the template, women, men, field] */
-  const HAT = [[12.2, 6, 4.6, .895, .92, 2], [9.6, 6.5, 3.7, .955, .955, 1.35], [4.4, 6.05, 6.6, .935, .95], [3, 5.8, 6.2, .89, .915], [1.6, 5.7, 4.9, .86, .88], [.3, 5.25, 5.5, .805, .82], [-.9, 4.4, 6.4, .7, .71], [-1.9, 2.6, 8.5, .485, .49]]; let HV = null;
+  const HAT = [[12.2, 6, 4.6, .895, .92, 2], [9.6, 6.5, 3.7, .955, .955, 1.35], [4.4, 6.05, 6.6, .935, .95], [3, 5.8, 6.2, .89, .915], [1.6, 5.7, 4.9, .86, .88], [.3, 5.25, 5.5, .795, .82], [-.9, 4.4, 6.4, .685, .71], [-1.9, 2.6, 8.5, .485, .49]]; let HV = null;
   HAT.forEach(([Y, X], i) => { ALAN['hat' + i + '_'] = (a, y, z) => { const w = exp(-(((y - Y) / (HAT[i][5] || 1.05)) ** 2)) * (i < 6 ? sstep(-1.5 - (i < 2 ? 1.5 : 0), 2.5, z) : sstep(1, 4.5, z)) * (i < 6 ? sstep(2.6, X * .95, a) : sstep(X * .12, X * .9, a)); return w < .004 ? S0 : [w, 0, 0]; }; });
   function hat(P, er, pay) {
     if (!HV) { HV = HAT.map(([y, x, z]) => { let b = 0, e = 1e9; for (let i = 0; i < NC; i++) { if (P0[i * 3] <= 0 || ADA[i] < 0) continue; const d = (P0[i * 3] - x) ** 2 + (P0[i * 3 + 1] - y) ** 2 + (P0[i * 3 + 2] - z) ** 2; if (d < e) { e = d; b = i; } } return b; }); HV.et = HV.map((v, i) => { const Q = P0.slice(); topla(Q, 'hat' + i + '_', 1); return Q[v * 3] - P0[v * 3]; }); }

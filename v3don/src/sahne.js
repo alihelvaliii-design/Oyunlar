@@ -34,7 +34,7 @@ const SAHNE = (() => {
   const AG = { y: 0, z: 0, vy: 0, vz: 0, a: null };
   function agirlik(dt, dur) {
     if (dt < .002) return; const w = AG.a === null || K.yol && K.yt < .02 ? 0 : clamp(fark(K.a - AG.a) / dt, -4, 4), var_ = !/^(tirnak|yikama)$/.test(IS.id) && !dur; AG.a = K.a;
-    const hy = var_ ? -.034 * w : 0, hz = var_ ? -.013 * w * cos(K.a - yonM()) : 0, h = dt / 2; for (let i = 0; i < 2; i++) { AG.vy += ((hy - AG.y) * 70 - AG.vy * 11) * h; AG.y += AG.vy * h; AG.vz += ((hz - AG.z) * 60 - AG.vz * 9) * h; AG.z += AG.vz * h; }
+    const hy = var_ ? -.034 * w : 0, hz = var_ ? -.028 * w * cos(K.a - yonM()) : 0, h = dt / 2; for (let i = 0; i < 2; i++) { AG.vy += ((hy - AG.y) * 70 - AG.vy * 11) * h; AG.y += AG.vy * h; AG.vz += ((hz - AG.z) * 60 - AG.vz * 9) * h; AG.z += AG.vz * h; }
     if (!hy && abs(AG.y) + abs(AG.vy) < 1e-4) AG.y = AG.vy = 0; if (!hz && abs(AG.z) + abs(AG.vz) < 1e-4) AG.z = AG.vz = 0;
   }
   function kamera(dt) {
