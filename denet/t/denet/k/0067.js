@@ -1,0 +1,2 @@
+const b=(await metin()).split('\n').find(x=>/^al:/.test(x));yaz(b);if(b){const m=b.split('] ')[1].split(',').map(Number);await dok(m[0]+m[2]/2,m[1]+m[3]/2);await bekle(1);await A.bekle('UI.ekran==="is"',90);await bekle(1);await bek(900);await bekle(4)}await fr(1);await shot('g2');yaz(await st(),await ev('SAHNE.T.adimlar().map(a=>a.ad+" "+a.oran.toFixed(2)).join()'));yaz((await metin()).split('\n').filter(x=>/^alet|^sec/.test(x)).join('\n'));
+await dok(120,36);await bekle(.5);await bek(300);await fr(1);await shot('g3');await dok(120,36);await bekle(.4);

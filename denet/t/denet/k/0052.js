@@ -1,0 +1,3 @@
+const B={bas:[[107,309],[206,301],[100,394]],isaret:[[151,256],[226,270]],orta:[[161,260],[230,260]],yuzuk:[[165,262],[236,262]]};const r=[];
+for(const k in B){await gorus(Y[k]);for(const [x,y] of B[k]){const P=[];for(let i=0;i<6;i++)P.push([x-9+(i%2)*18,y+50+i*4]);for(let i=0;i<4;i++)P.push([x-6+i*4,y+(i%2?48:74)]);await cek(P,{px:4});await bekle(.2)}r.push(await st())}yaz(r);
+await gorus(Y.isaret);await fr(1);await shot('U1');yaz(await alet('ust'));await bekle(.5);await fr(1);await shot('U2');yaz(await ev('JSON.stringify(SAHNE.T.aletler().find(a=>a.id===SAHNE.T.alet).secenek.map(s=>[s.id,s.ad,s.tur,s.deger]))'));

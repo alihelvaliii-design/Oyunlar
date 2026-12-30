@@ -1,0 +1,1 @@
+await dok(107,800);await bekle(1);await A.bekle('UI.ekran==="is"',90);await bekle(1);await bek(900);await bekle(4);await fr(1);await shot('a1');yaz(await st(),await ev('SAHNE.T.adimlar().map(a=>a.ad+" "+a.oran.toFixed(2)).join()'));yaz((await metin()).split('\n').filter(x=>/^alet/.test(x)).join('\n'));

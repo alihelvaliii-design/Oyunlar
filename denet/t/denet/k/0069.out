@@ -1,0 +1,19 @@
+pz:stil [Salonun havası7] 338,83,165,44
+0
+pazar [Pazar] 124,696,99,44
+yarin [Yeni güne geç] 232,696,132,44
+kapat [] 327,30,44,44
+pz:koltuk [Koltuk ve dükkân2] -245,83,180,44
+pz:alet [Aletler] -60,83,76,44
+pz:renk [Renkler2] 22,83,111,44
+pz:kucuk [Ufak tefek2] 137,83,130,44
+pz:personel [Ekip] 273,83,59,44
+pz:stil [Salonun havası7] 338,83,165,44
+al_:alet:kas [Al] 312,-175,45,44
+al_:alet:kesim [Al] 312,-47,45,44
+al_:alet:sakal [Al] 312,81,45,44
+al_:alet:yikama [Al] 312,209,45,44
+al_:alet:fon [Al] 312,337,45,44
+al_:alet:makyaj [Al] 312,465,45,44
+al_:alet:tirnak [Al] 312,593,45,44
+[4466 ms]

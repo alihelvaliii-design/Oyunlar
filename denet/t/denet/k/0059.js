@@ -1,0 +1,2 @@
+yaz(await alet('oje'));yaz(await ev(`SAHNE.T.aletler().find(a=>a.id==='oje').secenek[0].deger`));await all(5,-38);yaz(await st());await fr(1);await shot('c0');
+yaz(await alet('nokta'));await bekle(.5);await gorus(Y.isaret);await fr(1);await shot('c1');yaz(await ev('JSON.stringify(SAHNE.T.aletler().find(a=>a.id===SAHNE.T.alet).secenek.map(s=>[s.id,s.ad,s.tur,s.deger]))'));await gorus(Y.orta);await fr(1);await shot('c2');

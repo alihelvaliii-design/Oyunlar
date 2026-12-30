@@ -1,0 +1,4 @@
+const Z={bas:[[128,366],[150,358],[180,338],[212,300]],isaret:[[125,328],[150,333],[185,337],[226,332]],orta:[[146,314],[170,322],[195,324],[220,322],[244,314]],yuzuk:[[151,326],[175,331],[200,333],[225,331],[249,326]],serce:[[166,332],[185,340],[205,344],[232,342]]};
+await alet('makas');for(const k in Z){await gorus(Y[k]);await cek(Z[k].map(([x,y])=>[x+(k=='bas'?4:0),y+38+66]),{px:5});await bekle(.4)}
+await alet('torpu');const r=[];for(const k in Z){await gorus(Y[k]);const L=[[Z[k][0][0]-4,Z[k][0][1]-25],...Z[k],[Z[k].at(-1)[0]+5,Z[k].at(-1)[1]-25]].map(([x,y])=>[x,y+60]),R=[...L].reverse(),m=L[2];await cek([m,...R.slice(3),...L.slice(1),...R.slice(1),...L.slice(1),...R.slice(1),...L.slice(1)],{px:5});await bekle(.3);r.push(await st())}yaz(r);
+for(const k in Y){await gorus(Y[k]);await fr(1);await shot('b_'+k)}

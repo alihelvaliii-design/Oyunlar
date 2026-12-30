@@ -1,0 +1,1 @@
+await gorus(Y.orta);await fr(1);await shot('e1');await gorus(Y.yuzuk);for(const [x,y] of [[180,244],[221,244],[200,268]])await dok(x,y+60);await fr(1);await shot('e2');await bekle(.5);await fr(1);await shot('e3');yaz(await ev('SAHNE.T.adimlar().map(a=>a.ad+" "+a.oran.toFixed(2)).join()'));

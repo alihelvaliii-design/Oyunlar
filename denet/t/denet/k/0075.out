@@ -1,0 +1,10 @@
+seçili sunger
+kapatici
+gorusL [] 8,338,44,44
+gorus:on [Karşıdan] 68,102,124,44
+gorus:sol [Sol yanı] 68,148,124,44
+gorus:sag [Sağ yanı] 68,194,124,44
+gorus:gozSol [Sol göz] 68,240,124,44
+gorus:gozSag [Sağ göz] 68,286,124,44
+gorus:dudak [Dudak] 68,332,124,44
+[6002 ms]

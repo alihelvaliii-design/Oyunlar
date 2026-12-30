@@ -1,0 +1,1 @@
+yaz(await dug('onKapa'));await bekle(.4);yaz(await ev('UI.sayfaAdi'));yaz(await dug('kapat'));await bekle(.4);yaz(await ev('UI.sayfaAdi'));yaz(await dug('yarin'));await bekle(1);await bek(400);await fr(1);await shot('k1');yaz(await metin());

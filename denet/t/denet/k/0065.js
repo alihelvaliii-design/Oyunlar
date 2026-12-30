@@ -1,0 +1,3 @@
+yaz(await alet('ust'));await all(4,-37);await bekle(.6);yaz(await ev('SAHNE.T.adimlar().map(a=>a.ad+" "+a.oran.toFixed(2)).join()'));await gorus(522);await fr(1);await shot('f1');await gorus(Y.orta);await fr(1);await shot('f2');
+await dok(332,36);await bekle(1);await bek(500);yaz(await ev('[UI.ekran,UI.sayfaAdi]'));if(await ev('UI.sayfaAdi')==='sor'){const m=(await metin()).split('\n').find(x=>/^sorB:0/.test(x)).split('] ')[1].split(',').map(Number);await dok(m[0]+m[2]/2,m[1]+m[3]/2)}
+await bek(700);await bekle(2.6);await fr(1);await shot('f3');await bekle(1);await fr(1);await shot('f4');await bekle(9);await fr(1);await shot('f5');yaz(await ev('[UI.ekran]'));

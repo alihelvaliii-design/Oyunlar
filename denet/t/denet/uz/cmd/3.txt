@@ -16,3 +16,21 @@ DILEK Makineyle kısa / Ata Işık, ilk gelişi / Uğraşmayalım usta, yanlara 
 BEKLENDI UI.ekran==="sonuc"
 SONUC 75 
 DILEK 
+BEKLENDI UI.ekran==="sonuc"
+SONUC 113 
+DILEK 
+BEKLENDI UI.ekran==="sonuc"
+SONUC 150 
+TOST 
+ismenu Saç kesimi / Makas, tarak ve makineyle istenen boya kes / Önce yanlar ve arka, sonra tepe. / Baştan başla / Nasıl oynanır / Ayarlar / İşi bırak / Kaydet ve çık / İşe dön
+BEKLENDI ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik
+BEKLENDI ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik
+BEKLENDI ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik
+BEKLENDI ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik
+BEKLENDI ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik
+BEKLENDI ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik
+BEKLENDI ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik
+BEKLENDI ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik
+BEKLENDI ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik
+BEKLENDI UI.sayfaAdi==="rapor"
+ 202

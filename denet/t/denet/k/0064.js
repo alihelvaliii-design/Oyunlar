@@ -1,0 +1,1 @@
+yaz(await ev(`(()=>{const o=HM,w=new THREE.Vector3();o.getWorldPosition(w);const g=o.geometry;g.computeBoundingBox();return JSON.stringify([o.parent.children.length,o.parent.children.map(c=>c.type+(c.geometry?c.geometry.attributes.position.count:'')),g.boundingBox])})()`));

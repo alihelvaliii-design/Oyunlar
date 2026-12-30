@@ -1,0 +1,1 @@
+await cek([[320,105],[200,105]],{px:12});await bek(500);{const q=(await metin()).split('\n').find(x=>x.startsWith('pz:stil')).split('] ').pop().split(',').map(Number);await dok(Math.min(355,q[0]+30),105);await bek(500);}await fr(1);await shot('j1');yaz(await dug('onizle:'));await bekle(1);await fr(3,.05);await shot('j2');yaz(await metin());

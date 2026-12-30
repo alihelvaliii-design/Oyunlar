@@ -1,0 +1,4 @@
+Erkek doğal kaş / İlker Er, ilk gelişi / Ortasını al, altını biraz temizle, abartma. Uzun telleri de kırp. / Önce iki kaşın arası, sonra altı, en son üstü. / 1 / İki kaşın arasını temizle / %0 / 2 / Kaşın altını al / %0 / 3 / Kaşın üstünü düzelt / %0 / 4 / Uzun telleri kırp / %0 / 5 / Losyonla yatıştır / %0
+önce 1 / İki kaşın arasını temizle / %0 / 2 / Kaşın altını al / %0 / 3 / Kaşın üstünü düzelt / %0 / 4 / Uzun telleri kırp / %0 / 5 / Losyonla yatıştır / %0 [13080,588,1]
+Devam et / 2. gün, Kalfa, 13.080 ₺ / Serbest çalışma / Günün müşterisi / Albüm / Rozetler / Nasıl oynanır / Ayarlar / Yeni salon
+sonra 1 / İki kaşın arasını temizle / %0 / 2 / Kaşın altını al / %0 / 3 / Kaşın üstünü düzelt / %0 / 4 / Uzun telleri kırp / %4 / 5 / Losyonla yatıştır / %0 [13080,588,1] Kaldığın yerden devam.

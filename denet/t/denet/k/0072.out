@@ -1,0 +1,17 @@
+gunAc [Dükkânı aç] 255,530,110,44
+Ayşe Korkmaz Retro kırmızı ruj Babaannemin gençlik fotoğrafındaki gibi olsun. {"temiz":1,"nem":1,"ten":1,"kapatici":1,"allik":["pembe","hafif"],"far":[["kapak","krem","orta"],["kat","toprak","hafif"]],"liner":["siyah","kanat"],"kirpik":1,"kalem":1,"ruj":["kirmizi","mat"],"fiks":1,"bakis":"retro"}
+Hazırlık: temizle 0.00,Ten: fondöten 0.00,Allık 0.00,Far: kapak 0.00,Eyeliner ve kuyruk 0.00,Maskara 0.00,Dudak: dudak kalemi 0.00,Sabitle 0.00
+alet:temizle [1Temiz­leme] 20,699,58,75
+alet:nem [2Nem­len­di­rici] 84,698,58,75
+alet:fondoten [3Fondöten] 148,698,58,75
+alet:kapatici [4Kapatıcı] 212,698,58,75
+alet:sunger [5Sünger] 276,698,58,75
+alet:allik [6Allık] 340,698,58,75
+alet:far [7Göz farı] 404,698,58,75
+alet:dagitma [8Dağıtma fırçası] 468,698,58,75
+alet:eyeliner [9Eyeliner] 532,698,58,75
+alet:maskara [Maskara] 596,698,58,75
+alet:dudakKalemi [Dudak kalemi] 660,698,58,75
+alet:ruj [Ruj] 724,698,58,75
+alet:fiks [Sabit­le­yici sprey] 788,698,58,75
+[10999 ms]

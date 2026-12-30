@@ -1,0 +1,8 @@
+Eline sağlık / 80 / Temizlik / 100 / Çevresi tertemiz / Doluluk / 100 / İçi dolu ve doğal / Çizgi / 100 / Kenar düzgün / Eşlik / 100 / İki kaş birbirine eş / Uzun teller / 100 / Boylar eşit / Cilt / 100 / Cilt sakin / Çırak da el attı, o yüzden puan 80’i geçmiyor. / Ücret / 220 ₺ / Bahşiş / 30 ₺ / Deneyim / +46 / 2 iyi iş üst üste, bahşiş +%5 / Albüm / İndir / Paylaş / Devam
+KART Mustafa Avcı / Kaş / Ortasını al, altını biraz temizle, abartma. Uzun telleri de kırp. / Terzinin oğlu davul kursuna yazılmış, geçmiş olsun hepimize. / Koltuğa al / 230 ₺
+DILEK Erkek doğal kaş / Mustafa Avcı, ilk gelişi / Ortasını al, altını biraz temizle, abartma. Uzun telleri de kırp. / Önce iki kaşın arası, sonra altı, en son üstü. / 1 / İki kaşın arasını temizle / %0 / 2 / Kaşın altını al / %0 / 3 / Kaşın üstünü düzelt / %0 / 4 /
+SONUC 22 Eline sağlık / 80 / Temizlik / 100 / Çevresi tertemiz / Doluluk / 100 / İçi dolu ve doğal / Çizgi / 100 / Kenar düzgün / Eşlik / 100 / İki kaş birbirine eş / Uzun teller / 99 / 2 uzun tel kaldı / Cilt / 100 / Cilt sakin / Çırak da el attı, o yüzden puan 80’i geçmiyor. / Ücret / 230 ₺ / Bahşiş / 40 ₺ / Deneyim / +46 / 3 iyi iş üst üste, bahşiş +%10 / Albüm / İndir / Paylaş / Devam
+  bekleyen Leyla Ünal / Saç yıkama / Saç kesimi / Geçen yerde saçımda köpük kaldı, iyice durula lütfen. / Fırıncı ekşi mayaya geçmiş, bütün sokak bunu konuşuyor. / Koltuğa al / 1.840 ₺
+  tost Ekibin 2 iş bitirsin, +550 ₺ / Zafer bir işi bitirdi, 420 ₺
+  tost Ekibin 2 iş bitirsin, +550 ₺
+BEKLENDI UI.sayfaAdi==="rapor"

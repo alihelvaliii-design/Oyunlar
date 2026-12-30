@@ -1,0 +1,5 @@
+// leave the cutting job at once ("Böyle bitsin"), then look at the salon
+await L.git('.say .alt [data-b=kapat]'); await L.git('.bitti'); yaz('SOR', await L.yazi('.say')); await L.git('.say [data-b="sorB:0"]'); await L.bekle('UI.ekran==="sonuc"', 60); await L.sonuc(); yaz(await L.yazi('.snk')); await L.git('[data-b=snDevam]'); await L.sure(.5);
+for (let i = 0; i < 6 && await ev('ISLETME.D.acik'); i++) { await L.bekle('ISLETME.sira.length||UI.sayfaAdi||!ISLETME.D.acik', 200); await L.sure(.4); const s = await ev('UI.sayfaAdi'); if (s) { await fr(1); await shot('d1say_' + s); yaz(s, await L.yazi('.say')); if (s === 'rapor') break; await L.git('.say .dg.pr'); continue; } if (!await ev('ISLETME.sira.length')) continue; await L.is(); }
+await L.bekle('UI.sayfaAdi==="rapor"', 60); await fr(1); await shot('d1rapor'); yaz(await L.yazi('.say'), L.t());
+await L.git('.say [data-b=pazar]'); for (const g of ['koltuk', 'alet', 'renk', 'kucuk', 'personel', 'stil']) { await L.git(`[data-b="pz:${g}"]`); await fr(1); await shot('pz_' + g); if (g !== 'stil' && g !== 'alet') yaz('PAZAR', g, await L.yazi('.say:last-child')); }

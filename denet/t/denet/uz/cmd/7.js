@@ -1,0 +1,5 @@
+// real strokes on the brow job, reload in the middle
+if (!await L.al()) yaz('alınamadı'); yaz(await L.yazi('.dilek')); await fr(1); await shot('is2');
+for (const [x, y] of [[683, 330], [676, 345], [690, 352], [683, 365], [670, 372], [697, 340]]) { await pg.mouse.move(x, y); await pg.mouse.down(); for (let i = 1; i < 6; i++) { await pg.mouse.move(x + i * 5, y - i * 7); await L.adim(1); } await pg.mouse.up(); await L.adim(4); }
+await L.sure(.6); await fr(1); await shot('is2b'); yaz('önce', await L.yazi('.adm'), await ev('[ISLETME.D.para,ISLETME.D.dk|0,ISLETME.sira.length]'));
+await pg.reload({ waitUntil: 'commit' }); await pg.waitForFunction('typeof SAHNE!=="undefined"&&SAHNE.hazir', null, { timeout: 240000 }); await ev('SAHNE.auto(false)'); await bek(900); await fr(2); await shot('dev'); yaz(await L.yazi()); await L.git('[data-b=devam]'); await L.bekle('UI.ekran==="is"&&!document.querySelector(".bekli")', 90); await L.sure(1); await fr(1); await shot('is2c'); yaz('sonra', await L.yazi('.adm'), await ev('[ISLETME.D.para,ISLETME.D.dk|0,ISLETME.sira.length]'), await L.yazi('.tost'));
