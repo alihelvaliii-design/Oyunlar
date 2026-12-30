@@ -22,11 +22,12 @@ const UI = (() => {
   }
   const yuz = k => { const g = D() && D().gecmis[k.id], r = k.resim || g && g.yz || var_('PORTRE') && PORTRE[k.id]; return `<span class="yz">${r ? `<img src="${kac(r)}" alt="">` : cizim(k)}</span>`; };
   // ================================================================ toasts, question, sheets
-  function de(s, ms = 2600, cls = '') { const K = $('.tost'); if (!K) return; const e = E(`<div class="${cls}">${cls === 'od' || /^</.test(s) ? s : kac(s)}</div>`); while (K.children.length > 2) K.firstChild.remove(); K.append(e); setTimeout(() => { e.classList.add('git'); setTimeout(() => e.remove(), 320); }, ms); return e; }
+  function de(s, ms = 2600, cls = '') { const K = $('.tost'); if (!K) return; const e = E(`<div class="${cls}">${cls === 'od' || /^</.test(s) ? s : kac(s)}</div>`); while (K.children.length > 2) K.firstChild.remove(); e.z = Date.now(); K.append(e); setTimeout(() => { e.classList.add('git'); setTimeout(() => e.remove(), 320); }, ms); return e; }
   let IPU = null; const ipucu = (s, ms = 2400) => { if (!s) return; if (IPU) IPU.remove(); IPU = de(s, ms); };
   let SAY = [];
   /** a sheet: { ad, baslik, ic (html), sag (html in the head), ust, alt, gen: large, ort: always in the middle, kap: called when closed, kapanmaz } */
   function sayfa(o) {
+    for (const e of $$('.tost>div')) if (Date.now() - e.z > 900) e.style.display = 'none'; // old messages must not lie on the new sheet
     kapat(o.ad); gorlKapat(); const e = E(`<section class="say ${o.gen ? 'gen' : ''} ${o.ort ? 'ort' : ''}" data-s="${o.ad}" role="dialog" aria-modal="true" aria-label="${kac(o.baslik)}"><div class="kart"><header>${o.baslik ? `<h2>${kac(o.baslik)}</h2>` : ''}${o.sag || ''}${o.kapanmaz ? '' : kb('kapat', 'kapat', 'Kapat')}</header>${o.ust || ''}<div class="ic kay y">${o.ic || ''}</div>${o.alt ? `<div class="alt">${o.alt}</div>` : ''}</div></section>`); $('.sayfalar').append(e); SAY.push(Object.assign(o, { e })); sinif(); ses('sayfa'); return e;
   }
   function kapat(ad) { const i = ad === undefined ? SAY.length - 1 : SAY.findIndex(s => s.ad === ad); if (i < 0) return false; const s = SAY.splice(i, 1)[0]; s.e.remove(); sinif(); s.kap && s.kap(); return true; }
