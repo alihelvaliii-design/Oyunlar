@@ -26,4 +26,4 @@ for(let tur2=0;tur2<44;tur2++){const A=await ev('TT.adimlar()'),a=A.find(q=>!q.b
   else if(id==='nokta'||id==='tas'||id==='motif'){const L=await ev(`TT._.h.sanat.filter(q=>q.f===${f}).map(q=>[q.x,q.z])`);for(const [x,z] of L)await cek([[f,x+.1,z*u+.04]])}
  }
  if(e.SHOT)await ig()}
- await ad(1);const p=await ev('(()=>{const p=TT.puan();return JSON.stringify([p.puan,p.yildiz,p.kalem.map(k=>k.ad+" "+k.puan).join(", "),p.soz,TT.adimlar().filter(a=>!a.bitti).map(a=>a.ad+a.oran.toFixed(2))])})()');yaz(tur,'sn',Math.round(sure),p);await ev(`SAHNE.gorus('el',true)`);await fr(2,.05);await shot('z'+tur)}};
+ await ad(1);const p=await ev('(()=>{const p=TT.puan();return JSON.stringify([p.puan,p.yildiz,p.kalem.map(k=>k.ad+" "+k.puan).join(", "),p.soz,TT.adimlar().filter(a=>!a.bitti).map(a=>a.ad+a.oran.toFixed(2))])})()');yaz(tur,'sn',Math.round(sure),p);for(const g of (e.SON||'el').split(',')){await ev(`SAHNE.gorus('${g}',true)`);await fr(3,.05);await shot('z'+tur+g)}}};
