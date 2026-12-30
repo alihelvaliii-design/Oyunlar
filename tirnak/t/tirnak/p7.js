@@ -17,6 +17,7 @@
     const yazKayit = () => { if (kayit && (kayit.N.length || kayit.el)) { once.push(kayit); if (once.length > 14) once.shift(); sonra = []; } kayit = null; };
     function birak(q) {
       DONGU(SESD[alet] || '', false); if (!tut) return; const n = tut.n, op = tut.op; if (op && !tut.bos && alet !== 'ince') { const [x, z] = yapis(n, op.x, op.z, '-'); op.x = x; op.z = z; const L = (h.sanat || []).filter(a => a.f === n.f && a.t === op.t || a.f === n.f && alet === 'tas' && a.t === 'tas'), uz = uzunluk(n); let en = .1 + .16 * kolay, c = null; for (const a of L) { const d = hypot(a.x * n.hw - op.x, a.z * uz - op.z); if (d < en) { en = d; c = a; } } if (c) { op.x = c.x * n.hw; op.z = c.z * uz; } alet === 'tas' ? taslar() : sanatCiz(n); }
+      if (alet === 'torpu' && n && !serbest && olc(n).sekil > .68) { const H = HE[n.f], l = .035 + .05 * kolay; let v = 0; for (let i = 0; i < KK; i++) { const f = n.E[i] - H[i]; if (f > 0 && f < l) { n.E[i] = H[i]; v = 1; } n.puruz[i] *= .6; } if (v) { n.kirliS = true; n.torp = true; } } // the last hair of it comes out right by itself
       if (!tut.bos) yazKayit(); tut = null; ADM = null; sonY = tt; if (q && q.dokunma) vurY = null; bak();
     }
     /** after a stroke: which nails are left, next picture */
