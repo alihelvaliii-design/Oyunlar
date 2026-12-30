@@ -1,0 +1,10 @@
+<<<<
+C = SAHNE.C; if (!b) return; T.ucKoy(b.p, b.n);
+====
+C = SAHNE.C; if (!b) { /* beside the hair the scissors stay in the finger */ const R = T.isin(q), u = T.uc.clone().sub(R.origin).dot(R.direction); T.uc.copy(R.origin).addScaledVector(R.direction, u); return; } T.ucKoy(b.p, b.n);
+>>>>
+<<<<
+T.bul(q, al === 'makas' ? 5.5 : 2.2, 3)
+====
+T.bul(q, al === 'makas' ? 3 : 2.2, 3)
+>>>>

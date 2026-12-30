@@ -1,0 +1,9 @@
+// mouse at the PC: right button turns, wheel nearer, turn while near, double click, back to the front by the little head; J=makyaj:7,tuy:5
+module.exports=async X=>{const {pg,ev,yaz,T,w,h}=X,O=await require('./ort')(X),{A,kare}=O,cp=require('child_process'),pre=process.argv[4];
+for(const jk of (process.env.J||'makyaj:7,tuy:5').split(',')){const [is,k]=jk.split(':');await ev(`(()=>{SAHNE.isAc(KISILER.liste[${k}],'${is}',null,{tohum:2,zor:.3});A_(90,1/30)})();0`);await pg.waitForTimeout(300);await A(10);O.F.length=0;await kare(is+'0');const y=await O.yer();
+if(T){await O.tp('touchStart',[[w*.4,h*.4,1]]);await O.tp('touchStart',[[w*.4,h*.4,1],[w*.6,h*.4,2]]);for(let i=1;i<=10;i++){await O.tp('touchMove',[[w*.4-i*9,h*.4,1],[w*.6+i*9,h*.4,2]]);await A(1)}await O.tp('touchEnd',[])}else{await pg.mouse.move(...y.yanak);for(let i=0;i<5;i++){await pg.mouse.wheel(0,-160);await A(3)}}
+await A(40);yaz(is,'yakın',await ev('[SAHNE.K.yak.toFixed(2),!!SAHNE.T.geriVar]'));await kare(is+'1');
+const I=[];if(T){const q=(await O.yer()).yay;await O.bas(...q);await A(3);for(let i=1;i<=10;i++){await O.git(q[0]+i*5,q[1]);I.push(...await A(1,1))}await O.kalk()}else{await pg.mouse.move(w*.45,h*.5);await pg.mouse.down({button:'right'});for(let i=1;i<=10;i++){await pg.mouse.move(w*.45+i*16,h*.5);I.push(...await A(1,1))}await pg.mouse.up({button:'right'})}
+await A(40);yaz(is,'yakında dön',I[0],I[9],await ev('iz_()'),'iz',await ev('!!SAHNE.T.geriVar'));await kare(is+'2');
+const q=(await O.yer()).yay;await O.bas(...q);await A(2);await O.kalk();const J=await A(70,1);let s=0;for(let i=2;i<J.length;i++)s=Math.max(s,Math.abs(J[i][0]-2*J[i-1][0]+J[i-2][0]));yaz(is,'küçük kafaya dokun',J[0],J[69],'yak',await ev('SAHNE.K.yak'),'açı ivmesi',+s.toFixed(3));await kare(is+'3');
+cp.execFileSync('python3',['-I',__dirname+'/../grid.py',__dirname+'/../../o/'+pre+is+'.jpg','4',w>h?'.4':'.6',...O.F])}};

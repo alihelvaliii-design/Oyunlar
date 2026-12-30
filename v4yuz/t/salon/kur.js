@@ -1,0 +1,2 @@
+// helper for scenarios: puts the shop into a state without the other modules. K(ev, {st, koltuk, saat, hava, mod, stil})
+module.exports = async (ev, o = {}) => ev(`(()=>{const o=${JSON.stringify(o)};const D=ISLETME.D||ISLETME.yeni();for(const k in D.stil)D.stil[k]=o.st||0;Object.assign(D.stil,o.stil||{});D.koltuk=o.koltuk||SALON.sigar(D.stil.buyukluk);D.dk=(o.saat||11)*60;SAHNE.mod='salon';V.dene=1;SALON.hava(o.hava||'gunes');SALON.guncelle(D);SALON.mod(o.mod||'salon');SALON.odak(o.odak||null);SALON.bitir();return JSON.stringify(SALON.bilgi)})()`);

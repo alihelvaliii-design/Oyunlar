@@ -1,0 +1,6 @@
+// the real page with its bars; redness and make-up on the light and the shade side; back to the shop and into a job again (the depth picture changes place there)
+module.exports=async({pg,ev,fr,shot,yaz})=>{await ev('new Promise(ok=>{const f=()=>KAFA.hazirMi()?ok():setTimeout(f,50);f()})');await fr(20);await fr(2);await shot('ui');
+await ev(`(()=>{const M=SAHNE.M,H=M.kafa,mk=M.makyaj;H.canli=false;SAHNE.adim(.01);for(let i=0;i<6;i++)for(const u of[.435,.565])for(let j=0;j<4;j++)mk.kizar(u+.012*j-.018,.63,.012,.9);SAHNE.adim(.01)})()`);await shot('kizar');
+await ev(`(()=>{const mk=SAHNE.M.makyaj;for(let k=0;k<5;k++)for(const s of[-1,1])for(let j=0;j<5;j++){mk.boya('allik',.5+s*(.085+.008*j),.42+.008*j,.014,.25,'#d9606a');mk.boya('far',.5+s*(.04+.008*j),.545,.008,.3,'#5a3f7a')}for(let i=0;i<40;i++)mk.boya('ruj',.5+(i%10-4.5)*.009,.296+.007*Math.floor(i/10),.006,.8,'#a8182c');SAHNE.adim(.01)})()`).catch(e=>yaz('boya',e.message.slice(0,200)));await fr(3);await shot('makyaj');
+await ev(`(()=>{SAHNE.isKapa();UI.salon&&UI.salon()})()`);await fr(6);await fr(2);await shot('salon');yaz('mod',await ev('ISIK.simdi'),await ev('SAHNE.mod'));
+await ev(`SAHNE.isAc(KISILER.liste[17],'kesim',null,{tohum:3})`);await fr(20);await fr(3);await shot('kesim');yaz('mod',await ev('ISIK.simdi'))};

@@ -1,0 +1,5 @@
+// the mouth from near: pain, talk, big smile. P=5,21
+module.exports=async({pg,ev,fr,shot,yaz})=>{await ev(`document.querySelector('#ui')&&(document.querySelector('#ui').style.opacity=0);0`);
+for(const p of (process.env.P||'5').split(',')){await ev(`(()=>{SAHNE.isAc(KISILER.liste[${p}],'kas',null,{tohum:2,serbest:true});const H=window.H=SAHNE.M.kafa;H.canli=false;for(let i=0;i<40;i++)SAHNE.adim(.04);SAHNE.K.G=[{id:'x',bak:[0,3.5,9.5],yon:[0,.03,1],uzak:34,fov:24,oran:1.1}];SAHNE.gorus('x',true,true);for(let i=0;i<20;i++)SAHNE.adim(.04)})();0`);await pg.waitForFunction('KAFA.hazirMi()',null,{timeout:60000});await fr(3);await shot(p+'n');
+if(process.env.EKJS)await ev(process.env.EKJS+';0');const k=async(ad,js,n=4)=>{await ev(`${js};for(let i=0;i<${n};i++)SAHNE.adim(.03);0`);await shot(p+ad);yaz(ad,await ev('JSON.stringify(H.W||H.agirlik||0)'));await ev('for(let i=0;i<60;i++)SAHNE.adim(.04);0')};
+await k('aci',"H.tepki('aci',1)");await k('aci2',"for(let j=0;j<12;j++){H.tepki('aci',.6);SAHNE.adim(.03)}");await k('kon',"H.konus&&H.konus(2)",9);await k('kon2',"H.konus&&H.konus(2)",16);await k('gul',"H.duygu&&H.duygu('mutlu')",30)}};

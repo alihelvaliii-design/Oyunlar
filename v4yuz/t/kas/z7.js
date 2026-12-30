@@ -1,0 +1,5 @@
+// other benches with this sahne.js: every tool pressed once on the face, console clean, handle through the face or not; pictures RES=ids
+module.exports=async c=>{const {pg,ev,fr,shot,yaz}=c,Y=await require('./yar.js')(c),{P,ad}=Y;await pg.waitForTimeout(600);await ad(50);const L=await ev('SAHNE.T.aletler().map(a=>a.id)'),R=(process.env.RES||'').split(','),o=[];
+for(const a of L){await ev(`SAHNE.T.alet='${a}'`);await ad(12);let q=null;try{q=await ev('(()=>{const q=SAHNE.T.sonraki&&SAHNE.T.sonraki();if(!q)return null;const v=new THREE.Vector3(...(q.p?[q.p.x,q.p.y,q.p.z]:q.x!==undefined?[q.x,q.y,q.z]:q));if(SAHNE.M.kafa)v.applyMatrix4(SAHNE.M.kafa.g.matrixWorld);v.project(SAHNE.C);return [(v.x+1)/2*V.w,(1-v.y)/2*V.h]})()')}catch(e){}
+if(!q||!(q[0]>0&&q[0]<c.w&&q[1]>0&&q[1]<c.h))q=[c.w*.5,c.h*.42];await P.bas(q[0]-20,q[1]-8);await ad(4);await P.git(q[0],q[1]);await ad(14);if(R.includes(a)){await fr(1);await shot('s_'+a)}await pg.mouse.up();await ad(4);const m=await ev('SAHNE.T.imlec&&SAHNE.T.imlec()?1:0');o.push(a+(m?'':'-'))}
+yaz(await ev('SAHNE.IS.id'),o.join(' '))}

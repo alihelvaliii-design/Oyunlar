@@ -1,0 +1,35 @@
+<<<
+['gri', 'Gri', '#7d766d']];
+===
+['gri', 'Gri', '#7d766d'], ['gumus', 'Gümüş', '#b9b2a9']];
+>>>
+<<<
+else if (L1 > 1.02 && abs(s + ds - q.s) < .45
+===
+else if (L1 > .97 && abs(s + ds - q.s) < .45
+>>>
+<<<
+m.n && (m.n <= 14 + 10 * kolay || kolay > .85)) for (let i = 0; i < S.n; i++) if (disari(i)) L.push(i);
+===
+(hed.uzun && (B.alet === 'makas' || B.alet === 'kastaragi') ? m.uzun : m.n && (m.n <= 14 + 10 * kolay || kolay > .85))) { const uz = hed.uzun && (B.alet === 'makas' || B.alet === 'kastaragi'); for (let i = 0; i < S.n; i++) if (uz ? !S.yok[i] && S.tur[i] !== 2 && S.L[i] > .98 : disari(i)) L.push(i); }
+>>>
+<<<
+AR.jilet = { gez: yonBak(.4), bas(q) {
+===
+AR.jilet = { gez: yonBak(.4), bas(q) { AR.jilet.n = 0;
+>>>
+<<<
+if (S.tur[i] === 2) cikar(i, v3(0, -4, 5), false); else kes1(i, .035); }); B.kizar
+===
+if (S.tur[i] === 2) cikar(i, v3(0, -4, 5), false); else { if (S.L[i] > .036) AR.jilet.n++; kes1(i, .035); } }); B.bos(l, AR.jilet.n, 'Burası temiz, jilete gerek yok.'); B.kizar
+>>>
+<<<
+[0, 3, 6, 9, 12, 18].reduce(
+===
+[0, 1.5, 3, 6, 9, 12, 18].reduce(
+>>>
+<<<
+[[0, 'Uçsuz'], [3, '3 mm'],
+===
+[[0, 'Uçsuz'], [1.5, '1,5 mm'], [3, '3 mm'],
+>>>

@@ -1,0 +1,12 @@
+burcu | k.sekil.badem=0.0001 | | tek #before
+burcu | | | tek #after
+burcu | k.sekil.badem=2 | | tek #2x
+irem | k.sekil.badem=0.0001 | | tek #before
+irem | | | tek #after
+suna | | | tek
+burcu | k.sekil.badem=0.0001 | H.kapat(1) | tek
+burcu | | H.kapat(1) | tek
+burcu | k.sekil.badem=2 | H.kapat(1) | tek
+irem | | H.kapat(.5) | tek
+irem | | H.kapat(1) | tek
+nehir | | H.kapat(1) | tek
