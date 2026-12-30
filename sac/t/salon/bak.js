@@ -1,0 +1,2 @@
+// pictures of the empty shop. LST=[{"st":0,"saat":11}, …]
+const K = require('./kur.js'); module.exports = async ({ ev, fr, shot, yaz }) => { const L = JSON.parse(process.env.LST || '[{"st":0}]'); let i = 0; for (const o of L) { yaz(await K(ev, o)); await fr(3); await fr(8, .02); if (o.don) { await ev(`SAHNE.don(${o.don[0]},${o.don[1]})`); await fr(30, .05); } await ev('SAHNE.R.info.autoReset=false;SAHNE.R.info.reset()'); await shot('b' + i++); yaz(await ev('SAHNE.R.info.render')); } };

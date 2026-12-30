@@ -1,0 +1,2 @@
+module.exports=async({ev,yaz})=>{yaz(await ev(`(()=>{const T=KAFA.duzey(2),H=KAFA.yap({});let o='nq '+T.nq+' nr '+T.nr+'\\n';for(const u of [.5,.52,.54,.56,.58,.6,.62,.65,.68,.71,.74]){o+='u'+u+': ';for(let v=.02;v<.48;v+=.04){const a=H.adr(u,v);o+=v.toFixed(2)+(a?'('+H.sablon(a).map(x=>x.toFixed(1))+') ':'- ')}o+='\\n'}
+let L=1e9;const e=[];for(let q=0;q<T.nq;q+=7){const a=T.F[q*4]*3,b=T.F[q*4+1]*3;const X=T.X;if(X[a+1]>8&&X[a+1]<11&&X[a+2]>8)e.push(Math.hypot(X[a]-X[b],X[a+1]-X[b+1],X[a+2]-X[b+2]))}e.sort((a,b)=>a-b);o+='kenar '+e[e.length>>1];return o})()`))}
