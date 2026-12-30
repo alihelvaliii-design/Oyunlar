@@ -262,7 +262,7 @@ tx_.rgb=mix(tx_.rgb,uOn*1.05,yuz_?.4*(1.-dud_)*smoothstep(.5,.8,ao_):0.);vec3 c_
 if(!yuz_&&vUv.y<.285&&vUv.y>.115)c_=mix(vec3(.46,.16,.14),vec3(.34,.075,.065),smoothstep(9.,6.4,vP0.z))*(1.+1.1*smoothstep(1.7,2.6,abs(vP0.x))*smoothstep(7.4,8.6,vP0.z))*dot(tx_.rgb,vec3(.4))/max(.12,dot(tx_.rgb,vec3(.4)))*mix(uDudak,vec3(1.),.4);
 c_*=mix(vec3(1.),uDudak,min(1.,dud_*mix(1.,1.3,g2.a)));if(abs(vP0.y-1.35)<1.1&&abs(vP0.x)<2.5&&vP0.z>0.){/* deeper in the mouth is dark */float x2_=vP0.x*vP0.x,ic_=smoothstep(.06,.75,11.1-.12*x2_-.04*x2_*x2_-vP0.z)*smoothstep(1.1,.8,abs(vP0.y-1.35));c_*=mix(vec3(1.),vec3(.2,.1,.1),ic_);}
 /* what is in the skin takes its own colour out of the light: blood green and blue, brown mostly blue, veins and stubble red */
-float kan_=lk_.r*(1.05+.6*g3.a)+(g2.a-.5)*.34+(g3.a-.5)*.2+oz_.g*1.45+uUtan*lk_.r*1.6,kah_=lk_.g*(.7+.6*g2.a)+(g3.b-.6)*.1*(1.-dud_);kan_*=1.-dud_*.6;
+float kan_=lk_.r*(1.05+.6*g3.a)+(g2.a-.5)*.34+(g3.a-.5)*.2+oz_.g*1.8+uUtan*lk_.r*1.6,kah_=lk_.g*(.7+.6*g2.a)+(g3.b-.6)*.1*(1.-dud_);kan_*=1.-dud_*.6;
 c_*=exp(-kp_*(kan_*vec3(.1,.68,.56)+kah_*vec3(.38,.84,1.22)*(1.-.7*dud_)))*1.05;c_*=mix(vec3(1.),vec3(.58,.68,.8),lk_.b*(.8+.3*g1_.b)*mix(.7,1.,kp_)*(1.-dud_));
 c_*=1.-kp_*(.24*oy_+.1*lk_.a*smoothstep(.55,.2,g1_.b)*(1.-dud_));c_*=mix(vec3(1.),vec3(.9,.74,.68),cuk_*.3);c_*=mix(1.,.74+.42*g1_.b,dud_*.8);
 for(int i=0;i<2;i++){float q=length((hh-uBen[i].xy)*vec2(66.,24.));c_=mix(c_,vec3(.09,.035,.02),.8*(1.-smoothstep(uBen[i].z*.6,uBen[i].z+.001,q))*step(.001,uBen[i].z));}
