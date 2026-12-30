@@ -1,6 +1,6 @@
 // a careful player with a real pointer: follows the steps and the amber marks. IS=kesim KIM=0,5 TOHUM=1 ZOR=.3 HIZ=16 (px per step) FOTO=1
 module.exports=async({pg,ev,fr,shot,yaz,T:DOK,w,h})=>{
-await pg.addScriptTag({path:__dirname+'/kisi.js'});const IS=process.env.IS||'kesim',HZ=+process.env.HIZ||18,cdp=DOK?await pg.context().newCDPSession(pg):null;let bas=false,px=0,py=0,sure=0;
+if(await ev(`typeof KISILER==='undefined'`))await pg.addScriptTag({path:__dirname+'/kisi.js'});else await ev(`window.SK_=KISILER.liste`);const IS=process.env.IS||'kesim',HZ=+process.env.HIZ||18,cdp=DOK?await pg.context().newCDPSession(pg):null;let bas=false,px=0,py=0,sure=0;
 const olay=async(t,x,y)=>{if(DOK){await cdp.send('Input.dispatchTouchEvent',{type:t==='down'?'touchStart':t==='up'?'touchEnd':'touchMove',touchPoints:t==='up'?[]:[{x,y}]})}else{if(t==='down'){await pg.mouse.move(x,y);await pg.mouse.down()}else if(t==='up')await pg.mouse.up();else await pg.mouse.move(x,y)}};
 const adim=async(n=1)=>{sure+=n*.033;await ev(`for(let i=0;i<${n};i++)SAHNE.adim(.033)`)};
 const kay=DOK?`Math.min(60,Math.max(0,(y-(V.kes?V.kes.ust:0))*.4))`:'0';
