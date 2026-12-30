@@ -1,0 +1,9 @@
+// turning in many jobs, one page: J=kesim:5,topuz:7  H=arka,sac,ten,yay (first one that works)  film strip of 6 pictures per job, joined to o/<prefix><job>.jpg
+module.exports=async X=>{const {pg,ev,yaz,T,w,h}=X,O=await require('./ort')(X),{A,cek,tp}=O,cp=require('child_process'),pre=process.argv[4];
+for(const jk of (process.env.J||'kesim:5').split(',')){const [is,kim]=jk.split(':');await ev(`(()=>{SAHNE.isAc(KISILER.liste[${kim||5}],'${is}',null,{tohum:2,zor:.3,serbest:${!!process.env.SERB}});A_(90,1/30)})();0`);await pg.waitForTimeout(300);await A(60);O.F.length=0;await O.kare(is+'0');const y=await O.yer(),g0=await ev('!!SAHNE.T.geriVar');
+const H=(process.env.H||'arka,sac').split(',').find(q=>y[q]),p=y[H],s=(process.env.YON||'+')==='-'||p[0]>w*.7?-1:1,yol=s*Math.min(w*.5,320),L=[];await O.bas(...p);await A(4);for(let i=1;i<=12;i++){await O.git(p[0]+yol*i/12,p[1]);L.push(...await A(1,1));if(i%4===0)await O.kare(is+'d'+i)}const iz=await ev('!!SAHNE.T.geriVar');await O.kalk();const M=await A(9,1);await O.kare(is+'f1');M.push(...await A(50,1));await O.kare(is+'f2');
+let sm=0;const Q=[...L,...M];for(let i=2;i<Q.length;i++)sm=Math.max(sm,Math.hypot(Q[i][2]-2*Q[i-1][2]+Q[i-2][2],Q[i][3]-2*Q[i-1][3]+Q[i-2][3]));yaz(is,H,p.map(Math.round),'açı',L[0][0],'->',L[11][0],'->',M[M.length-1][0],'kafa x',Q.map(q=>q[2]).filter((_,i)=>i%6===0).join(' '),'ivme',+sm.toFixed(1),'iz',g0,iz);
+if(process.env.ARKA){await ev('SAHNE.bakis.koy(Math.PI*.98)');await A(50);await O.kare(is+'arka')}
+if(process.env.EK){for(const [i,k] of process.env.EK.split('|').entries()){await ev(k+';0');await A(50);await O.kare(is+'e'+i)}}
+const f=__dirname+'/../../o/'+pre+is+'.jpg';cp.execFileSync('python3',['-I',__dirname+'/../grid.py',f,String(O.F.length),w>h?'.45':'.8',...O.F])}
+yaz('ms adim',await ev(`(()=>{const t0=Date.now();SAHNE.K.va=2;SAHNE.K.yol=0;A_(60);return (Date.now()-t0)/60})()`))};

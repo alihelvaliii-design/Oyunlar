@@ -1,0 +1,15 @@
+<<<<
+.yay{position:absolute;width:min(15rem,56vw);aspect-ratio:220/44;min-height:44px;transform:translateX(-50%);pointer-events:auto;touch-action:none;cursor:grab;border-radius:1.4rem;transition:bottom .25s}
+====
+.yay{position:absolute;width:min(13rem,50vw);aspect-ratio:220/44;min-height:40px;transform:translateX(-50%);pointer-events:auto;touch-action:none;cursor:grab;border-radius:1.4rem;transition:bottom .25s,opacity .2s;opacity:.92}.yay.ca{opacity:.14}
+>>>>
+<<<<
+.yay>b{position:absolute;left:0;top:0;width:34px;height:38px;
+====
+.yay>b{position:absolute;left:0;top:0;width:30px;height:34px;
+>>>>
+<<<<
+.yay .y0{stroke:#10201f73;stroke-width:6.5}
+====
+.yay .y0{stroke:#10201f59;stroke-width:4.5}
+>>>>

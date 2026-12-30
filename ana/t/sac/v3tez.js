@@ -1,0 +1,2 @@
+// benches as the player sees them (with UI): KL=0:kesim:2,2:fon:2 (person:job:seed)
+module.exports=async({pg,ev,fr,shot,yaz})=>{for(const q of process.env.KL.split(',')){const [k,is,th]=q.split(':');await ev(`SAHNE.isAc(KISILER.liste[${k}]||KISILER.uret(${k}),'${is}',null,{tohum:${th||2}})`);await pg.waitForFunction(()=>KAFA.hazirMi());await ev('for(let i=0;i<20;i++)SAHNE.adim(.033)');await fr(2);await shot(`${k}_${is}`);yaz(await ev('SAHNE.M.kimlik.ad+" "+SAHNE.R.info.render.triangles'))}};

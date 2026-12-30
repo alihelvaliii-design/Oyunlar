@@ -1,0 +1,11 @@
+// an impatient first player: short taps, early lifts, two fingers, start beside the face, thread, razor, pencil, undo
+yaz('kil0',await kil());const o0=await yer(0,1.9);for(const d of [[0,0],[6,3],[-6,4],[10,0]]){await dok(git(o0,...d),8)}await resim('00');yaz('4 kısa dokunuş',await kil());await dur('d');
+let p=await yer(.1,1.9);await tp('touchStart',...p);await ad(3,.016);for(let k=1;k<=6;k++){await tp('touchMove',p[0]+k*5,p[1]-k*3);await ad(1,.016)}await resim('0');for(let k=6;k<=26;k++){await tp('touchMove',p[0]+30-(k-6)*3,p[1]-18+(k%4)*5);await ad(1,.016)}await tp('touchEnd');await ad(6);yaz('cımbız gezdi',await kil());await resim('1');await dur('d');
+// two fingers in the middle of work
+await tp('touchStart',...p);await ad(3,.016);await tp('touchStart',p[0]-40,p[1],p[0]+50,p[1]);for(let k=1;k<6;k++){await tp('touchMove',p[0]-40-k*8,p[1],p[0]+50+k*8,p[1]);await ad(1)}await tp('touchEnd');await ad(20);await resim('2');yaz('iki parmak',await kil());await ev('SAHNE.gorus(SAHNE.K.G[0].id,true,1)');await ad(20);
+await cek([[10,h*.35],[60,h*.36]],4);yaz('yüz dışı',await ev('SAHNE.bakis.simdi'));await ev('SAHNE.gorus(SAHNE.K.G[0].id,true,1);SAHNE.bakis.koy(0)');await ad(40);
+await al('İp');let a=await yer(1.3,1.35),b=await yer(4.6,1.35);await tp('touchStart',...a);await ad(3,.016);for(let k=1;k<=6;k++){await tp('touchMove',a[0]+(b[0]-a[0])*k/6,a[1]+(b[1]-a[1])*k/6-14*Math.sin(k/6*3.1));await ad(1,.016)}await resim('3');await tp('touchEnd');await ad(5);await resim('4');await ad(40);yaz('ip altı',await kil());await dur('d');
+for(const t of [1.2,1.35,1.2]){await cek([await yer(1.3,t),await yer(4.6,t)],4);await ad(28)}yaz('ip altı 4',await kil());await dur('d');
+await al('Kaş jileti');for(const t of [1.4,1.55,1.7,1.85,2,2.15,2.3])await cek([await yer(1,t),await yer(2.6,t+.15),await yer(5.1,t)],4);await ad(20);yaz('jilet',await kil());await resim('5');await dur('d');
+await ad(20);await al('Kaş kalemi');for(let i=0;i<14;i++){const x=1.3+i*.27,y=await yer(x,1.55+.25*Math.sin(i/13*3)),z=await yer(x+.3,2+.25*Math.sin(i/13*3));await cek([y,z],3)}await resim('6');await dur('kalem');
+let g=0;while(await ev('SAHNE.T.geriVar')&&g<99){await ev('SAHNE.T.geri()');g++}await ad(5);yaz('geri '+g,await kil());await resim('7');

@@ -1,0 +1,6 @@
+// real benches at phone size: KIM=0,3:sakal (index:job) GOR=on,uc,yan,yakin → o/<prefix><kim>_<gor>.png (own camera of the bench for 'on'; JSH code on H)
+module.exports=async({pg,ev,fr,yaz})=>{const E=process.env;await ev(`document.querySelector('#ui')&&(document.querySelector('#ui').style.opacity=0);0`);
+for(const p0 of (E.KIM||'0').split(',')){const [p,is=E.IS||'kas']=p0.split(':');const k=p[0]==='u'?`KISILER.uret(${p.slice(1)})`:`KISILER.liste[${p}]`;
+await ev(`(()=>{const k=JSON.parse(JSON.stringify(${k}));SAHNE.isAc(k,'${is}',null,{tohum:2,serbest:true});const H=window.H=SAHNE.M.kafa;H.canli=false;${E.JSH||''};for(let i=0;i<40;i++)SAHNE.adim(.04)})();0`);await pg.waitForFunction('KAFA.hazirMi()',null,{timeout:60000});
+for(const g of (E.GOR||'on').split(',')){await ev(`(()=>{const a={on:0,uc:.62,yan:1.4,yakin:0,goz:0}['${g}'];if('${g}'==='yakin'){SAHNE.K.G=[{id:'x',bak:[0,7,9.5],yon:[0,.03,1],uzak:44,fov:24,oran:.8}];SAHNE.gorus('x',true,true)}if('${g}'==='goz'){SAHNE.K.G=[{id:'x',bak:[0,8,9.5],yon:[0,.03,1],uzak:30,fov:24,oran:1.1}];SAHNE.gorus('x',true,true)}SAHNE.bakis.koy(a);for(let i=0;i<30;i++)SAHNE.adim(.04)})();0`);await fr(1,.001);await pg.screenshot({path:__dirname+'/../../o/'+process.argv[4]+p+'_'+g+'.png',timeout:120000})}}
+yaz(await ev('V.q'),await ev(`JSON.stringify(H.goz.map(q=>q.g.rotation.toArray().slice(0,2)))`))}

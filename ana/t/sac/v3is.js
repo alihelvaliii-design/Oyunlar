@@ -1,0 +1,1 @@
+module.exports=async({pg,ev,fr,shot,yaz})=>{await pg.waitForFunction('KAFA.hazirMi()');for(const k of [20,21,33]){await ev(`SAHNE.isAc(KISILER.liste[${k}],'kesim',null,{tohum:2})`);for(const g of ['on','sol','arka']){await ev(`SAHNE.gorus('${g}',true);for(let i=0;i<20;i++)SAHNE.adim(.033)`);await fr(2);await shot(k+g)}}};

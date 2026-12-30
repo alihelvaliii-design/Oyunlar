@@ -1,0 +1,17 @@
+f='src/sac.js';s=open(f).read()
+def d(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:60]); s=s.replace(a,b)
+d("1.24 * s / (s + 2.2)) *","1.2 * s / (s + 1.5)) *")
+d("lerp(1, .6, sstep(8, 15, y)) * (y < 0","lerp(1, kiv ? .6 : 1.05, sstep(8, 15, y)) * (y < 0")
+d("HZ = on ? lerp(4.9, .4, u) + .4 * r1_","HZ = on ? lerp(4.9, kiv ? .4 : -1, u) + .4 * r1_")
+d("lerp(HX, lerp(3.6, 7.6, u) + (r2_ - .5) * .8, sstep(3, -9, y))","lerp(HX, lerp(3.8, 9.4, u) + (r2_ - .5) * .8, sstep(3, -9, y))")
+d("lerp(7, 4.6, u)) + (r0","lerp(7, 3.6, u)) + (r0")
+d("lerp(-8, -6.6, u)) - r1_)","lerp(-8, -5.2, u)) - r1_)")
+d("lerp(HX, HX * .96, om))","lerp(HX, HX * 1.06, om))")
+d("const om = sstep(-1, -8, y)","const om = sstep(-2, -9, y)")
+d("uKal: { value: Z.kisa ? .5 : Z.kivir ? 2 : 1.35 }","uKal: { value: Z.kisa ? .5 : Z.kivir ? 2 : .8 }")
+d("uDal: { value: Z.dal * (Z.kisa ? .25 : .55) }","uDal: { value: Z.dal * (Z.kisa ? .25 : Z.kivir ? .55 : .36) }")
+d("Z.kivir ? .55 : .34 }","Z.kivir ? .55 : [.62, .5, .42][q] }")
+d("float tn=mix(.5,1.1,smoothstep(.05,.75,hy))*(.98+.42*(id-.5)+.18*(vS.x-.5));","float tn=mix(.72,1.06,smoothstep(.05,.75,hy))*(.98+.26*(id-.5)+.16*(vS.x-.5));")
+open(f,'w').write(s)

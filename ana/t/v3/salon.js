@@ -1,0 +1,6 @@
+// the shop with people in it: a busy day at one size. ST=n style level, BUY=0..4, SAAT, YAK=1 also the seats from near
+module.exports = async o => { const { pg, ev, fr, shot, yaz } = o, A = require('../ui/arac.js')(o), st = process.env.STIL || 0, by = process.env.BUY || 0;
+  await ev(`(()=>{localStorage.clear();ISLETME.yeni();const D=ISLETME.D;D.tohum=77;D.sev=9;D.para=60000;D.koltuk=3;D.gun=6;D.itibar=4.2;D.ilk.basladi=1;for(const k in D.stil)D.stil[k]=${st};D.stil.buyukluk=${by};ISLETME.adaylar().slice(0,2).forEach(p=>{p.uzman=Object.keys(ISLETME.IS);D.personel.push(p)});D.ayar.oto=false;SALON.guncelle(D);UI.salon()})()`); if (await ev('UI.sayfaAdi') === 'sabah') await A.git('[data-b=gunAc]');
+  await A.bekle('ISLETME.sira.length>1', 300); await ev('ISLETME.ver(ISLETME.sira[0].no,ISLETME.D.personel[0].id);0'); await A.bekle('ISLETME.sira.length>2', 300); await A.sure(9); await fr(2); yaz('q', await ev('[V.q,V.dpr]')); await shot('salon'); const p0 = await ev('JSON.stringify(SAHNE.R.info.render)'); yaz(p0); await ev(`document.querySelector('#ui').style.display='none';0`); await fr(2); await shot('bos');
+  if (process.env.YAK) { for (const k of ['bekleme1', 'koltuk1']) { await ev(`SALON.odak('${k}')`); await A.sure(2); await fr(2); await shot(k); } }
+};

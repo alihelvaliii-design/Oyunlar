@@ -100,3 +100,8 @@ Lead's look at the merged game (pictures: o/V3_simdi.jpg q2, o/V3_simdi_q0.jpg p
 7. Loose long hair: two thin curtains ending in straggly points, dark noise on the cape around it, stringy ends; tied hair has a saw-tooth hairline.
 Rules: measured, compared before/after at the SAME view, judged honestly at 390x844 q0 first (that is what the player holds), then q2. Old saves must open. Everything stays free to the player (round V2 principles).
 Files: yuz = shape part of src/kafa.js + src/kisiler.js; boyun = src/beden.js, cape/collar, neck part of kafa.js (BOYUN_*), CENE_Z in tuy.js; isik = src/isik.js + skin shader blocks of kafa.js; sac = src/sac.js; kas = src/kas.js, src/tuy.js; don = src/sahne.js, src/makyaj.js, src/tirnak.js; akis = src/ui.js, t/ui/*, src/isletme.js, src/salon.js, src/halk.js. A fault in somebody else's file goes to needs[] with the exact old and new text.
+
+### Round V3, yuz (shape of the faces)
+- Outline: HAT + hat() in kafa.js bring eight half widths (temple to chin, against the cheekbone) near an oval; own differences stay (±8 %). `oval`, `burun_` = women's modelling, men get 35 % / 40 %. sekil.oval 0 = off. gozDis lifts the OUTER corner of the eye (the bought keys were named the wrong way round), gozIc the inner one.
+- Resting face: DIN in yap() (faint smile, cheeks, brows a little up). Without H.bak() both eyes meet about 62 cm in front.
+- Tools without a browser: node t/v3/kil.js (clay pictures), t/v3/prof.js (outline), t/v3/aralik.js (closed lips), t/v2/olc.js (mm). Phone pictures: t/v3/tel.sh, sheet t/v3/cift.py.

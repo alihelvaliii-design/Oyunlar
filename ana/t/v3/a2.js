@@ -1,0 +1,6 @@
+// wax: between the brows, under a brow, over a whole brow; flicks both ways
+await al('Ağda');let a=await yer(-.7,1.9),b=await yer(.7,1.9),a2=await yer(-.6,1.5),b2=await yer(.6,1.5);
+await cek([a,b,b2,a2],5);await ad(6);await resim('0');let m=await yer(0,1.7);await dok(m);await ad(8);await resim('1');
+await cek([git(m,-30,0),git(m,30,4),git(m,-30,0)],5);await ad(4);await resim('2');
+await tp('touchStart',...m);await ad(3,.016);await tp('touchMove',m[0]-8,m[1]);await ad(2);await tp('touchMove',m[0]-14,m[1]);await ad(3);await resim('3');for(const d of [30,55]){await tp('touchMove',m[0]-d,m[1]);await ad(1,.016)}await ad(1);await resim('4');await tp('touchMove',m[0]-110,m[1]);await ad(1,.016);await tp('touchEnd');await ad(3);await resim('5');await ad(12);await resim('6');await dur('çekti');await ad(50);await resim('7');
+a=await yer(1.2,1.5);b=await yer(2.8,2);const c=await yer(4.6,1.6),a3=await yer(1.2,1.75),b3=await yer(2.8,2.2);yaz('kil',await kil());await cek([a,b,c,b3,a3],6);await ad(4);m=await yer(2.8,1.9);await resim('8');await dok(m);await ad(8);await resim('9');await cek([git(m,-40,0),git(m,40,4),git(m,-40,0)],5);await ad(4);await resim('a');await cek([m,git(m,-110,-10)],4,{ara:'b'});await ad(14);await resim('c');await ad(70);await resim('d');yaz('kil',await kil());await dur('bütün kaş');
