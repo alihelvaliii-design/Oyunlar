@@ -1,0 +1,5 @@
+// real play with the camera help on: cleaning only the front must turn the head to the cheek; picture with the card
+module.exports=async({pg,ev,fr,shot,yaz,bas})=>{await pg.addScriptTag({path:__dirname+'/kisi.js'});await ev('KS=KISILER.liste;AC(4,"makyaj","gelin",{});SAHNE.M.kafa.canli=false');await fr(2);await pg.waitForFunction('KAFA.hazirMi()');await fr(2);
+const c=()=>ev('[...SAHNE.C.position].map(x=>+x.toFixed(1))+" | "+(SAHNE.T.mesaj||"")+" | "+SAHNE.T.adimlar().map(a=>a.ad+" "+a.oran.toFixed(2)).join(", ")');await ev('for(let i=0;i<30;i++)SAHNE.adim(.05)');yaz(await c());
+const W=await ev('V.w'),H=await ev('V.h');for(let k=0;k<3;k++)for(let y=.22;y<.62;y+=.045){await pg.mouse.move(W*.42,H*y);await pg.mouse.down();for(const x of [.46,.5,.54,.58]){await pg.mouse.move(W*x,H*y,{steps:3});await ev('SAHNE.adim(.05)')}await pg.mouse.up();await ev('SAHNE.adim(.05)')}
+for(let k=0;k<4;k++){await ev('for(let i=0;i<20;i++)SAHNE.adim(.05)');yaz(await c())}await fr(2,.05);await shot('kart')};

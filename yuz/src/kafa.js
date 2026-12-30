@@ -50,7 +50,7 @@ const KAFA = (() => {
     /** proportions of a grown face: longer middle and lower face, narrow below the cheekbones, chin forward, lower crown */
     olgun(a, y, z) {
       const on = sstep(-1.5, 3.5, z), t = 6.9 - y, us = t <= 0 ? 0 : t < 1 ? t * t / 2 : t - .5, kol = max(0, a - 2.3) * sstep(2.3, 3.6, a); let dy = -us * .118 * on * sstep(-6, -1, y) - .85 * sstep(8, 20, y) * (1.25 - .25 * sstep(0, 7, a));
-      let dx = -kol * egri([[7.4, 0], [6, .01], [5, .05], [4, .1], [2.5, .135], [1, .2], [-.6, .225], [-2.4, .08], [-4, 0]], y) * sstep(-2, 2.5, z), dz = 0; const k = top_(a, y, z, 5.4, 6.2, 8.7, 1.5), o = top_(a, y, z, 5.3, 3.3, 8.6, 1.8), c = top_(a * .8, y, z, 0, .1, 10.4, 1.9); dx += .14 * k - .08 * o; dz += .16 * k - .1 * o + .32 * c; return [dx, dy, dz];
+      let dx = -kol * egri([[7.4, 0], [6, .01], [5, .05], [4, .1], [2.5, .135], [1, .2], [-.6, .225], [-2.4, .08], [-4, 0]], y) * sstep(-2, 2.5, z), dz = 0; const k = top_(a, y, z, 5.4, 6.2, 8.7, 1.5), o = top_(a, y, z, 5.3, 3.3, 8.6, 1.8), c = top_(a * .8, y, z, 0, .1, 10.4, 1.9); dy += .5 * sstep(-6.5, -1.2, y); /* a little more neck */ dx += .14 * k - .08 * o; dz += .16 * k - .1 * o + .32 * c; return [dx, dy, dz];
     },
     /** longer and a little narrower, nothing else (for the guard below) */
     uzat(a, y, z) { const t = 6.9 - y, us = t <= 0 ? 0 : t < 1 ? t * t / 2 : t - .5; return [-.03 * a * sstep(-5, 0, y) * sstep(-8, 0, z), -us * .1 * sstep(-1.5, 3.5, z) * sstep(-6, -1, y), 0]; },
@@ -59,7 +59,7 @@ const KAFA = (() => {
     /** brow bone goes back, the place between brow and lid gets open */
     yumusak(a, y, z) { const k = top_(a, y * 1.15, z, 2.7, 9.35 * 1.15, 10.7, 1.5), g = top_(a, y, z, 0, 9.2, 11.1, 1.2); return [0, .1 * k, -.26 * k - .16 * g]; }
   };
-  const KO = {}; function anahtar(ad) { if (KO[ad]) return KO[ad]; if (ALAN[ad]) { const I = [], d = []; for (let v = 0; v < NP; v++) { if (v === CAPA.boyun || v === CAPA.bas || v === CAPA.gozL || v === CAPA.gozR || v === CAPA.gozOn) continue; const x = P0[v * 3], q = ALAN[ad](abs(x), P0[v * 3 + 1], P0[v * 3 + 2], x); if (abs(q[0]) + abs(q[1]) + abs(q[2]) < 2e-3) continue; I.push(v); d.push(q[0] * sign(x), q[1], q[2]); } return KO[ad] = { i: Uint16Array.from(I), d: Float32Array.from(d) }; }
+  const KO = {}; function anahtar(ad) { if (KO[ad]) return KO[ad]; if (ALAN[ad]) { const I = [], d = []; for (let v = 0; v < NP; v++) { if (v === CAPA.boyun || v === CAPA.bas) continue; const x = P0[v * 3], q = ALAN[ad](abs(x), P0[v * 3 + 1], P0[v * 3 + 2], x); if (abs(q[0]) + abs(q[1]) + abs(q[2]) < 2e-3) continue; I.push(v); d.push(q[0] * sign(x), q[1], q[2]); } return KO[ad] = { i: Uint16Array.from(I), d: Float32Array.from(d) }; }
     const q = D.K[ad]; if (!q) return null; const v = q[0] ? i16(q[4]) : new Int8Array(b8(q[4])); return KO[ad] = { i: u16(q[3]), d: Float32Array.from(v, x => x * q[1]) }; }
   const topla = (P, ad, w) => { const k = anahtar(ad); if (!k) return; const { i, d } = k; for (let a = 0; a < i.length; a++) { const o = i[a] * 3; P[o] += d[a * 3] * w; P[o + 1] += d[a * 3 + 1] * w; P[o + 2] += d[a * 3 + 2] * w; } };
   const OLG = [1, .5];
