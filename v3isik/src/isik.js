@@ -1,7 +1,7 @@
 // ISIK: lights, environment, soft shadows, exposure, film (tone curve, bloom, depth of field, grading). Owner: team yuz
 // Light of a portrait studio inside a salon: one big soft window at the front left, warm room, weak rim. q2 all of it, q1 without depth of field, q0 draws straight to the screen with the same tone curve
 const ISIK = (() => {
-  let R, S, key, dolgu, rim, simdi = 'yuz', saat = 11, kat = 1, poz = 1.02, post = null, kare = 0, aktif = false; const _bg = new THREE.Color(), ENV = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z), /* a face: window (strength, direction), weak light from the other side, light from behind, then what lies around: room, window, ceiling, mirror side, table; exposure; isil = where the window stands for the eyes (it must show under the lid) */ AY = { ana: 1.85, yon: [-.84, .62, .5], dol: .13, rim: .6, oda: .42, pen: 3.2, tav: .8, sag: .15, alt: .38, poz: .97, isil: [-.5, .46, .74] };
+  let R, S, key, dolgu, rim, simdi = 'yuz', saat = 11, kat = 1, poz = 1.02, post = null, kare = 0, aktif = false; const _bg = new THREE.Color(), ENV = {}, v3 = (x, y, z) => new THREE.Vector3(x, y, z), /* a face: window (strength, direction), weak light from the other side, light from behind, then what lies around: room, window, ceiling, mirror side, table; exposure; isil = where the window stands for the eyes (it must show under the lid) */ AY = { ana: 1.85, yon: [-.84, .62, .5], dol: .13, rim: .6, oda: .42, pen: 3.2, tav: .8, sag: .15, alt: .38, poz: .97, isil: [-.36, .44, .83] };
   // ---------------------------------------------------------------- tone curve (straight in the middle, soft shoulder: skin keeps its colour in the light), the same text in every material (no post) and in the last pass (post)
   const TON = `
 vec3 egri_(vec3 x){const float a=1.02,m=.2,l=.42,c=1.22;const float l0=(1.-m)*l/a,S0=m+l0,S1=m+a*l0,C2=a/(1.-S1);vec3 w0=1.-smoothstep(vec3(0.),vec3(m),x),w2=step(vec3(m+l0),x),w1=1.-w0-w2;return m*pow(max(x,1e-6)/m,vec3(c))*w0+(m+a*(x-m))*w1+(1.-(1.-S1)*exp(-C2*(x-S0)))*w2;}
@@ -20,7 +20,7 @@ vec3 film_(vec3 x){x=max(x,0.);float L=dot(x,vec3(.2126,.7152,.0722));vec3 a=egr
       const h = R.getRenderTarget(), z = R.shadowMap.autoUpdate, ac = R.autoClear; R.shadowMap.autoUpdate = false; R.autoClear = false; const g = (m, t) => { T.q.material = m; R.setRenderTarget(t); R.render(T.sc, T.cam); };
       T.kucuk.uniforms.tR.value = T.ham.texture; g(T.kucuk, T.a); const y = T.yay.uniforms, w = YUM.gen * n / 256; y.tR.value = T.a.texture; y.uT.value.set(w / n, 0); g(T.yay, T.c || (T.c = T.a.clone())); y.tR.value = T.c.texture; y.uT.value.set(0, w / n); g(T.yay, T.b); sh.map = T.b; R.setRenderTarget(h); R.shadowMap.autoUpdate = z; R.autoClear = ac;
     };
-  } YUM.gen = 1.5;
+  } YUM.gen = 1.8;
   // ---------------------------------------------------------------- shadows: the wider the further away the thing that throws it (blocker search, then a disc of samples). light.shadow.radius = texels of blur per unit of depth difference; small values = plain soft edge
   function golgeKur() {
     const C = THREE.ShaderChunk, n = [5, 9, 18][V.q] || 9, b = [3, 5, 8][V.q] || 5, a = C.shadowmap_pars_fragment, i = a.indexOf('#elif defined( SHADOWMAP_TYPE_PCF_SOFT )'), j = a.indexOf('#elif defined( SHADOWMAP_TYPE_VSM )', i); if (i < 0 || C.golge_) return; C.golge_ = a;

@@ -1,0 +1,2 @@
+// where does the page put the message
+await ev("SAHNE.T.mesaj='Şimdi ağdaya dokun, bant serilsin deneme.'");await ad(10);yaz(await ev(`[...document.querySelectorAll('body *')].filter(e=>e.children.length<3&&/bant serilsin deneme/.test(e.textContent)).map(e=>{const r=e.getBoundingClientRect();return e.tagName+'.'+e.className+'#'+e.id+' < '+e.parentNode.className+'#'+e.parentNode.id+' '+[r.left,r.top,r.right,r.bottom].map(Math.round)})+' '+JSON.stringify(V.kes)`));
