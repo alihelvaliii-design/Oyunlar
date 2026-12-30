@@ -6,3 +6,18 @@ SONUC 22 Eline sağlık / 80 / Temizlik / 100 / Çevresi tertemiz / Doluluk / 10
   tost Ekibin 2 iş bitirsin, +550 ₺ / Zafer bir işi bitirdi, 420 ₺
   tost Ekibin 2 iş bitirsin, +550 ₺
 BEKLENDI UI.sayfaAdi==="rapor"
+RAPOR 349s 
+ALIŞ  14570
+  tost Zafer bir işi bitirdi, 420 ₺
+  tost Zafer bir işi bitirdi, 420 ₺ / Leyla Hanım beklemekten sıkıldı, gitti.
+  bekleyen Emre Koç / Saç kesimi / Sakal ve bıyık / Düğün var, efendi gibi bir kesim. Yanlara 4 numara, üste 4 santim. / Fırıncı ekşi mayaya geçmiş, bütün sokak bunu konuşuyor. / Koltuğa al / 1.770 ₺
+  tost Leyla Hanım beklemekten sıkıldı, gitti.
+  tost Emre beklemekten sıkıldı, gitti.
+  bekleyen Barış Tekin / Saç kesimi / Yanlar 6 numara, üstler 5 santim kalsın. Derli toplu dursun. / Manav karpuzlara isim takıyormuş artık. / Koltuğa al / 1.450 ₺
+  tost Emre beklemekten sıkıldı, gitti. / Barış beklemekten sıkıldı, gitti.
+HATA page.screenshot: Timeout 120000ms exceeded.
+Call log:
+[2m  - taking page screenshot[22m
+[2m  - waiting for fonts to load...[22m
+[2m  - fonts loaded[22m
+

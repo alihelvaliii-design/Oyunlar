@@ -1,0 +1,1 @@
+await dok(30,250);await bekle(1);yaz(await ev('document.querySelector(".hz [data-b=gozler]").className'));await fr(1);await shot('w0');await dok(30,250);await bekle(.4);yaz(await ev('document.querySelector(".hz [data-b=gozler]").className'));await fr(1);await shot('w1');await bekle(1);await fr(1);await shot('w2');await bekle(2);await fr(1);await shot('w3');

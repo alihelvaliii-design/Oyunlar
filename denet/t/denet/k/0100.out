@@ -1,0 +1,22 @@
+dilek [Yuvarlak kaşEbru Toprak, ilk gelişi] 70,12,189,44
+alet:cimbiz [1Cımbız] 699,15,63,63
+alet:ip [2İp] 767,14,63,63
+alet:agda [3Ağda] 699,82,63,69
+alet:bant [4Ağda bandı] 767,82,63,69
+alet:kastaragi [5Kaş tarağı] 699,157,63,69
+alet:makas [6Kaş makası] 767,157,63,69
+alet:pamuk [7Pamuk ve losyon] 699,232,63,69
+diger [Diğer (9)] 767,232,63,69
+secim:tutam|tek [Tek tel] 73,335,61,44
+secim:tutam|tutam [Küçük tutam] 139,335,97,44
+bitti [Bitti] 691,339,148,44
+isMenu [] 8,8,44,44
+geri [] 8,63,44,44
+yinele [] 8,118,44,44
+kilavuz [] 8,173,44,44
+gozler [] 8,228,44,44
+cevir [] 8,283,44,44
+gorusL [] 8,338,44,44
+[["kay y",0,304,304,"pan-y","auto"]]
+sonra [["kay y",0,304,304,"pan-y","auto"]]
+[9617 ms]

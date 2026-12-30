@@ -1,0 +1,2 @@
+const sc=()=>ev(`JSON.stringify([...document.querySelectorAll('.al_ .kay')].map(e=>[e.className,e.scrollTop,e.scrollHeight,e.clientHeight,getComputedStyle(e).touchAction,getComputedStyle(e).overflowY]))`);
+yaz(await sc());await cek([[730,250],[730,100]],{px:8});await bek(700);yaz('730',await sc());await cek([[765,250],[765,100]],{px:8});await bek(700);yaz('765',await sc());await fr(1);await shot('z1');

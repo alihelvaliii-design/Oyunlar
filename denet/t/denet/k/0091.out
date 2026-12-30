@@ -1,0 +1,31 @@
+dilek [Retro kırmızı rujAyşe Korkmaz, ilk geliş] 18,14,248,44
+diger [Diğer (5)] 318,698,58,75
+secim:renk|ten [] 21,634,44,44
+secim:renk|nude [] 70,634,44,44
+secim:renk|gulkurusu [] 120,634,44,44
+secim:renk|pudra [] 169,634,44,44
+secim:renk|pembe [] 218,634,44,44
+secim:renk|fusya [] 267,634,44,44
+secim:renk|mercan [] 317,634,44,44
+secim:renk|kiremit [] 366,634,44,44
+secim:renk|kirmizi [] 415,634,44,44
+secim:renk|yakut [] 464,634,44,44
+secim:renk|kiraz [] 514,634,44,44
+secim:renk|visne [] 563,634,44,44
+secim:renk|bordo [] 612,634,44,44
+secim:renk|murdum [] 661,634,44,44
+secim:renk|kahve [] 711,634,44,44
+secim:renk|tarcin [] 760,634,44,44
+secim:renk|leylak [] 809,634,44,44
+secim:renk|cikolata [] 858,634,44,44
+kd [] 919,634,165,44
+bitti [Bitti] 282,8,101,58
+isMenu [] 12,792,44,44
+geri [] 66,792,44,44
+yinele [] 119,792,44,44
+kilavuz [] 173,792,44,44
+gozler [] 227,792,44,44
+cevir [] 280,792,44,44
+[["dudakKalemi",[["renk","kirmizi",["Doğal ten","Nude","Gül kurusu","Pudra pembe","Pembe","Fuşya","Mercan","Kiremit","Klasik kırmızı","Yakut","Kiraz","Vişne","Bordo","Mürdüm","Kahve nude","Tarçın","Leylak","Çikolata"]],["boy",1,[]]]],["ruj",[["renk","kirmizi",["Doğal ten","Nude","Gül kurusu","Pudra pembe","Pembe","Fuşya","Mercan","Kiremit","Klasik kırmızı","Yakut","Kiraz","Vişne","Bordo","Mürdüm","Kahve nude","Tarçın","Leylak","Çikolata"]],["bitis","mat",["Mat","Saten","Parlak"]],["boy",1,[]]]]]
+Eyeliner ve kuyruk, %89
+[5316 ms]

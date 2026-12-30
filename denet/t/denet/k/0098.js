@@ -1,0 +1,2 @@
+await pg.setViewportSize({width:844,height:390});await bek(700);await bekle(2);await fr(1);await shot('M5');yaz(await ev(`JSON.stringify([...document.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+4&&e.clientHeight>30&&e.offsetParent).map(e=>[e.className,e.scrollTop,e.scrollHeight,e.clientHeight,getComputedStyle(e).touchAction,getComputedStyle(e).overflowY]))`));
+await dok(574,349);await bekle(2.5);await fr(1);await shot('M6');yaz(await metin());

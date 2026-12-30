@@ -1,0 +1,2 @@
+const foto=async(n)=>{await fr(1,.001);await pg.screenshot({path:'/tmp/claude-0/s/258112302976/scratchpad/kuafor/w/denet/o/art_'+n+'.jpg',type:'jpeg',quality:88,timeout:120000})};
+const ac=async(id,is,zor=.3,toh=3)=>{await ev(`(()=>{const k=KISILER.bul('${id}'),r=rasgele(${toh}),i=ISLER.get('${is}').istek(r,k,${zor});SAHNE.isAc(k,'${is}',i,{tohum:${toh},zor:${zor}})})()`);await A.sure(1.2);await bek(600);await A.sure(.6)};

@@ -1,0 +1,3 @@
+await pg.setViewportSize({width:390,height:844});await bek(700);await bekle(.8);
+yaz(await alet('dudakKalemi'));await dok(356,814);await bekle(.4);await bek(250);yaz((await metin()).split('\n').filter(x=>/^gorus:/.test(x)).join('\n'));const q=(await metin()).split('\n').find(x=>x.startsWith('gorus:dudak')).split('] ').pop().split(',').map(Number);await dok(q[0]+40,q[1]+22);await bekle(1.2);await fr(1);await shot('A5');
+yaz(await alet('eyeliner'));await dok(356,814);await bekle(.4);await bek(250);const q2=(await metin()).split('\n').find(x=>x.startsWith('gorus:gozSol')).split('] ').pop().split(',').map(Number);await dok(q2[0]+40,q2[1]+22);await bekle(1.2);await fr(1);await shot('A6');yaz(await ev('document.querySelector(".hz [data-b=gozler]").className'));

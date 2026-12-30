@@ -1,0 +1,4 @@
+await dok(291,357);await bekle(.3);const d=L=>L.map(([x,y])=>[x,y+60]);const L1=[[300,152],[330,142],[355,140],[380,146],[394,160]],L2=[[498,160],[518,142],[540,137],[566,150]];
+for(const L of [L1,L2]){const p=d(L),r=[...p].reverse();await cek([...p,...r.slice(1),...p.slice(1)],{px:4});await bekle(.2)}await bekle(.3);yaz(await st());await fr(1);await shot('y1');
+globalThis.aletY=async id=>{for(let i=0;i<6;i++){const r=await ev(`(()=>{const r=document.querySelector('.alg [data-b="alet:${id}"]').getBoundingClientRect();return [r.left+r.width/2,r.top,r.bottom]})()`);if(r[1]>5&&r[2]<334){await dok(r[0],(r[1]+r[2])/2);await bekle(.4);return await ev('SAHNE.T.alet')}const D=r[1]<=5?90:-90;await cek([[765,180-D/2],[765,180+D/2]],{px:9});await bek(600)}return 0};
+yaz(await aletY('eyeliner'));await gorL(4);await fr(1);await shot('y2');yaz(await ev('JSON.stringify(SAHNE.T.aletler().find(a=>a.id===SAHNE.T.alet).secenek.map(s=>[s.id,s.ad,s.deger]))'));

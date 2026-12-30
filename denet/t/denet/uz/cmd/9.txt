@@ -1,0 +1,14 @@
+["salon","rapor",3,"09:00"]
+
+=== SABAH 2. gün bitti / Kasa defteri / 5 iş / 1.450 ₺ / Bahşiş / 170 ₺ / Hedef ödülü / 550 ₺ / Kira ve faturalar / −570 ₺ / Malzeme / −90 ₺ / Maaşlar / −1.400 ₺ / Sana kalan / 110 ₺ / Ortalama 77 puan / 3 kişi beklemekten sıkıldı / Hedefler / 6 müşteri ağırla / 5 / 6 / Bahşişten 220 ₺ topla / 170 / 220 / ✓ / Ekibin 2 iş bitirsin / +550 ₺ / Yarın: Ünlü müşteri / Misafir defteri / Okan Bulut / İki taraf tam eş olmamış gibi. / Esra Coşkun / İki taraf tam eş olmamış gibi. / Mustafa Avcı / Güzel oldu, yine gelirim. / İlker Er / Güzel oldu, yine gelirim. / Pazar / Yeni güne geç
+RAPOR 147s 2. gün bitti / Kasa defteri / 5 iş / 1.450 ₺ / Bahşiş / 170 ₺ / Hedef ödülü / 550 ₺ / Kira ve faturalar / −570 ₺ / Malzeme / −90 ₺ / Maaşlar / −1.400 ₺ / Sana kalan / 110 ₺ / Ortalama 77 puan / 3 kişi beklemekten sıkıldı / Hedefler / 6 müşteri ağırla / 5 / 6 / Bahşişten 220 ₺ topla / 170 / 220 / ✓ / Ekibin 2 iş bitirsin / +550 ₺ / Yarın: Ünlü müşteri / Misafir defteri / Okan Bulut / İki taraf tam eş olmamış gibi. / Esra Coşkun / İki taraf tam eş olmamış gibi. / Mustafa Avcı / Güzel oldu, yine gelirim. / İlker Er / Güzel oldu, yine gelirim. / Pazar / Yeni güne geç
+ALIŞ Kapı önüne mama kabı artık senin. | Cımbız ve ip takımı artık senin. | Usta makası artık senin. | Ustura ve tıraş makinesi artık senin. 4780
+=== SABAH 3. gün / Ünlü müşteri / Kulağına fısıldadılar: bugün ünlü biri uğrayacak. Ücreti iki katı, sözü değerli. / Pazara bak / Dükkânı aç
+  tost Ustura ve tıraş makinesi artık senin.
+  bekleyen Seda Polat / Saç kesimi / Fön ve şekil / Omuzlarıma değecek kadar kalsın, gerisi gitsin. / Dükkânın değerini de hesaplar. / Koltuğa al / 2.580 ₺
+  tost Zafer bir işi bitirdi, 860 ₺
+  tost Zafer bir işi bitirdi, 860 ₺ / Seda beklemekten sıkıldı, gitti.
+  bekleyen Barış Tekin / Saç kesimi / Yanlar 3 numara, üstler 6 numara. Yaz geldi, kafam serinlesin. / Çayı şekersiz, sohbeti kısa sever. / Koltuğa al / 1.520 ₺
+  tost Zafer bir işi bitirdi, 860 ₺ / Seda beklemekten sıkıldı, gitti. / Barış beklemekten sıkıldı, gitti.
+  bekleyen Elif Karaca / Saç kesimi / Fön ve şekil / Çene hizasında küt istiyorum. Hafifleyeyim biraz. / Velilerle konuşur gibi konuşur. / Koltuğa al / 2.580 ₺
+  tost Seda beklemekten sıkıldı, gitti. / Barış beklemekten sıkıldı, gitti.

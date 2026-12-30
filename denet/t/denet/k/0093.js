@@ -1,0 +1,1 @@
+yaz(await alet('dudakKalemi'));await bekle(.3);await S('touchStart',[[195,455]]);await adim(20);await S('touchMove',[[195,459]]);await adim(20);await fr(1);await shot('H5');await S('touchMove',[[240,515]]);await adim(20);await fr(1);await shot('H6');await S('touchEnd',[]);
